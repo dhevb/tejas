@@ -22,7 +22,7 @@ export const prepareCategories: PrepareCategory[] = [
   {
     id: "portal",
     title: "Student portal",
-    description: "Published Future Tech e-books and mock tests open here for the registered class after payment is verified.",
+    description: "English, Mathematics and Future Tech e-books with five mock tests per stream open here after payment is verified and the book is published.",
     href: "/learn",
     gradient: "from-tejas-saffron to-tejas-saffron-dark",
   },
@@ -36,7 +36,7 @@ export const prepareCategories: PrepareCategory[] = [
   {
     id: "ebook",
     title: "E-book status",
-    description: "Shows which Future Tech books are published. English and Mathematics files have not been supplied.",
+    description: "Shows current e-book staging and publication status for English, Mathematics and Future Tech.",
     href: "/prepare/ebook",
     gradient: "from-tejas-emerald to-tejas-blue",
   },

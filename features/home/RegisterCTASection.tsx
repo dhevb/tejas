@@ -26,9 +26,9 @@ export function RegisterCTASection() {
           <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("homepage_cta")}>
             <Button size="lg">Register Now</Button>
           </Link>
-          <Link href="/schools">
+          <Link href="/schools/register">
             <Button variant="outline" size="lg">
-              For Schools
+              School registration
             </Button>
           </Link>
         </div>

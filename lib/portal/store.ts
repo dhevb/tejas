@@ -1000,6 +1000,7 @@ export async function publicBookPublication(): Promise<
         id: string;
         number: number;
         title: string;
+        streamId: string;
         streamName: string;
         classes: number[];
         published: boolean;
@@ -1013,6 +1014,8 @@ export async function publicBookPublication(): Promise<
     const mode = portalPersistence();
     if (mode === "unavailable") return { ok: false };
     const catalog = loadCatalog();
+    // Authoritative overlay: tejas_learn_publication (remote) or local publication map.
+    // Catalog JSON stays awaiting_approval; live status is override ?? catalog base (publicationOf).
     const publication = mode === "remote"
       ? await (await import("@/lib/portal/remote-store")).remotePublicationMap()
       : (await readDb()).publication;
@@ -1025,6 +1028,7 @@ export async function publicBookPublication(): Promise<
           id: book.id,
           number: book.bookNumber,
           title: book.title,
+          streamId: book.streamId,
           streamName: book.streamName,
           classes: [...book.assignedClasses],
           published: publicationOf(book.publicationStatus, publication.books[book.id]) === "published",

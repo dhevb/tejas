@@ -390,8 +390,8 @@ export function OlympiadPortal({ olympiad }: Props) {
             {isComingSoon ? <Button disabled>Coming Soon</Button> : (
               <Link href="/schools/register"><Button>Register a school</Button></Link>
             )}
-            <Link href="/schools">
-              <Button variant="outline">For Schools</Button>
+            <Link href="/schools/register">
+              <Button variant="outline">School registration</Button>
             </Link>
           </div>
         </section>

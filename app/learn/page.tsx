@@ -246,7 +246,7 @@ export default function LearnHomePage() {
             Live publication status · प्रकाशन स्थिति
           </h2>
           <p className="mt-2 text-sm text-tejas-muted">
-            This list is read from the live publication table. This page does not claim a book is published unless the system says so.
+            Subject totals below are read from the live publication table for this environment. Counts are not hardcoded. Reading still needs verified payment plus publication.
           </p>
           <div className="mt-4 text-sm leading-relaxed text-tejas-ink">
             <PublicationStatus />

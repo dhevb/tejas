@@ -53,16 +53,34 @@ export const mainNav: NavItem[] = [
   {
     label: "Learning",
     labelHi: "शिक्षण",
-    href: "/prepare",
+    href: "/learn",
     megaMenu: [
       {
         title: "Prepare",
         items: [
+          { label: "E-book & mock tests", href: "/learn", description: "Parent guide, ₹49/stream, student portal" },
+          { label: "Create student account", href: "/learn/register", description: "Register before payment" },
+          { label: "Student login", href: "/learn/login", description: "Sign in to pay and read" },
           { label: "Prepare Hub", href: "/prepare", description: "Routes that are actually published" },
-          { label: "E-book portal", href: "/learn", description: "Stream and class library" },
-          { label: "Official syllabus", href: "/syllabus", description: "English, Maths, Future Tech 2026–27" },
           { label: "Mock Tests", href: "/prepare/mock-tests", description: "Mock tests in the student portal" },
           { label: "Resources", href: "/resources", description: "Only pages and attached files" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Syllabus",
+    labelHi: "पाठ्यक्रम",
+    href: "/syllabus",
+    megaMenu: [
+      {
+        title: "Official 2026–27",
+        titleHi: "आधिकारिक 2026–27",
+        items: [
+          { label: "All subjects", labelHi: "सभी विषय", href: "/syllabus", description: "English, Mathematics, Future Tech" },
+          { label: "English — Classes 3–10", labelHi: "अंग्रेज़ी — कक्षा 3–10", href: "/syllabus/english", description: "Official English Olympiad syllabus" },
+          { label: "Mathematics — Classes 3–10", labelHi: "गणित — कक्षा 3–10", href: "/syllabus/mathematics", description: "Official Mathematics Olympiad syllabus" },
+          { label: "Future Tech — Classes 6–10", labelHi: "फ्यूचर टेक — कक्षा 6–10", href: "/syllabus/technology", description: "Official Future Tech Olympiad syllabus" },
         ],
       },
     ],
@@ -118,6 +136,8 @@ export const footerNav = {
     { label: "All Olympiads", href: "/olympiads" },
   ],
   learning: [
+    { label: "E-book & mock tests", href: "/learn" },
+    { label: "Syllabus / पाठ्यक्रम", href: "/syllabus" },
     { label: "Prepare Hub", href: "/prepare" },
     { label: "Mock Tests", href: "/prepare/mock-tests" },
     { label: "Resources", href: "/resources" },

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { createMetadata } from "@/config/seo";
 import { currentCycle } from "@/content/current-cycle";
+import { SyllabusQuickLinks } from "@/components/shared/SyllabusQuickLinks";
 import { SchoolRegistrationForm } from "./school-registration-form";
 
 export const metadata = createMetadata({
@@ -64,6 +65,32 @@ export default function SchoolRegisterPage() {
             <li>The evaluation-centre address is shared with the examination instructions.</li>
           </ul>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6 lg:px-8">
+        <SyllabusQuickLinks compact />
+        <aside className="mt-4 rounded-3xl border border-tejas-saffron/30 bg-white p-5 shadow-tejas">
+          <h2 className="text-lg font-bold text-tejas-blue">School registration ≠ E-book purchase</h2>
+          <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
+            This form is for Olympiad participation through the school (₹150 per student-stream). It does not buy the ₹49 e-book or open mock tests.
+            Parents who want e-books use a separate student account at{" "}
+            <Link href="/learn" className="font-semibold text-tejas-blue underline">
+              /learn
+            </Link>
+            , then pay from inside that account after login. Do not mix the two fees.
+          </p>
+          <p className="mt-2 font-hindi text-sm leading-relaxed text-tejas-muted">
+            यह फ़ॉर्म स्कूल ओलंपियाड भागीदारी के लिए है। ई-बुक खरीद अलग छात्र-खाता प्रक्रिया है (/learn) — इस फ़ॉर्म से ई-बुक नहीं मिलती।
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/syllabus" className="text-sm font-semibold text-tejas-blue underline">
+              Syllabus · पाठ्यक्रम
+            </Link>
+            <Link href="/learn" className="text-sm font-semibold text-tejas-blue underline">
+              E-book parent guide
+            </Link>
+          </div>
+        </aside>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">

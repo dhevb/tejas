@@ -93,9 +93,16 @@ export function OlympiadPortal({ olympiad }: Props) {
                     <Button>Register a school</Button>
                   </Link>
                 )}
-                <Link href="/prepare/mock-tests">
+                {["english", "mathematics", "technology"].includes(olympiad.slug) ? (
+                  <Link href={`/syllabus/${olympiad.slug}`}>
+                    <Button variant="outline" className="border-white/40 text-white hover:bg-white/10">
+                      Syllabus · पाठ्यक्रम
+                    </Button>
+                  </Link>
+                ) : null}
+                <Link href="/learn">
                   <Button variant="outline" className="border-white/40 text-white hover:bg-white/10">
-                    Mock tests (not open)
+                    E-book guide
                   </Button>
                 </Link>
               </div>

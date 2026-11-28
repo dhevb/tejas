@@ -91,7 +91,7 @@ export function TejasNavbar() {
                     : "text-tejas-ink hover:text-tejas-saffron"
                 )}
               >
-                {item.label}
+                {locale === "hi" && item.labelHi ? item.labelHi : item.label}
               </Link>
             )
           )}
@@ -109,6 +109,11 @@ export function TejasNavbar() {
           </button>
           <Link href="/learn/login" className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium text-tejas-ink hover:bg-stone-100" aria-label="Student sign in">
             <User className="h-4 w-4" aria-hidden />
+          </Link>
+          <Link href="/syllabus">
+            <Button variant="outline" size="sm" className="whitespace-nowrap">
+              {locale === "hi" ? "पाठ्यक्रम" : "Syllabus"}
+            </Button>
           </Link>
           <Link href="/learn">
             <Button variant="outline" size="sm" className="whitespace-nowrap">
@@ -139,6 +144,7 @@ export function TejasNavbar() {
           <div className="flex flex-col gap-1">
             {mainNav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
+              const label = locale === "hi" && item.labelHi ? item.labelHi : item.label;
               return (
                 <Link
                   key={item.href}
@@ -146,16 +152,25 @@ export function TejasNavbar() {
                   onClick={() => setOpen(false)}
                   className={cn(
                     "rounded-lg px-3 py-3 text-sm font-medium",
-                    active ? "bg-tejas-saffron-soft text-tejas-saffron" : "text-tejas-ink hover:bg-tejas-saffron-soft"
+                    active ? "bg-tejas-saffron-soft text-tejas-saffron" : "text-tejas-ink hover:bg-tejas-saffron-soft",
+                    item.href === "/syllabus" && "border border-tejas-saffron/30 bg-tejas-ivory font-semibold"
                   )}
                   aria-current={active ? "page" : undefined}
                 >
-                  {item.label}
+                  {label}
+                  {item.href === "/syllabus" && locale === "en" ? (
+                    <span className="ml-2 text-xs font-medium text-tejas-muted">पाठ्यक्रम</span>
+                  ) : null}
                 </Link>
               );
             })}
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            <Link href="/syllabus" onClick={() => setOpen(false)}>
+              <Button variant="outline" size="sm" className="w-full">
+                {locale === "hi" ? "पाठ्यक्रम" : "Syllabus"}
+              </Button>
+            </Link>
             <Link href="/learn" onClick={() => setOpen(false)}>
               <Button variant="outline" size="sm" className="w-full">
                 E-book
@@ -163,7 +178,7 @@ export function TejasNavbar() {
             </Link>
             <Link href="/schools/register" onClick={() => { setOpen(false); AnalyticsEvents.registerClick("navbar"); }}>
               <Button size="sm" className="w-full">
-                Register Now
+                Register
               </Button>
             </Link>
           </div>

@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import type { NavItem } from "@/config/navigation";
+import { useI18n } from "@/lib/i18n/context";
 
 interface MegaMenuProps {
   item: NavItem;
@@ -16,6 +17,8 @@ interface MegaMenuProps {
 
 export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
   const pathname = usePathname();
+  const { locale } = useI18n();
+  const topLabel = locale === "hi" && item.labelHi ? item.labelHi : item.label;
   const sectionActive =
     pathname === item.href ||
     pathname.startsWith(item.href + "/") ||
@@ -27,7 +30,7 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
         href={item.href}
         className="rounded-lg px-3 py-2 text-sm font-medium text-tejas-ink transition hover:text-tejas-saffron"
       >
-        {item.label}
+        {topLabel}
       </Link>
     );
   }
@@ -43,7 +46,7 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
         aria-expanded={isOpen}
         onClick={() => (isOpen ? onClose() : onOpen())}
       >
-        {item.label}
+        {topLabel}
         <ChevronDown className={cn("h-4 w-4 transition", isOpen && "rotate-180")} aria-hidden />
       </button>
 
@@ -54,7 +57,7 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
               {item.megaMenu.map((section) => (
                 <div key={section.title}>
                   <p className="text-xs font-semibold uppercase tracking-widest text-tejas-saffron">
-                    {section.title}
+                    {locale === "hi" && section.titleHi ? section.titleHi : section.title}
                   </p>
                   <ul className="mt-3 space-y-1">
                     {section.items.map((sub) => (
@@ -65,11 +68,13 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
                           className="group block rounded-lg px-2 py-2 transition hover:bg-tejas-saffron-soft/40"
                         >
                           <span className="flex items-center gap-2 font-medium text-tejas-ink group-hover:text-tejas-saffron">
-                            {sub.label}
+                            {locale === "hi" && sub.labelHi ? sub.labelHi : sub.label}
                             {sub.badge && <Badge className="text-[10px] py-0">{sub.badge}</Badge>}
                           </span>
                           {sub.description && (
-                            <span className="block text-xs text-tejas-muted">{sub.description}</span>
+                            <span className="block text-xs text-tejas-muted">
+                              {locale === "hi" && sub.descriptionHi ? sub.descriptionHi : sub.description}
+                            </span>
                           )}
                         </Link>
                       </li>

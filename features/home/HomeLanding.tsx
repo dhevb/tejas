@@ -67,6 +67,7 @@ const steps = [
 const learning = [
   { href: "/olympiads", title: "Olympiad guides", text: "What each stream covers, who may enter, and when it is examined." },
   { href: "/prepare", title: "Prepare hub", text: "Preparation notes already published. This is not a live course or a scored test." },
+  { href: "/syllabus", title: "Official syllabus", text: "English, Mathematics and Future Tech syllabus for 2026–27 (Owner-approved documents)." },
   { href: "/resources", title: "Resources", text: "Guides and published material for students, teachers, and parents." },
   { href: "/prepare/mock-tests", title: "Mock test information", text: "This page does not start a test, show a score, or run an online examination." },
 ] as const;

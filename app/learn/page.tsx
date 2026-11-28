@@ -19,7 +19,7 @@ export default function LearnHomePage() {
       <PageHero
         eyebrow="Student portal"
         title="E-book and mock tests"
-        subtitle="A student account stores one stream and one class. After sign-in, the library shows only the e-book and mock tests mapped to that stream and class, and only after the fee is verified and the material is published."
+        subtitle="A student account can purchase one or more streams (English, Mathematics, Future Tech) for one class at ₹49 per stream. After sign-in, the library shows entitled e-books and mock tests only when payment is verified and the material is published."
         primaryCta={{ label: "Create a student account", href: "/learn/register" }}
         secondaryCta={{ label: "Sign in", href: "/learn/login" }}
       />

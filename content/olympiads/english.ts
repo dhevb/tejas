@@ -20,7 +20,7 @@ export const englishOlympiad: OlympiadPortalContent = {
   icon: "book-open",
   color: "#A3531C",
   grades: currentCycle.grades,
-  duration: { en: "60 minutes", hi: "60 मिनट" },
+  duration: { en: "50 min + 10 min", hi: "50 मिनट + 10 मिनट" },
   questions: 50,
   registrationOpen: true,
   partner: pastEnglishOlympiad2025.partner,
@@ -44,27 +44,31 @@ export const englishOlympiad: OlympiadPortalContent = {
   ],
   examPattern: [
     {
-      section: { en: "Vocabulary & Grammar", hi: "शब्दावली एवं व्याकरण" },
-      questions: 20,
-      marks: 20,
+      section: { en: "Classes 3–5: RC 5 · Parts of Speech 15 · Vocabulary 15 · HOTS 5 (40Q)", hi: "कक्षा 3–5: 40 प्रश्न" },
+      questions: 40,
+      marks: 40,
     },
     {
-      section: { en: "Reading Comprehension", hi: "पठन बोध" },
-      questions: 15,
-      marks: 15,
+      section: { en: "Classes 6–8: RC 5 · Grammar 20 · Vocabulary 15 · HOTS 5 (45Q)", hi: "कक्षा 6–8: 45 प्रश्न" },
+      questions: 45,
+      marks: 45,
     },
     {
-      section: { en: "Creative Language Usage", hi: "रचनात्मक भाषा उपयोग" },
-      questions: 10,
-      marks: 10,
-    },
-    {
-      section: { en: "Analytical & Application", hi: "विश्लेषणात्मक एवं अनुप्रयोग" },
-      questions: 5,
-      marks: 5,
+      section: { en: "Classes 9–10: RC (A&R) 5 · Grammar 20 · Vocabulary 20 · HOTS 5 (50Q)", hi: "कक्षा 9–10: 50 प्रश्न" },
+      questions: 50,
+      marks: 50,
     },
   ],
-  syllabus: [],
+  syllabus: [
+    {
+      level: { en: "Classes 3–10", hi: "कक्षा 3–10" },
+      classes: { en: "See official syllabus page", hi: "आधिकारिक पाठ्यक्रम पृष्ठ देखें" },
+      topics: [
+        { en: "Full class-wise chapter list published at /syllabus/english", hi: "पूर्ण अध्याय सूची /syllabus/english पर" },
+        { en: "Download Owner-approved DOCX from the syllabus page", hi: "पाठ्यक्रम पृष्ठ से स्वीकृत DOCX डाउनलोड करें" },
+      ],
+    },
+  ],
   preparationRoadmap: [
     {
       phase: { en: "Foundation (Weeks 1–2)", hi: "नींव (सप्ताह 1–2)" },
@@ -83,7 +87,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       phase: { en: "Mock & OMR Practice (Weeks 5–6)", hi: "मॉक एवं OMR अभ्यास (सप्ताह 5–6)" },
       description: {
-        en: "Practise reading and OMR marking with material the school provides. This website has not published an English mock test.",
+        en: "Practise reading and OMR marking with school material. After e-book payment is verified, five English mock tests open in the student portal when published.",
         hi: "विद्यालय की सामग्री से पठन और OMR अभ्यास करें। इस वेबसाइट पर अंग्रेज़ी मॉक टेस्ट प्रकाशित नहीं है।",
       },
     },
@@ -136,8 +140,8 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       level: { en: "School-wise Top 3 (Each Level)", hi: "विद्यालयवार शीर्ष 3" },
       description: {
-        en: "Medals, certificates, and recognition for school-level champions at each of five levels",
-        hi: "पाँच स्तरों में विद्यालय स्तर चैंपियन के लिए पदक और प्रमाणपत्र",
+        en: "Medals, certificates, and recognition for school-level champions in each participating class (Classes 3–10)",
+        hi: "कक्षा 3–10 में विद्यालय स्तर चैंपियन के लिए पदक और प्रमाणपत्र",
       },
     },
     {
@@ -195,7 +199,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       title: { en: "Role of Teachers", hi: "शिक्षकों की भूमिका" },
       points: [
-        { en: "Identify meritorious students across all five levels (A–E)", hi: "पाँच स्तरों में meritorious छात्रों की पहचान" },
+        { en: "Identify meritorious students across Classes 3–10 for the current TEJAS edition", hi: "वर्तमान संस्करण में कक्षा 3–10 के योग्य छात्रों की पहचान" },
         { en: "Conduct weekly vocabulary and comprehension drills", hi: "साप्ताहिक शब्दावली और बोध अभ्यास" },
         { en: "Familiarise students with OMR sheet marking practice", hi: "OMR शीट अभ्यास से परिचित कराएँ" },
       ],
@@ -232,7 +236,7 @@ export const englishOlympiad: OlympiadPortalContent = {
       title: { en: "Registration Process", hi: "पंजीकरण प्रक्रिया" },
       points: [
         { en: "Register the school on the TEJAS Olympiad website", hi: "TEJAS ओलंपियाड वेबसाइट पर विद्यालय पंजीकरण करें" },
-        { en: "Submit student list by level (A–E) with accurate class mapping", hi: "स्तर (A–E) के अनुसार छात्र सूची जमा करें" },
+        { en: "Submit the student list by class (3–10) and stream with accurate details", hi: "कक्षा (3–10) और स्ट्रीम के अनुसार छात्र सूची जमा करें" },
         { en: "Coordinate exam dates within the announced window", hi: "घोषित अवधि में परीक्षा तिथि समन्वय" },
       ],
     },

@@ -60,7 +60,8 @@ export const mainNav: NavItem[] = [
         items: [
           { label: "Prepare Hub", href: "/prepare", description: "Routes that are actually published" },
           { label: "E-book portal", href: "/learn", description: "Stream and class library" },
-          { label: "Mock Tests", href: "/prepare/mock-tests", description: "Future Tech tests in the student portal" },
+          { label: "Official syllabus", href: "/syllabus", description: "English, Maths, Future Tech 2026–27" },
+          { label: "Mock Tests", href: "/prepare/mock-tests", description: "Mock tests in the student portal" },
           { label: "Resources", href: "/resources", description: "Only pages and attached files" },
         ],
       },

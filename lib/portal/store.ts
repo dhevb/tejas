@@ -7,19 +7,35 @@ import { streamById, type StreamId } from "@/lib/registration/schema";
 import { loadCatalog } from "@/lib/portal/catalog.server";
 import {
   booksForContentQa,
-  booksForLearner,
   contentChecked,
   decideAccess,
+  isPortalStreamId,
+  parseStreamIds,
   publicationOf,
   quoteFee,
+  quoteFeesForStreams,
   scoreAnswers,
   streamAcceptsClass,
   testsForBook,
   toPublicQuestion,
+  uniqueStreamIds,
   type PortalCatalog,
   type PublicationStatus,
   type PublicQuestion,
 } from "@/lib/portal/model";
+import {
+  enrolledStreamIds,
+  isBookPaidByStreamEntitlement,
+  isMockTestPaidByStreamEntitlement,
+  libraryBooks,
+  paidStreamIds,
+} from "@/lib/portal/entitlement-access";
+import {
+  ebookUtrOwner,
+  recoveryAfterClaimFailure,
+  shouldAcceptIdempotentRetry,
+  utrIsClaimableFormat,
+} from "@/lib/portal/utr-payment-recovery";
 import { pickCanonicalOpenAttempt, timeValidOpenAttempts } from "@/lib/portal/attempt-open-integrity";
 import { isContentQaStudent, retakesAllowedFor } from "@/lib/portal/content-qa";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
@@ -199,8 +215,47 @@ export type RegisterInput = {
   schoolName?: unknown;
   password?: unknown;
   streamId?: unknown;
+  /** Optional multi-select. When present, creates unpaid entitlements for each eligible stream. */
+  streamIds?: unknown;
   classLevel?: unknown;
 };
+
+function selectedStreamsFromRegister(input: RegisterInput): StreamId[] | null {
+  const fromIds = Array.isArray(input.streamIds)
+    ? (() => {
+        const ordered: StreamId[] = [];
+        const seen = new Set<StreamId>();
+        for (const value of input.streamIds as unknown[]) {
+          if (!isPortalStreamId(value) || seen.has(value)) continue;
+          seen.add(value);
+          ordered.push(value);
+        }
+        return ordered.length > 0 ? ordered : null;
+      })()
+    : null;
+  if (fromIds) return fromIds;
+  return parseStreamIds(input.streamId);
+}
+
+function pushUnpaidEntitlement(db: Database, studentId: string, bookId: string, amountInr: number, includedMockTests: number, note: string | null = null) {
+  if (db.entitlements.some((item) => item.studentId === studentId && item.bookId === bookId && item.status !== "superseded")) {
+    return;
+  }
+  db.entitlements.push({
+    id: randomUUID(),
+    studentId,
+    bookId,
+    amountInr,
+    includedMockTests,
+    mockTestAmountInr: 0,
+    status: "unpaid",
+    transactionReference: null,
+    reportedAt: null,
+    verifiedAt: null,
+    verifiedBy: null,
+    note,
+  });
+}
 
 export async function registerStudent(input: RegisterInput): Promise<{ ok: true; student: PublicStudent } | { ok: false; error: string }> {
   if ("streamLocked" in input || "classLocked" in input || "fee" in input || "paid" in input) {
@@ -219,19 +274,41 @@ export async function registerStudent(input: RegisterInput): Promise<{ ok: true;
   if (typeof input.password !== "string" || !passwordIsAcceptable(input.password)) {
     return { ok: false, error: "Use a password of 8 to 72 characters." };
   }
-  const streamId = input.streamId;
-  if (streamId !== "english" && streamId !== "mathematics" && streamId !== "technology") {
-    return { ok: false, error: "Select a stream." };
+  const streamIds = selectedStreamsFromRegister(input);
+  if (!streamIds || streamIds.length === 0) {
+    return { ok: false, error: "Select at least one stream." };
   }
+  const streamId = streamIds[0];
   const classLevel = typeof input.classLevel === "number" ? input.classLevel : Number(input.classLevel);
-  if (!Number.isInteger(classLevel) || !streamAcceptsClass(streamId, classLevel)) {
+  if (!Number.isInteger(classLevel)) {
     return { ok: false, error: "Select a class offered for this stream." };
+  }
+  for (const id of streamIds) {
+    if (!streamAcceptsClass(id, classLevel)) {
+      return { ok: false, error: `Select a class offered for ${streamById(id).name}.` };
+    }
+  }
+  const catalog = loadCatalog();
+  const multiQuote = quoteFeesForStreams(catalog, streamIds, classLevel);
+  if (multiQuote.status !== "payable") {
+    return { ok: false, error: multiQuote.reason };
   }
   const mode = portalPersistence();
   if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
   if (mode === "remote") {
-    const { remoteRegister } = await import("@/lib/portal/remote-store");
-    return remoteRegister({ fullName, parentName, mobile, email, schoolName, password: input.password, streamId, classLevel });
+    const { remoteRegister, remoteEnsureUnpaidEntitlements } = await import("@/lib/portal/remote-store");
+    const created = await remoteRegister({ fullName, parentName, mobile, email, schoolName, password: input.password, streamId, classLevel });
+    if (!created.ok) return created;
+    const extra = multiQuote.lines.filter((line) => line.streamId !== streamId);
+    if (extra.length > 0) {
+      const ensured = await remoteEnsureUnpaidEntitlements(created.student.id, extra.map((line) => ({
+        bookId: line.bookId,
+        amountInr: line.amountInr,
+        includedMockTests: line.includedMockTests,
+      })));
+      if (!ensured.ok) return { ok: false, error: ensured.error };
+    }
+    return created;
   }
   return withLock(async () => {
     const db = await readDb();
@@ -252,29 +329,68 @@ export async function registerStudent(input: RegisterInput): Promise<{ ok: true;
       sessionVersion: 1,
     };
     db.students.push(student);
-    const quote = quoteFee(loadCatalog(), streamId, classLevel);
-    if (quote.status === "payable") {
-      db.entitlements.push({
-        id: randomUUID(),
-        studentId: student.id,
-        bookId: quote.bookId,
-        amountInr: quote.amountInr,
-        includedMockTests: quote.includedMockTests,
-        mockTestAmountInr: 0,
-        status: "unpaid",
-        transactionReference: null,
-        reportedAt: null,
-        verifiedAt: null,
-        verifiedBy: null,
-        note: null,
-      });
+    for (const line of multiQuote.lines) {
+      pushUnpaidEntitlement(db, student.id, line.bookId, line.amountInr, line.includedMockTests);
     }
     db.audit.push(event("student", "register", student.id, "Student registered. Stream and class were stored from the form and locked.", null, {
       streamId,
+      streamIds,
       classLevel,
     }));
     await writeDb(db);
     return { ok: true as const, student: toPublicStudent(student) };
+  });
+}
+
+/** Add unpaid entitlements for additional streams without changing the primary registration stream. */
+export async function addStreamPurchases(
+  studentId: string,
+  streamIdsInput: unknown,
+): Promise<{ ok: true; quote: ReturnType<typeof quoteFeesForStreams> } | { ok: false; error: string }> {
+  const student = await readStudent(studentId);
+  if (!student) return { ok: false, error: "Account not found." };
+  const streamIds = parseStreamIds(streamIdsInput);
+  if (!streamIds) return { ok: false, error: "Select at least one stream." };
+  const catalog = loadCatalog();
+  const mode = portalPersistence();
+  if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+
+  const entitlementRows = mode === "remote"
+    ? await (async () => {
+        const { remoteEntitlementRows } = await import("@/lib/portal/remote-store");
+        return remoteEntitlementRows(studentId);
+      })()
+    : (await readDb()).entitlements
+      .filter((item) => item.studentId === studentId && item.status !== "superseded")
+      .map((item) => ({ bookId: item.bookId, status: item.status }));
+
+  const alreadyPaid = new Set(paidStreamIds(catalog, student.classLevel, entitlementRows));
+  const toBuy = streamIds.filter((id) => !alreadyPaid.has(id));
+  if (toBuy.length === 0) return { ok: false, error: "Those streams are already purchased for this account." };
+  const quote = quoteFeesForStreams(catalog, toBuy, student.classLevel);
+  if (quote.status !== "payable") return { ok: false, error: quote.reason };
+
+  if (mode === "remote") {
+    const { remoteEnsureUnpaidEntitlements } = await import("@/lib/portal/remote-store");
+    const ensured = await remoteEnsureUnpaidEntitlements(studentId, quote.lines.map((line) => ({
+      bookId: line.bookId,
+      amountInr: line.amountInr,
+      includedMockTests: line.includedMockTests,
+    })));
+    if (!ensured.ok) return ensured;
+    return { ok: true, quote };
+  }
+  return withLock(async () => {
+    const db = await readDb();
+    for (const line of quote.lines) {
+      pushUnpaidEntitlement(db, studentId, line.bookId, line.amountInr, line.includedMockTests, "Added from Buy more streams.");
+    }
+    db.audit.push(event("student", "add-streams", studentId, "Student selected additional streams to purchase.", null, {
+      streamIds: toBuy,
+      amountInr: quote.amountInr,
+    }));
+    await writeDb(db);
+    return { ok: true as const, quote };
   });
 }
 
@@ -489,36 +605,112 @@ function activeEntitlement(db: Database, studentId: string, bookId: string): Ent
   return db.entitlements.find((item) => item.studentId === studentId && item.bookId === bookId && item.status !== "superseded");
 }
 
-export async function reportPayment(studentId: string, transactionReference: string): Promise<{ ok: true } | { ok: false; error: string }> {
+/**
+ * One real bank UTR maps to exactly one entitlement row under the current schema
+ * (`tejas_learn_entitlements_one_reference`). Grouped multi-stream single-UTR payment
+ * requires an Owner-approved schema and is refused here.
+ */
+async function unresolvedSingleStreamPurchase(student: PortalStudent, streamIdsInput?: unknown): Promise<
+  | { ok: true; streamId: StreamId; bookId: string; amountInr: number; includedMockTests: number }
+  | { ok: false; error: string }
+> {
+  const catalog = loadCatalog();
+  const mode = portalPersistence();
+  const rows = mode === "remote"
+    ? await (await import("@/lib/portal/remote-store")).remoteEntitlementRows(student.id)
+    : entitlementRowsFor(await readDb(), student.id);
+  const paid = new Set(paidStreamIds(catalog, student.classLevel, rows));
+  const requested = parseStreamIds(streamIdsInput);
+  const fallback = enrolledStreamIds(catalog, student.streamId, rows).filter((id) => !paid.has(id));
+  const candidates = (requested ?? fallback).filter((id) => !paid.has(id));
+  if (candidates.length === 0) return { ok: false, error: "Payment is already verified for the selected stream." };
+  if (candidates.length > 1) {
+    return {
+      ok: false,
+      error: "Pay for one stream at a time with the exact bank UTR for that ₹49 transfer. A single UTR cannot cover multiple streams until the Owner-approved payment-group schema is in place.",
+    };
+  }
+  const streamId = candidates[0];
+  const quote = quoteFee(catalog, streamId, student.classLevel);
+  if (quote.status !== "payable") {
+    return { ok: false, error: quote.status === "fee_not_approved" ? quote.reason : "There is no approved e-book fee for this stream." };
+  }
+  return {
+    ok: true,
+    streamId,
+    bookId: quote.bookId,
+    amountInr: quote.amountInr,
+    includedMockTests: quote.includedMockTests,
+  };
+}
+
+export async function reportPayment(
+  studentId: string,
+  transactionReference: string,
+  streamIdsInput?: unknown,
+): Promise<{ ok: true } | { ok: false; error: string }> {
   const reference = transactionReference.trim();
   if (reference.length < 6 || reference.length > 80) return { ok: false, error: "Enter the transaction reference." };
   const mode = portalPersistence();
   if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  const student = await readStudent(studentId);
+  if (!student) return { ok: false, error: "Account not found." };
+  const unresolved = await unresolvedSingleStreamPurchase(student, streamIdsInput);
+  if (!unresolved.ok) return unresolved;
   if (mode === "remote") {
-    const student = await readStudent(studentId);
-    if (!student) return { ok: false, error: "Account not found." };
-    const quote = quoteFee(loadCatalog(), student.streamId, student.classLevel);
-    if (quote.status !== "payable") return { ok: false, error: "There is no approved e-book fee for this account." };
-    const { remoteReportPayment } = await import("@/lib/portal/remote-store");
-    return remoteReportPayment(studentId, quote.bookId, reference, quote.amountInr);
+    const { remoteReportPayment, remoteEnsureUnpaidEntitlements, remoteEntitlementDetail } = await import("@/lib/portal/remote-store");
+    const ensured = await remoteEnsureUnpaidEntitlements(studentId, [{
+      bookId: unresolved.bookId,
+      amountInr: unresolved.amountInr,
+      includedMockTests: unresolved.includedMockTests,
+    }]);
+    if (!ensured.ok) return ensured;
+    // Match file-store: reject different-UTR overwrite; allow same-UTR idempotent retry.
+    const existing = await remoteEntitlementDetail(studentId, unresolved.bookId);
+    if (existing) {
+      const retry = shouldAcceptIdempotentRetry({
+        existingStatus: existing.status,
+        existingReference: existing.transactionReference,
+        incomingReference: reference,
+      });
+      if (!retry.ok) return { ok: false, error: retry.error };
+      if (retry.action === "noop_verified" || retry.action === "noop_reported") {
+        return { ok: true };
+      }
+    }
+    // Exact UTR only — never fabricate or suffix the reference.
+    return remoteReportPayment(studentId, unresolved.bookId, reference, unresolved.amountInr);
   }
   return withLock(async () => {
     const db = await readDb();
-    const student = db.students.find((item) => item.id === studentId);
-    if (!student) return { ok: false, error: "Account not found." };
-    const quote = quoteFee(loadCatalog(), student.streamId, student.classLevel);
-    if (quote.status !== "payable") return { ok: false, error: "There is no approved e-book fee for this account." };
-    const entitlement = activeEntitlement(db, student.id, quote.bookId);
-    if (!entitlement) return { ok: false, error: "No entitlement record exists for this e-book." };
-    if (entitlement.amountInr !== quote.amountInr || entitlement.mockTestAmountInr !== 0) {
-      return { ok: false, error: "The stored fee does not match the approved price." };
+    pushUnpaidEntitlement(db, student.id, unresolved.bookId, unresolved.amountInr, unresolved.includedMockTests);
+    const entitlement = activeEntitlement(db, student.id, unresolved.bookId);
+    if (!entitlement) return { ok: false as const, error: "No entitlement record exists for this e-book." };
+    if (entitlement.amountInr !== unresolved.amountInr || entitlement.mockTestAmountInr !== 0) {
+      return { ok: false as const, error: "The stored fee does not match the approved price." };
     }
-    if (entitlement.status === "verified") return { ok: false, error: "Payment is already verified." };
+    const retry = shouldAcceptIdempotentRetry({
+      existingStatus: entitlement.status,
+      existingReference: entitlement.transactionReference,
+      incomingReference: reference,
+    });
+    if (!retry.ok) return { ok: false as const, error: retry.error };
+    if (retry.action === "noop_verified" || retry.action === "noop_reported") {
+      return { ok: true as const };
+    }
+    const duplicateRef = db.entitlements.some(
+      (item) => item.transactionReference === reference && !(item.studentId === student.id && item.bookId === unresolved.bookId),
+    );
+    if (duplicateRef) return { ok: false as const, error: "This UTR is already used for another payment." };
     entitlement.status = "reported";
     entitlement.transactionReference = reference;
     entitlement.reportedAt = new Date().toISOString();
     entitlement.note = "Reported by the student. Content stays locked until staff verification.";
-    db.audit.push(event("student", "report-payment", student.id, "Student reported a payment reference.", null, { bookId: quote.bookId, amountInr: quote.amountInr }));
+    db.audit.push(event("student", "report-payment", student.id, "Student reported a payment reference.", null, {
+      bookId: unresolved.bookId,
+      streamId: unresolved.streamId,
+      amountInr: unresolved.amountInr,
+    }));
     await writeDb(db);
     return { ok: true as const };
   });
@@ -536,12 +728,16 @@ export type ScreenshotPaymentReport = {
 /**
  * E-book payment with mandatory screenshot + entered UTR.
  * Auto-verifies only when screenshot OCR checks all pass. Never labelled bank-verified.
+ *
+ * One exact bank UTR → one stream entitlement (₹49). Fabricated secondary references are forbidden.
+ * Multi-stream single-UTR groups require an Owner-approved schema (see Phase 2 report).
  */
 export async function reportPaymentWithScreenshot(
   studentId: string,
   transactionReference: string,
   receipt: Buffer,
   receiptExt: "jpg" | "png" | "webp",
+  streamIdsInput?: unknown,
 ): Promise<ScreenshotPaymentReport> {
   const reference = transactionReference.trim();
   if (reference.length < 6 || reference.length > 80) return { ok: false, error: "Enter the UTR / transaction reference." };
@@ -550,15 +746,18 @@ export async function reportPaymentWithScreenshot(
 
   const student = await readStudent(studentId);
   if (!student) return { ok: false, error: "Account not found." };
-  const quote = quoteFee(loadCatalog(), student.streamId, student.classLevel);
-  if (quote.status !== "payable") return { ok: false, error: "There is no approved e-book fee for this account." };
+  const unresolved = await unresolvedSingleStreamPurchase(student, streamIdsInput);
+  if (!unresolved.ok) return unresolved;
+  // Reject malformed UTRs before any registry write (nothing to reserve).
+  if (!utrIsClaimableFormat(reference)) {
+    return { ok: false, error: "Enter a valid UTR / transaction reference." };
+  }
 
-  const { claimUtr, noteUtr, releaseUtr, utrOwner } = await import("@/lib/registration/utr-claim");
+  const { claimUtr, noteUtr, utrRegistryUnavailableMessage } = await import("@/lib/registration/utr-claim");
   const { extractPaymentScreenshotAsync } = await import("@/lib/registration/screenshot-ocr");
   const { decideScreenshotPayment } = await import("@/lib/registration/payment-decision");
 
-  const { utrRegistryUnavailableMessage } = await import("@/lib/registration/utr-claim");
-  const owner = utrOwner("ebook", `${studentId}:${quote.bookId}`);
+  const owner = ebookUtrOwner(studentId, unresolved.bookId);
   const claimed = await claimUtr(reference, "ebook", owner);
   if (!claimed.ok && claimed.error === "duplicate") {
     return { ok: false, error: "This UTR is already used for another payment." };
@@ -567,6 +766,17 @@ export async function reportPaymentWithScreenshot(
     return { ok: false, error: "Enter a valid UTR / transaction reference." };
   }
   const uniquenessOk = claimed.ok;
+  // Valid claim is never released after this point — recovery is same-owner retry with the same UTR.
+
+  const heldFailure = (stage: "after_claim" | "after_report" | "during_entitlement" | "transient", detail: string) => {
+    const recovery = recoveryAfterClaimFailure({
+      studentId,
+      bookId: unresolved.bookId,
+      utr: reference,
+      stage,
+    });
+    return { ok: false as const, error: `${detail} ${recovery.message}` };
+  };
 
   try {
     const ocr = await extractPaymentScreenshotAsync(receipt);
@@ -576,7 +786,7 @@ export async function reportPaymentWithScreenshot(
       extractedBeneficiary: ocr.beneficiary,
       extractedAmount: ocr.amountInr,
       paymentStatus: ocr.paymentStatus,
-      expectedAmount: quote.amountInr,
+      expectedAmount: unresolved.amountInr,
       ocrConfidence: ocr.confidence,
       purpose: "ebook",
       utrAlreadyUsed: false,
@@ -594,34 +804,59 @@ export async function reportPaymentWithScreenshot(
     const approved = uniquenessOk && decision.outcome === "automatic";
 
     if (mode === "remote") {
-      const { remoteReportPayment, remoteReviewPayment } = await import("@/lib/portal/remote-store");
-      const reported = await remoteReportPayment(studentId, quote.bookId, reference, quote.amountInr);
+      const { remoteReportPayment, remoteReviewPayment, remoteEnsureUnpaidEntitlements } = await import("@/lib/portal/remote-store");
+      const ensured = await remoteEnsureUnpaidEntitlements(studentId, [{
+        bookId: unresolved.bookId,
+        amountInr: unresolved.amountInr,
+        includedMockTests: unresolved.includedMockTests,
+      }]);
+      if (!ensured.ok) {
+        return uniquenessOk
+          ? heldFailure("during_entitlement", ensured.error)
+          : ensured;
+      }
+      const reported = await remoteReportPayment(studentId, unresolved.bookId, reference, unresolved.amountInr);
       if (!reported.ok) {
-        if (uniquenessOk) await releaseUtr(reference, owner);
-        return reported;
+        return uniquenessOk
+          ? heldFailure("after_claim", reported.error)
+          : reported;
       }
       if (approved) {
         const verified = await remoteReviewPayment({
           actor: "screenshot-ocr",
           studentId,
-          bookId: quote.bookId,
+          bookId: unresolved.bookId,
           decision: "verified",
           note: decision.reason,
         });
         if (!verified.ok) {
-          if (uniquenessOk) await releaseUtr(reference, owner);
-          return verified;
+          return uniquenessOk
+            ? heldFailure("after_report", verified.error)
+            : verified;
         }
       }
     } else {
       const locked = await withLock(async () => {
         const db = await readDb();
-        const entitlement = activeEntitlement(db, studentId, quote.bookId);
+        pushUnpaidEntitlement(db, studentId, unresolved.bookId, unresolved.amountInr, unresolved.includedMockTests);
+        const entitlement = activeEntitlement(db, studentId, unresolved.bookId);
         if (!entitlement) return { ok: false as const, error: "No entitlement record exists for this e-book." };
-        if (entitlement.amountInr !== quote.amountInr || entitlement.mockTestAmountInr !== 0) {
+        if (entitlement.amountInr !== unresolved.amountInr || entitlement.mockTestAmountInr !== 0) {
           return { ok: false as const, error: "The stored fee does not match the approved price." };
         }
-        if (entitlement.status === "verified") return { ok: false as const, error: "Payment is already verified." };
+        const retry = shouldAcceptIdempotentRetry({
+          existingStatus: entitlement.status,
+          existingReference: entitlement.transactionReference,
+          incomingReference: reference,
+        });
+        if (!retry.ok) return { ok: false as const, error: retry.error };
+        if (retry.action === "noop_verified" || retry.action === "noop_reported") {
+          return { ok: true as const };
+        }
+        const duplicateRef = db.entitlements.some(
+          (item) => item.transactionReference === reference && !(item.studentId === studentId && item.bookId === unresolved.bookId),
+        );
+        if (duplicateRef) return { ok: false as const, error: "This UTR is already used for another payment." };
         entitlement.transactionReference = reference;
         entitlement.reportedAt = new Date().toISOString();
         if (approved) {
@@ -639,14 +874,22 @@ export async function reportPaymentWithScreenshot(
           studentId,
           decision.reason,
           null,
-          { bookId: quote.bookId, amountInr: quote.amountInr, receiptExt, verificationLabel: decision.verificationLabel },
+          {
+            bookId: unresolved.bookId,
+            streamId: unresolved.streamId,
+            amountInr: unresolved.amountInr,
+            receiptExt,
+            verificationLabel: decision.verificationLabel,
+            utrExact: true,
+          },
         ));
         await writeDb(db);
         return { ok: true as const };
       });
       if (!locked.ok) {
-        if (uniquenessOk) await releaseUtr(reference, owner);
-        return locked;
+        return uniquenessOk
+          ? heldFailure("during_entitlement", locked.error)
+          : locked;
       }
     }
 
@@ -655,7 +898,7 @@ export async function reportPaymentWithScreenshot(
         extractedUtr: ocr.utr,
         reviewReason: decision.reason,
         proofExt: receiptExt,
-        amountDue: quote.amountInr,
+        amountDue: unresolved.amountInr,
         paymentStatus: approved ? "verified" : "reported",
         approvalMethod: decision.approvalMethod,
       });
@@ -667,11 +910,12 @@ export async function reportPaymentWithScreenshot(
       approvalMethod: decision.approvalMethod,
       reason: decision.reason,
       verificationLabel: decision.verificationLabel,
-      amountDue: quote.amountInr,
+      amountDue: unresolved.amountInr,
     };
   } catch {
-    if (uniquenessOk) await releaseUtr(reference, owner);
-    return { ok: false, error: "The payment proof could not be saved. The payment was not marked as verified." };
+    return uniquenessOk
+      ? heldFailure("transient", "The payment proof could not be saved. The payment was not marked as verified.")
+      : { ok: false, error: "The payment proof could not be saved. The payment was not marked as verified." };
   }
 }
 
@@ -738,8 +982,14 @@ export async function setPublication(input: {
   });
 }
 
-function paidFor(db: Database, studentId: string, bookId: string): boolean {
-  return db.entitlements.some((item) => item.studentId === studentId && item.bookId === bookId && item.status === "verified");
+function entitlementRowsFor(db: Database, studentId: string) {
+  return db.entitlements
+    .filter((item) => item.studentId === studentId)
+    .map((item) => ({ bookId: item.bookId, status: item.status }));
+}
+
+function paidFor(db: Database, student: PortalStudent, bookId: string): boolean {
+  return isBookPaidByStreamEntitlement(loadCatalog(), student.classLevel, bookId, entitlementRowsFor(db, student.id));
 }
 
 export async function publicBookPublication(): Promise<
@@ -801,6 +1051,7 @@ export async function accessFor(student: PortalStudent, bookId: string, testId?:
       bookPublished: false,
       testPublished: false,
       paid: false,
+      entitledStreamIds: [student.streamId],
       contentQa,
     });
   }
@@ -810,6 +1061,7 @@ export async function accessFor(student: PortalStudent, bookId: string, testId?:
   }
   const db = await readDb();
   const catalog = loadCatalog();
+  const rows = entitlementRowsFor(db, student.id);
   const bookPublished = publicationOf(catalog.books.find((book) => book.id === bookId)?.publicationStatus ?? "awaiting_approval", db.publication.books[bookId]) === "published";
   const testPublished = testId
     ? publicationOf(catalog.tests.find((test) => test.id === testId)?.publicationStatus ?? "awaiting_approval", db.publication.tests[testId]) === "published"
@@ -822,7 +1074,10 @@ export async function accessFor(student: PortalStudent, bookId: string, testId?:
     testId,
     bookPublished,
     testPublished,
-    paid: contentQa || paidFor(db, student.id, bookId),
+    paid: contentQa || paidFor(db, student, bookId),
+    mocksPaid: contentQa || isMockTestPaidByStreamEntitlement(catalog, student.classLevel, bookId, rows),
+    // Syllabus membership uses enrolled streams; payment is checked separately via `paid`.
+    entitledStreamIds: contentQa ? uniqueStreamIds(["english", "mathematics", "technology"]) : enrolledStreamIds(catalog, student.streamId, rows),
     contentQa,
   });
 }
@@ -830,6 +1085,7 @@ export async function accessFor(student: PortalStudent, bookId: string, testId?:
 export type DashboardBook = {
   id: string;
   title: string;
+  streamId: StreamId;
   streamName: string;
   bookNumber: number;
   assignedClasses: number[];
@@ -838,6 +1094,8 @@ export type DashboardBook = {
   amountInr: number;
   includedMockTests: number;
   canRead: boolean;
+  /** True when this book is included via Future Tech syllabus (no separate ₹49 charge). */
+  syllabusCompanion: boolean;
   tests: {
     id: string;
     number: number;
@@ -852,9 +1110,24 @@ export type DashboardBook = {
   }[];
 };
 
+export type DashboardPurchaseOption = {
+  streamId: StreamId;
+  streamName: string;
+  bookId: string;
+  bookTitle: string;
+  amountInr: number;
+  includedMockTests: number;
+  status: "purchased" | "pending" | "available" | "unavailable";
+  reason?: string;
+};
+
 export async function dashboard(student: PortalStudent): Promise<{
   student: PublicStudent;
   quote: ReturnType<typeof quoteFee>;
+  purchaseQuote: ReturnType<typeof quoteFeesForStreams> | null;
+  enrolledStreams: StreamId[];
+  paidStreams: StreamId[];
+  purchaseOptions: DashboardPurchaseOption[];
   books: DashboardBook[];
   history: { id: string; testId: string; status: Attempt["status"]; score: number | null; maxScore: number; submittedAt: string | null }[];
 }> {
@@ -866,24 +1139,37 @@ export async function dashboard(student: PortalStudent): Promise<{
   const db = await readDb();
   const catalog = loadCatalog();
   const contentQa = isContentQaStudent(student);
+  const rows = entitlementRowsFor(db, student.id);
+  const enrolled = enrolledStreamIds(catalog, student.streamId, rows);
+  const paid = contentQa ? uniqueStreamIds(["english", "mathematics", "technology"]) : paidStreamIds(catalog, student.classLevel, rows);
   const quote = quoteFee(catalog, student.streamId, student.classLevel);
-  const visibleBooks = contentQa ? booksForContentQa(catalog) : booksForLearner(catalog, student.streamId, student.classLevel);
+  const visibleBooks = contentQa ? booksForContentQa(catalog) : libraryBooks(catalog, student.streamId, student.classLevel, rows);
   const books = visibleBooks.map((book) => {
-    const entitlement = activeEntitlement(db, student.id, book.id);
+    const payableId = quoteFee(catalog, book.streamId, student.classLevel);
+    const chargeBookId = payableId.status === "payable" ? payableId.bookId : book.id;
+    const entitlement = activeEntitlement(db, student.id, chargeBookId);
     const bookStatus = publicationOf(book.publicationStatus, db.publication.books[book.id]);
-    const paymentStatus: PaymentState | "none" = contentQa ? "verified" : entitlement?.status ?? "none";
-    const paid = contentQa || paymentStatus === "verified";
+    const paidBook = contentQa || isBookPaidByStreamEntitlement(catalog, student.classLevel, book.id, rows);
+    const mocksPaid = contentQa || isMockTestPaidByStreamEntitlement(catalog, student.classLevel, book.id, rows);
+    const paymentStatus: PaymentState | "none" = contentQa
+      ? "verified"
+      : paidBook
+        ? "verified"
+        : entitlement?.status ?? "none";
+    const syllabusCompanion = book.id !== chargeBookId;
     return {
       id: book.id,
       title: book.title,
+      streamId: book.streamId,
       streamName: book.streamName,
       bookNumber: book.bookNumber,
       assignedClasses: book.assignedClasses,
       publicationStatus: bookStatus,
       paymentStatus,
-      amountInr: entitlement?.amountInr ?? quote.amountInr,
+      amountInr: syllabusCompanion ? 0 : entitlement?.amountInr ?? (payableId.status === "payable" ? payableId.amountInr : 0),
       includedMockTests: testsForBook(catalog, book.id).length,
-      canRead: bookStatus === "published" && paid,
+      canRead: bookStatus === "published" && paidBook,
+      syllabusCompanion,
       tests: testsForBook(catalog, book.id).map((test) => {
         const testStatus = publicationOf(test.publicationStatus, db.publication.tests[test.id]);
         const mine = db.attempts.filter((attempt) => attempt.studentId === student.id && attempt.testId === test.id && attempt.status === "submitted");
@@ -895,7 +1181,7 @@ export async function dashboard(student: PortalStudent): Promise<{
           paperCode: test.paperCode,
           questionCount: test.questionCount,
           publicationStatus: testStatus,
-          canStart: bookStatus === "published" && testStatus === "published" && paid && contentChecked(test),
+          canStart: bookStatus === "published" && testStatus === "published" && mocksPaid && contentChecked(test),
           latestScore: latest?.score ?? null,
           latestMax: latest?.maxScore ?? null,
           attempts: mine.length,
@@ -903,10 +1189,70 @@ export async function dashboard(student: PortalStudent): Promise<{
       }),
     };
   });
+  const purchaseOptions: DashboardPurchaseOption[] = uniqueStreamIds(["english", "mathematics", "technology"]).map((streamId) => {
+    const streamQuote = quoteFee(catalog, streamId, student.classLevel);
+    const streamName = streamById(streamId).name;
+    if (streamQuote.status !== "payable") {
+      return {
+        streamId,
+        streamName,
+        bookId: "",
+        bookTitle: "",
+        amountInr: 0,
+        includedMockTests: 0,
+        status: "unavailable" as const,
+        reason: streamQuote.status === "fee_not_approved" ? streamQuote.reason : "No e-book for this class.",
+      };
+    }
+    const entitlement = activeEntitlement(db, student.id, streamQuote.bookId);
+    const book = catalog.books.find((item) => item.id === streamQuote.bookId);
+    if (paid.includes(streamId)) {
+      return {
+        streamId,
+        streamName,
+        bookId: streamQuote.bookId,
+        bookTitle: book?.title ?? streamQuote.bookId,
+        amountInr: streamQuote.amountInr,
+        includedMockTests: streamQuote.includedMockTests,
+        status: "purchased" as const,
+      };
+    }
+    if (entitlement && (entitlement.status === "reported" || entitlement.status === "unpaid" || entitlement.status === "rejected")) {
+      return {
+        streamId,
+        streamName,
+        bookId: streamQuote.bookId,
+        bookTitle: book?.title ?? streamQuote.bookId,
+        amountInr: streamQuote.amountInr,
+        includedMockTests: streamQuote.includedMockTests,
+        status: entitlement.status === "reported" ? "pending" as const : "available" as const,
+      };
+    }
+    return {
+      streamId,
+      streamName,
+      bookId: streamQuote.bookId,
+      bookTitle: book?.title ?? streamQuote.bookId,
+      amountInr: streamQuote.amountInr,
+      includedMockTests: streamQuote.includedMockTests,
+      status: "available" as const,
+    };
+  });
+  const unpaidStreams = purchaseOptions.filter((item) => item.status === "available" || item.status === "pending").map((item) => item.streamId);
+  const purchaseQuote = unpaidStreams.length > 0 ? quoteFeesForStreams(catalog, unpaidStreams, student.classLevel) : null;
   const history = db.attempts
     .filter((attempt) => attempt.studentId === student.id)
     .map((attempt) => ({ id: attempt.id, testId: attempt.testId, status: attempt.status, score: attempt.score, maxScore: attempt.maxScore, submittedAt: attempt.submittedAt }));
-  return { student: toPublicStudent(student), quote, books, history };
+  return {
+    student: toPublicStudent(student),
+    quote,
+    purchaseQuote: purchaseQuote?.status === "payable" ? purchaseQuote : null,
+    enrolledStreams: enrolled,
+    paidStreams: paid,
+    purchaseOptions,
+    books,
+    history,
+  };
 }
 
 export async function startAttempt(student: PortalStudent, testId: string): Promise<{ ok: true; attemptId: string; expiresAt: string; questions: PublicQuestion[]; timeMinutes: number } | { ok: false; error: string; reason?: string }> {

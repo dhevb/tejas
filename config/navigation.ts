@@ -96,9 +96,9 @@ export const mainNav: NavItem[] = [
     href: "/documents",
   },
   {
-    label: "Schools",
-    labelHi: "विद्यालय",
-    href: "/schools",
+    label: "School Registration",
+    labelHi: "स्कूल पंजीकरण",
+    href: "/schools/register",
   },
   {
     label: "Hall of Fame",
@@ -125,7 +125,7 @@ export const footerNav = {
   platform: [
     { label: "About TEJAS", href: "/about" },
     { label: "Olympiads", href: "/olympiads" },
-    { label: "Schools", href: "/schools" },
+    { label: "School registration", href: "/schools/register" },
     { label: "Contact", href: "/contact" },
   ],
   olympiads: [
@@ -147,7 +147,6 @@ export const footerNav = {
   support: [
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
-    { label: "For Schools", href: "/schools" },
     { label: "School registration", href: "/schools/register" },
     { label: "Official documents", href: "/documents" },
   ],

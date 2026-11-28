@@ -295,7 +295,7 @@ export function HomeLanding() {
             <p className="mt-3 text-sm text-tejas-muted">{currentCycle.administeredBy.en}.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link href="/schools/register"><Button size="lg" className="w-full sm:w-auto">Open the registration form</Button></Link>
-              <Link href="/schools"><Button variant="outline" size="lg" className="w-full sm:w-auto">For schools</Button></Link>
+              <Link href="/schools/register"><Button variant="outline" size="lg" className="w-full sm:w-auto">School registration</Button></Link>
             </div>
           </div>
         </div>
@@ -338,7 +338,7 @@ export function HomeLanding() {
             <Link href="/olympiads" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Olympiads</Link>
             <Link href="/syllabus" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Syllabus · पाठ्यक्रम</Link>
             <Link href="/learn" className="font-semibold text-tejas-blue hover:text-tejas-saffron">E-book</Link>
-            <Link href="/schools" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Schools</Link>
+            <Link href="/schools/register" className="font-semibold text-tejas-blue hover:text-tejas-saffron">School registration</Link>
             <Link href="/about" className="font-semibold text-tejas-blue hover:text-tejas-saffron">About</Link>
             <Link href="/contact" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Contact</Link>
           </nav>

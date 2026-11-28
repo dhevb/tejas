@@ -1,7 +1,9 @@
 # TEJAS — Publication Status & Schools Page Cleanup QA
 
+**PR:** https://github.com/dhevb/tejas/pull/76  
 **Branch:** `feat/publication-status-schools-cleanup`  
 **Base:** tip of `feat/learn-revamp-syllabus-nav-parent-journey` (PR #75 stack)  
+**Preview URL:** https://tejas-git-feat-publication-status-schools-cleanup-dhe-projects.vercel.app  
 **Mode:** Preview only — no Production merge/deploy  
 **Date:** 2026-11-29
 
@@ -66,19 +68,21 @@ This change does **not** mutate publication rows. It only changes how verified c
 | `npm run build` | PASS |
 | Lint on edited files | PASS |
 
-## E. Preview QA checklist (fill after deploy)
+## E. Preview QA checklist
 
 | # | Item | Result |
 |---|---|---|
-| 1 | Desktop nav has School Registration, not generic Schools landing | |
-| 2 | Mobile menu same | |
-| 3 | `/schools` redirects to `/schools/register` | |
-| 4 | `/schools/register` form + 2026–27 dates/fees intact | |
-| 5 | `/learn` publication = 3 subject cards, not 18 lines | |
-| 6 | Counts match live overlay (Preview likely 0/18 books, 0/90 mocks if closed) | |
-| 7 | No unpublished book links on `/learn` | |
-| 8 | School fee vs ₹49 e-book remain separate | |
-| 9 | Production / backup untouched | PASS by process |
+| 1 | Desktop nav has School Registration, not generic Schools landing | **PASS** (link `School Registration` → `/schools/register`) |
+| 2 | Mobile menu same | **PASS** (screenshot `qa-evidence/publication-schools-pr76/qa-mobile-school-registration-nav.png`) |
+| 3 | `/schools` redirects to `/schools/register` | **PASS** (final URL `/schools/register`) |
+| 4 | `/schools/register` form + 2026–27 dates/fees intact | **PASS** (₹150 / ₹30 / ₹120; exam dates Dec 2026) |
+| 5 | `/learn` publication = 3 subject cards, not 18 lines | **PASS** |
+| 6 | Counts match live overlay | **PASS** — Preview closed: EN 0/8 + 0/40, Math 0/8 + 0/40, FT 0/2 + 0/10; **Total 0/18 books · 0/90 mocks** |
+| 7 | No unpublished book links on `/learn` | **PASS** |
+| 8 | School fee vs ₹49 e-book remain separate | **PASS** |
+| 9 | Production / backup untouched | **PASS** by process |
+
+Screenshots: `qa-evidence/publication-schools-pr76/`
 
 ## F. Safety
 

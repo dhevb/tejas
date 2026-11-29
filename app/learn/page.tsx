@@ -1,3 +1,4 @@
+import { Bilingual } from "@/components/shared/Hindi";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -147,15 +148,15 @@ export default function LearnHomePage() {
     <div className="bg-tejas-ivory">
       <section className="bg-tejas-blue text-white">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-gold">Student portal · अभिभावक मार्गदर्शिका</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-gold"><Bilingual text="Student portal · अभिभावक मार्गदर्शिका" /></p>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
             E-book and mock tests
           </h1>
-          <p className="mt-2 font-hindi text-xl text-white/85">ई-बुक और मॉक टेस्ट</p>
+          <p lang="hi" className="mt-2 font-hindi text-xl text-white/85"><Bilingual text="ई-बुक और मॉक टेस्ट" /></p>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85">
             Create a student account → sign in → pay {formatInr(PORTAL_EBOOK_FEE_INR)} per stream from the dashboard → report UTR → wait for verification → open published books and included mock tests.
           </p>
-          <p className="mt-2 max-w-2xl font-hindi text-sm leading-relaxed text-white/75">
+          <p lang="hi" className="mt-2 max-w-2xl font-hindi text-sm leading-relaxed text-white/75">
             छात्र खाता बनाएँ → साइन इन → डैशबोर्ड से प्रति विषय ₹49 भुगतान → UTR रिपोर्ट → सत्यापन की प्रतीक्षा → प्रकाशित पुस्तक और मॉक टेस्ट खोलें।
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -185,19 +186,19 @@ export default function LearnHomePage() {
       <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6 lg:px-8" aria-label="Key facts">
         <div className="grid gap-3 sm:grid-cols-3">
           <article className="rounded-3xl border border-tejas-border bg-white p-5 shadow-tejas">
-            <h2 className="text-lg font-bold text-tejas-blue">Price · शुल्क</h2>
+            <h2 className="text-lg font-bold text-tejas-blue"><Bilingual text="Price · शुल्क" /></h2>
             <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
               {formatInr(PORTAL_EBOOK_FEE_INR)} per applicable stream. Included mock tests are not billed again. Separate from school Olympiad registration (₹150/stream).
             </p>
           </article>
           <article className="rounded-3xl border border-tejas-border bg-white p-5 shadow-tejas">
-            <h2 className="text-lg font-bold text-tejas-blue">Eligibility · पात्रता</h2>
+            <h2 className="text-lg font-bold text-tejas-blue"><Bilingual text="Eligibility · पात्रता" /></h2>
             <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
               English & Mathematics: Classes 3–10. Future Tech: Classes 6–10. One account, one class; multiple streams may be purchased when eligible.
             </p>
           </article>
           <article className="rounded-3xl border border-tejas-border bg-white p-5 shadow-tejas">
-            <h2 className="text-lg font-bold text-tejas-blue">Payment location · भुगतान कहाँ</h2>
+            <h2 className="text-lg font-bold text-tejas-blue"><Bilingual text="Payment location · भुगतान कहाँ" /></h2>
             <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
               Only inside the signed-in student dashboard → Payment. Not on the public create-account form, and not on school registration.
             </p>
@@ -209,7 +210,7 @@ export default function LearnHomePage() {
         <h2 className="text-3xl font-bold tracking-tight text-tejas-ink">
           How to Register and Access E-books
         </h2>
-        <p className="mt-2 font-hindi text-lg text-tejas-muted">ई-बुक के लिए रजिस्ट्रेशन और पढ़ने की प्रक्रिया</p>
+        <p lang="hi" className="mt-2 font-hindi text-lg text-tejas-muted"><Bilingual text="ई-बुक के लिए रजिस्ट्रेशन और पढ़ने की प्रक्रिया" /></p>
         <ol className="mt-8 space-y-4">
           {journey.map((step) => {
             const Icon = step.icon;
@@ -224,9 +225,9 @@ export default function LearnHomePage() {
                       <Icon className="h-5 w-5 text-tejas-saffron" aria-hidden />
                       <h3 className="text-lg font-bold text-tejas-ink">{step.titleEn}</h3>
                     </div>
-                    <p className="mt-1 font-hindi text-sm font-semibold text-tejas-blue">{step.titleHi}</p>
+                    <p lang="hi" className="mt-1 font-hindi text-sm font-semibold text-tejas-blue">{step.titleHi}</p>
                     <p className="mt-3 text-sm leading-relaxed text-tejas-muted">{step.bodyEn}</p>
-                    <p className="mt-2 font-hindi text-sm leading-relaxed text-tejas-muted">{step.bodyHi}</p>
+                    <p lang="hi" className="mt-2 font-hindi text-sm leading-relaxed text-tejas-muted">{step.bodyHi}</p>
                     {"cta" in step && step.cta ? (
                       <Link href={step.cta.href} className="mt-4 inline-block">
                         <Button size="sm">{step.cta.label}</Button>
@@ -257,7 +258,7 @@ export default function LearnHomePage() {
       <section className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8" aria-labelledby="help-heading">
         <div className="mb-4 flex items-center gap-2">
           <HelpCircle className="h-6 w-6 text-tejas-saffron" aria-hidden />
-          <h2 id="help-heading" className="text-2xl font-bold text-tejas-ink">Common mistakes · सामान्य गलतियाँ</h2>
+          <h2 id="help-heading" className="text-2xl font-bold text-tejas-ink"><Bilingual text="Common mistakes · सामान्य गलतियाँ" /></h2>
         </div>
         <p className="mb-4 text-sm text-tejas-muted">
           Do not make a second payment only because verification is still pending.
@@ -265,7 +266,7 @@ export default function LearnHomePage() {
         <ul className="grid gap-3 md:grid-cols-2">
           {mistakes.map((item) => (
             <li key={item.title} className="rounded-2xl border border-tejas-border bg-white p-4 shadow-sm">
-              <p className="font-semibold text-tejas-ink">{item.title}</p>
+              <p className="font-semibold text-tejas-ink"><Bilingual text={item.title} /></p>
               <p className="mt-2 text-sm leading-relaxed text-tejas-muted">{item.action}</p>
             </li>
           ))}
@@ -274,7 +275,7 @@ export default function LearnHomePage() {
           <div className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-tejas-saffron" aria-hidden />
             <div>
-              <h3 className="font-bold text-tejas-ink">Support · सहायता</h3>
+              <h3 className="font-bold text-tejas-ink"><Bilingual text="Support · सहायता" /></h3>
               <p className="mt-2 text-sm text-tejas-muted">
                 Email:{" "}
                 <a className="font-semibold text-tejas-blue underline" href={`mailto:${currentCycle.academicEnquiries}`}>

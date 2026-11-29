@@ -11,13 +11,13 @@ export const metadata = createMetadata({
 
 export default function SyllabusIndexPage() {
   return (
-    <main>
+    <div>
       <PageHero
         title="Syllabus · पाठ्यक्रम 2026–27"
         subtitle="Choose a subject, then your class. English (Classes 3–10), Mathematics (Classes 3–10), Future Tech (Classes 6–10). Content is taken only from the Owner-approved syllabus documents. आधिकारिक पाठ्यक्रम — केवल स्वीकृत दस्तावेज़।"
       />
       <section className="mx-auto max-w-5xl space-y-6 px-4 py-10">
-        <p className="text-sm text-tejas-muted">
+        <p lang="hi" className="text-sm text-tejas-muted">
           यह स्कूल ओलंपियाड परीक्षा का पाठ्यक्रम है। ई-बुक खरीद (/learn) अलग प्रक्रिया है।
         </p>
         <div className="grid gap-4 md:grid-cols-3">
@@ -34,7 +34,7 @@ export default function SyllabusIndexPage() {
                     ? "Mathematics — Classes 3–10"
                     : "Future Tech — Classes 6–10"}
               </h2>
-              <p className="mt-1 text-sm text-tejas-muted">{item.titleHi}</p>
+              <p lang="hi" className="mt-1 text-sm text-tejas-muted">{item.titleHi}</p>
               <p className="mt-3 text-sm text-tejas-ink">{item.classRange}</p>
               <p className="mt-4 text-sm font-semibold text-tejas-blue">Open class-wise syllabus →</p>
             </Link>
@@ -52,6 +52,6 @@ export default function SyllabusIndexPage() {
           .
         </p>
       </section>
-    </main>
+    </div>
   );
 }

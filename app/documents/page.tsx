@@ -64,15 +64,17 @@ export default function DocumentsPage() {
                     href={document.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`View PDF: ${document.title} (opens in a new tab)`}
                   >
-                    View
+                    View PDF
                   </a>
                   <a
                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-tejas-border px-5 text-sm font-semibold text-tejas-blue"
                     href={document.href}
                     download={document.file}
+                    aria-label={`Download PDF: ${document.title}`}
                   >
-                    Download
+                    Download PDF
                   </a>
                 </div>
               </article>

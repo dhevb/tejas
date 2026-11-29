@@ -8,6 +8,8 @@ interface CertificatePreviewProps {
   rank?: string;
   edition?: string;
   className?: string;
+  /** Heading level for the certificate title. Use "h2" when the preview follows the page H1 directly. */
+  headingAs?: "h2" | "h3";
 }
 
 export function CertificatePreview({
@@ -16,6 +18,7 @@ export function CertificatePreview({
   rank = "No result is shown",
   edition = "TEJAS Olympiad 2026–27",
   className,
+  headingAs: Heading = "h3",
 }: CertificatePreviewProps) {
   return (
     <div
@@ -33,7 +36,7 @@ export function CertificatePreview({
         <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-tejas-muted">
           Department of Holistic Education
         </p>
-        <h3 className="mt-2 text-2xl font-bold text-tejas-blue">Certificate of Excellence</h3>
+        <Heading className="mt-2 text-2xl font-bold text-tejas-blue">Certificate of Excellence</Heading>
         <p className="mt-2 text-sm text-tejas-muted">This is a layout preview, not an issued certificate.</p>
         <p className="mt-4 text-sm text-tejas-muted">This is to certify that</p>
         <p className="mt-1 text-xl font-bold text-tejas-ink">{studentName}</p>

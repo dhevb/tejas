@@ -1,3 +1,4 @@
+import { Bilingual } from "@/components/shared/Hindi";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/shared/PageHero";
@@ -33,12 +34,12 @@ export default async function SubjectSyllabusPage({ params }: Props) {
   if (!syllabus) notFound();
 
   return (
-    <main>
+    <div>
       <PageHero title={syllabus.title} subtitle={`${syllabus.titleHi}. ${syllabus.intro}`} />
       <section className="mx-auto max-w-5xl space-y-8 px-4 py-10">
         <p className="rounded-2xl border border-tejas-border bg-white px-4 py-3 text-sm text-tejas-ink">
           <strong>{syllabus.classRange}</strong>
-          <span className="mt-1 block text-tejas-muted">{syllabus.classRangeHi}</span>
+          <span lang="hi" className="mt-1 block text-tejas-muted">{syllabus.classRangeHi}</span>
         </p>
 
         <div className="flex flex-wrap gap-3">
@@ -61,7 +62,7 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">Exam pattern · परीक्षा पैटर्न</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink"><Bilingual text="Exam pattern · परीक्षा पैटर्न" /></h2>
           <div className="mt-3 overflow-x-auto rounded-2xl border border-tejas-border">
             <table className="min-w-full text-left text-sm">
               <thead className="bg-tejas-blue/5 text-tejas-ink">
@@ -89,7 +90,7 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">Class-wise chapters · कक्षा अनुसार अध्याय</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink"><Bilingual text="Class-wise chapters · कक्षा अनुसार अध्याय" /></h2>
           <div className="mt-3 space-y-4">
             {syllabus.chapterRows.map((row) => (
               <article key={row.classLabel} className="rounded-2xl border border-tejas-border bg-white p-4">
@@ -116,12 +117,12 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">General instructions · सामान्य निर्देश</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink"><Bilingual text="General instructions · सामान्य निर्देश" /></h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-tejas-ink">
             {syllabus.generalInstructions.map((item, index) => (
               <li key={item}>
                 {item}
-                <span className="mt-1 block text-tejas-muted">{syllabus.generalInstructionsHi[index]}</span>
+                <span lang="hi" className="mt-1 block text-tejas-muted">{syllabus.generalInstructionsHi[index]}</span>
               </li>
             ))}
           </ol>
@@ -131,6 +132,6 @@ export default async function SubjectSyllabusPage({ params }: Props) {
           Source document: {syllabus.sourceFile}. Website text mirrors the Owner-approved syllabus file. Academic year 2026–27.
         </p>
       </section>
-    </main>
+    </div>
   );
 }

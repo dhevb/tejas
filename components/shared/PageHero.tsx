@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Bilingual } from "@/components/shared/Hindi";
 
 interface PageHeroProps {
   eyebrow?: string;
@@ -30,14 +31,14 @@ export function PageHero({
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {eyebrow && (
           <p className="text-sm font-semibold uppercase tracking-widest text-tejas-gold">
-            {eyebrow}
+            <Bilingual text={eyebrow} />
           </p>
         )}
         <h1 className="mt-3 max-w-4xl text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-          {title}
+          <Bilingual text={title} />
         </h1>
         {subtitle && (
-          <p className="mt-6 max-w-2xl text-lg text-white/80 leading-relaxed">{subtitle}</p>
+          <p className="mt-6 max-w-2xl text-lg text-white/80 leading-relaxed"><Bilingual text={subtitle} /></p>
         )}
         {(primaryCta || secondaryCta) && (
           <div className="mt-8 flex flex-wrap gap-4">

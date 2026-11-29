@@ -19,13 +19,20 @@ export function createMetadata({
   description = defaultDescription,
   path = "",
   noIndex = false,
+  titleAbsolute = false,
 }: {
   title?: string;
   description?: string;
   path?: string;
   noIndex?: boolean;
+  /** Use `title` as written (no " | TEJAS" suffix). For keyword-first titles that already carry the brand. */
+  titleAbsolute?: boolean;
 }): Metadata {
-  const pageTitle = title ? `${title} | ${brand.name}` : `${brand.name} — ${brand.fullName}`;
+  const pageTitle = title
+    ? titleAbsolute
+      ? title
+      : `${title} | ${brand.name}`
+    : `${brand.name} — ${brand.fullName}`;
   const url = `${siteConfig.url}${path}`;
   const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 

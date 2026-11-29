@@ -92,6 +92,21 @@ export function registrationCalendarStatus(now: Date = new Date()): "Open" | "Co
 export const RESULT_ANNOUNCEMENT_ON = "2027-01-12";
 export const RESULT_PAGE_SENTENCE = "Results to be declared on 12 January 2027";
 
+/**
+ * Examination date per active stream (ISO date, IST calendar day) for TEJAS Olympiad 2026–27.
+ * Source of truth for Event JSON-LD, llms.txt and the at-a-glance page. Mirrors `currentCycle.examDates`.
+ */
+export const EXAM_DATE_BY_STREAM = {
+  mathematics: "2026-12-09",
+  english: "2026-12-10",
+  technology: "2026-12-11",
+} as const;
+
+export type ExamStreamSlug = keyof typeof EXAM_DATE_BY_STREAM;
+
+/** ISO date the public SEO copy was last reviewed. Drives dateModified, "Last updated" lines and the sitemap. */
+export const CONTENT_LAST_UPDATED_ON = "2026-11-30";
+
 /** Current TEJAS Olympiad 2026–27, as printed in the approved brochure. */
 export const currentCycle = {
   editionSlug: "tejas-2026-27",

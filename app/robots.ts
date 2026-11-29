@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/seo";
 
 const disallow = ["/api/", "/learn/", "/beta"];
-const allow = ["/", "/learn$", "/learn/register"];
+// /learn/opengraph-image is the public social-preview card for /learn; the rest of /learn/ stays blocked.
+const allow = ["/", "/learn$", "/learn/register", "/learn/opengraph-image"];
 
 const aiBots = [
   "OAI-SearchBot",

@@ -13,17 +13,24 @@ import {
 import { Button } from "@/components/ui/button";
 import { PublicationStatus } from "@/components/portal/PublicationStatus";
 import { SyllabusQuickLinks } from "@/components/shared/SyllabusQuickLinks";
-import { createMetadata } from "@/config/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { LastUpdated } from "@/components/seo/LastUpdated";
+import { createMetadata, siteConfig } from "@/config/seo";
+import { breadcrumbJsonLd, ebookProductJsonLd, webPageJsonLd } from "@/lib/seo/json-ld";
 import { currentCycle } from "@/content/current-cycle";
 import { PORTAL_EBOOK_FEE_INR } from "@/lib/portal/model";
 import { formatInr } from "@/lib/registration/fee";
 
 export const dynamic = "force-dynamic";
 
+const learnTitle = "TEJAS Olympiad E-book & Mock Tests, ₹49 per Stream | Parent Guide";
+const learnDescription =
+  "TEJAS Olympiad e-book and five mock tests for ₹49 per stream. How parents create a student account, pay from the dashboard, report UTR, and open entitled e-books and mock tests after verification.";
+
 export const metadata = createMetadata({
-  title: "E-book and mock tests — parent guide",
-  description:
-    "How parents create a TEJAS student account, pay ₹49 per stream from the dashboard, report UTR, and open entitled e-books and mock tests after verification.",
+  title: learnTitle,
+  titleAbsolute: true,
+  description: learnDescription,
   path: "/learn",
 });
 
@@ -145,11 +152,21 @@ const mistakes = [
 export default function LearnHomePage() {
   return (
     <div className="bg-tejas-ivory">
+      <JsonLd
+        data={[
+          ebookProductJsonLd(),
+          webPageJsonLd({ name: learnTitle, description: learnDescription, path: "/learn" }),
+          breadcrumbJsonLd([
+            { name: "Home", url: siteConfig.url },
+            { name: "E-book and mock tests", url: `${siteConfig.url}/learn` },
+          ]),
+        ]}
+      />
       <section className="bg-tejas-blue text-white">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-gold">Student portal · अभिभावक मार्गदर्शिका</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
-            E-book and mock tests
+            TEJAS E-book and Mock Tests for Olympiad Preparation
           </h1>
           <p className="mt-2 font-hindi text-xl text-white/85">ई-बुक और मॉक टेस्ट</p>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85">
@@ -306,8 +323,21 @@ export default function LearnHomePage() {
             <Link className="font-semibold text-tejas-blue underline" href="/syllabus">
               /syllabus
             </Link>
+            . Olympiad pages:{" "}
+            <Link className="font-semibold text-tejas-blue underline" href="/olympiads/mathematics">
+              Mathematics
+            </Link>
+            ,{" "}
+            <Link className="font-semibold text-tejas-blue underline" href="/olympiads/english">
+              English
+            </Link>
+            ,{" "}
+            <Link className="font-semibold text-tejas-blue underline" href="/olympiads/technology">
+              Future Tech
+            </Link>
             .
           </p>
+          <LastUpdated className="mt-4" />
         </div>
       </section>
     </div>

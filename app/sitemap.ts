@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/seo";
+import { CONTENT_LAST_UPDATED_ON } from "@/content/current-cycle";
 
-/** Fixed release stamp so sitemap lastModified does not change every request. */
-const RELEASE_DATE = new Date("2026-11-29T00:00:00.000Z");
+/** Fixed content-review stamp so sitemap lastModified does not change every request. */
+const RELEASE_DATE = new Date(`${CONTENT_LAST_UPDATED_ON}T00:00:00.000Z`);
 
 export const revalidate = 86400;
 
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/about",
+    "/about/tejas-olympiad",
     "/olympiads",
     "/olympiads/mathematics",
     "/olympiads/english",

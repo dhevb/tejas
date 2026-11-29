@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { createMetadata } from "@/config/seo";
+import { createMetadata, siteConfig } from "@/config/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { LastUpdated } from "@/components/seo/LastUpdated";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo/json-ld";
 import { PageHero } from "@/components/shared/PageHero";
 import { FadeIn } from "@/components/shared/FadeIn";
 import {
@@ -8,10 +11,14 @@ import {
   currentCycle,
 } from "@/content/current-cycle";
 
+const title = "TEJAS Olympiad 2026–27 Brochure & Invitation (Official PDF Documents)";
+const description =
+  "View and download the TEJAS Olympiad 2026–27 brochure, the invitation dated 31 October 2026, and the 2025 English Olympiad report.";
+
 export const metadata = createMetadata({
-  title: "Official documents",
-  description:
-    "View and download the TEJAS Olympiad 2026–27 brochure, the invitation dated 31 October 2026, and the 2025 English Olympiad report.",
+  title,
+  titleAbsolute: true,
+  description,
   path: "/documents",
 });
 
@@ -45,9 +52,18 @@ const documents = [
 export default function DocumentsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ name: title, description, path: "/documents", type: "CollectionPage" }),
+          breadcrumbJsonLd([
+            { name: "Home", url: siteConfig.url },
+            { name: "Official documents", url: `${siteConfig.url}/documents` },
+          ]),
+        ]}
+      />
       <PageHero
         eyebrow="Official documents"
-        title="Brochure, invitation, and 2025 report"
+        title="TEJAS Olympiad 2026–27 brochure, invitation and 2025 report"
         subtitle="These are the supplied files. Open one to read it, or download the same file."
         primaryCta={{ label: "School registration", href: currentCycle.registrationHref }}
       />
@@ -103,6 +119,7 @@ export default function DocumentsPage() {
               </ul>
             </div>
           </FadeIn>
+          <LastUpdated />
         </div>
       </section>
     </>

@@ -685,7 +685,7 @@ export async function remoteReadOwnAttempt(studentId: string, attemptId: string)
   return {
     attempt: full,
     questions: scored.detail,
-    explanations: test.questions.map((question) => ({ number: question.number, explanation: question.explanation, chapter: question.chapter })),
+    explanations: test.questions.map((question) => ({ number: question.number, explanation: question.explanationAvailable ? question.explanation : null, chapter: question.chapter })),
   };
 }
 
@@ -720,7 +720,7 @@ export async function remoteStaffOverview() {
         sourceFilename: test.sourceFilename,
         questionCount: test.questionCount,
         answerKey: test.answerKeyAvailable ? "Present" : "Missing",
-        explanations: test.explanationAvailable ? "Present" : "Missing",
+        explanations: test.explanationAvailable ? "Present" : "Answer key only",
         uploadStatus: test.uploadStatus,
         reviewStatus: test.reviewStatus,
         publicationStatus: publicationOf(test.publicationStatus, publication.tests[test.id]),

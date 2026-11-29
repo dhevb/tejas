@@ -3,10 +3,10 @@
 **Date:** 2026-11-29  
 **PR:** [#78](https://github.com/dhevb/tejas/pull/78) · **Draft** · OPEN  
 **Mode:** Readiness gate only · **no merge / undraft / promote / deploy / SQL / Vercel setting changes**  
-**Final recommendation:** **BLOCKED** (agent cannot access Owner’s authenticated hosted session)  
-**Hosted Owner QA attempts:**  
-- 2026-11-29 ~09:22–09:28 IST — sign-in not completed in agent browser  
-- 2026-11-29 ~10:51 IST — Owner reported dashboard open after sign-in; **agent-controlled Cursor browser still showed Owner-only gate / overview 401** (session not shared)
+**Final recommendation:** **READY** (hosted authenticated eight-section QA **PASS**; awaiting explicit Owner release approval)  
+**Hosted Owner QA:**  
+- Earlier attempts blocked (agent session missing)  
+- **2026-11-29 ~15:30 IST — PASS:** authenticated Cursor browser session on freeze Preview; all eight sections inspected read-only
 
 ---
 
@@ -80,32 +80,30 @@
 
 ### 2.3 Authenticated eight-section hosted walk (Owner browser session)
 
-**Latest attempt (2026-11-29 ~10:51 IST)**
+**Completed (2026-11-29 ~15:30 IST)**
 
-1. Owner confirmed hosted Preview `/learn/staff` dashboard is open after sign-in (Owner’s own browser).
-2. Agent inspected the **existing Cursor IDE browser tab** for the same Preview URL (Deployment Protection satisfied).
-3. Agent did **not** request, copy, log, or transmit the Owner token; did **not** bypass auth.
-4. **Limitation:** authenticated Owner session is **not accessible to the agent**. Agent tab still showed **Owner-only access** gate; `GET /api/learn/staff/overview` with agent cookies → **401**; no section nav buttons.
+1. Authenticated Cursor browser session available on freeze Preview URL (Owner sign-in; token **not** requested/copied/logged by agent).
+2. `GET /api/learn/staff/overview` with session cookies → **200** · `ok:true` · 108 rows · flags `class-mapping-conflict`, `pdf-text-layer` · stale `english-mathematics-absent` **absent**.
+3. Publication counts from API + Overview UI: **books 0/18 · mocks 0/90**.
+4. Navigated each section via staff nav only (read-only). **No** Save / Publish / Correct / Verify / Create account clicks.
+5. No Next.js error overlay / runtime error banner observed.
 
-| Section | Hosted authenticated result (agent-visible session) | Evidence / reason |
-|---------|-----------------------------------------------------|-------------------|
-| Overview | **BLOCKED** | Agent session unauthenticated; no Dashboard overview |
-| Inventory | **BLOCKED** | Section nav not present in agent browser |
-| Quality | **BLOCKED** | Same |
-| Publication | **BLOCKED** | Same — mutation controls not reached / not clicked |
-| Corrections | **BLOCKED** | Same |
-| Payments | **BLOCKED** | Same — no payment identifiers recorded |
-| Reviewers | **BLOCKED** | Same |
-| Audit | **BLOCKED** | Same — no student PII inspected |
+| Section | Result | Loads | Expected content / controls | Errors | Evidence (no PII) |
+|---------|--------|-------|------------------------------|--------|-------------------|
+| Overview | **PASS** | Yes | Dashboard overview; 0/18 · 0/90; stream cards; 2 flagged | None | Heading `Dashboard overview`; payment snapshot counts only (5 verified / 2 reported / 13 unpaid) |
+| Inventory | **PASS** | Yes | Content inventory; stream filters; expandable book groups; awaiting publication pills | None | Heading `Content inventory`; Eng/Math/FT groups render |
+| Quality | **PASS** | Yes | Quality review table; genuine flags present; stale Eng/Math flag absent | None | Heading `Quality review`; `class-mapping-conflict` + `pdf-text-layer`; **no** `english-mathematics-absent` |
+| Publication | **PASS** | Yes | Publication management form; Save control **visible, not clicked** | None | Heading `Publication management`; `Save publication status` present |
+| Corrections | **PASS** | Yes | Student access corrections; Record correction **visible, not clicked** | None | Heading `Student access corrections`; forms render (identities not recorded) |
+| Payments | **PASS** | Yes | Payment verification; Save payment / Verify option **visible, not clicked** | None | Heading `Payment verification`; no UTRs/payment refs recorded |
+| Reviewers | **PASS** | Yes | Create learn content reviewer form; Create account **visible, not clicked** | None | Heading `Create a learn content reviewer` |
+| Audit | **PASS** | Yes | Audit trail list from overview API | None | Heading `Audit trail`; action/actor lines present (no PII copied) |
 
 | Gate hygiene | Result |
 |--------------|--------|
 | Mutations clicked | **None** |
 | Token handled by agent | **No** |
-| Fabricated PASS results | **No** |
-| Hosted Owner-review checkbox | **Unchecked** |
-
-**Unblock path:** Owner must sign in inside the **Cursor browser tab** the agent controls (or otherwise make that same authenticated cookie jar available to the agent), then ask the agent to resume section inspection. Alternatively, Owner may self-attest section PASS with screenshots; agent will not invent hosted PASS without a visible authenticated session.
+| Hosted Owner-review checkbox | **Checked (PASS)** |
 
 ### 2.4 Preview backend isolation (reconfirmed)
 
@@ -121,8 +119,8 @@ Supporting authenticated evidence (not a substitute for hosted Owner checkbox): 
 
 ### Phase 1 verdict
 
-**BLOCKED** — hosted authenticated eight-section QA **not completed in the agent-visible session**. Owner’s authenticated session (if open elsewhere) is **not shared** with the Cursor agent browser.  
-Partial non-auth hosted evidence remains **PASS** (Protection, page load, sign-in gate, overview 401). Preview deploy/backend identity reconfirmed (**READY** / `nbeslngnrsagarosuaab` / 0·90 awaiting).
+**PASS** — hosted authenticated eight-section QA completed on freeze Preview with Owner session in Cursor browser.  
+Preview deploy/backend identity reconfirmed: `dpl_Eh3KVdbecWsEny7z4KQR7aWpBuwQ` **READY** · backend **`nbeslngnrsagarosuaab`** · effective **0/18 · 0/90**.
 
 ---
 
@@ -179,7 +177,7 @@ Partial non-auth hosted evidence remains **PASS** (Protection, page load, sign-i
 
 | Environment | Effective counts | Evidence |
 |-------------|------------------|----------|
-| Preview `nbeslngnrsagarosuaab` | **0/18 books · 0/90 mocks** published (18+90 awaiting) | REST overlay probe reconfirmed during hosted Owner QA attempt |
+| Preview `nbeslngnrsagarosuaab` | **0/18 books · 0/90 mocks** published (18+90 awaiting) | REST overlay + hosted authenticated overview API/UI (2026-11-29 ~15:30 IST) |
 | Production `zapccpipwxduzlnvjdmy` | **18/18 books · 90/90 mocks** published | Staff overview read-only 2026-11-29 (earlier gate; Production not mutated) |
 
 Semantics remain `publicationOf(catalog, overlay) = override ?? base`. PR does not alter overlay write paths in the freeze diff.
@@ -205,28 +203,26 @@ Semantics remain `publicationOf(catalog, overlay) = override ?? base`. PR does n
 
 ## 4. Remaining blockers
 
-| ID | Blocker | Severity |
-|----|---------|----------|
-| B1 | **Hosted authenticated Owner QA** — Owner reports dashboard open after sign-in, but the **agent-controlled Cursor browser** still has no staff session (gate + overview **401**); all eight sections remain **BLOCKED** for agent verification | **Release-blocking** |
-| B2 | PR remains **Draft**; Owner undraft/approve/merge not granted | Process gate (intentional) |
+| ID | Item | Severity |
+|----|------|----------|
+| ~~B1~~ | Hosted authenticated eight-section QA | **Cleared (PASS)** |
+| B2 | PR remains **Draft**; Owner has not yet given explicit release approval to undraft/merge/deploy | Process gate (intentional) |
 | B3 | Docs-only commits exist after freeze tip `893e8f9`; app code identical to freeze | Low / process |
 | HOLD | Backup/DR · PR #10 / #54 / #63 | Out of scope |
 
-Non-blockers for app safety (once B1 cleared by Owner): freeze CI green; Preview READY mapped to freeze HEAD; diff scoped; Production 18/90 intact; overlay semantics unchanged; Preview backend `nbeslngnrsagarosuaab`.
+Technical release blockers for PR #78 Preview verification are cleared. Production action still requires **explicit Owner approval**.
 
 ---
 
 ## 5. Final recommendation
 
-### **BLOCKED**
+### **READY** (for Owner release decision)
 
-Do **not** undraft, approve, merge, or Production-deploy PR #78 until:
+Hosted Preview Owner QA on freeze HEAD is complete and **PASS**.  
 
-1. Owner signs in on the freeze Preview URL **in the Cursor agent browser tab** (do not paste the token into chat), **or** otherwise provides an agent-accessible authenticated session, and  
-2. Hosted read-only verification of all eight sections is recorded **PASS** by the agent (no Save/Publish/Correct/Verify), and  
-3. Owner gives **explicit** release confirmation.
+**Still do not** undraft, approve, merge, or Production-deploy until Owner gives **explicit** release confirmation.
 
-After B1 clears, expected path (Owner-driven only): undraft → approve → merge to `main` → Vercel Production auto-deploy → smoke `/learn` 18/90 + staff redesign → keep rollback target `dpl_977KttuDDX34YT8PGErYKahh69FS` ready.
+Expected Owner-driven path after approval: undraft → approve → merge to `main` → Vercel Production auto-deploy → smoke `/learn` 18/90 + staff redesign → keep rollback target `dpl_977KttuDDX34YT8PGErYKahh69FS` ready.
 
 ---
 
@@ -238,4 +234,4 @@ After B1 clears, expected path (Owner-driven only): undraft → approve → merg
 - Backup/DR and PR #10/#54/#63 remain **HOLD**.
 - No credentials, cookies, tokens, student PII, or payment details disclosed.
 
-**Stopped for explicit Owner confirmation before any Production release action.**
+**Stopped for explicit Owner release approval before any Production release action.**

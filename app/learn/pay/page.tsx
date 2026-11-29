@@ -34,7 +34,7 @@ export default async function PayPage() {
           Class {view.student.classLevel}. Already purchased streams are not charged again. Future Tech Book 1 is included for reading with a Future Tech Book 2 entitlement at no extra charge.
         </p>
         <p className="mt-2 rounded-2xl border border-tejas-saffron/40 bg-tejas-ivory px-4 py-3 text-sm text-tejas-ink" role="note">
-          Each unpaid stream currently requires its own ₹49 bank transfer and its own exact UTR. One grouped bank transfer covering multiple streams is not supported yet.
+          Each stream is paid with its own ₹49 transfer. Pay into the account shown here for this purpose only. If you paid into the wrong account, email tejas@dhe.org.in with your UTR.
         </p>
         {payable.length === 0 ? (
           <p className="mt-3 text-sm text-tejas-muted">

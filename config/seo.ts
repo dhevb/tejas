@@ -38,7 +38,6 @@ export function createMetadata({
       canonical: url,
       languages: {
         en: url,
-        hi: `${url}?lang=hi`,
       },
     },
     openGraph: {
@@ -60,7 +59,7 @@ export function createMetadata({
       icon: "/brand/tejas-logo.jpg",
       apple: "/brand/tejas-logo.jpg",
     },
-    robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
+    robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
     keywords: [
       "TEJAS",
       "TEJAS Olympiad",

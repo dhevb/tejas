@@ -39,20 +39,18 @@ export const mainNav: NavItem[] = [
         ],
       },
       {
-        title: "All Subjects",
-        titleHi: "सभी विषय",
+        title: "Syllabus",
+        titleHi: "पाठ्यक्रम",
         items: [
-          { label: "Science", href: "/olympiads/science", description: "Not part of 2026–27" },
-          { label: "Hindi", href: "/olympiads/hindi", description: "Not part of 2026–27" },
-          { label: "AI & Data Science", href: "/olympiads/ai", description: "Not part of 2026–27" },
-          { label: "View All", href: "/olympiads", description: "Open streams and subjects still coming soon" },
+          { label: "All syllabi", href: "/syllabus", description: "English, Mathematics, Future Tech" },
+          { label: "View all olympiads", href: "/olympiads", description: "Open streams for 2026–27" },
         ],
       },
     ],
   },
   {
-    label: "Learning",
-    labelHi: "शिक्षण",
+    label: "E-book",
+    labelHi: "ई-बुक",
     href: "/learn",
     megaMenu: [
       {
@@ -112,6 +110,15 @@ export const mainNav: NavItem[] = [
   },
 ];
 
+/** Secondary links for the navbar "More" menu and footer. */
+export const moreNav = [
+  { label: "Resources", href: "/resources" },
+  { label: "Documents", href: "/documents" },
+  { label: "Hall of Fame", href: "/hall-of-fame" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
 export const futureModules = [
   { label: "AI Mentor", labelHi: "AI मेंटर", comingSoon: true },
   { label: "Student portal", labelHi: "छात्र पोर्टल", href: "/learn", comingSoon: false },
@@ -148,7 +155,14 @@ export const footerNav = {
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
     { label: "School registration", href: "/schools/register" },
+    { label: "Individual registration", href: "/schools/register/individual" },
     { label: "Official documents", href: "/documents" },
+    { label: "English syllabus", href: "/syllabus/english" },
+    { label: "Mathematics syllabus", href: "/syllabus/mathematics" },
+    { label: "Future Tech syllabus", href: "/syllabus/technology" },
+    { label: "Privacy (draft)", href: "/privacy" },
+    { label: "Terms (draft)", href: "/terms" },
+    { label: "Refund policy (draft)", href: "/refund-policy" },
   ],
   dhe: [
     { label: "DHE Website", href: "https://www.dhe.org.in", external: true },

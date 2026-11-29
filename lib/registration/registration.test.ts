@@ -445,7 +445,7 @@ test("the authorised SBI account is published and proof upload stays closed", as
   assert.equal(books.ifsc, "UBIN0553549");
   assert.equal(books.branch, "Gita Niketan");
   assert.notEqual(books.accountNumber, shown.accountNumber);
-  assert.match(shown.message, /Payment-proof submission will open/);
+  assert.match(shown.message, /confirmation page shows the bank details/);
   const error = await writePaymentConfig({
     activated: true,
     bankName: "Example Bank",
@@ -1274,7 +1274,6 @@ test("public pages do not post feedback to a third party or keep a bare hash lin
   const school = readFileSync("app/schools/register/school-registration-form.tsx", "utf8");
   const learn = readFileSync("app/learn/page.tsx", "utf8");
   const contact = readFileSync("app/contact/page.tsx", "utf8");
-  const search = readFileSync("components/shared/SearchBox.tsx", "utf8");
   assert.equal(school.includes("student logins are not available"), false);
   assert.equal(school.includes("not for sale"), false);
   assert.equal(school.includes("does not charge the ₹49 e-book"), true);
@@ -1290,8 +1289,9 @@ test("public pages do not post feedback to a third party or keep a bare hash lin
   assert.equal(learn.includes("stay unpublished"), false);
   assert.equal(learn.includes("PublicationStatus"), true);
   assert.equal(contact.includes("Phase 0"), false);
-  assert.equal(contact.includes("does not send a message"), true);
-  assert.match(search, /Search is not available/);
+  assert.equal(contact.includes("does not send a message"), false);
+  assert.equal(contact.includes("Send a Message"), false);
+  assert.equal(readFileSync("components/layout/TejasNavbar.tsx", "utf8").includes("SearchBox"), false);
   assert.match(readFileSync("next.config.ts", "utf8"), /\/olympiads\/future-tech/);
   assert.equal(readFileSync("app/beta/page.tsx", "utf8").includes("does not send a form"), true);
   assert.equal(formatDisplayDate("2026-12-10"), "10 December 2026");

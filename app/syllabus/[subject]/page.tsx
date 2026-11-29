@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/shared/PageHero";
+import { createMetadata } from "@/config/seo";
 import { syllabusById } from "@/content/syllabus/official-2026-27";
 
 type Props = { params: Promise<{ subject: string }> };
@@ -12,11 +13,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { subject } = await params;
   const syllabus = syllabusById(subject);
-  if (!syllabus) return { title: "Syllabus | TEJAS" };
-  return {
-    title: `${syllabus.title} | TEJAS`,
+  if (!syllabus) return createMetadata({ title: "Syllabus", path: "/syllabus" });
+  const title =
+    subject === "english"
+      ? "TEJAS English Olympiad Syllabus 2026–27 — Class 3 to 10"
+      : subject === "mathematics"
+        ? "TEJAS Mathematics Olympiad Syllabus 2026–27 — Class 3 to 10"
+        : "TEJAS Future Tech Olympiad Syllabus 2026–27 — Class 6 to 10";
+  return createMetadata({
+    title,
     description: syllabus.intro.slice(0, 150),
-  };
+    path: `/syllabus/${subject}`,
+  });
 }
 
 export default async function SubjectSyllabusPage({ params }: Props) {

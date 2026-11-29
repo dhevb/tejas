@@ -512,7 +512,7 @@ export function SchoolRegistrationForm() {
         <p className="text-sm text-tejas-muted">The school collects ₹150 for each student-stream, retains ₹30, and transfers ₹120 to the school-registration account. The school share stays with the school. It is not an additional payment. This form does not charge the ₹49 e-book. Printed-book orders are not offered in this release. <Link href="/prepare/ebook" className="font-semibold text-tejas-blue underline">E-book and mock tests</Link>.</p>
         <div className="rounded-xl border border-tejas-warning/30 bg-tejas-warning/10 p-4">
           <h3 className="text-base font-bold text-tejas-blue">{payment?.heading ?? "Official payment account"}</h3>
-          <p className="mt-2 text-sm text-tejas-muted">{payment?.message ?? "These are the official account details. Payment-proof submission will open once the secure payment system is operational."}</p>
+          <p className="mt-2 text-sm text-tejas-muted">{payment?.message ?? "After you submit the form, the confirmation page shows the bank details. Pay the fee, then upload the payment screenshot and enter the 12-digit UTR on that page."}</p>
           <dl className="mt-4 grid gap-3 sm:grid-cols-2">
             {([
               ["Account holder's name", REGISTRATION_BANK.accountHolder, false],

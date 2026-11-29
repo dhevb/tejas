@@ -16,8 +16,9 @@ interface TimeLeft {
   seconds: number;
 }
 
-function calcTimeLeft(target: Date): TimeLeft {
-  const diff = Math.max(0, target.getTime() - Date.now());
+function calcTimeLeft(target: Date): TimeLeft | null {
+  const diff = target.getTime() - Date.now();
+  if (diff <= 0) return null;
   return {
     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
     hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
@@ -30,13 +31,13 @@ function Unit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center rounded-xl bg-tejas-blue px-4 py-3 min-w-[4.5rem]">
       <span className="text-2xl font-bold tabular-nums text-white">{String(value).padStart(2, "0")}</span>
-      <span className="text-[10px] uppercase tracking-wider text-white/70">{label}</span>
+      <span className="text-xs uppercase tracking-wider text-white/70">{label}</span>
     </div>
   );
 }
 
 export function Countdown({ targetDate, label = "Registration closes in", className }: CountdownProps) {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
+  const [timeLeft, setTimeLeft] = useState<TimeLeft | null | undefined>(undefined);
 
   useEffect(() => {
     const target = new Date(targetDate);
@@ -46,10 +47,12 @@ export function Countdown({ targetDate, label = "Registration closes in", classN
     return () => clearInterval(id);
   }, [targetDate]);
 
+  if (timeLeft === null) return null;
+
   return (
     <div className={cn("rounded-2xl border border-stone-200 bg-white p-6 shadow-tejas", className)}>
       <p className="text-sm font-medium text-tejas-muted">{label}</p>
-      <div className="mt-4 flex flex-wrap gap-3" role="timer" aria-live="polite">
+      <div className="mt-4 flex flex-wrap gap-3" role="timer">
         {timeLeft ? (
           <>
             <Unit value={timeLeft.days} label="Days" />

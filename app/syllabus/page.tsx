@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { PageHero } from "@/components/shared/PageHero";
+import { createMetadata } from "@/config/seo";
 import { officialSyllabi } from "@/content/syllabus/official-2026-27";
 
-export const metadata = {
-  title: "Olympiad syllabus 2026–27 | TEJAS",
+export const metadata = createMetadata({
+  title: "TEJAS Olympiad Syllabus 2026–27 — Class-wise, All Subjects",
   description: "Official English, Mathematics and Future Tech syllabus for TEJAS Olympiad 2026–27.",
-};
+  path: "/syllabus",
+});
 
 export default function SyllabusIndexPage() {
   return (

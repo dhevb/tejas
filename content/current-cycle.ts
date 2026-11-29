@@ -3,8 +3,90 @@ import type { LocalizedString } from "./types";
 /** Owner-approved current registration window. Display and countdown use this date. */
 export const REGISTRATION_OPENS_ON = "2026-11-03";
 export const REGISTRATION_CLOSES_ON = "2026-11-30";
+/** End of last registration day in IST — use for countdown (date-only strings are UTC midnight). */
+export const REGISTRATION_CLOSES_AT = "2026-11-30T23:59:59+05:30";
 export const REGISTRATION_CLOSES_SHORT = "30 Nov";
 export const REGISTRATION_CLOSES_LABEL = "30 November 2026";
+export const REGISTRATION_CLOSES_LABEL_HI = "30 नवंबर 2026";
+
+/** Display-only: form stays open after 30 Nov while this is true. No server cut-off. */
+export const LATE_REGISTRATION_OPEN = true;
+
+export type RegistrationPhase = "open" | "late" | "closed";
+
+/** Display-only phase for banners and date copy. Does not gate registration APIs. */
+export function registrationPhase(
+  now: Date = new Date(),
+  lateOpen: boolean = LATE_REGISTRATION_OPEN
+): RegistrationPhase {
+  const closesAt = new Date(REGISTRATION_CLOSES_AT).getTime();
+  if (now.getTime() <= closesAt) return "open";
+  if (lateOpen) return "late";
+  return "closed";
+}
+
+/** End of last examination day (Future Tech) in IST — display helper only. */
+export const LAST_EXAM_ENDS_AT = "2026-12-11T23:59:59+05:30";
+
+/** Phase-aware registration closing line for public pages (display only). */
+export function registrationClosesDisplay(now: Date = new Date()): { en: string; hi: string } {
+  const phase = registrationPhase(now);
+  if (phase === "open") {
+    return {
+      en: `Registration closes on ${REGISTRATION_CLOSES_LABEL}`,
+      hi: `पंजीकरण ${REGISTRATION_CLOSES_LABEL_HI} को बंद होता है`,
+    };
+  }
+  if (phase === "late") {
+    return {
+      en: "Late registration is open. Contact tejas@dhe.org.in or +91 99886 90588.",
+      hi: "विलंब से पंजीकरण अभी खुला है।",
+    };
+  }
+  return {
+    en: "Registration is closed.",
+    hi: "पंजीकरण बंद है।",
+  };
+}
+
+/** Home glance card for registration / next date (display only). */
+export function homeNextDateStat(now: Date = new Date()): { value: string; label: string; note: string } {
+  if (now.getTime() > new Date(LAST_EXAM_ENDS_AT).getTime()) {
+    return {
+      value: "12 Jan",
+      label: "Results",
+      note: "Examinations completed — results on 12 January 2027",
+    };
+  }
+  const phase = registrationPhase(now);
+  if (phase === "open") {
+    return {
+      value: REGISTRATION_CLOSES_SHORT,
+      label: "Last registration day",
+      note: `Closes ${REGISTRATION_CLOSES_LABEL}`,
+    };
+  }
+  if (phase === "late") {
+    return {
+      value: "9 Dec",
+      label: "Next date",
+      note: "Next: Mathematics exam, 9 December",
+    };
+  }
+  return {
+    value: "—",
+    label: "Registration",
+    note: "Registration is closed.",
+  };
+}
+
+/** Calendar label for the registration window item (display only). */
+export function registrationCalendarStatus(now: Date = new Date()): "Open" | "Completed" | "Closed" {
+  const phase = registrationPhase(now);
+  if (phase === "open") return "Open";
+  if (phase === "late") return "Completed";
+  return "Closed";
+}
 
 /** Owner-approved result declaration date for TEJAS Olympiad 2026–27. */
 export const RESULT_ANNOUNCEMENT_ON = "2027-01-12";

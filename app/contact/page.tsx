@@ -2,12 +2,12 @@ import { createMetadata } from "@/config/seo";
 import { PageHero } from "@/components/shared/PageHero";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { brand } from "@/design-system/tokens";
 import { currentCycle } from "@/content/current-cycle";
 
 export const metadata = createMetadata({
-  title: "Contact",
-  description: "Contact TEJAS — Bharat's National Talent Development Ecosystem.",
+  title: "Contact TEJAS Olympiad",
+  description:
+    "Contact TEJAS Olympiad: email tejas@dhe.org.in, phone +91 99886 90588, or visit E7, Orchid Towers, Sector-125, SAS Nagar, Punjab.",
   path: "/contact",
 });
 
@@ -16,63 +16,47 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Get in Touch"
-        subtitle="Questions about olympiads, school partnerships, or the TEJAS platform."
+        title="Contact TEJAS Olympiad"
+        subtitle="Questions about olympiads, school partnerships, or the student portal."
       />
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-3">
             <FadeIn>
-              <div className="space-y-8">
-                <div className="flex gap-4">
-                  <Mail className="h-6 w-6 text-tejas-saffron shrink-0" aria-hidden />
-                  <div>
-                    <h3 className="font-bold text-tejas-ink">Email</h3>
-                    <p className="text-tejas-muted"><a className="font-semibold text-tejas-blue underline" href={`mailto:${currentCycle.olympiadEmail}`}>{currentCycle.olympiadEmail}</a></p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <Phone className="h-6 w-6 text-tejas-saffron shrink-0" aria-hidden />
-                  <div>
-                    <h3 className="font-bold text-tejas-ink">Phone</h3>
-                    {currentCycle.phones.map((phone) => (
-                      <p key={phone.tel} className="text-tejas-muted">
-                        <a href={`tel:${phone.tel}`}>{phone.display}</a>
-                      </p>
-                    ))}
-                    <p className="text-sm text-tejas-muted">{currentCycle.convener.name}, {currentCycle.convener.titles.join("; ")}</p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <MapPin className="h-6 w-6 text-tejas-saffron shrink-0" aria-hidden />
-                  <div>
-                    <h3 className="font-bold text-tejas-ink">Organisation</h3>
-                    <p className="text-tejas-muted">{currentCycle.administeredBy.en}</p>
-                    <p className="text-sm text-tejas-muted">{currentCycle.address}</p>
-                  </div>
-                </div>
+              <a
+                href={`mailto:${currentCycle.olympiadEmail}`}
+                className="flex h-full flex-col rounded-2xl border border-tejas-border bg-white p-8 shadow-tejas transition hover:border-tejas-saffron"
+              >
+                <Mail className="h-8 w-8 text-tejas-saffron" aria-hidden />
+                <h2 className="mt-4 text-xl font-bold text-tejas-ink">Email</h2>
+                <p className="mt-2 break-all text-tejas-blue underline">{currentCycle.olympiadEmail}</p>
+              </a>
+            </FadeIn>
+            <FadeIn delay={0.05}>
+              <div className="flex h-full flex-col rounded-2xl border border-tejas-border bg-white p-8 shadow-tejas">
+                <Phone className="h-8 w-8 text-tejas-saffron" aria-hidden />
+                <h2 className="mt-4 text-xl font-bold text-tejas-ink">Call</h2>
+                <ul className="mt-2 space-y-2">
+                  {currentCycle.phones.map((phone) => (
+                    <li key={phone.tel}>
+                      <a className="text-lg font-semibold text-tejas-blue underline" href={`tel:${phone.tel}`}>
+                        {phone.display}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-sm text-tejas-muted">
+                  {currentCycle.convener.name}, {currentCycle.convener.titles.join("; ")}
+                </p>
               </div>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <form className="rounded-2xl border border-stone-200 bg-white p-8 shadow-tejas space-y-4">
-                <h2 className="text-xl font-bold text-tejas-ink">Send a Message</h2>
-                <p className="text-sm text-tejas-muted">This form does not send a message. Write to <a className="font-semibold text-tejas-blue underline" href={`mailto:${currentCycle.olympiadEmail}`}>{currentCycle.olympiadEmail}</a>.</p>
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-tejas-ink">Name</label>
-                  <input id="name" type="text" disabled className="mt-1 w-full rounded-lg border border-stone-200 px-4 py-2 opacity-60" />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-tejas-ink">Email</label>
-                  <input id="email" type="email" disabled className="mt-1 w-full rounded-lg border border-stone-200 px-4 py-2 opacity-60" />
-                </div>
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-tejas-ink">Message</label>
-                  <textarea id="message" rows={4} disabled className="mt-1 w-full rounded-lg border border-stone-200 px-4 py-2 opacity-60" />
-                </div>
-                <button type="button" disabled className="w-full rounded-xl bg-tejas-saffron/50 py-3 text-white font-medium cursor-not-allowed">
-                  Send is unavailable
-                </button>
-              </form>
+              <div className="flex h-full flex-col rounded-2xl border border-tejas-border bg-white p-8 shadow-tejas">
+                <MapPin className="h-8 w-8 text-tejas-saffron" aria-hidden />
+                <h2 className="mt-4 text-xl font-bold text-tejas-ink">Address</h2>
+                <p className="mt-2 text-tejas-muted">{currentCycle.administeredBy.en}</p>
+                <p className="mt-2 text-tejas-ink">{currentCycle.address}</p>
+              </div>
             </FadeIn>
           </div>
         </div>

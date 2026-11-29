@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/seo";
-import { getAllOlympiadSlugs } from "@/content/olympiads";
+
+/** Fixed release stamp so sitemap lastModified does not change every request. */
+const RELEASE_DATE = new Date("2026-11-29T00:00:00.000Z");
 
 export const revalidate = 86400;
 
@@ -10,12 +12,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/olympiads",
+    "/olympiads/mathematics",
+    "/olympiads/english",
+    "/olympiads/technology",
     "/prepare",
     "/prepare/mock-tests",
     "/prepare/ebook",
     "/learn",
     "/learn/register",
-    "/learn/login",
+    "/syllabus",
+    "/syllabus/english",
+    "/syllabus/mathematics",
+    "/syllabus/technology",
     "/resources",
     "/documents",
     "/schools/register",
@@ -25,21 +33,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/scholarships",
     "/faq",
     "/contact",
-    "/beta",
+    "/privacy",
+    "/terms",
+    "/refund-policy",
+    "/results",
   ];
 
-  return [
-    ...staticRoutes.map((path) => ({
-      url: `${base}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: path === "" ? 1 : 0.8,
-    })),
-    ...getAllOlympiadSlugs().map((slug) => ({
-      url: `${base}/olympiads/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })),
-  ];
+  return staticRoutes.map((path) => ({
+    url: `${base}${path}`,
+    lastModified: RELEASE_DATE,
+    changeFrequency: "weekly" as const,
+    priority: path === "" ? 1 : path.startsWith("/syllabus") ? 0.9 : 0.8,
+  }));
 }

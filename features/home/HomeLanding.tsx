@@ -13,7 +13,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { currentCycle, pastEnglishOlympiad2025, REGISTRATION_CLOSES_LABEL, REGISTRATION_CLOSES_SHORT } from "@/content/current-cycle";
+import {
+  currentCycle,
+  homeNextDateStat,
+  pastEnglishOlympiad2025,
+  registrationClosesDisplay,
+  registrationPhase,
+} from "@/content/current-cycle";
 import { hallOfFameRegistry } from "@/content/hall-of-fame";
 import { faqItems } from "@/data/faq";
 
@@ -53,13 +59,17 @@ const reasons = [
   { icon: Lightbulb, title: "Try a new question", text: "Students meet problems that reward thinking, not only recall." },
   { icon: Sparkles, title: "Speak with confidence", text: "English, mathematics, and technology each ask students to show what they can do." },
   { icon: Cpu, title: "Look toward what is next", text: "Future Tech introduces digital tools, safety, and emerging technology at class level." },
-  { icon: Users, title: "Take part with the school", text: "Schools register their students. Participation is organised, not an individual online signup." },
+  {
+    icon: Users,
+    title: "Take part with the school",
+    text: "Most students take part through their school. A student whose school is not registering can use individual registration at /schools/register/individual.",
+  },
 ] as const;
 
 const steps = [
-  { n: "1", title: "School registration", text: "A school submits the form between 3 and 30 November 2026." },
+  { n: "1", title: "School registration", text: "A school submits the form during the published registration window." },
   { n: "2", title: "Student sheet", text: "The school uploads the student sheet and chooses a stream for each student." },
-  { n: "3", title: "Preparation", text: "Subject pages and published guides are available. They do not start an online test." },
+  { n: "3", title: "Preparation", text: "Subject pages, syllabus, and the student e-book portal help students prepare." },
   { n: "4", title: "Examination", text: "Mathematics, English, and Future Tech are held on 9, 10, and 11 December 2026." },
   { n: "5", title: "Results", text: "Results to be declared on 12 January 2027" },
 ] as const;
@@ -131,14 +141,17 @@ export function HomeLanding() {
 
       <section className="bg-white py-16 md:py-20" aria-labelledby="glance-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 id="glance-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">TEJAS at a glance</h2>
-          <p className="mt-3 max-w-2xl text-tejas-muted">These figures are the published programme facts for 2026–27. A count of schools or students for this cycle has not been published.</p>
+          <h2 id="glance-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">TEJAS Olympiad 2026–27 at a glance</h2>
+          <p className="mt-3 max-w-2xl text-tejas-muted">Published programme facts for this cycle.</p>
           <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ["3", "Olympiad streams", "Mathematics, English, Future Tech"],
               ["3–10", "Mathematics and English", "Future Tech is Classes 6–10"],
               ["₹150", "Registration fee", "School retains ₹30; ₹120 to TEJAS"],
-              [REGISTRATION_CLOSES_SHORT, "Last registration day", `Closes ${REGISTRATION_CLOSES_LABEL}`],
+              (() => {
+                const next = homeNextDateStat();
+                return [next.value, next.label, next.note] as const;
+              })(),
             ].map(([value, label, note]) => (
               <div key={label} className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
                 <dt className="text-sm font-medium text-tejas-muted">{label}</dt>
@@ -148,7 +161,7 @@ export function HomeLanding() {
             ))}
           </dl>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-tejas-muted">
-            The earlier {pastEnglishOlympiad2025.name.en} ({pastEnglishOlympiad2025.examDates.en}) had {pastEnglishOlympiad2025.totalStudents.toLocaleString("en-IN")} students from {pastEnglishOlympiad2025.totalSchools} schools in {pastEnglishOlympiad2025.regions.en}. Those numbers belong to 2025, not to this cycle.
+            In 2025: {pastEnglishOlympiad2025.totalStudents.toLocaleString("en-IN")} students from {pastEnglishOlympiad2025.totalSchools} schools. In 2026–27: three subjects.
           </p>
         </div>
       </section>
@@ -178,8 +191,8 @@ export function HomeLanding() {
 
       <section className="bg-white py-16 md:py-24" aria-labelledby="why-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 id="why-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Why TEJAS?</h2>
-          <p className="mt-3 max-w-2xl text-tejas-muted">TEJAS is a school Olympiad. It does not promise a rank, a scholarship, or a future result.</p>
+          <h2 id="why-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Why TEJAS Olympiad?</h2>
+          <p className="mt-3 max-w-2xl text-tejas-muted">TEJAS Olympiad is a school Olympiad that helps students practise reading, reasoning and careful work beyond the regular test.</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map((item) => (
               <li key={item.title} className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
@@ -216,8 +229,10 @@ export function HomeLanding() {
           <div className="mt-8 grid gap-4 lg:grid-cols-4">
             <article className="rounded-2xl bg-tejas-blue p-5 text-white lg:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration</p>
-              <p className="mt-3 text-2xl font-bold">3–30 November 2026</p>
-              <p className="mt-2 text-sm text-white/75">The school form closes on 30 November 2026.</p>
+              <p className="mt-3 text-2xl font-bold">
+                {registrationPhase() === "open" ? "3–30 November 2026" : "Late registration open"}
+              </p>
+              <p className="mt-2 text-sm text-white/75">{registrationClosesDisplay().en}</p>
             </article>
             {[
               ["Mathematics", "9 December 2026"],
@@ -244,7 +259,7 @@ export function HomeLanding() {
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link href="/schools/register">
-              <Button size="lg" className="w-full sm:w-auto">Register Your School</Button>
+              <Button size="lg" className="w-full sm:w-auto">Register your school</Button>
             </Link>
             <Link href="/faq">
               <Button variant="outline" size="lg" className="w-full border-white/40 text-white hover:bg-white/10 sm:w-auto">Registration Guidelines</Button>

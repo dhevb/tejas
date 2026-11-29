@@ -2,7 +2,18 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { currentCycle, REGISTRATION_CLOSES_LABEL, REGISTRATION_CLOSES_ON, REGISTRATION_CLOSES_SHORT, REGISTRATION_OPENS_ON, RESULT_ANNOUNCEMENT_ON, RESULT_PAGE_SENTENCE } from "./current-cycle";
+import {
+  currentCycle,
+  LATE_REGISTRATION_OPEN,
+  REGISTRATION_CLOSES_AT,
+  REGISTRATION_CLOSES_LABEL,
+  REGISTRATION_CLOSES_ON,
+  REGISTRATION_CLOSES_SHORT,
+  REGISTRATION_OPENS_ON,
+  RESULT_ANNOUNCEMENT_ON,
+  RESULT_PAGE_SENTENCE,
+  registrationPhase,
+} from "./current-cycle";
 
 const ROOTS = ["app", "components", "content", "data", "features"];
 
@@ -20,8 +31,11 @@ function sourceFiles(dir: string): string[] {
 test("current registration and result dates use the approved values", () => {
   assert.equal(REGISTRATION_OPENS_ON, "2026-11-03");
   assert.equal(REGISTRATION_CLOSES_ON, "2026-11-30");
+  assert.equal(REGISTRATION_CLOSES_AT, "2026-11-30T23:59:59+05:30");
+  assert.equal(new Date(REGISTRATION_CLOSES_AT).toISOString(), "2026-11-30T18:29:59.000Z");
   assert.equal(REGISTRATION_CLOSES_SHORT, "30 Nov");
   assert.equal(REGISTRATION_CLOSES_LABEL, "30 November 2026");
+  assert.equal(LATE_REGISTRATION_OPEN, true);
   assert.equal(RESULT_ANNOUNCEMENT_ON, "2027-01-12");
   assert.match(currentCycle.registrationStatus.en, /closes on 30 November 2026/);
   assert.match(currentCycle.registrationStatus.hi, /30 नवंबर 2026/);
@@ -30,6 +44,14 @@ test("current registration and result dates use the approved values", () => {
   assert.match(currentCycle.felicitation.hi, /12 जनवरी 2027/);
   assert.match(currentCycle.fee.en, /₹150/);
   assert.match(currentCycle.fee.en, /₹49/);
+});
+
+test("registrationPhase is display-only open, late, or closed", () => {
+  assert.equal(registrationPhase(new Date("2026-11-29T12:00:00+05:30")), "open");
+  assert.equal(registrationPhase(new Date("2026-11-30T23:59:59+05:30")), "open");
+  assert.equal(registrationPhase(new Date("2026-12-01T00:00:00+05:30")), "late");
+  assert.equal(registrationPhase(new Date("2026-12-15T12:00:00+05:30")), "late");
+  assert.equal(registrationPhase(new Date("2026-12-01T00:00:00+05:30"), false), "closed");
 });
 
 test("public source does not keep the retired deadline or the February 2027 result sentence", () => {
@@ -53,16 +75,17 @@ test("the three Olympiad pages use the result sentence and do not publish a syll
   assert.match(portal, /RESULT_PAGE_SENTENCE/);
   assert.equal(portal.includes('id="syllabus"'), false);
   assert.equal(portal.includes(">Syllabus<"), false);
-  for (const file of ["content/olympiads/english.ts", "content/olympiads/mathematics.ts", "content/olympiads/technology.ts"]) {
+  for (const file of ["content/olympiads/mathematics.ts", "content/olympiads/technology.ts"]) {
     const source = readFileSync(file, "utf8");
     assert.match(source, /syllabus:\s*\[\]/);
     assert.equal(source.includes("Is the syllabus"), false);
   }
+  assert.equal(readFileSync("content/olympiads/english.ts", "utf8").includes("Is the syllabus"), false);
   assert.match(readFileSync("content/olympiads/english.ts", "utf8"), /Classes 3–10/);
   assert.match(readFileSync("content/olympiads/mathematics.ts", "utf8"), /Classes 3–10/);
   assert.match(readFileSync("content/olympiads/technology.ts", "utf8"), /Classes 6–10/);
   assert.match(readFileSync("data/faq.ts", "utf8"), /Results to be declared on 12 January 2027/);
-  assert.match(readFileSync("data/faq.ts", "utf8"), /The school's PAN and the authorised staff member's PAN are separate mandatory fields/);
+  assert.match(readFileSync("data/faq.ts", "utf8"), /Enter one PAN on the school form/);
   assert.match(form, /If a student participates in two or more TEJAS streams, enter the student&apos;s details separately for each stream in separate rows\. Each stream entry will be considered a separate registration, and the registration fee will be charged separately for each stream\./);
 });
 

@@ -47,6 +47,11 @@
     @apply bg-tejas-ivory text-tejas-ink antialiased;
   }
 
+  :lang(hi) {
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+
   ::selection {
     @apply bg-tejas-saffron/20 text-tejas-ink;
   }

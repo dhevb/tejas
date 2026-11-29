@@ -3,7 +3,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { OlympiadCard } from "@/components/shared/OlympiadCard";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { olympiads, getActiveOlympiads } from "@/data/olympiads";
+import { getActiveOlympiads } from "@/data/olympiads";
 
 export const metadata = createMetadata({
   title: "Olympiads",
@@ -13,15 +13,14 @@ export const metadata = createMetadata({
 
 export default function OlympiadsPage() {
   const active = getActiveOlympiads();
-  const comingSoon = olympiads.filter((o) => o.status === "coming-soon");
 
   return (
     <>
       <PageHero
         eyebrow="Olympiads"
         title="National Olympiad Series"
-        subtitle="TEJAS Mathematics and English for Classes 3–10. TEJAS Future Tech for Classes 6–10. Registration 3–30 November 2026. Results to be declared on 12 January 2027."
-        primaryCta={{ label: "School registration", href: "/schools/register" }}
+        subtitle="TEJAS Mathematics and English for Classes 3–10. TEJAS Future Tech for Classes 6–10. Results to be declared on 12 January 2027."
+        primaryCta={{ label: "Register your school", href: "/schools/register" }}
         secondaryCta={{ label: "Prepare Hub", href: "/prepare" }}
       />
       <section className="py-16 md:py-24">
@@ -40,22 +39,9 @@ export default function OlympiadsPage() {
               </FadeIn>
             ))}
           </div>
-
-          <FadeIn delay={0.1}>
-            <SectionHeader
-              className="mt-20"
-              eyebrow="Coming soon"
-              title="Subjects not open this cycle"
-              subtitle="Science, Hindi, Sanskrit, GK, AI, Coding, and Innovation are not part of TEJAS Olympiad 2026–27."
-            />
-          </FadeIn>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {comingSoon.map((o, i) => (
-              <FadeIn key={o.slug} delay={i * 0.04}>
-                <OlympiadCard {...o} status="coming-soon" registrationOpen={false} />
-              </FadeIn>
-            ))}
-          </div>
+          <p className="mt-12 text-center text-sm text-tejas-muted">
+            More subjects will be added in future editions.
+          </p>
         </div>
       </section>
     </>

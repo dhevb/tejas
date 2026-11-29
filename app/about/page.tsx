@@ -3,7 +3,6 @@ import { PageHero } from "@/components/shared/PageHero";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { FeatureGrid } from "@/components/shared/FeatureGrid";
-import { QuoteCard } from "@/components/shared/QuoteCard";
 import { TejasEmblem } from "@/components/brand/TejasEmblem";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
@@ -13,8 +12,8 @@ import { brandContent } from "@/content/brand";
 import { BookOpen, Brain, Shield, Lightbulb, Users } from "lucide-react";
 
 export const metadata = createMetadata({
-  title: "About TEJAS",
-  description: "TEJAS — Talent Exploration for Junior Aspiring Scholars. TEJAS Olympiad 2026–27 by the Department of Holistic Education.",
+  title: "About TEJAS Olympiad — Department of Holistic Education",
+  description: "About TEJAS Olympiad 2026–27 by the Department of Holistic Education (DHE), Vidya Bharti Institute of Training & Research Trust.",
   path: "/about",
 });
 
@@ -31,8 +30,8 @@ const pillars = [
   },
   {
     icon: Shield,
-    title: "Secure Technology-Enabled Exams",
-    description: "The examinations are offline, at the participating schools. This website is not the examination hall. Online mock tests are a separate student portal.",
+    title: "Offline exams, online practice",
+    description: "The examinations are offline at participating schools. Students can practise with the e-book and mock tests in the student portal.",
   },
   {
     icon: Lightbulb,
@@ -59,11 +58,11 @@ export default function AboutPage() {
         ]}
       />
       <PageHero
-        eyebrow="About TEJAS"
-        title={brand.name}
+        eyebrow="About"
+        title="About TEJAS Olympiad"
         subtitle={`${brand.fullName} — organised by the ${brand.parentOrg}. Standalone. Long-term. National.`}
         primaryCta={{ label: "Explore Olympiads", href: "/olympiads" }}
-        secondaryCta={{ label: "School registration", href: "/schools/register" }}
+        secondaryCta={{ label: "Register your school", href: "/schools/register" }}
       />
 
       <section className="tejas-section">
@@ -95,19 +94,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="tejas-section bg-tejas-blue text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <QuoteCard
-              quote={brandContent.vision.en}
-              quoteHi={brandContent.vision.hi}
-              author="Our Vision"
-              role={`${brand.parentOrg} (DHE)`}
-              className="max-w-4xl mx-auto border-white/10 bg-white/5 [&_p]:text-white/90 [&_span]:text-tejas-gold"
-            />
-          </FadeIn>
-        </div>
-      </section>
+      {/* TODO(owner): D4 vision statement — restore a vision section when text is confirmed. */}
 
       <section className="tejas-section">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -123,7 +110,7 @@ export default function AboutPage() {
             <FadeIn delay={0.1}>
               <h2 className="text-2xl font-bold text-tejas-ink">For Schools</h2>
               <ul className="mt-4 space-y-3 text-tejas-muted">
-                <li>School registration is open on this website from 3 to 30 November 2026. Results to be declared on 12 January 2027.</li>
+                <li>School registration opened on 3 November 2026. Late registration remains available through the published form. Results to be declared on 12 January 2027.</li>
                 <li>The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120.</li>
                 <li>The registration form collects the registration fee only. Printed books and the ₹49 e-book are separate payments.</li>
               </ul>

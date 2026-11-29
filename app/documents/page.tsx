@@ -84,7 +84,7 @@ export default function DocumentsPage() {
               <h2 className="text-lg font-bold">Confirmed programme facts</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">
                 <li>
-                  Registration opens on 3 November 2026 and closes on {REGISTRATION_CLOSES_LABEL}. The same window is
+                  Registration opened on 3 November 2026 (window through {REGISTRATION_CLOSES_LABEL}; the form stays available for late registration). The same window is
                   used on the invitation, the brochure, and the school form at{" "}
                   <Link className="font-semibold text-tejas-blue underline" href={currentCycle.registrationHref}>
                     /schools/register

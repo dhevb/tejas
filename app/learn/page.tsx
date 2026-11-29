@@ -67,29 +67,29 @@ const journey = [
     titleEn: `Pay ${formatInr(PORTAL_EBOOK_FEE_INR)} per applicable stream`,
     titleHi: `प्रत्येक लागू विषय के लिए ${formatInr(PORTAL_EBOOK_FEE_INR)}`,
     bodyEn:
-      "Each applicable stream costs ₹49. Included mock tests are not charged separately. Already purchased streams are not charged again. Pay one unpaid stream at a time with its own bank transfer — one grouped transfer for several streams is not supported yet.",
+      "Each applicable stream costs ₹49. Included mock tests are not charged separately. Already purchased streams are not charged again. Each stream is paid with its own ₹49 transfer.",
     bodyHi:
-      "प्रत्येक लागू विषय का शुल्क ₹49 है। शामिल मॉक टेस्ट अलग से नहीं लगते। पहले खरीदे गए विषय दोबारा नहीं लगते। अभी एक समय में एक unpaid विषय का अलग बैंक ट्रांसफ़र और अलग UTR आवश्यक है।",
+      "प्रत्येक लागू विषय का शुल्क ₹49 है। शामिल मॉक टेस्ट अलग से नहीं लगते। पहले खरीदे गए विषय दोबारा नहीं लगते। प्रत्येक विषय का भुगतान अलग ₹49 ट्रांसफ़र से करें।",
   },
   {
     n: "5",
     icon: KeyRound,
-    titleEn: "Report payment (UTR)",
-    titleHi: "भुगतान रिपोर्ट करें (UTR)",
+    titleEn: "Pay and upload proof",
+    titleHi: "भुगतान करें और प्रमाण अपलोड करें",
     bodyEn:
-      "After the bank transfer, enter the UTR / transaction reference on the payment page for that stream. Example only (not a real payment): UTR 123456789012. Do not invent or reuse a UTR, and do not submit the same payment repeatedly.",
+      "Pay ₹49 for each stream by bank transfer, then upload the payment screenshot and enter the UTR. Each stream is paid with its own ₹49 transfer. Example only (not a real payment): UTR 123456789012.",
     bodyHi:
-      "बैंक ट्रांसफ़र के बाद उसी विषय के भुगतान पेज पर UTR / लेन-देन संदर्भ दर्ज करें। केवल उदाहरण (वास्तविक भुगतान नहीं): UTR 123456789012। गलत या दोहरा UTR न डालें; एक ही भुगतान बार-बार सबमिट न करें।",
+      "प्रत्येक विषय के लिए ₹49 बैंक ट्रांसफ़र करें, फिर भुगतान स्क्रीनशॉट अपलोड करें और UTR दर्ज करें। प्रत्येक विषय का अलग ₹49 ट्रांसफ़र आवश्यक है। केवल उदाहरण: UTR 123456789012।",
   },
   {
     n: "6",
     icon: ShieldCheck,
-    titleEn: "Payment verification",
-    titleHi: "भुगतान सत्यापन",
+    titleEn: "Access opens",
+    titleHi: "पहुँच खुलती है",
     bodyEn:
-      "“Payment reported” is not the same as “Payment verified”. Access opens only after staff verification and only for material that is published. The dashboard shows Pending verification until verified.",
+      "Access usually opens at once. If the screenshot cannot be read automatically, staff check it and open access. The dashboard shows Pending verification until then.",
     bodyHi:
-      "«Payment reported» का अर्थ «Payment verified» नहीं है। पहुँच केवल सत्यापन के बाद खुलती है, और केवल प्रकाशित सामग्री के लिए। सत्यापन से पहले डैशबोर्ड पर Pending verification दिखता है।",
+      "पहुँच आमतौर पर तुरंत खुल जाती है। यदि स्क्रीनशॉट स्वतः नहीं पढ़ा जा सके, तो कर्मचारी जाँच कर पहुँच खोलते हैं। तब तक डैशबोर्ड पर Pending verification दिखता है।",
   },
   {
     n: "7",

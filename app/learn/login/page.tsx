@@ -5,8 +5,9 @@ import { LoginForm } from "@/app/learn/login/login-form";
 
 export const metadata = createMetadata({
   title: "Student sign in",
-  description: "Sign in to the TEJAS e-book and mock-test portal.",
+  description: "Sign in to the TEJAS Olympiad e-book and mock-test portal with your student email and password.",
   path: "/learn/login",
+  noIndex: true,
 });
 
 export default function LoginPage() {

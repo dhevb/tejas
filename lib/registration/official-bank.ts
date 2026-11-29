@@ -45,8 +45,8 @@ export function officialPublicPayment(proofsAccepted: boolean): PublicPayment {
     purpose: "school-registration",
     heading: "Bank details — school registration",
     message: proofsAccepted
-      ? "Transfer only the school registration amount payable to TEJAS. The school collects ₹150 for each student-stream, retains ₹30, and remits ₹120. This account is not used for e-book purchases. Upload a payment screenshot and the UTR. Automatic approval runs only when the screenshot UTR, beneficiary, amount, and success status all match. That is screenshot-based verification, not bank-statement confirmation."
-      : "These are the official school-registration account details. Transfer only the registration amount payable to TEJAS. The school retains its share. This account is not used for e-book purchases. Payment-proof submission will open once the secure payment system is operational. You can submit the registration without a receipt. Sending this form does not confirm that a payment has been received.",
+      ? "After you submit the form, the confirmation page shows the bank details. Pay the fee, then upload the payment screenshot and enter the 12-digit UTR on that page. Transfer only the school registration amount payable to TEJAS. The school collects ₹150 for each student-stream, retains ₹30, and remits ₹120. This account is not used for e-book purchases. Pay into the account shown here for this purpose only. If you paid into the wrong account, email tejas@dhe.org.in with your UTR. Automatic approval runs only when the screenshot UTR, beneficiary, amount, and success status all match. That is screenshot-based verification, not bank-statement confirmation."
+      : "After you submit the form, the confirmation page shows the bank details. Pay the fee, then upload the payment screenshot and enter the 12-digit UTR on that page. Transfer only the registration amount payable to TEJAS. The school retains its share. This account is not used for e-book purchases. Pay into the account shown here for this purpose only. If you paid into the wrong account, email tejas@dhe.org.in with your UTR. Sending this form does not confirm that a payment has been received.",
     bankName: REGISTRATION_BANK.bankName,
     branch: REGISTRATION_BANK.branch,
     accountHolder: REGISTRATION_BANK.accountHolder,
@@ -70,7 +70,7 @@ export function bookPublicPayment(): BookPaymentDetails {
   return {
     purpose: "book-payment",
     heading: "Company's bank details",
-    message: "This account is for e-book and mock-test payments (₹49 per selected stream). It is not the school registration account. Printed-book orders are not offered in this release.",
+    message: "This account is for e-book and mock-test payments (₹49 per selected stream). It is not the school registration account. Pay into the account shown here for this purpose only. If you paid into the wrong account, email tejas@dhe.org.in with your UTR. Printed-book orders are not offered in this release.",
     bankName: BOOK_BANK.bankName,
     branch: BOOK_BANK.branch,
     accountHolder: BOOK_BANK.accountHolder,

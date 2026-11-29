@@ -6,7 +6,12 @@ import type { OlympiadPortalContent } from "@/content/types";
 import { StickySubNav } from "@/components/shared/StickySubNav";
 import { Countdown } from "@/components/shared/Countdown";
 import { formatDisplayDate } from "@/lib/format-date";
-import { REGISTRATION_CLOSES_ON, RESULT_PAGE_SENTENCE } from "@/content/current-cycle";
+import {
+  REGISTRATION_CLOSES_AT,
+  REGISTRATION_CLOSES_ON,
+  RESULT_PAGE_SENTENCE,
+  registrationCalendarStatus,
+} from "@/content/current-cycle";
 import { CertificatePreview } from "@/components/shared/CertificatePreview";
 import { ResourceCard } from "@/components/shared/ResourceCard";
 import { FAQAccordion } from "@/components/ui/accordion";
@@ -108,7 +113,7 @@ export function OlympiadPortal({ olympiad }: Props) {
               </div>
             </div>
             {!isComingSoon && (
-              <Countdown targetDate={REGISTRATION_CLOSES_ON} label="Registration closes" />
+              <Countdown targetDate={REGISTRATION_CLOSES_AT} label="Registration closes" />
             )}
           </div>
         </div>
@@ -334,7 +339,17 @@ export function OlympiadPortal({ olympiad }: Props) {
           <section id="calendar" className="scroll-mt-32 border-t border-stone-200 py-16">
             <h2 className="text-2xl font-bold text-tejas-ink">Calendar</h2>
             <div className="mt-6 space-y-3">
-              {olympiad.calendar.map((event) => (
+              {olympiad.calendar.map((event) => {
+                const isRegistrationClose = event.date === REGISTRATION_CLOSES_ON || /registration closes/i.test(event.label.en);
+                const isRegistrationOpen = /registration opens/i.test(event.label.en);
+                const phaseStatus = registrationCalendarStatus();
+                const status =
+                  event.status === "completed" ||
+                  (isRegistrationClose && phaseStatus !== "Open") ||
+                  (isRegistrationOpen && phaseStatus !== "Open")
+                    ? "completed"
+                    : event.status;
+                return (
                 <div key={event.label.en} className="flex items-center justify-between rounded-xl border border-stone-200 p-4">
                   <div>
                     <p className="font-medium text-tejas-ink">{t(event.label)}</p>
@@ -342,11 +357,12 @@ export function OlympiadPortal({ olympiad }: Props) {
                       {formatDisplayDate(event.date)}
                     </p>
                   </div>
-                  <Badge variant={event.status === "completed" ? "outline" : event.status === "upcoming" ? "success" : "gold"}>
-                    {event.status === "completed" ? "Completed" : event.status === "upcoming" ? "Upcoming" : "TBA"}
+                  <Badge variant={status === "completed" ? "outline" : status === "upcoming" ? "success" : "gold"}>
+                    {status === "completed" ? "Completed" : status === "upcoming" ? "Upcoming" : "TBA"}
                   </Badge>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}

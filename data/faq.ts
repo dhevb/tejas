@@ -17,13 +17,19 @@ export const faqItems: FAQItem[] = [
     category: "General",
     question: "What was the 1st DHE English Olympiad?",
     answer:
-      "Conducted 13–16 October 2025 across 25 schools in Punjab, Haryana and Chandigarh with 10,040+ students (Classes I–X). Organised by Olympiad Cell, DHE in collaboration with English Connection under Shiksha Mahakumbh 5th Edition. MCQ format with OMR sheets.",
+      "Conducted 13–16 October 2025 across 25 schools in Punjab, Haryana and Chandigarh with 10,040+ students (Classes I–X). Organised by Olympiad Cell, DHE in collaboration with English Connection under Shiksha Mahakumbh 5th Edition. MCQ format with OMR sheets. The 2025 papers were set in five levels (A–E): Classes I–II, III–IV, V–VI, VII–VIII and IX–X.",
   },
   {
     category: "Olympiads",
     question: "Which Olympiads are active in the current TEJAS edition?",
     answer:
       "TEJAS Mathematics on 9 December 2026 and TEJAS English on 10 December 2026 are for Classes 3–10. TEJAS Future Tech on 11 December 2026 is for Classes 6–10. The examinations are offline, at the participating schools. Results to be declared on 12 January 2027.",
+  },
+  {
+    category: "Olympiads",
+    question: "Which books does TEJAS Future Tech use?",
+    answer:
+      "Book 1 (Classes 6–8): Understanding IoT and IoT with Arduino. Book 2 (Classes 9–10): IoT with ESP32 and IoT with Raspberry Pi. Each e-book includes five mock tests and opens from the student portal after payment is verified and the book is published. The official syllabus lists the chapters.",
   },
   {
     category: "Registration",
@@ -35,13 +41,13 @@ export const faqItems: FAQItem[] = [
     category: "Exams",
     question: "What is the exam format?",
     answer:
-      "The 1st DHE English Olympiad (2025) used MCQ papers on OMR sheets, in five levels (A–E), and its published description says there was no negative marking. TEJAS Olympiad 2026–27 notes on this website state the dates and class ranges. They do not state a negative-marking rule.",
+      "The 1st DHE English Olympiad (2025) used MCQ papers on OMR sheets, and its published description says there was no negative marking. TEJAS Olympiad 2026–27 notes on this website state the dates and class ranges. They do not state a negative-marking rule.",
   },
   {
     category: "Exams",
-    question: "What are the examination levels?",
+    question: "Which classes can take part?",
     answer:
-      "The 2025 English Olympiad used Level A: Class I–II, Level B: Class III–IV, Level C: Class V–VI, Level D: Class VII–VIII, Level E: Class IX–X. In 2026–27, English and Mathematics are for Classes 3–10 and Future Tech is for Classes 6–10.",
+      "In 2026–27, English and Mathematics are for Classes 3–10 and Future Tech is for Classes 6–10.",
   },
   {
     category: "Awards",

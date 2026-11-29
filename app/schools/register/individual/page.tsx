@@ -18,7 +18,7 @@ export default function IndividualRegistrationPage() {
       <PageHero
         eyebrow="Individual registration"
         title="Register one student"
-        subtitle="₹150 per selected stream. There is no school share. The full amount is payable to TEJAS. Printed books are not offered in this release."
+        subtitle="₹150 per selected stream. There is no school share. The full amount is payable to TEJAS."
         primaryCta={{ label: "School registration", href: "/schools/register" }}
       />
       <section className="py-12">

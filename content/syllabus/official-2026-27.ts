@@ -1,6 +1,6 @@
 /**
  * Official TEJAS Olympiad 2026–27 syllabus content.
- * Source: Owner-supplied DOCX (copied under public/syllabus/).
+ * Source: DHE official syllabus 2026–27 DOCX (copied under public/syllabus/).
  * Do not invent chapters, marks, duration, or patterns beyond these files.
  */
 

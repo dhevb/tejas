@@ -14,7 +14,7 @@ export default function SyllabusIndexPage() {
     <main>
       <PageHero
         title="Syllabus · पाठ्यक्रम 2026–27"
-        subtitle="Choose a subject, then your class. English (Classes 3–10), Mathematics (Classes 3–10), Future Tech (Classes 6–10). Content is taken only from the Owner-approved syllabus documents. आधिकारिक पाठ्यक्रम — केवल स्वीकृत दस्तावेज़।"
+        subtitle="Choose a subject, then your class. English (Classes 3–10), Mathematics (Classes 3–10), Future Tech (Classes 6–10). Source: DHE official syllabus 2026–27. आधिकारिक पाठ्यक्रम।"
       />
       <section className="mx-auto max-w-5xl space-y-6 px-4 py-10">
         <p className="text-sm text-tejas-muted">

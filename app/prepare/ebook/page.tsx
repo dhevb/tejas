@@ -19,7 +19,7 @@ export default function EbookPage() {
       <PageHero
         eyebrow="E-book & mock tests"
         title="₹49 per stream includes the e-book and five mock tests"
-        subtitle="Access opens from the student portal for the streams you purchase. Printed-book orders are not offered in this release."
+        subtitle="Access opens from the student portal for the streams you purchase."
         primaryCta={{ label: "Open the student portal", href: "/learn" }}
       />
       <section className="py-12">
@@ -30,7 +30,7 @@ export default function EbookPage() {
             Two streams = ₹98. Three streams = ₹147. The server calculates the fee from the selected streams; the browser amount is not trusted.
           </p>
           <p>
-            English and Mathematics class e-books, including Class 10 Mathematics mock tests, are staged from the owner-supplied pack. Future Tech Books 1 and 2 remain available for their class groups.
+            English and Mathematics have one e-book per class (Classes 3–10). Future Tech has Book 1 for Classes 6–8 and Book 2 for Classes 9–10. Each e-book includes five mock tests.
           </p>
           <p>School Olympiad registration is separate and does not charge this e-book fee.</p>
           <div className="flex flex-wrap gap-4">

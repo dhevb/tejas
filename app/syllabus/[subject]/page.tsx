@@ -128,7 +128,7 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <p className="text-xs text-tejas-muted">
-          Source document: {syllabus.sourceFile}. Website text mirrors the Owner-approved syllabus file. Academic year 2026–27.
+          Source: DHE official syllabus 2026–27. Academic year 2026–27.
         </p>
       </section>
     </main>

@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       { source: "/olympiads/hindi", destination: "/olympiads", permanent: true },
       { source: "/olympiads/sanskrit", destination: "/olympiads", permanent: true },
       { source: "/olympiads/gk", destination: "/olympiads", permanent: true },
+      { source: "/olympiads/general-knowledge", destination: "/olympiads", permanent: true },
       { source: "/olympiads/ai", destination: "/olympiads", permanent: true },
       { source: "/olympiads/coding", destination: "/olympiads", permanent: true },
       { source: "/olympiads/innovation", destination: "/olympiads", permanent: true },

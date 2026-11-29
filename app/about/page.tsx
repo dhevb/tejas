@@ -112,7 +112,7 @@ export default function AboutPage() {
               <ul className="mt-4 space-y-3 text-tejas-muted">
                 <li>School registration opened on 3 November 2026. Late registration remains available through the published form. Results to be declared on 12 January 2027.</li>
                 <li>The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120.</li>
-                <li>The registration form collects the registration fee only. Printed books and the ₹49 e-book are separate payments.</li>
+                <li>The registration form collects the registration fee only. The ₹49 e-book is a separate payment.</li>
               </ul>
             </FadeIn>
           </div>

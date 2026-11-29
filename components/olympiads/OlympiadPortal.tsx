@@ -12,7 +12,6 @@ import {
   RESULT_PAGE_SENTENCE,
   registrationCalendarStatus,
 } from "@/content/current-cycle";
-import { CertificatePreview } from "@/components/shared/CertificatePreview";
 import { ResourceCard } from "@/components/shared/ResourceCard";
 import { FAQAccordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -207,6 +206,15 @@ export function OlympiadPortal({ olympiad }: Props) {
               {olympiad.sampleQuestions.map((sq, i) => (
                 <div key={sq.question.en} className="rounded-xl border border-stone-200 bg-tejas-ivory/50 p-5">
                   <p className="font-medium text-tejas-ink"><span className="text-tejas-saffron">Q{i + 1}.</span> {t(sq.question)}</p>
+                  {sq.options && sq.options.length > 0 && (
+                    <ol className="mt-3 space-y-1 text-sm text-tejas-muted">
+                      {sq.options.map((option, optionIndex) => (
+                        <li key={option.en}>
+                          <span className="font-semibold text-tejas-ink">{String.fromCharCode(65 + optionIndex)})</span> {t(option)}
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                   {sq.hint && <p className="mt-2 text-xs text-tejas-muted">{t(sq.hint)}</p>}
                 </div>
               ))}
@@ -296,7 +304,7 @@ export function OlympiadPortal({ olympiad }: Props) {
         )}
 
         <section id="awards" className="scroll-mt-32 border-t border-stone-200 py-16">
-          <div className="grid gap-10 lg:grid-cols-2">
+          <div className="max-w-3xl">
             <div>
               <h2 className="text-2xl font-bold text-tejas-ink">Awards & Recognition</h2>
               {olympiad.awards.length === 0 ? (
@@ -327,11 +335,6 @@ export function OlympiadPortal({ olympiad }: Props) {
                 </div>
               )}
             </div>
-            {isComingSoon ? (
-              <p className="text-sm text-tejas-muted">No certificate is shown for a stream that has not been announced.</p>
-            ) : (
-              <CertificatePreview olympiad={`${t(olympiad.name)} Olympiad`} />
-            )}
           </div>
         </section>
 
@@ -358,7 +361,7 @@ export function OlympiadPortal({ olympiad }: Props) {
                     </p>
                   </div>
                   <Badge variant={status === "completed" ? "outline" : status === "upcoming" ? "success" : "gold"}>
-                    {status === "completed" ? "Completed" : status === "upcoming" ? "Upcoming" : "TBA"}
+                    {status === "completed" ? "Completed" : status === "upcoming" ? "Upcoming" : "Date to be announced"}
                   </Badge>
                 </div>
                 );

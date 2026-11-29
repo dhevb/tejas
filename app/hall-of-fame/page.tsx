@@ -1,10 +1,8 @@
 import { createMetadata } from "@/config/seo";
 import { PageHero } from "@/components/shared/PageHero";
 import { HallOfFameCard } from "@/components/shared/HallOfFameCard";
-import { CertificatePreview } from "@/components/shared/CertificatePreview";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { ComingSoonCard } from "@/components/shared/ComingSoonCard";
 import { hallOfFameCategories, getHallOfFameByCategory } from "@/data/hall-of-fame";
 
 export const metadata = createMetadata({
@@ -15,21 +13,15 @@ export const metadata = createMetadata({
 
 export default function HallOfFamePage() {
   const populated = hallOfFameCategories.filter((c) => getHallOfFameByCategory(c.id).length > 0);
-  const upcoming = hallOfFameCategories.filter((c) => getHallOfFameByCategory(c.id).length === 0);
-
   return (
     <>
       <PageHero
         eyebrow="Legacy Archive"
         title="Hall of Fame"
-        subtitle="These names are from the 1st DHE English Olympiad in 2025. They are not results for TEJAS Olympiad 2026–27."
+        subtitle="These names are from the 1st DHE English Olympiad in 2025, which covered Classes I–X. They are not results for TEJAS Olympiad 2026–27 (Classes 3–10)."
       />
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <CertificatePreview studentName="Kanav Goyal" olympiad="1st DHE English Olympiad" rank="Overall 1st — Level D" edition="2025" />
-          </FadeIn>
-
           {populated.map((cat, catIndex) => {
             const entries = getHallOfFameByCategory(cat.id);
             return (
@@ -58,28 +50,7 @@ export default function HallOfFamePage() {
             );
           })}
 
-          {upcoming.length > 0 && (
-            <>
-              <FadeIn delay={0.1}>
-                <SectionHeader
-                  className="mt-20"
-                  eyebrow="Growing Archive"
-                  title="Future Categories"
-                  subtitle="These categories have no published names."
-                />
-              </FadeIn>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {upcoming.map((cat) => (
-                  <ComingSoonCard
-                    key={cat.id}
-                    title={cat.label.en}
-                    titleHi={cat.label.hi}
-                    description="No name is listed in this category."
-                  />
-                ))}
-              </div>
-            </>
-          )}
+          {/* TODO(owner): add 2026–27 toppers only after results are declared on 12 January 2027. */}
         </div>
       </section>
     </>

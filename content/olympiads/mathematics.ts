@@ -33,8 +33,8 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
       hi: "TEJAS ओलंपियाड वेबसाइट पर विद्यालय पंजीकरण। आयोजक समग्र शिक्षा विभाग (DHE) है।",
     },
     {
-      en: "Grade-appropriate level assignment (Levels B–E for current TEJAS Edition)",
-      hi: "कक्षा-अनुकूल स्तर निर्धारण",
+      en: "Class range: Classes 3–10",
+      hi: "कक्षा सीमा: कक्षा 3–10",
     },
   ],
   examPattern: [
@@ -76,23 +76,27 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       phase: { en: "Practice (Weeks 3–4)", hi: "अभ्यास (सप्ताह 3–4)" },
       description: {
-        en: "Revise the school mathematics course. This website has not published a Mathematics sample paper.",
-        hi: "विद्यालय का गणित पाठ्यक्रम दोहराएँ। इस वेबसाइट पर गणित का नमूना प्रश्नपत्र प्रकाशित नहीं है।",
+        en: "Revise the school mathematics course and the class e-book. Practise the chapters listed in the official syllabus.",
+        hi: "विद्यालय का गणित पाठ्यक्रम और कक्षा की ई-पुस्तक दोहराएँ। आधिकारिक पाठ्यक्रम में दिए अध्यायों का अभ्यास करें।",
       },
     },
     {
       phase: { en: "Mock Tests (Weeks 5–6)", hi: "मॉक टेस्ट (सप्ताह 5–6)" },
       description: {
-        en: "Full-length timed tests with OMR practice. Aim for accuracy first, then speed.",
-        hi: "OMR अभ्यास के साथ पूर्ण लंबाई समयबद्ध टेस्ट।",
+        en: "Five mock tests come with each Mathematics e-book. They open from the student portal after payment is verified and the test is published. Aim for accuracy first, then speed.",
+        hi: "प्रत्येक गणित ई-पुस्तक के साथ पाँच मॉक टेस्ट हैं। वे भुगतान सत्यापन और प्रकाशन के बाद छात्र पोर्टल में खुलते हैं।",
       },
     },
   ],
   books: [
     {
-      title: { en: "TEJAS Mathematics Olympiad workbook", hi: "TEJAS गणित ओलंपियाड कार्यपुस्तिका" },
+      title: { en: "TEJAS Mathematics e-books (Classes 3–10)", hi: "TEJAS गणित ई-पुस्तकें (कक्षा 3–10)" },
       author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Not supplied", hi: "उपलब्ध नहीं" },
+      publisher: { en: "Student portal", hi: "छात्र पोर्टल" },
+      description: {
+        en: "One e-book per class, each with five mock tests. They open from the student portal after payment is verified and the book is published.",
+        hi: "प्रत्येक कक्षा की एक ई-पुस्तक, पाँच मॉक टेस्ट सहित। भुगतान सत्यापन और प्रकाशन के बाद छात्र पोर्टल में खुलती है।",
+      },
     },
     {
       title: { en: "NCERT Mathematics — Grade-wise Revision", hi: "NCERT गणित — कक्षावार संशोधन" },
@@ -106,7 +110,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   videoLectures: [],
   awards: [
     {
-      level: { en: "National Top Achievers", hi: "राष्ट्रीय शीर्ष achievers" },
+      level: { en: "Overall Toppers (Each Class)", hi: "समग्र शीर्ष (प्रत्येक कक्षा)" },
       description: {
         en: "₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Gold, silver, and bronze medals for outstanding students.",
         hi: "पदक, प्रमाणपत्र और TEJAS राष्ट्रीय सम्मान",
@@ -206,11 +210,11 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   sampleQuestions: [
     {
       question: { en: "If 3x + 7 = 22, find x.", hi: "3x + 7 = 22 में x ज्ञात करें" },
-      hint: { en: "Level D — Algebra", hi: "स्तर D — बीजगणित" },
+      hint: { en: "Algebra", hi: "बीजगणित" },
     },
     {
       question: { en: "What is 25% of 480?", hi: "480 का 25% क्या है?" },
-      hint: { en: "Level C — Percentages", hi: "स्तर C — प्रतिशत" },
+      hint: { en: "Percentages", hi: "प्रतिशत" },
     },
   ],
 };

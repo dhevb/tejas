@@ -47,7 +47,7 @@ const streams = [
     title: "TEJAS Future Tech",
     image: "/home/stream-tech.jpg",
     alt: "Illustration of two students looking at a small classroom robot and a laptop",
-    text: "Digital literacy, computational thinking, and a first look at emerging technology.",
+    text: "Internet of Things (IoT) with Arduino, ESP32, and Raspberry Pi, through two class-group books.",
     when: "11 December 2026",
     classes: "Classes 6–10",
   },
@@ -58,7 +58,7 @@ const reasons = [
   { icon: BookOpen, title: "Stay with the idea", text: "The streams ask for reading, reasoning, and careful use of what has been taught." },
   { icon: Lightbulb, title: "Try a new question", text: "Students meet problems that reward thinking, not only recall." },
   { icon: Sparkles, title: "Speak with confidence", text: "English, mathematics, and technology each ask students to show what they can do." },
-  { icon: Cpu, title: "Look toward what is next", text: "Future Tech introduces digital tools, safety, and emerging technology at class level." },
+  { icon: Cpu, title: "Look toward what is next", text: "Future Tech introduces IoT with Arduino, ESP32, and Raspberry Pi at class level." },
   {
     icon: Users,
     title: "Take part with the school",
@@ -78,9 +78,9 @@ const learning = [
   { href: "/learn", title: "E-book & mock tests", text: "Parent guide: create account → login → pay ₹49/stream from the dashboard → open entitled books after verification." },
   { href: "/syllabus", title: "Syllabus · पाठ्यक्रम", text: "Official 2026–27 English, Mathematics and Future Tech syllabus — subject, then class." },
   { href: "/olympiads", title: "Olympiad guides", text: "What each stream covers, who may enter, and when it is examined." },
-  { href: "/prepare", title: "Prepare hub", text: "Preparation notes already published. This is not a live course or a scored test." },
+  { href: "/prepare", title: "Prepare hub", text: "E-books, mock tests, syllabus, and the 2025 archive in one place." },
   { href: "/resources", title: "Resources", text: "Guides and published material for students, teachers, and parents." },
-  { href: "/prepare/mock-tests", title: "Mock test information", text: "This page does not start a test, show a score, or run an online examination." },
+  { href: "/prepare/mock-tests", title: "Mock test information", text: "Where each stream's five e-book mock tests open. Tests start from the student portal." },
 ] as const;
 
 const previewFaqs = faqItems.filter((item) =>
@@ -271,7 +271,7 @@ export function HomeLanding() {
       <section className="bg-tejas-ivory py-16 md:py-24" aria-labelledby="learning-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 id="learning-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Learning and resources</h2>
-          <p className="mt-3 max-w-2xl text-tejas-muted">Only published pages are linked here. An online examination engine is not open.</p>
+          <p className="mt-3 max-w-2xl text-tejas-muted">Only published pages are linked here. The Olympiad examinations are offline at the participating schools.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href="/learn">
               <Button size="lg" className="w-full sm:w-auto">E-book parent guide</Button>
@@ -305,7 +305,7 @@ export function HomeLanding() {
             <School className="h-7 w-7 text-tejas-saffron" aria-hidden />
             <h2 id="schools-heading" className="mt-3 text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Schools register their students</h2>
             <p className="mt-4 text-tejas-muted leading-relaxed">
-              TEJAS is organised through schools. The coordinator uploads one student sheet and selects the streams. The school collects ₹150 for each student-stream, retains ₹30, and remits ₹120 to the school-registration account. Printed books and the ₹49 e-book are separate payments. The school registration form does not charge either of them.
+              TEJAS is organised through schools. The coordinator uploads one student sheet and selects the streams. The school collects ₹150 for each student-stream, retains ₹30, and remits ₹120 to the school-registration account. The ₹49 e-book is a separate payment, and the school registration form does not charge it.
             </p>
             <p className="mt-3 text-sm text-tejas-muted">{currentCycle.administeredBy.en}.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">

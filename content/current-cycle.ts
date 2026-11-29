@@ -1,6 +1,6 @@
 import type { LocalizedString } from "./types";
 
-/** Owner-approved current registration window. Display and countdown use this date. */
+/** Approved current registration window. Display and countdown use this date. */
 export const REGISTRATION_OPENS_ON = "2026-11-03";
 export const REGISTRATION_CLOSES_ON = "2026-11-30";
 /** End of last registration day in IST — use for countdown (date-only strings are UTC midnight). */
@@ -88,7 +88,7 @@ export function registrationCalendarStatus(now: Date = new Date()): "Open" | "Co
   return "Closed";
 }
 
-/** Owner-approved result declaration date for TEJAS Olympiad 2026–27. */
+/** Approved result declaration date for TEJAS Olympiad 2026–27. */
 export const RESULT_ANNOUNCEMENT_ON = "2027-01-12";
 export const RESULT_PAGE_SENTENCE = "Results to be declared on 12 January 2027";
 
@@ -118,8 +118,8 @@ export const currentCycle = {
     hi: "गणित 9 दिसंबर 2026, अंग्रेज़ी 10 दिसंबर 2026, फ्यूचर टेक 11 दिसंबर 2026।",
   } satisfies LocalizedString,
   fee: {
-    en: "The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS. Printed books and the ₹49 e-book are separate from this fee.",
-    hi: "शुल्क ₹150 प्रति विद्यार्थी प्रति स्ट्रीम है। विद्यालय ₹30 रखता है और ₹120 TEJAS को भेजता है। मुद्रित पुस्तक और ₹49 ई-बुक इस शुल्क से अलग हैं।",
+    en: "The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS. The ₹49 e-book is separate from this fee.",
+    hi: "शुल्क ₹150 प्रति विद्यार्थी प्रति स्ट्रीम है। विद्यालय ₹30 रखता है और ₹120 TEJAS को भेजता है। ₹49 ई-बुक इस शुल्क से अलग है।",
   } satisfies LocalizedString,
   felicitation: {
     en: "Results to be declared on 12 January 2027",

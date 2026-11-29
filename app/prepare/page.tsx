@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata = createMetadata({
   title: "Prepare Hub",
-  description: "Where TEJAS preparation actually opens: the student portal for published Future Tech material, and the 2025 English archive.",
+  description: "Where TEJAS preparation opens: the student portal for English, Mathematics and Future Tech e-books and mock tests, the syllabus, and the 2025 English archive.",
   path: "/prepare",
 });
 
@@ -18,7 +18,7 @@ export default function PreparePage() {
       <PageHero
         eyebrow="Prepare"
         title="Preparation"
-        subtitle="This page does not show a learner's progress. Published e-books and mock tests open from the student portal after the ₹49-per-stream payment is verified. Printed-book orders are not offered in this release."
+        subtitle="Published e-books and mock tests open from the student portal after the ₹49-per-stream payment is verified."
         primaryCta={{ label: "Student portal", href: "/learn" }}
         secondaryCta={{ label: "E-book status", href: "/prepare/ebook" }}
       />

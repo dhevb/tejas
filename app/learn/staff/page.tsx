@@ -12,12 +12,18 @@ export const metadata = createMetadata({
 
 export default function StaffPage() {
   return (
-    <section className="py-12">
+    <section className="min-h-[70vh] bg-gradient-to-b from-tejas-ivory via-white to-tejas-ivory/40 py-10 sm:py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-sm font-semibold uppercase tracking-widest text-tejas-saffron">TEJAS Olympiad</p>
-        <h1 className="mt-2 text-3xl font-bold text-tejas-blue">E-book and mock-test inventory</h1>
-        <p className="mt-2 max-w-3xl text-sm text-tejas-muted">Staff can review supplied files, correct a student stream or class, and verify payment. Saving a publication status writes that status to the production database. A published book or mock test then opens for a student who has the matching stream and class and a verified ₹49 payment. This action does not deploy the website.</p>
-        <div className="mt-8"><StaffConsole /></div>
+        <p className="text-sm font-semibold uppercase tracking-widest text-[#C6530A]">TEJAS Olympiad</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-tejas-blue sm:text-4xl">
+          Learning content management
+        </h1>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-tejas-muted sm:text-base">
+          Owner and authorised content reviewers manage e-book inventory, quality flags, publication, student stream/class corrections, and payment verification. Saving a publication status writes that status to the production database. A published book or mock test then opens for a student who has the matching stream and class and a verified ₹49 payment. This action does not deploy the website. School staff do not receive inventory accounts.
+        </p>
+        <div className="mt-8">
+          <StaffConsole />
+        </div>
       </div>
     </section>
   );

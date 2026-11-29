@@ -331,11 +331,9 @@ def build() -> dict:
                 "The five mock tests for each book come only from the supplied Word booklets. Students read the original PDF."
             ),
         },
-        {
-            "severity": "note",
-            "code": "english-mathematics-absent",
-            "detail": "No English or Mathematics e-book or mock-test file was supplied. No book structure was invented for those streams.",
-        },
+        # english-mathematics-absent removed: Eng/Math e-books and mocks are supplied
+        # (16 books / 80 mocks under content/portal/sources/) and live in catalog.json.
+        # Do not reintroduce that note; genuine stream gaps belong in extract_subject_mocks.py blockers.
     ]
     books = [
         {

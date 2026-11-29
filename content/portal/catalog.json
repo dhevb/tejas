@@ -74916,11 +74916,6 @@
       "severity": "note",
       "code": "pdf-text-layer",
       "detail": "Both e-book PDFs have a duplicated, overlapping text layer. Practice questions and the model test paper inside each PDF were not copied into the mock-test bank. The five mock tests for each book come only from the supplied Word booklets. Students read the original PDF."
-    },
-    {
-      "severity": "note",
-      "code": "english-mathematics-absent",
-      "detail": "No English or Mathematics e-book or mock-test file was supplied. No book structure was invented for those streams."
     }
   ]
 }

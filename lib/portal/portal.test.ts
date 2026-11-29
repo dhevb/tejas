@@ -76,6 +76,17 @@ test("the catalog keeps Future Tech extracts and owner-supplied English/Mathemat
   const first = ftTests[0];
   assert.equal(first.questions.map((question) => question.correct).join(""), "CADCBCABADADABADBCBDBACDC");
   assert.equal(catalog.flags.some((flag) => flag.code === "missing-mocks"), false);
+  assert.equal(catalog.flags.some((flag) => flag.code === "english-mathematics-absent"), false);
+  assert.equal(catalog.books.filter((book) => book.streamId === "english" || book.streamId === "mathematics").length, 16);
+  assert.equal(
+    catalog.tests.filter((test) => {
+      const book = catalog.books.find((item) => item.id === test.bookId);
+      return book?.streamId === "english" || book?.streamId === "mathematics";
+    }).length,
+    80,
+  );
+  assert.equal(catalog.flags.some((flag) => flag.code === "class-mapping-conflict"), true);
+  assert.equal(catalog.flags.some((flag) => flag.code === "pdf-text-layer"), true);
   assert.equal(EBOOK_SALE_OPEN, true);
 });
 

@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: Props) {
     titleAbsolute: true,
     description: syllabus.intro.slice(0, 150),
     path: `/syllabus/${subject}`,
+    ogImage: "/syllabus/opengraph-image",
   });
 }
 

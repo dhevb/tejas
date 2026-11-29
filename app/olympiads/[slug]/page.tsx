@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Props) {
       titleAbsolute: true,
       description: `${olympiad.tagline.en}. Exam on ${formatDisplayDate(examDate)} (offline, at participating schools). School registration, official syllabus and e-book for ${olympiad.grades.en}.`,
       path: `/olympiads/${slug}`,
+      ogImage: "/olympiads/opengraph-image",
     });
   }
   return createMetadata({

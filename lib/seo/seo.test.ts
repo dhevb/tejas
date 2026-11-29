@@ -119,6 +119,23 @@ test("titleAbsolute drops the brand suffix, default keeps it", () => {
   assert.equal(createMetadata({ title: "A" }).title, "A | TEJAS");
 });
 
+test("route-level Open Graph cards exist and pages point at them", () => {
+  const cards: Record<string, string> = {
+    "app/olympiads/opengraph-image.tsx": "app/olympiads/page.tsx",
+    "app/syllabus/opengraph-image.tsx": "app/syllabus/page.tsx",
+    "app/learn/opengraph-image.tsx": "app/learn/page.tsx",
+    "app/results/opengraph-image.tsx": "app/results/page.tsx",
+  };
+  for (const [card, page] of Object.entries(cards)) {
+    assert.ok(existsSync(card), card);
+    const segment = card.split("/")[1];
+    assert.match(read(page), new RegExp(`ogImage: "/${segment}/opengraph-image"`));
+  }
+  const og = createMetadata({ title: "x", ogImage: "/syllabus/opengraph-image" });
+  assert.equal((og.openGraph?.images as { url: string }[])[0].url, "/syllabus/opengraph-image");
+  assert.match(read("app/robots.ts"), /\/learn\/opengraph-image/);
+});
+
 test("school registration page is metadata-only; registration code is untouched by P4b", () => {
   const page = read("app/schools/register/page.tsx");
   assert.match(page, /<h1[^>]*>School Registration<\/h1>/);

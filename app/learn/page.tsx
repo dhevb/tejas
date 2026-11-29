@@ -32,6 +32,7 @@ export const metadata = createMetadata({
   titleAbsolute: true,
   description: learnDescription,
   path: "/learn",
+  ogImage: "/learn/opengraph-image",
 });
 
 const journey = [

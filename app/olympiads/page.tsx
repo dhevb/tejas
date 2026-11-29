@@ -18,6 +18,7 @@ export const metadata = createMetadata({
   titleAbsolute: true,
   description,
   path: "/olympiads",
+  ogImage: "/olympiads/opengraph-image",
 });
 
 export default function OlympiadsPage() {

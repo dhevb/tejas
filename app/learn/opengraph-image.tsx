@@ -8,7 +8,8 @@ export const contentType = ogContentType;
 export default function OpenGraphImage() {
   return renderOgCard({
     heading: "E-book & Mock Tests",
-    subheading: "₹49 per stream · five mock tests per e-book · parent guide",
+    // "Rs." not the rupee sign: next/og would try to download a font for ₹ at build time.
+    subheading: "Rs. 49 per stream · five mock tests per e-book · parent guide",
     footer: "tejas.dhe.org.in/learn",
   });
 }

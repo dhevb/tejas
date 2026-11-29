@@ -15,6 +15,7 @@ export const metadata = createMetadata({
   titleAbsolute: true,
   description,
   path: "/syllabus",
+  ogImage: "/syllabus/opengraph-image",
 });
 
 export default function SyllabusIndexPage() {

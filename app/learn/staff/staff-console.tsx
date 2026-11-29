@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 type Row = {
@@ -31,12 +31,84 @@ type Audit = { id: string; at: string; actor: string; action: string; studentId:
 
 type Overview = { rows: Row[]; flags: Flag[]; students: Student[]; audit: Audit[] };
 
-const fieldClass = "mt-1 w-full rounded-xl border border-tejas-border bg-white px-3 py-2 text-sm";
+type SectionId =
+  | "overview"
+  | "inventory"
+  | "quality"
+  | "publication"
+  | "students"
+  | "payments"
+  | "reviewers"
+  | "audit";
+
+const fieldClass =
+  "mt-1 w-full rounded-xl border border-tejas-border bg-white px-3 py-2 text-sm text-tejas-ink shadow-sm focus:border-[#C6530A] focus:outline-none focus:ring-2 focus:ring-[#C6530A]/30";
+
+const SECTIONS: { id: SectionId; label: string }[] = [
+  { id: "overview", label: "Overview" },
+  { id: "inventory", label: "Inventory" },
+  { id: "quality", label: "Quality" },
+  { id: "publication", label: "Publication" },
+  { id: "students", label: "Corrections" },
+  { id: "payments", label: "Payments" },
+  { id: "reviewers", label: "Reviewers" },
+  { id: "audit", label: "Audit" },
+];
+
+function isBookRow(row: Row): boolean {
+  return row.mockTest === "E-book file";
+}
+
+function statusTone(status: string): string {
+  const s = status.toLowerCase();
+  if (s === "published" || s === "verified" || s === "present" || s === "file-stored" || s === "mapped") {
+    return "bg-emerald-50 text-emerald-800 border-emerald-200";
+  }
+  if (s === "reported" || s === "awaiting_approval" || s.includes("pending") || s.includes("review")) {
+    return "bg-amber-50 text-amber-900 border-amber-200";
+  }
+  if (s === "rejected" || s === "unpaid" || s.includes("missing") || s.includes("conflict") || s.includes("error")) {
+    return "bg-red-50 text-red-800 border-red-200";
+  }
+  return "bg-stone-50 text-stone-700 border-stone-200";
+}
+
+function StatusPill({ label, value }: { label?: string; value: string }) {
+  return (
+    <span
+      className={`inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusTone(value)}`}
+      title={label ? `${label}: ${value}` : value}
+    >
+      {label ? <span className="opacity-70">{label}</span> : null}
+      <span className="truncate">{value.replaceAll("_", " ")}</span>
+    </span>
+  );
+}
+
+function streamKey(stream: string): string {
+  const s = stream.toLowerCase();
+  if (s.includes("english")) return "english";
+  if (s.includes("math")) return "mathematics";
+  if (s.includes("future") || s.includes("tech")) return "technology";
+  return s || "other";
+}
+
+function streamLabel(key: string): string {
+  if (key === "english") return "English";
+  if (key === "mathematics") return "Mathematics";
+  if (key === "technology") return "Future Tech";
+  return key;
+}
 
 export function StaffConsole() {
   const [token, setToken] = useState("");
   const [overview, setOverview] = useState<Overview | null>(null);
   const [error, setError] = useState("");
+  const [section, setSection] = useState<SectionId>("overview");
+  const [streamFilter, setStreamFilter] = useState<string>("all");
+  const [inventoryQuery, setInventoryQuery] = useState("");
+  const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
+  const [studentQuery, setStudentQuery] = useState("");
 
   async function load() {
     const response = await fetch("/api/learn/staff/overview", { cache: "no-store" });
@@ -74,7 +146,11 @@ export function StaffConsole() {
 
   async function post(url: string, payload: unknown) {
     setError("");
-    const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
     const body = (await response.json()) as { ok?: boolean; error?: string };
     if (!response.ok || !body.ok) {
       setError(body.error || "The change was not saved.");
@@ -83,163 +159,682 @@ export function StaffConsole() {
     await load();
   }
 
+  const stats = useMemo(() => {
+    if (!overview) return null;
+    const bookRows = overview.rows.filter(isBookRow);
+    const testRows = overview.rows.filter((row) => !isBookRow(row));
+    const publishedBooks = bookRows.filter((row) => row.publicationStatus === "published").length;
+    const awaitingBooks = bookRows.filter((row) => row.publicationStatus === "awaiting_approval").length;
+    const publishedTests = testRows.filter((row) => row.publicationStatus === "published").length;
+    const awaitingTests = testRows.filter((row) => row.publicationStatus === "awaiting_approval").length;
+    const byStream = new Map<string, { booksPub: number; booksTotal: number; testsPub: number; testsTotal: number }>();
+    for (const row of bookRows) {
+      const key = streamKey(row.stream);
+      const cur = byStream.get(key) ?? { booksPub: 0, booksTotal: 0, testsPub: 0, testsTotal: 0 };
+      cur.booksTotal += 1;
+      if (row.publicationStatus === "published") cur.booksPub += 1;
+      byStream.set(key, cur);
+    }
+    for (const row of testRows) {
+      const key = streamKey(row.stream);
+      const cur = byStream.get(key) ?? { booksPub: 0, booksTotal: 0, testsPub: 0, testsTotal: 0 };
+      cur.testsTotal += 1;
+      if (row.publicationStatus === "published") cur.testsPub += 1;
+      byStream.set(key, cur);
+    }
+    const conflictFlags = overview.flags.filter((flag) => {
+      const s = `${flag.severity} ${flag.code}`.toLowerCase();
+      return s.includes("conflict") || s.includes("error") || s.includes("warn") || flag.severity.toLowerCase() !== "info";
+    });
+    return {
+      publishedBooks,
+      awaitingBooks,
+      publishedTests,
+      awaitingTests,
+      bookTotal: bookRows.length,
+      testTotal: testRows.length,
+      byStream,
+      conflictFlags,
+      paymentVerified: overview.students.reduce(
+        (n, student) => n + student.payment.filter((p) => p.status === "verified").length,
+        0,
+      ),
+      paymentReported: overview.students.reduce(
+        (n, student) => n + student.payment.filter((p) => p.status === "reported").length,
+        0,
+      ),
+      paymentUnpaid: overview.students.reduce(
+        (n, student) => n + student.payment.filter((p) => p.status === "unpaid").length,
+        0,
+      ),
+    };
+  }, [overview]);
+
+  const bookGroups = useMemo(() => {
+    if (!overview) return [];
+    const books = overview.rows.filter(isBookRow);
+    const tests = overview.rows.filter((row) => !isBookRow(row));
+    return books.map((bookRow) => {
+      const key = `${bookRow.stream}::${bookRow.book}`;
+      const bookNumber = bookRow.book.match(/^Book\s+(\d+)/i)?.[1] ?? "";
+      const mocks = tests.filter((test) => {
+        if (streamKey(test.stream) !== streamKey(bookRow.stream)) return false;
+        const testNumber = test.book.match(/^Book\s+(\d+)/i)?.[1] ?? "";
+        return bookNumber !== "" && testNumber === bookNumber;
+      });
+      return { key, bookRow, mocks, stream: streamKey(bookRow.stream) };
+    });
+  }, [overview]);
+
+  const filteredGroups = useMemo(() => {
+    const q = inventoryQuery.trim().toLowerCase();
+    return bookGroups.filter((group) => {
+      if (streamFilter !== "all" && group.stream !== streamFilter) return false;
+      if (!q) return true;
+      const hay = [
+        group.bookRow.stream,
+        group.bookRow.book,
+        group.bookRow.classes,
+        group.bookRow.sourceFilename,
+        ...group.mocks.map((m) => `${m.mockTest} ${m.sourceFilename}`),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [bookGroups, streamFilter, inventoryQuery]);
+
+  const filteredStudents = useMemo(() => {
+    if (!overview) return [];
+    const q = studentQuery.trim().toLowerCase();
+    if (!q) return overview.students;
+    return overview.students.filter((student) => {
+      const hay = `${student.fullName} ${student.email} ${student.streamName} ${student.classLevel} ${student.payment
+        .map((p) => `${p.bookId} ${p.status}`)
+        .join(" ")}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [overview, studentQuery]);
+
   if (!overview) {
     return (
-      <form onSubmit={signIn} className="mx-auto max-w-md space-y-4 rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas">
-        <p className="text-sm text-tejas-muted">Owner-only access. School staff do not receive inventory accounts. Use the owner access token configured on the server.</p>
-        <label className="block text-sm font-semibold">Owner access token
-          <input className={fieldClass} type="password" value={token} onChange={(event) => setToken(event.target.value)} autoComplete="off" />
+      <form
+        onSubmit={signIn}
+        className="mx-auto max-w-md space-y-4 rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas"
+      >
+        <p className="text-sm font-semibold text-tejas-blue">Owner-only access</p>
+        <p className="text-sm text-tejas-muted">
+          School staff do not receive inventory accounts. Use the owner access token configured on the
+          server.
+        </p>
+        <label className="block text-sm font-semibold text-tejas-ink">
+          Owner access token
+          <input
+            className={fieldClass}
+            type="password"
+            value={token}
+            onChange={(event) => setToken(event.target.value)}
+            autoComplete="off"
+          />
         </label>
-        {error ? <p className="text-sm text-tejas-error" role="alert">{error}</p> : null}
+        {error ? (
+          <p className="text-sm text-tejas-error" role="alert">
+            {error}
+          </p>
+        ) : null}
         <Button type="submit">Open the inventory</Button>
       </form>
     );
   }
 
   return (
-    <div className="space-y-8">
-      {error ? <p className="text-sm text-tejas-error" role="alert">{error}</p> : null}
-      <form className="max-w-xl space-y-3 rounded-2xl border border-tejas-border bg-white p-4" onSubmit={(event) => {
-        event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        void post("/api/learn/staff/accounts", { email: form.get("email"), password: form.get("password") });
-        event.currentTarget.reset();
-      }}>
-        <h2 className="text-lg font-bold text-tejas-blue">Create a learn content reviewer</h2>
-        <p className="text-sm text-tejas-muted">Owner-only. Creates a learn-portal content reviewer — not a school registration staff account. School staff do not receive dashboard access.</p>
-        <label className="block text-sm font-semibold">Email
-          <input className={fieldClass} name="email" type="email" required autoComplete="off" />
-        </label>
-        <label className="block text-sm font-semibold">Password
-          <input className={fieldClass} name="password" type="password" required minLength={8} autoComplete="new-password" />
-        </label>
-        <Button type="submit">Create account</Button>
-      </form>
-      <section>
-        <h2 className="text-2xl font-bold text-tejas-blue">Content inventory</h2>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-tejas-border bg-white">
-          <table className="min-w-full text-left text-sm">
-            <thead className="bg-tejas-ivory text-tejas-ink">
-              <tr>
-                {["Stream", "Class", "Book", "Mock test", "Source file", "Questions", "Answer key", "Explanations", "Upload", "Review", "Publication"].map((heading) => (
-                  <th key={heading} className="px-3 py-2 font-semibold">{heading}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {overview.rows.map((row) => (
-                <tr key={`${row.book}-${row.mockTest}`} className="border-t border-tejas-border align-top">
-                  <td className="px-3 py-2">{row.stream}</td>
-                  <td className="px-3 py-2">{row.classes}</td>
-                  <td className="px-3 py-2">{row.book}</td>
-                  <td className="px-3 py-2">{row.mockTest}</td>
-                  <td className="px-3 py-2">{row.sourceFilename}</td>
-                  <td className="px-3 py-2">{row.questionCount ?? "—"}</td>
-                  <td className="px-3 py-2">{row.answerKey}</td>
-                  <td className="px-3 py-2">{row.explanations}</td>
-                  <td className="px-3 py-2">{row.uploadStatus}</td>
-                  <td className="px-3 py-2">{row.reviewStatus}</td>
-                  <td className="px-3 py-2">{row.publicationStatus}</td>
+    <div className="space-y-6" style={{ ["--staff-accent" as string]: "#C6530A" }}>
+      {error ? (
+        <p className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-tejas-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      <nav
+        className="sticky top-0 z-10 -mx-1 overflow-x-auto rounded-2xl border border-tejas-border bg-white/95 px-2 py-2 shadow-sm backdrop-blur"
+        aria-label="Staff dashboard sections"
+      >
+        <ul className="flex min-w-max gap-1">
+          {SECTIONS.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={() => setSection(item.id)}
+                className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
+                  section === item.id
+                    ? "bg-[#C6530A] text-white shadow-sm"
+                    : "text-tejas-muted hover:bg-tejas-ivory hover:text-tejas-ink"
+                }`}
+              >
+                {item.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {section === "overview" && stats ? (
+        <section className="space-y-5" aria-labelledby="staff-overview-heading">
+          <div>
+            <h2 id="staff-overview-heading" className="text-2xl font-bold text-tejas-blue">
+              Dashboard overview
+            </h2>
+            <p className="mt-1 text-sm text-tejas-muted">
+              Live counts from the inventory API for this environment. Counts are not fabricated.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { label: "Books published", value: `${stats.publishedBooks} / ${stats.bookTotal}` },
+              { label: "Books awaiting approval", value: String(stats.awaitingBooks) },
+              { label: "Mocks published", value: `${stats.publishedTests} / ${stats.testTotal}` },
+              { label: "Mocks awaiting approval", value: String(stats.awaitingTests) },
+            ].map((card) => (
+              <div key={card.label} className="rounded-2xl border border-tejas-border bg-white p-4 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-wide text-tejas-muted">{card.label}</p>
+                <p className="mt-2 text-2xl font-bold text-tejas-blue">{card.value}</p>
+              </div>
+            ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {["english", "mathematics", "technology"].map((key) => {
+              const row = stats.byStream.get(key) ?? {
+                booksPub: 0,
+                booksTotal: 0,
+                testsPub: 0,
+                testsTotal: 0,
+              };
+              return (
+                <div key={key} className="rounded-2xl border border-tejas-border bg-white p-4">
+                  <p className="font-bold text-[#C6530A]">{streamLabel(key)}</p>
+                  <p className="mt-2 text-sm text-tejas-ink">
+                    Books <span className="font-semibold">{row.booksPub}</span> / {row.booksTotal}
+                  </p>
+                  <p className="text-sm text-tejas-ink">
+                    Mock tests <span className="font-semibold">{row.testsPub}</span> / {row.testsTotal}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
+              <p className="font-semibold text-tejas-blue">Publication states</p>
+              <p className="mt-2 text-tejas-muted">
+                Published opens only after verified ₹49 payment and matching stream/class. Awaiting
+                approval stays closed to students.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 text-sm">
+              <p className="font-semibold text-amber-950">Quality / review flags</p>
+              <p className="mt-2 text-amber-900/90">{stats.conflictFlags.length} flagged item(s) in catalog review.</p>
+            </div>
+            <div className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
+              <p className="font-semibold text-tejas-blue">Payment snapshot</p>
+              <p className="mt-2">Verified entitlements: {stats.paymentVerified}</p>
+              <p>Reported (pending review): {stats.paymentReported}</p>
+              <p>Unpaid: {stats.paymentUnpaid}</p>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {section === "inventory" ? (
+        <section className="space-y-4" aria-labelledby="staff-inventory-heading">
+          <div>
+            <h2 id="staff-inventory-heading" className="text-2xl font-bold text-tejas-blue">
+              Content inventory
+            </h2>
+            <p className="mt-1 text-sm text-tejas-muted">
+              Stream filters and searchable book groups. Expand a book for mock tests, source files, and
+              status detail.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: "all", label: "All streams" },
+                { id: "english", label: "English" },
+                { id: "mathematics", label: "Mathematics" },
+                { id: "technology", label: "Future Tech" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStreamFilter(tab.id)}
+                  className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${
+                    streamFilter === tab.id
+                      ? "border-[#C6530A] bg-[#C6530A] text-white"
+                      : "border-tejas-border bg-white text-tejas-muted"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <label className="block flex-1 text-sm font-semibold text-tejas-ink">
+              Search
+              <input
+                className={fieldClass}
+                value={inventoryQuery}
+                onChange={(event) => setInventoryQuery(event.target.value)}
+                placeholder="Stream, class, book, mock test, source file"
+              />
+            </label>
+          </div>
+          <div className="space-y-3">
+            {filteredGroups.map((group) => {
+              const open = expandedBooks[group.key] ?? false;
+              return (
+                <article key={group.key} className="overflow-hidden rounded-2xl border border-tejas-border bg-white shadow-sm">
+                  <button
+                    type="button"
+                    className="flex w-full items-start justify-between gap-3 px-4 py-4 text-left hover:bg-tejas-ivory/50"
+                    onClick={() => setExpandedBooks((prev) => ({ ...prev, [group.key]: !open }))}
+                    aria-expanded={open}
+                  >
+                    <div className="min-w-0 space-y-2">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[#C6530A]">
+                        {group.bookRow.stream} · Classes {group.bookRow.classes}
+                      </p>
+                      <h3 className="text-base font-bold text-tejas-blue sm:text-lg">{group.bookRow.book}</h3>
+                      <div className="flex flex-wrap gap-2">
+                        <StatusPill label="Upload" value={group.bookRow.uploadStatus} />
+                        <StatusPill label="Review" value={group.bookRow.reviewStatus} />
+                        <StatusPill label="Publication" value={group.bookRow.publicationStatus} />
+                        <span className="text-xs text-tejas-muted">{group.mocks.length} mock test(s)</span>
+                      </div>
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold text-tejas-muted">{open ? "Hide" : "Details"}</span>
+                  </button>
+                  {open ? (
+                    <div className="space-y-3 border-t border-tejas-border bg-tejas-ivory/30 px-4 py-4">
+                      <p className="text-sm text-tejas-muted">
+                        Source file: <span className="font-medium text-tejas-ink">{group.bookRow.sourceFilename}</span>
+                      </p>
+                      <ul className="space-y-3">
+                        {group.mocks.map((mock) => (
+                          <li
+                            key={`${mock.book}-${mock.mockTest}`}
+                            className="rounded-xl border border-tejas-border bg-white p-3 text-sm"
+                          >
+                            <p className="font-semibold text-tejas-ink">{mock.mockTest}</p>
+                            <p className="mt-1 text-tejas-muted">
+                              Classes {mock.classes} · Questions {mock.questionCount ?? "—"} · Answer key{" "}
+                              {mock.answerKey} · Explanations {mock.explanations}
+                            </p>
+                            <p className="mt-1 text-tejas-muted">Source: {mock.sourceFilename}</p>
+                            <div className="mt-2 flex flex-wrap gap-2">
+                              <StatusPill label="Upload" value={mock.uploadStatus} />
+                              <StatusPill label="Review" value={mock.reviewStatus} />
+                              <StatusPill label="Publication" value={mock.publicationStatus} />
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+            {filteredGroups.length === 0 ? (
+              <p className="rounded-2xl border border-dashed border-tejas-border bg-white p-6 text-sm text-tejas-muted">
+                No inventory rows match this filter.
+              </p>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {section === "quality" ? (
+        <section className="space-y-4" aria-labelledby="staff-quality-heading">
+          <div>
+            <h2 id="staff-quality-heading" className="text-2xl font-bold text-tejas-blue">
+              Quality review
+            </h2>
+            <p className="mt-1 text-sm text-tejas-muted">
+              Upload status, content review status, and publication status are separate. Catalog flags and
+              source-file issues stay visible here.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-tejas-border bg-white p-4 text-sm text-tejas-muted">
+            <p>
+              <strong className="text-tejas-ink">Upload</strong> — whether the source file is stored.{" "}
+              <strong className="text-tejas-ink">Review</strong> — mapping / content review outcome.{" "}
+              <strong className="text-tejas-ink">Publication</strong> — whether students can open the item
+              after verified payment.
+            </p>
+          </div>
+          <ul className="space-y-3">
+            {overview.flags.length === 0 ? (
+              <li className="rounded-2xl border border-tejas-border bg-white p-4 text-sm text-tejas-muted">
+                No catalog review flags are currently reported.
+              </li>
+            ) : (
+              overview.flags.map((flag) => (
+                <li
+                  key={flag.code}
+                  className={`rounded-2xl border p-4 text-sm ${
+                    flag.severity.toLowerCase().includes("error") || flag.severity.toLowerCase().includes("conflict")
+                      ? "border-red-200 bg-red-50"
+                      : flag.severity.toLowerCase().includes("warn")
+                        ? "border-amber-200 bg-amber-50"
+                        : "border-tejas-border bg-white"
+                  }`}
+                >
+                  <p className="font-semibold text-tejas-ink">
+                    {flag.severity}: {flag.code}
+                  </p>
+                  <p className="mt-1 text-tejas-muted">{flag.detail}</p>
+                </li>
+              ))
+            )}
+          </ul>
+          <div className="overflow-x-auto rounded-2xl border border-tejas-border bg-white">
+            <table className="min-w-full text-left text-sm">
+              <thead className="bg-tejas-ivory text-tejas-ink">
+                <tr>
+                  {["Item", "Source file", "Upload", "Review", "Publication"].map((heading) => (
+                    <th key={heading} className="px-3 py-2 font-semibold">
+                      {heading}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section>
-        <h2 className="text-2xl font-bold text-tejas-blue">Review flags</h2>
-        <ul className="mt-3 space-y-3">
-          {overview.flags.map((flag) => (
-            <li key={flag.code} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
-              <p className="font-semibold">{flag.severity}: {flag.code}</p>
-              <p className="mt-1 text-tejas-muted">{flag.detail}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="rounded-3xl border border-tejas-border bg-white p-6">
-        <h2 className="text-2xl font-bold text-tejas-blue">Publication</h2>
-        <form className="mt-4 grid gap-3 sm:grid-cols-2" onSubmit={(event) => {
-          event.preventDefault();
-          const form = new FormData(event.currentTarget);
-          void post("/api/learn/staff/publication", {
-            kind: form.get("kind"),
-            id: form.get("id"),
-            status: form.get("status"),
-            reason: form.get("reason"),
-          });
-        }}>
-          <label className="text-sm font-semibold">Kind
-            <select className={fieldClass} name="kind"><option value="book">Book</option><option value="test">Mock test</option></select>
+              </thead>
+              <tbody>
+                {overview.rows.map((row) => (
+                  <tr key={`${row.book}-${row.mockTest}-q`} className="border-t border-tejas-border align-top">
+                    <td className="px-3 py-2">
+                      <p className="font-medium">{isBookRow(row) ? row.book : row.mockTest}</p>
+                      <p className="text-xs text-tejas-muted">
+                        {row.stream} · {row.classes}
+                      </p>
+                    </td>
+                    <td className="px-3 py-2 text-tejas-muted">{row.sourceFilename}</td>
+                    <td className="px-3 py-2">
+                      <StatusPill value={row.uploadStatus} />
+                    </td>
+                    <td className="px-3 py-2">
+                      <StatusPill value={row.reviewStatus} />
+                    </td>
+                    <td className="px-3 py-2">
+                      <StatusPill value={row.publicationStatus} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
+      {section === "publication" ? (
+        <section className="space-y-4 rounded-3xl border border-tejas-border bg-white p-6" aria-labelledby="staff-pub-heading">
+          <div>
+            <h2 id="staff-pub-heading" className="text-2xl font-bold text-tejas-blue">
+              Publication management
+            </h2>
+            <p className="mt-2 text-sm text-tejas-muted">
+              Saving a publication status writes it to the production database and records the staff
+              identity and reason in the audit trail. The catalog seed stays awaiting approval; the
+              publication table is the status students see. Save only when that status should change. Do
+              not save again for an item that is already published. A published item opens only for a
+              student with the matching stream, class and a verified payment. An item left awaiting
+              approval stays closed.
+            </p>
+          </div>
+          <form
+            className="grid gap-3 sm:grid-cols-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const form = new FormData(event.currentTarget);
+              const kind = String(form.get("kind") || "");
+              const id = String(form.get("id") || "");
+              const status = String(form.get("status") || "");
+              const reason = String(form.get("reason") || "");
+              const confirmed = window.confirm(
+                `Confirm publication change?\n\nKind: ${kind}\nId: ${id}\nNew status: ${status}\n\nThis writes to the Production publication table. It does not deploy the website.`,
+              );
+              if (!confirmed) return;
+              void post("/api/learn/staff/publication", { kind, id, status, reason });
+            }}
+          >
+            <label className="text-sm font-semibold">
+              Kind
+              <select className={fieldClass} name="kind">
+                <option value="book">Book</option>
+                <option value="test">Mock test</option>
+              </select>
+            </label>
+            <label className="text-sm font-semibold">
+              Id
+              <input className={fieldClass} name="id" required placeholder="ft-book-1 or ft-b1-mt01" />
+            </label>
+            <label className="text-sm font-semibold">
+              Status
+              <select className={fieldClass} name="status">
+                <option value="awaiting_approval">Awaiting approval</option>
+                <option value="published">Published</option>
+              </select>
+            </label>
+            <label className="text-sm font-semibold sm:col-span-2">
+              Reason
+              <input className={fieldClass} name="reason" required minLength={10} />
+            </label>
+            <Button type="submit">Save publication status</Button>
+          </form>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+            Confirmation is required before every save. Publication state is never changed silently.
+          </div>
+        </section>
+      ) : null}
+
+      {section === "students" ? (
+        <section className="space-y-4" aria-labelledby="staff-students-heading">
+          <div>
+            <h2 id="staff-students-heading" className="text-2xl font-bold text-tejas-blue">
+              Student access corrections
+            </h2>
+            <p className="mt-1 text-sm text-tejas-muted">
+              Correct stream or class with a recorded reason. Existing authorization and audit rules are
+              unchanged. Only fields needed for correction are shown.
+            </p>
+          </div>
+          <label className="block max-w-xl text-sm font-semibold">
+            Search students
+            <input
+              className={fieldClass}
+              value={studentQuery}
+              onChange={(event) => setStudentQuery(event.target.value)}
+              placeholder="Name, email, stream, class, book id, payment status"
+            />
           </label>
-          <label className="text-sm font-semibold">Id
-            <input className={fieldClass} name="id" required placeholder="ft-book-1 or ft-b1-mt01" />
-          </label>
-          <label className="text-sm font-semibold">Status
-            <select className={fieldClass} name="status"><option value="awaiting_approval">Awaiting approval</option><option value="published">Published</option></select>
-          </label>
-          <label className="text-sm font-semibold sm:col-span-2">Reason
-            <input className={fieldClass} name="reason" required minLength={10} />
-          </label>
-          <Button type="submit">Save publication status</Button>
-        </form>
-        <p className="mt-3 text-sm text-tejas-muted">Saving a publication status writes it to the production database and records the staff identity and reason in the audit trail. The catalog seed stays awaiting approval; the publication table is the status students see. Save only when that status should change. Do not save again for an item that is already published. A published item opens only for a student with the matching stream, class and a verified payment. An item left awaiting approval stays closed.</p>
-      </section>
-      <section>
-        <h2 className="text-2xl font-bold text-tejas-blue">Students</h2>
-        <ul className="mt-3 space-y-4">
-          {overview.students.map((student) => (
-            <li key={student.id} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
-              <p className="font-semibold">{student.fullName}</p>
-              <p className="text-tejas-muted">{student.email} · {student.streamName} · Class {student.classLevel}</p>
-              <p className="text-tejas-muted">{student.payment.map((item) => `${item.bookId} ${item.status} ₹${item.amountInr}`).join("; ") || "No entitlement"}</p>
-              <form className="mt-3 grid gap-2 sm:grid-cols-2" onSubmit={(event) => {
-                event.preventDefault();
-                const form = new FormData(event.currentTarget);
-                const streamId = String(form.get("streamId") || "");
-                const classLevel = String(form.get("classLevel") || "");
-                void post("/api/learn/staff/correction", {
-                  studentId: student.id,
-                  streamId: streamId || undefined,
-                  classLevel: classLevel ? Number(classLevel) : undefined,
-                  reason: form.get("reason"),
-                });
-              }}>
-                <select className={fieldClass} name="streamId">
-                  <option value="">Keep stream</option>
-                  <option value="english">TEJAS English</option>
-                  <option value="mathematics">TEJAS Mathematics</option>
-                  <option value="technology">TEJAS Future Tech</option>
-                </select>
-                <input className={fieldClass} name="classLevel" inputMode="numeric" placeholder="Corrected class" />
-                <input className={`${fieldClass} sm:col-span-2`} name="reason" required minLength={10} placeholder="Reason for the correction" />
-                <Button type="submit" variant="outline">Record correction</Button>
-              </form>
-              {student.payment.filter((item) => item.status === "reported").map((item) => (
-                <form key={item.bookId} className="mt-3 flex flex-wrap gap-2" onSubmit={(event) => {
-                  event.preventDefault();
-                  const form = new FormData(event.currentTarget);
-                  void post("/api/learn/staff/payment", { studentId: student.id, bookId: item.bookId, decision: form.get("decision"), note: form.get("note") });
-                }}>
-                  <input className={fieldClass} name="note" required minLength={5} placeholder={`Note for ${item.bookId}`} />
-                  <select className={fieldClass} name="decision"><option value="verified">Verify</option><option value="rejected">Reject</option></select>
-                  <Button type="submit" variant="secondary">Save payment</Button>
+          <ul className="space-y-4">
+            {filteredStudents.map((student) => (
+              <li key={student.id} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm shadow-sm">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-tejas-ink">{student.fullName}</p>
+                    <p className="text-tejas-muted">
+                      {student.streamName} · Class {student.classLevel}
+                    </p>
+                    <p className="text-xs text-tejas-muted">{student.email}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {student.payment.length === 0 ? (
+                      <StatusPill value="No entitlement" />
+                    ) : (
+                      student.payment.map((item) => (
+                        <StatusPill key={item.bookId} label={item.bookId} value={`${item.status} ₹${item.amountInr}`} />
+                      ))
+                    )}
+                  </div>
+                </div>
+                <form
+                  className="mt-3 grid gap-2 sm:grid-cols-2"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    const form = new FormData(event.currentTarget);
+                    const streamId = String(form.get("streamId") || "");
+                    const classLevel = String(form.get("classLevel") || "");
+                    void post("/api/learn/staff/correction", {
+                      studentId: student.id,
+                      streamId: streamId || undefined,
+                      classLevel: classLevel ? Number(classLevel) : undefined,
+                      reason: form.get("reason"),
+                    });
+                  }}
+                >
+                  <select className={fieldClass} name="streamId">
+                    <option value="">Keep stream</option>
+                    <option value="english">TEJAS English</option>
+                    <option value="mathematics">TEJAS Mathematics</option>
+                    <option value="technology">TEJAS Future Tech</option>
+                  </select>
+                  <input className={fieldClass} name="classLevel" inputMode="numeric" placeholder="Corrected class" />
+                  <input
+                    className={`${fieldClass} sm:col-span-2`}
+                    name="reason"
+                    required
+                    minLength={10}
+                    placeholder="Reason for the correction"
+                  />
+                  <Button type="submit" variant="outline">
+                    Record correction
+                  </Button>
                 </form>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {section === "payments" ? (
+        <section className="space-y-4" aria-labelledby="staff-payments-heading">
+          <div>
+            <h2 id="staff-payments-heading" className="text-2xl font-bold text-tejas-blue">
+              Payment verification
+            </h2>
+            <p className="mt-1 text-sm text-tejas-muted">
+              Proof submitted by a student is not bank verification. Only reported entitlements can be
+              verified or rejected here. Existing payment verification logic is unchanged.
+            </p>
+          </div>
+          <ul className="space-y-4">
+            {overview.students
+              .filter((student) => student.payment.some((item) => item.status === "reported" || item.status === "verified" || item.status === "unpaid"))
+              .map((student) => (
+                <li key={`pay-${student.id}`} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
+                  <p className="font-semibold text-tejas-ink">
+                    {student.fullName} · {student.streamName} · Class {student.classLevel}
+                  </p>
+                  <ul className="mt-3 space-y-3">
+                    {student.payment.map((item) => (
+                      <li key={item.bookId} className="rounded-xl border border-tejas-border bg-tejas-ivory/40 p-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-medium">{item.bookId}</span>
+                          <StatusPill value={item.status} />
+                          <span className="text-tejas-muted">₹{item.amountInr}</span>
+                        </div>
+                        {item.status === "reported" ? (
+                          <form
+                            className="mt-3 flex flex-wrap gap-2"
+                            onSubmit={(event) => {
+                              event.preventDefault();
+                              const form = new FormData(event.currentTarget);
+                              void post("/api/learn/staff/payment", {
+                                studentId: student.id,
+                                bookId: item.bookId,
+                                decision: form.get("decision"),
+                                note: form.get("note"),
+                              });
+                            }}
+                          >
+                            <input
+                              className={fieldClass}
+                              name="note"
+                              required
+                              minLength={5}
+                              placeholder={`Note for ${item.bookId}`}
+                            />
+                            <select className={fieldClass} name="decision">
+                              <option value="verified">Verify</option>
+                              <option value="rejected">Reject</option>
+                            </select>
+                            <Button type="submit" variant="secondary">
+                              Save payment
+                            </Button>
+                          </form>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
               ))}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section>
-        <h2 className="text-2xl font-bold text-tejas-blue">Audit</h2>
-        <ul className="mt-3 space-y-2 text-sm">
-          {overview.audit.map((item) => (
-            <li key={item.id} className="rounded-xl border border-tejas-border bg-white px-3 py-2">
-              <span className="font-semibold">{item.action}</span> · {item.actor} · {item.studentId ?? "content"} · {item.reason}
-            </li>
-          ))}
-        </ul>
-      </section>
+          </ul>
+        </section>
+      ) : null}
+
+      {section === "reviewers" ? (
+        <section className="max-w-xl space-y-3 rounded-2xl border border-tejas-border bg-white p-4" aria-labelledby="staff-reviewers-heading">
+          <h2 id="staff-reviewers-heading" className="text-lg font-bold text-tejas-blue">
+            Create a learn content reviewer
+          </h2>
+          <p className="text-sm text-tejas-muted">
+            Owner-only. Creates a learn-portal content reviewer — not a school registration staff account.
+            School staff do not receive dashboard access.
+          </p>
+          <form
+            className="space-y-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const form = new FormData(event.currentTarget);
+              void post("/api/learn/staff/accounts", { email: form.get("email"), password: form.get("password") });
+              event.currentTarget.reset();
+            }}
+          >
+            <label className="block text-sm font-semibold">
+              Email
+              <input className={fieldClass} name="email" type="email" required autoComplete="off" />
+            </label>
+            <label className="block text-sm font-semibold">
+              Password
+              <input
+                className={fieldClass}
+                name="password"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+              />
+            </label>
+            <Button type="submit">Create account</Button>
+          </form>
+        </section>
+      ) : null}
+
+      {section === "audit" ? (
+        <section className="space-y-3" aria-labelledby="staff-audit-heading">
+          <h2 id="staff-audit-heading" className="text-2xl font-bold text-tejas-blue">
+            Audit trail
+          </h2>
+          <p className="text-sm text-tejas-muted">Recent staff actions returned by the overview API.</p>
+          <ul className="space-y-2 text-sm">
+            {overview.audit.map((item) => (
+              <li key={item.id} className="rounded-xl border border-tejas-border bg-white px-3 py-2">
+                <span className="font-semibold">{item.action}</span> · {item.actor} · {item.studentId ?? "content"} ·{" "}
+                {item.reason}
+                {item.at ? <span className="mt-0.5 block text-xs text-tejas-muted">{item.at}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29  
 **Mode:** Preview-first · stop for Owner review  
-**Branch:** `feat/learn-staff-ui-redesign`  
+**Branch:** `feat/learn-staff-ui-redesign` · tip `ee20941`  
 **PR:** [#78](https://github.com/dhevb/tejas/pull/78) · draft · OPEN · base `main`
 
 ---
@@ -68,8 +68,8 @@ No publication overlay rows, payment rows, student rows, or validation rules wer
 | Staff UI redesign | `app/learn/staff/page.tsx`, `app/learn/staff/staff-console.tsx` |
 | Stale quality note cleanup | `content/portal/catalog.json`, `scripts/extract_portal_content.py`, `lib/portal/portal.test.ts` |
 
-Preview deploy for the UI commit: `dpl_JDtK8R42PijgEuuQUYy2MeBdxfZp` @ `581db37` (prior).  
-Flag correction rides the same PR branch for Owner review / next Preview rebuild after push.
+UI redesign commit: `581db37` · Preview deploy `dpl_JDtK8R42PijgEuuQUYy2MeBdxfZp`.  
+Flag correction commit: `ee20941` (pushed to PR #78; Vercel Preview rebuild expected).
 
 ---
 

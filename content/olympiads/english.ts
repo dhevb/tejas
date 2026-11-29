@@ -190,8 +190,8 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       question: { en: "How do schools participate?", hi: "विद्यालय कैसे भाग लें?" },
       answer: {
-        en: `Schools register at /schools/register. Write to ${currentCycle.olympiadEmail} or call +91 99886 90588 or +91 79034 31900.`,
-        hi: "विद्यालय /schools/register पर पंजीकरण करें।",
+        en: `Schools use the Register your school form on this website. Write to ${currentCycle.olympiadEmail} or call +91 99886 90588 or +91 79034 31900.`,
+        hi: "विद्यालय इस वेबसाइट पर Register your school फ़ॉर्म से पंजीकरण करें।",
       },
     },
   ],

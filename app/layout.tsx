@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import { TejasNavbar } from "@/components/layout/TejasNavbar";
 import { TejasFooter } from "@/components/layout/TejasFooter";
 import { FloatingCTA } from "@/components/shared/FloatingCTA";
+import { MobileActionBar } from "@/components/shared/MobileActionBar";
 import { LateRegistrationBanner } from "@/components/shared/LateRegistrationBanner";
 import { I18nProvider } from "@/lib/i18n/context";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
@@ -47,11 +48,12 @@ export default function RootLayout({
           </a>
           <TejasNavbar />
           <LateRegistrationBanner />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 pb-16 md:pb-0">
             {children}
           </main>
           <TejasFooter />
           <FloatingCTA label="Register your school" href="/schools/register" />
+          <MobileActionBar />
         </I18nProvider>
       </body>
     </html>

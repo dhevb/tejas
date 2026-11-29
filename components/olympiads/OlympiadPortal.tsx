@@ -27,33 +27,19 @@ interface Props {
 
 const portalNav = [
   { id: "overview", label: "Overview" },
-  { id: "why", label: "Why" },
-  { id: "skills", label: "Skills" },
-  { id: "outcomes", label: "Outcomes" },
-  { id: "careers", label: "Careers" },
-  { id: "eligibility", label: "Eligibility" },
-  { id: "pattern", label: "Exam Pattern" },
-  { id: "samples", label: "Samples" },
-  { id: "roadmap", label: "Roadmap" },
-  { id: "books", label: "Books" },
-  { id: "mock-tests", label: "Mock Tests" },
+  { id: "syllabus", label: "Syllabus" },
+  { id: "ebook", label: "E-book" },
   { id: "awards", label: "Awards" },
-  { id: "guides", label: "Guides" },
   { id: "faq", label: "FAQ" },
 ];
 
 export function OlympiadPortal({ olympiad }: Props) {
   const { t } = useI18n();
   const isComingSoon = olympiad.status === "coming-soon";
+  const hasSyllabus = ["english", "mathematics", "technology"].includes(olympiad.slug);
   const visibleNav = portalNav.filter((item) => {
-    if (item.id === "skills") return olympiad.skillsDeveloped.length > 0;
-    if (item.id === "outcomes") return olympiad.learningOutcomes.length > 0;
-    if (item.id === "careers") return olympiad.careerPathways.length > 0;
-    if (item.id === "roadmap") return olympiad.preparationRoadmap.length > 0;
-    if (item.id === "books") return olympiad.books.length > 0;
-    if (item.id === "mock-tests") return olympiad.mockTests.length > 0;
-    if (item.id === "samples") return olympiad.sampleQuestions.length > 0;
-    if (item.id === "guides") return olympiad.teacherGuide.length + olympiad.parentGuide.length + olympiad.schoolGuide.length > 0;
+    if (item.id === "syllabus") return hasSyllabus;
+    if (item.id === "ebook") return !isComingSoon;
     return true;
   });
   const faqItems: FAQItem[] = olympiad.faqs.map((f) => ({
@@ -95,7 +81,7 @@ export function OlympiadPortal({ olympiad }: Props) {
                   <Button disabled>Coming Soon</Button>
                 ) : (
                   <Link href="/schools/register">
-                    <Button>Register a school</Button>
+                    <Button>Register your school</Button>
                   </Link>
                 )}
                 {["english", "mathematics", "technology"].includes(olympiad.slug) ? (
@@ -136,6 +122,37 @@ export function OlympiadPortal({ olympiad }: Props) {
             <p className="mt-4 max-w-3xl text-tejas-muted leading-relaxed">{t(olympiad.description)}</p>
           </FadeIn>
         </section>
+
+        {hasSyllabus && (
+          <section id="syllabus" className="scroll-mt-32 border-t border-stone-200 py-16">
+            <h2 className="text-2xl font-bold text-tejas-ink">Syllabus · पाठ्यक्रम</h2>
+            <p className="mt-4 max-w-3xl text-tejas-muted leading-relaxed">
+              The official 2026–27 syllabus for {t(olympiad.name)} is published class by class. Open it, pick your class, and print or save it as a PDF.
+            </p>
+            <div className="mt-6">
+              <Link href={`/syllabus/${olympiad.slug}`}>
+                <Button size="lg">Open {t(olympiad.name)} syllabus</Button>
+              </Link>
+            </div>
+          </section>
+        )}
+
+        {!isComingSoon && (
+          <section id="ebook" className="scroll-mt-32 border-t border-stone-200 py-16">
+            <h2 className="text-2xl font-bold text-tejas-ink">E-book · ई-बुक</h2>
+            <p className="mt-4 max-w-3xl text-tejas-muted leading-relaxed">
+              ₹49 per stream includes the e-book and five mock tests. Parents create a student account, log in, pay, upload the payment screenshot with the UTR, and the book opens after verification.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-4">
+              <Link href="/learn/register">
+                <Button size="lg">Create student account</Button>
+              </Link>
+              <Link href="/learn">
+                <Button size="lg" variant="outline">How the e-book works</Button>
+              </Link>
+            </div>
+          </section>
+        )}
 
         <section id="why" className="scroll-mt-32 border-t border-stone-200 py-16">
           <h2 className="text-2xl font-bold text-tejas-ink">Why {t(olympiad.name)}?</h2>
@@ -404,11 +421,8 @@ export function OlympiadPortal({ olympiad }: Props) {
           <p className="mt-2 text-tejas-muted">{isComingSoon ? "School registration for TEJAS Olympiad 2026–27 covers Mathematics, English, and Future Tech only." : "Register through your school on the TEJAS Olympiad website. The organiser is the Department of Holistic Education (DHE)."}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             {isComingSoon ? <Button disabled>Coming Soon</Button> : (
-              <Link href="/schools/register"><Button>Register a school</Button></Link>
+              <Link href="/schools/register"><Button>Register your school</Button></Link>
             )}
-            <Link href="/schools/register">
-              <Button variant="outline">School registration</Button>
-            </Link>
           </div>
         </section>
       </div>

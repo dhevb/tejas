@@ -29,7 +29,7 @@ export const faqItems: FAQItem[] = [
     category: "Registration",
     question: "How do schools participate?",
     answer:
-      "Schools register at /schools/register and upload a student sheet. The published window was 3–30 November 2026; late registration remains open through the same form. The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS. Enter one PAN on the school form — either the school's PAN or the authorised staff member's PAN — and mark whose PAN it is. The principal's mobile number, every student field, and a stream choice are required. Write to tejas@dhe.org.in or call +91 99886 90588 or +91 79034 31900.",
+      "Schools use the Register your school form on this website and upload a student sheet. The published window was 3–30 November 2026; late registration remains open through the same form. The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS. Enter one PAN on the school form — either the school's PAN or the authorised staff member's PAN — and mark whose PAN it is. The principal's mobile number, every student field, and a stream choice are required. Write to tejas@dhe.org.in or call +91 99886 90588 or +91 79034 31900.",
   },
   {
     category: "Exams",

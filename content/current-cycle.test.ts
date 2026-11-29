@@ -73,8 +73,9 @@ test("the three Olympiad pages use the result sentence and do not publish a syll
   const form = readFileSync("app/schools/register/school-registration-form.tsx", "utf8");
   assert.equal(RESULT_PAGE_SENTENCE, "Results to be declared on 12 January 2027");
   assert.match(portal, /RESULT_PAGE_SENTENCE/);
-  assert.equal(portal.includes('id="syllabus"'), false);
-  assert.equal(portal.includes(">Syllabus<"), false);
+  // P2b: the portal Syllabus tab only links to the official syllabus pages; it never inlines invented syllabus text.
+  assert.match(portal, /href=\{`\/syllabus\/\$\{olympiad\.slug\}`\}/);
+  assert.equal(portal.includes("olympiad.syllabus"), false);
   for (const file of ["content/olympiads/mathematics.ts", "content/olympiads/technology.ts"]) {
     const source = readFileSync(file, "utf8");
     assert.match(source, /syllabus:\s*\[\]/);

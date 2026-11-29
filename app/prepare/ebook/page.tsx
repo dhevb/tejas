@@ -38,7 +38,7 @@ export default function EbookPage() {
               Student portal registration
             </Link>
             <Link href="/schools/register" className="inline-flex font-semibold text-tejas-blue underline">
-              School registration
+              Register your school
             </Link>
           </div>
         </div>

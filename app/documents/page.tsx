@@ -49,7 +49,7 @@ export default function DocumentsPage() {
         eyebrow="Official documents"
         title="Brochure, invitation, and 2025 report"
         subtitle="These are the supplied files. Open one to read it, or download the same file."
-        primaryCta={{ label: "School registration", href: currentCycle.registrationHref }}
+        primaryCta={{ label: "Register your school", href: currentCycle.registrationHref }}
       />
       <section className="py-16">
         <div className="mx-auto max-w-3xl space-y-6 px-4 sm:px-6">
@@ -85,9 +85,9 @@ export default function DocumentsPage() {
               <ul className="mt-3 list-disc space-y-2 pl-5">
                 <li>
                   Registration opened on 3 November 2026 (window through {REGISTRATION_CLOSES_LABEL}; the form stays available for late registration). The same window is
-                  used on the invitation, the brochure, and the school form at{" "}
+                  used on the invitation, the brochure, and the school form:{" "}
                   <Link className="font-semibold text-tejas-blue underline" href={currentCycle.registrationHref}>
-                    /schools/register
+                    Register your school
                   </Link>
                   .
                 </li>
@@ -96,7 +96,7 @@ export default function DocumentsPage() {
                 <li>
                   The official registration channel is{" "}
                   <Link className="font-semibold text-tejas-blue underline" href={currentCycle.registrationHref}>
-                    /schools/register
+                    Register your school
                   </Link>
                   . The brochure QR opens the same school registration page.
                 </li>

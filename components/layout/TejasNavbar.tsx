@@ -77,7 +77,7 @@ export function TejasNavbar() {
             <span lang="hi" className="block font-hindi text-[1.65rem] font-bold leading-none text-[#C6530A]">
               {brand.nameHi}
             </span>
-            <span className="mt-0.5 block whitespace-nowrap font-sans text-[0.68rem] font-semibold leading-none tracking-[0.22em] text-tejas-blue">
+            <span className="mt-0.5 block whitespace-nowrap font-sans text-xs font-semibold leading-none tracking-[0.2em] text-tejas-blue">
               OLYMPIAD
             </span>
           </div>

@@ -3,8 +3,10 @@
 **Date:** 2026-11-29  
 **PR:** [#78](https://github.com/dhevb/tejas/pull/78) · **Draft** · OPEN  
 **Mode:** Readiness gate only · **no merge / undraft / promote / deploy / SQL / Vercel setting changes**  
-**Final recommendation:** **BLOCKED** (hosted authenticated Owner section QA still pending Owner browser sign-in)  
-**Hosted Owner QA attempt:** 2026-11-29 (~09:22–09:28 IST) — Owner asked to sign in in normal browser; sign-in **not completed** in the open Preview session
+**Final recommendation:** **BLOCKED** (agent cannot access Owner’s authenticated hosted session)  
+**Hosted Owner QA attempts:**  
+- 2026-11-29 ~09:22–09:28 IST — sign-in not completed in agent browser  
+- 2026-11-29 ~10:51 IST — Owner reported dashboard open after sign-in; **agent-controlled Cursor browser still showed Owner-only gate / overview 401** (session not shared)
 
 ---
 
@@ -78,22 +80,21 @@
 
 ### 2.3 Authenticated eight-section hosted walk (Owner browser session)
 
-**Protocol used**
+**Latest attempt (2026-11-29 ~10:51 IST)**
 
-1. Opened hosted Preview staff URL in Cursor browser (Deployment Protection already satisfied).
-2. **Asked Owner** to complete sign-in in that normal browser session (token field + “Open the inventory”).
-3. Agent did **not** request, copy, log, or transmit the Owner token.
-4. Polled for authenticated UI (`Dashboard overview` / section nav) for several minutes.
-5. **Result:** page remained on **Owner-only access** gate (`input[type=password]` still present; no Overview/Inventory buttons).
+1. Owner confirmed hosted Preview `/learn/staff` dashboard is open after sign-in (Owner’s own browser).
+2. Agent inspected the **existing Cursor IDE browser tab** for the same Preview URL (Deployment Protection satisfied).
+3. Agent did **not** request, copy, log, or transmit the Owner token; did **not** bypass auth.
+4. **Limitation:** authenticated Owner session is **not accessible to the agent**. Agent tab still showed **Owner-only access** gate; `GET /api/learn/staff/overview` with agent cookies → **401**; no section nav buttons.
 
-| Section | Hosted authenticated result | Evidence / reason |
-|---------|----------------------------|-------------------|
-| Overview | **BLOCKED** | No Owner sign-in completed; dashboard not reachable |
-| Inventory | **BLOCKED** | Same — section nav not available pre-auth |
+| Section | Hosted authenticated result (agent-visible session) | Evidence / reason |
+|---------|-----------------------------------------------------|-------------------|
+| Overview | **BLOCKED** | Agent session unauthenticated; no Dashboard overview |
+| Inventory | **BLOCKED** | Section nav not present in agent browser |
 | Quality | **BLOCKED** | Same |
-| Publication | **BLOCKED** | Same — Save control not reached / not clicked |
-| Corrections | **BLOCKED** | Same — Correct control not reached / not clicked |
-| Payments | **BLOCKED** | Same — Verify/Save not reached / not clicked; no payment IDs recorded |
+| Publication | **BLOCKED** | Same — mutation controls not reached / not clicked |
+| Corrections | **BLOCKED** | Same |
+| Payments | **BLOCKED** | Same — no payment identifiers recorded |
 | Reviewers | **BLOCKED** | Same |
 | Audit | **BLOCKED** | Same — no student PII inspected |
 
@@ -101,7 +102,10 @@
 |--------------|--------|
 | Mutations clicked | **None** |
 | Token handled by agent | **No** |
+| Fabricated PASS results | **No** |
 | Hosted Owner-review checkbox | **Unchecked** |
+
+**Unblock path:** Owner must sign in inside the **Cursor browser tab** the agent controls (or otherwise make that same authenticated cookie jar available to the agent), then ask the agent to resume section inspection. Alternatively, Owner may self-attest section PASS with screenshots; agent will not invent hosted PASS without a visible authenticated session.
 
 ### 2.4 Preview backend isolation (reconfirmed)
 
@@ -117,8 +121,8 @@ Supporting authenticated evidence (not a substitute for hosted Owner checkbox): 
 
 ### Phase 1 verdict
 
-**BLOCKED** — hosted authenticated Owner verification of all eight sections **not completed** because Owner browser sign-in was not finished in the open Preview session.  
-Partial non-auth hosted evidence remains **PASS** (Protection, page load, sign-in gate, overview 401).
+**BLOCKED** — hosted authenticated eight-section QA **not completed in the agent-visible session**. Owner’s authenticated session (if open elsewhere) is **not shared** with the Cursor agent browser.  
+Partial non-auth hosted evidence remains **PASS** (Protection, page load, sign-in gate, overview 401). Preview deploy/backend identity reconfirmed (**READY** / `nbeslngnrsagarosuaab` / 0·90 awaiting).
 
 ---
 
@@ -203,7 +207,7 @@ Semantics remain `publicationOf(catalog, overlay) = override ?? base`. PR does n
 
 | ID | Blocker | Severity |
 |----|---------|----------|
-| B1 | **Hosted authenticated Owner QA** — Owner was asked to sign in on `https://tejas-cjswe4prt-dhe-projects.vercel.app/learn/staff` in the normal browser; sign-in was **not completed**, so all eight sections remain unverified on the hosted Preview | **Release-blocking** |
+| B1 | **Hosted authenticated Owner QA** — Owner reports dashboard open after sign-in, but the **agent-controlled Cursor browser** still has no staff session (gate + overview **401**); all eight sections remain **BLOCKED** for agent verification | **Release-blocking** |
 | B2 | PR remains **Draft**; Owner undraft/approve/merge not granted | Process gate (intentional) |
 | B3 | Docs-only commits exist after freeze tip `893e8f9`; app code identical to freeze | Low / process |
 | HOLD | Backup/DR · PR #10 / #54 / #63 | Out of scope |
@@ -218,8 +222,8 @@ Non-blockers for app safety (once B1 cleared by Owner): freeze CI green; Preview
 
 Do **not** undraft, approve, merge, or Production-deploy PR #78 until:
 
-1. Owner signs in on the freeze Preview URL in their own browser (do not paste the token into chat), and  
-2. Hosted read-only verification of all eight sections is recorded **PASS** (no Save/Publish/Correct/Verify), and  
+1. Owner signs in on the freeze Preview URL **in the Cursor agent browser tab** (do not paste the token into chat), **or** otherwise provides an agent-accessible authenticated session, and  
+2. Hosted read-only verification of all eight sections is recorded **PASS** by the agent (no Save/Publish/Correct/Verify), and  
 3. Owner gives **explicit** release confirmation.
 
 After B1 clears, expected path (Owner-driven only): undraft → approve → merge to `main` → Vercel Production auto-deploy → smoke `/learn` 18/90 + staff redesign → keep rollback target `dpl_977KttuDDX34YT8PGErYKahh69FS` ready.

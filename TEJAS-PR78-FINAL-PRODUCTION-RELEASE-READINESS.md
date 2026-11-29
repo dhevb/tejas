@@ -3,7 +3,8 @@
 **Date:** 2026-11-29  
 **PR:** [#78](https://github.com/dhevb/tejas/pull/78) · **Draft** · OPEN  
 **Mode:** Readiness gate only · **no merge / undraft / promote / deploy / SQL / Vercel setting changes**  
-**Final recommendation:** **BLOCKED** (hosted authenticated Owner section QA incomplete)
+**Final recommendation:** **BLOCKED** (hosted authenticated Owner section QA still pending Owner browser sign-in)  
+**Hosted Owner QA attempt:** 2026-11-29 (~09:22–09:28 IST) — Owner asked to sign in in normal browser; sign-in **not completed** in the open Preview session
 
 ---
 
@@ -29,8 +30,8 @@
 
 | Field | Value |
 |-------|-------|
-| Current branch tip (at gate time) | `aa0d7c710f6ab2e1988df1d8fecc6a18cfcfacb3` |
-| Delta `893e8f9..aa0d7c7` | **Only** `TEJAS-POST-PUBLICATION-OWNER-REVIEW-REPORT.md` (documentation) |
+| Current branch tip (docs trail; not freeze) | includes readiness report commits after `893e8f9` |
+| Delta after freeze (app code) | **None** — only documentation files |
 | Application code vs freeze | **Identical** (no app/SQL/env code after freeze) |
 
 ### Preview deployment (freeze binding)
@@ -75,31 +76,49 @@
 |-------|--------|
 | `GET /api/learn/staff/overview` on hosted Preview (browser, no staff cookie) | **401** · `ok:false` · error “Staff sign-in is required.” |
 
-### 2.3 Authenticated eight-section hosted walk
+### 2.3 Authenticated eight-section hosted walk (Owner browser session)
+
+**Protocol used**
+
+1. Opened hosted Preview staff URL in Cursor browser (Deployment Protection already satisfied).
+2. **Asked Owner** to complete sign-in in that normal browser session (token field + “Open the inventory”).
+3. Agent did **not** request, copy, log, or transmit the Owner token.
+4. Polled for authenticated UI (`Dashboard overview` / section nav) for several minutes.
+5. **Result:** page remained on **Owner-only access** gate (`input[type=password]` still present; no Overview/Inventory buttons).
+
+| Section | Hosted authenticated result | Evidence / reason |
+|---------|----------------------------|-------------------|
+| Overview | **BLOCKED** | No Owner sign-in completed; dashboard not reachable |
+| Inventory | **BLOCKED** | Same — section nav not available pre-auth |
+| Quality | **BLOCKED** | Same |
+| Publication | **BLOCKED** | Same — Save control not reached / not clicked |
+| Corrections | **BLOCKED** | Same — Correct control not reached / not clicked |
+| Payments | **BLOCKED** | Same — Verify/Save not reached / not clicked; no payment IDs recorded |
+| Reviewers | **BLOCKED** | Same |
+| Audit | **BLOCKED** | Same — no student PII inspected |
+
+| Gate hygiene | Result |
+|--------------|--------|
+| Mutations clicked | **None** |
+| Token handled by agent | **No** |
+| Hosted Owner-review checkbox | **Unchecked** |
+
+### 2.4 Preview backend isolation (reconfirmed)
 
 | Check | Result |
 |-------|--------|
-| Owner token entered into hosted Preview automation | **Not performed** — would place Owner credentials into agent tool logs |
-| Overview / Inventory / Quality / Publication / Corrections / Payments / Reviewers / Audit on hosted URL | **BLOCKED** |
-| Mutation controls | **Not clicked** (none activated this gate) |
+| Deploy target | `preview` (not production) · `dpl_Eh3KVdbecWsEny7z4KQR7aWpBuwQ` **READY** |
+| Frozen HEAD mapping | `893e8f9` Vercel status → `…/Eh3KVdbecWsEny7z4KQR7aWpBuwQ` |
+| Isolated Preview project ref | **`nbeslngnrsagarosuaab`** (REST overlay probe reconfirmed this attempt) |
+| Preview effective publication | **0/18 books · 0/90 mocks** published |
+| Production ref | `zapccpipwxduzlnvjdmy` (unchanged; not used for Preview probes) |
 
-**Hosted Owner-review checkbox:** unchecked / incomplete.
-
-### 2.4 Preview backend isolation
-
-| Check | Result |
-|-------|--------|
-| Deploy target | `preview` (not production) |
-| Preview env present (names only) | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `TEJAS_ADMIN_TOKEN` (values Hidden — not printed) |
-| Isolated Preview project ref (prior + REST probe this gate) | `nbeslngnrsagarosuaab` |
-| Production ref | `zapccpipwxduzlnvjdmy` (not used for Preview probes) |
-
-Supporting authenticated evidence (not a substitute for hosted Owner checkbox): earlier **local Next.js + Preview Supabase** read-only QA on the same redesign + flag correction passed all eight sections with **0/18 · 0/90**, stale flag removed, no mutations.
+Supporting authenticated evidence (not a substitute for hosted Owner checkbox): earlier **local Next.js + Preview Supabase** read-only QA passed all eight sections with **0/18 · 0/90**, stale flag removed, no mutations.
 
 ### Phase 1 verdict
 
-**BLOCKED** for complete hosted authenticated Owner verification.  
-Partial non-auth hosted evidence: PASS (Protection, page load, sign-in gate, overview 401).
+**BLOCKED** — hosted authenticated Owner verification of all eight sections **not completed** because Owner browser sign-in was not finished in the open Preview session.  
+Partial non-auth hosted evidence remains **PASS** (Protection, page load, sign-in gate, overview 401).
 
 ---
 
@@ -156,8 +175,8 @@ Partial non-auth hosted evidence: PASS (Protection, page load, sign-in gate, ove
 
 | Environment | Effective counts | Evidence |
 |-------------|------------------|----------|
-| Preview `nbeslngnrsagarosuaab` | **0/18 books · 0/90 mocks** published (18+90 awaiting) | REST overlay probe 2026-11-29 `03:41Z` |
-| Production `zapccpipwxduzlnvjdmy` | **18/18 books · 90/90 mocks** published | Staff overview read-only 2026-11-29 `03:42Z` |
+| Preview `nbeslngnrsagarosuaab` | **0/18 books · 0/90 mocks** published (18+90 awaiting) | REST overlay probe reconfirmed during hosted Owner QA attempt |
+| Production `zapccpipwxduzlnvjdmy` | **18/18 books · 90/90 mocks** published | Staff overview read-only 2026-11-29 (earlier gate; Production not mutated) |
 
 Semantics remain `publicationOf(catalog, overlay) = override ?? base`. PR does not alter overlay write paths in the freeze diff.
 
@@ -184,12 +203,12 @@ Semantics remain `publicationOf(catalog, overlay) = override ?? base`. PR does n
 
 | ID | Blocker | Severity |
 |----|---------|----------|
-| B1 | **Hosted authenticated Owner QA** of all eight sections on `https://tejas-cjswe4prt-dhe-projects.vercel.app/learn/staff` not completed without placing Owner credentials into automation | **Release-blocking** |
+| B1 | **Hosted authenticated Owner QA** — Owner was asked to sign in on `https://tejas-cjswe4prt-dhe-projects.vercel.app/learn/staff` in the normal browser; sign-in was **not completed**, so all eight sections remain unverified on the hosted Preview | **Release-blocking** |
 | B2 | PR remains **Draft**; Owner undraft/approve/merge not granted | Process gate (intentional) |
-| B3 | Post-freeze branch tip `aa0d7c7` is docs-ahead of freeze; merge tip choice is Owner’s (app identical to freeze) | Low / process |
+| B3 | Docs-only commits exist after freeze tip `893e8f9`; app code identical to freeze | Low / process |
 | HOLD | Backup/DR · PR #10 / #54 / #63 | Out of scope |
 
-Non-blockers for app safety (given B1 cleared by Owner): freeze CI green; Preview READY mapped to freeze HEAD; diff scoped; Production 18/90 intact; overlay semantics unchanged.
+Non-blockers for app safety (once B1 cleared by Owner): freeze CI green; Preview READY mapped to freeze HEAD; diff scoped; Production 18/90 intact; overlay semantics unchanged; Preview backend `nbeslngnrsagarosuaab`.
 
 ---
 
@@ -197,7 +216,11 @@ Non-blockers for app safety (given B1 cleared by Owner): freeze CI green; Previe
 
 ### **BLOCKED**
 
-Do **not** undraft, approve, merge, or Production-deploy PR #78 until Owner completes hosted authenticated read-only verification of all eight staff sections on the freeze Preview URL (no Save/Publish/Correct/Verify), then explicitly confirms release.
+Do **not** undraft, approve, merge, or Production-deploy PR #78 until:
+
+1. Owner signs in on the freeze Preview URL in their own browser (do not paste the token into chat), and  
+2. Hosted read-only verification of all eight sections is recorded **PASS** (no Save/Publish/Correct/Verify), and  
+3. Owner gives **explicit** release confirmation.
 
 After B1 clears, expected path (Owner-driven only): undraft → approve → merge to `main` → Vercel Production auto-deploy → smoke `/learn` 18/90 + staff redesign → keep rollback target `dpl_977KttuDDX34YT8PGErYKahh69FS` ready.
 

@@ -3,6 +3,7 @@ import { clientKey, noStore, rateLimit, sameOrigin } from "@/lib/registration/ht
 import { calculateIndividualRegistration } from "@/lib/registration/fee";
 import { individualCharge, individualSchool, individualStudent, readIndividualForm } from "@/lib/registration/individual";
 import { newReference } from "@/lib/registration/reference";
+import { publicSaveFailureLog } from "@/lib/registration/save-diagnostics";
 import { saveRegistration } from "@/lib/registration/store";
 
 export const runtime = "nodejs";
@@ -76,8 +77,8 @@ export async function POST(request: Request) {
       payloadHash,
     });
     return noStore({ ok: true, reference: record.reference, amountDue: charge.payableToTejas, streams: parsed.value.streams.length });
-  } catch {
-    console.error("individual registration save failed");
+  } catch (error) {
+    console.error("individual registration save failed", publicSaveFailureLog(error));
     return noStore({ ok: false, formErrors: ["The registration could not be saved."] }, 503);
   }
 }

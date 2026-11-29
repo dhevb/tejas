@@ -1,4 +1,5 @@
 import { durableStorageConfigured, serverKeyValue, supabaseOrigin } from "@/lib/registration/durable";
+import { durablePan, staged, StagedSaveError } from "@/lib/registration/save-diagnostics";
 import { streamById } from "@/lib/registration/schema";
 import type { RegistrationRecord } from "@/lib/registration/store";
 
@@ -361,14 +362,14 @@ export async function insertRegistration(record: RegistrationRecord, files: {
   const created: Created = { reference: record.reference, studentIds: [] };
   try {
     const school = record.school;
-    const schoolJson = await insert("tejas_schools", {
+    const schoolJson = await staged("schools", () => insert("tejas_schools", {
       school_name: school.schoolName,
       school_address: school.schoolAddress,
       state_name: school.state || null,
       district: school.district || null,
       city: school.city || null,
       pin_code: school.pin || null,
-      pan: school.pan,
+      pan: durablePan(school.pan),
       pan_holder: school.panHolder ?? null,
       pan_duplicate: school.panDuplicate,
       school_email: school.schoolEmail,
@@ -380,31 +381,31 @@ export async function insertRegistration(record: RegistrationRecord, files: {
       previous_reference: school.previousReference,
       representative_name: null,
       representative_designation: null,
-    });
+    }));
     created.schoolId = requiredId(schoolJson);
-    await insert("tejas_principals", {
+    await staged("principals", () => insert("tejas_principals", {
       school_id: created.schoolId,
       full_name: school.principalName,
       mobile: school.principalMobile,
       email: school.principalEmail,
       designation: "Principal", // existing column cannot be empty; the form no longer asks for it
-    }, "return=minimal");
-    await insert("tejas_coordinators", {
+    }, "return=minimal"));
+    await staged("coordinators", () => insert("tejas_coordinators", {
       school_id: created.schoolId,
       full_name: school.coordinatorName,
       mobile: school.coordinatorMobile,
       email: school.coordinatorEmail,
       designation: school.coordinatorDesignation,
-    }, "return=minimal");
-    const registrationJson = await insert("tejas_registrations", {
+    }, "return=minimal"));
+    const registrationJson = await staged("registrations", () => insert("tejas_registrations", {
       school_id: created.schoolId,
       reference: record.reference,
       status: record.payment.status,
       record_snapshot: record,
-    });
+    }));
     created.registrationId = requiredId(registrationJson);
     for (const student of record.students) {
-      const studentJson = await insert("tejas_students", {
+      const studentJson = await staged("students", () => insert("tejas_students", {
         registration_id: created.registrationId,
         full_name: student.fullName,
         class_label: student.classLabel,
@@ -414,14 +415,14 @@ export async function insertRegistration(record: RegistrationRecord, files: {
         parent_name: student.parentName,
         parent_mobile: student.parentMobile,
         parent_email: student.parentEmail,
-      });
+      }));
       const studentId = requiredId(studentJson);
       created.studentIds.push(studentId);
       if (student.streams.length) {
-        await insert("tejas_registration_streams", student.streams.map((id) => ({ student_id: studentId, stream_name: streamById(id).name })), "return=minimal");
+        await staged("streams", () => insert("tejas_registration_streams", student.streams.map((id) => ({ student_id: studentId, stream_name: streamById(id).name })), "return=minimal"));
       }
     }
-    const paymentJson = await insert("tejas_payments", {
+    const paymentJson = await staged("payments", () => insert("tejas_payments", {
       registration_id: created.registrationId,
       status: record.payment.status,
       mode: record.payment.mode ?? null,
@@ -431,49 +432,52 @@ export async function insertRegistration(record: RegistrationRecord, files: {
       amount_due: record.fee.amountDue,
       review_note: record.payment.reviewNote,
       history: record.payment.history ?? [],
-    });
+    }));
     created.paymentId = requiredId(paymentJson);
     if (record.fee.printedBooks > 0) {
-      await insert("tejas_book_orders", {
+      await staged("book_orders", () => insert("tejas_book_orders", {
         registration_id: created.registrationId,
         quantity: record.fee.printedBooks,
         amount: record.fee.printedBookAmount,
-      }, "return=minimal");
+      }, "return=minimal"));
     }
-    await insert("tejas_ebook_access", {
+    await staged("ebooks", () => insert("tejas_ebook_access", {
       registration_id: created.registrationId,
       student_count: record.fee.ebookAccess,
       amount: record.fee.ebookAmount,
       activated: false,
-    }, "return=minimal");
+    }, "return=minimal"));
     const uploadPath = `${record.reference}/upload.${record.uploadExt}`;
-    await uploadObject("tejas-registration-files", uploadPath, files.upload, SHEET_TYPES[record.uploadExt]);
+    await staged("storage_upload", () => uploadObject("tejas-registration-files", uploadPath, files.upload, SHEET_TYPES[record.uploadExt]));
     created.uploadPath = uploadPath;
-    await insert("tejas_registration_files", {
+    await staged("registration_files", () => insert("tejas_registration_files", {
       registration_id: created.registrationId,
       storage_path: uploadPath,
       content_type: SHEET_TYPES[record.uploadExt],
       byte_size: files.upload.length,
-    }, "return=minimal");
+    }, "return=minimal"));
     if (files.receipt && record.receiptExt) {
-      const receiptPath = `${record.reference}/receipt.${record.receiptExt}`;
-      await uploadObject("tejas-payment-proofs", receiptPath, files.receipt, RECEIPT_TYPES[record.receiptExt]);
+      const receipt = files.receipt;
+      const receiptExt = record.receiptExt;
+      const receiptPath = `${record.reference}/receipt.${receiptExt}`;
+      await staged("storage_upload", () => uploadObject("tejas-payment-proofs", receiptPath, receipt, RECEIPT_TYPES[receiptExt]));
       created.receiptPath = receiptPath;
-      await insert("tejas_payment_proofs", {
+      await staged("payment_proofs", () => insert("tejas_payment_proofs", {
         payment_id: created.paymentId,
         storage_path: receiptPath,
-        content_type: RECEIPT_TYPES[record.receiptExt],
-      }, "return=minimal");
+        content_type: RECEIPT_TYPES[receiptExt],
+      }, "return=minimal"));
     }
-    await insert("tejas_audit_logs", {
+    await staged("audit", () => insert("tejas_audit_logs", {
       registration_id: created.registrationId,
       actor: "school",
       action_name: "registration_submitted",
       note: record.payment.status,
-    }, "return=minimal");
-    if (idempotency) await storeIdempotency(idempotency.key, record.reference, idempotency.hash);
+    }, "return=minimal"));
+    if (idempotency) await staged("idempotency", () => storeIdempotency(idempotency.key, record.reference, idempotency.hash));
   } catch (error) {
     await compensate(created);
+    if (error instanceof StagedSaveError) throw error;
     if (error instanceof Error && error.message.startsWith("Database request failed")) throw error;
     throw new Error("Database request failed");
   }

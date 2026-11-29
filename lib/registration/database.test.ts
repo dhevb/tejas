@@ -132,6 +132,7 @@ test("a database registration writes the normalised rows and can be read back", 
     assert.equal(payment.history[0]?.note, "Payment Pending");
     // Printed-book extras are ignored in this release, so no book-order row is written.
     assert.equal(bookOrder, "");
+    assert.equal(JSON.parse(schoolBody).pan, "PQRSX1234L");
     assert.equal(schoolBody.includes('"pan_holder":"school"'), true);
     assert.equal(schoolBody.includes('"representative_name":null'), true);
     assert.equal(schoolBody.includes('"representative_designation":null'), true);
@@ -270,6 +271,91 @@ test("uploadExists checks the registration Storage object — missing/stale path
     assert.ok(calls.every((c) => !c.includes("service_role")));
     // Existence path must not issue a full unrestricted GET for the present object (HEAD succeeded).
     assert.equal(calls.some((c) => c.startsWith("GET ") && c.includes(`${REFERENCE}/upload.xlsx`)), false);
+  } finally {
+    globalThis.fetch = original;
+    if (previous.url === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previous.url;
+    if (previous.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.key;
+  }
+});
+
+test("blank individual PAN is stored as SQL null; valid PAN is preserved; invalid PAN is rejected", async () => {
+  const previous = { url: process.env.SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY };
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "s".repeat(24);
+  const original = globalThis.fetch;
+  const pans: unknown[] = [];
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.endsWith("/tejas_schools") && init?.method === "POST") {
+      pans.push(JSON.parse(String(init.body ?? "")).pan);
+      return jsonResponse([{ id: "school-1" }]);
+    }
+    if (url.endsWith("/tejas_registrations") && init?.method === "POST") return jsonResponse([{ id: "reg-1" }]);
+    if (url.endsWith("/tejas_students")) return jsonResponse([{ id: "student-1" }]);
+    if (url.endsWith("/tejas_payments")) return jsonResponse([{ id: "pay-1" }]);
+    if (url.includes("/storage/v1/object/")) return jsonResponse({ Key: "ok" });
+    return jsonResponse([], 201);
+  }) as typeof fetch;
+  const restore = () => {
+    globalThis.fetch = original;
+    if (previous.url === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previous.url;
+    if (previous.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.key;
+  };
+  try {
+    const blank = record();
+    blank.school.pan = "";
+    blank.channel = "individual-registration";
+    await insertRegistration(blank, { upload: Buffer.from("sheet"), receipt: null });
+    assert.equal(pans[0], null);
+
+    const valid = record();
+    valid.reference = "TEJAS-2026-ABCDEFGHJKLMNPQRSTU3";
+    await insertRegistration(valid, { upload: Buffer.from("sheet"), receipt: null });
+    assert.equal(pans[1], "PQRSX1234L");
+
+    const invalid = record();
+    invalid.school.pan = "not-a-pan";
+    invalid.reference = "TEJAS-2026-ABCDEFGHJKLMNPQRSTU4";
+    await assert.rejects(() => insertRegistration(invalid, { upload: Buffer.from("sheet"), receipt: null }), /Database request failed/);
+    assert.equal(pans.length, 2);
+  } finally {
+    restore();
+  }
+});
+
+test("a schools-stage database failure is tagged without leaking the request body", async () => {
+  const previous = { url: process.env.SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY };
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "s".repeat(24);
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.endsWith("/tejas_schools") && init?.method === "POST") {
+      return jsonResponse({ message: "new row violates check constraint tejas_schools_pan_check" }, 400);
+    }
+    return jsonResponse([], 201);
+  }) as typeof fetch;
+  try {
+    const { publicSaveFailureLog } = await import("@/lib/registration/save-diagnostics");
+    await insertRegistration(record(), { upload: Buffer.from("sheet"), receipt: null }).then(
+      () => {
+        throw new Error("expected failure");
+      },
+      (error: unknown) => {
+        const log = publicSaveFailureLog(error);
+        assert.equal(log.stage, "schools");
+        assert.equal(log.category, "http");
+        assert.equal(log.status, 400);
+        const serialized = JSON.stringify(log);
+        assert.equal(serialized.includes("pan_check"), false);
+        assert.equal(serialized.includes("PQRSX1234L"), false);
+        assert.equal(serialized.includes("Aarav"), false);
+      },
+    );
   } finally {
     globalThis.fetch = original;
     if (previous.url === undefined) delete process.env.SUPABASE_URL;

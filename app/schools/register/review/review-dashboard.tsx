@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { presentFee } from "@/lib/registration/fee";
 import { parseOwnerFileDownloadPath } from "@/lib/registration/owner-file-download";
 import { panHolderLabel } from "@/lib/registration/school";
+import { ReconciliationPanel } from "./reconciliation-panel";
 import {
   CLASS_NOT_IDENTIFIED,
   STANDARD_CLASS_NUMBERS,
@@ -723,6 +724,8 @@ export function ReviewDashboard() {
           </li>
         </ul>
       </section>
+
+      <ReconciliationPanel />
 
       <section className="rounded-2xl border border-tejas-border bg-white p-5 shadow-sm md:p-6" aria-label="Class-wise registration">
         <div className="flex flex-wrap items-end justify-between gap-4">

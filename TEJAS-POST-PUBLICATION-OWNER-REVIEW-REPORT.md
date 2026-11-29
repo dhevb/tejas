@@ -9,16 +9,7 @@
 
 ## Release identity (reconciled)
 
-### Current PR HEAD
-
-| Field | Value |
-|-------|-------|
-| Full SHA | `fb38c902e1df1c0c1378409952f4afc9f4911d92` |
-| Short | `fb38c90` |
-| Nature | **Documentation-only** reconciliation of this report (no application code) |
-| PR state | **Draft** (not merged, not approved for Production) |
-
-### Owner review freeze tip (application + prior docs; named for release approval)
+### Owner review freeze tip = Current PR HEAD (named for release approval)
 
 | Field | Value |
 |-------|-------|
@@ -26,6 +17,9 @@
 | Short | `893e8f9` |
 | Binding Preview deploy | `dpl_Eh3KVdbecWsEny7z4KQR7aWpBuwQ` |
 | Preview URL | `https://tejas-cjswe4prt-dhe-projects.vercel.app` |
+| PR state | **Draft** (not merged, not approved for Production) |
+
+Later commits on this branch that only edit this report are **documentation trail** and do not change application behavior. Owner freeze for Preview evidence remains `893e8f9` / `dpl_Eh3KVdbecWsEny7z4KQR7aWpBuwQ`.
 
 ### Commit chain (identify separately)
 
@@ -33,10 +27,8 @@
 |--------|------|
 | `581db3761fd7802ae1a9263d46762d1a4cb7e17a` (`581db37`) | **Implementation** — redesign `/learn/staff` into sectional Learning Content Management dashboard |
 | `ee20941ecfaaa61603caf3b660a902a4273e5c96` (`ee20941`) | **Correction** — remove stale `english-mathematics-absent` catalog quality note; keep genuine flags; portal test guards |
-| `893e8f98f6e41a245c991f09660c62e552619376` (`893e8f9`) | **Documentation** — prior owner-review report tip note (Owner-named freeze tip) |
-| `fb38c902e1df1c0c1378409952f4afc9f4911d92` (`fb38c90`) | **Documentation** — final release documentation reconciliation (this file only) |
-
-No application-code changes are in scope for the `fb38c90` reconciliation commit.
+| `893e8f98f6e41a245c991f09660c62e552619376` (`893e8f9`) | **Documentation** — owner-review report tip note · **Owner-named Current PR HEAD / freeze tip** |
+| `d7e38379e807d6560274d22cecfa5e33f0c656d3` (`d7e3837`) and any subsequent docs-only tips | **Documentation trail** — release documentation reconciliation of this file only (no application code) |
 
 ### Preview deployments
 
@@ -108,7 +100,7 @@ No publication overlay, payment, student, or validation-rule weakening.
 |------|-------|---------------|
 | Staff UI redesign | `app/learn/staff/page.tsx`, `app/learn/staff/staff-console.tsx` | `581db37` |
 | Stale quality note cleanup | `content/portal/catalog.json`, `scripts/extract_portal_content.py`, `lib/portal/portal.test.ts` | `ee20941` |
-| Owner review report | `TEJAS-POST-PUBLICATION-OWNER-REVIEW-REPORT.md` | `ee20941` / `893e8f9` / `fb38c90` (docs only) |
+| Owner review report | `TEJAS-POST-PUBLICATION-OWNER-REVIEW-REPORT.md` | `ee20941` / `893e8f9` (+ docs-only trail) |
 
 ---
 
@@ -187,6 +179,6 @@ Production still serves the pre-PR catalog (including the old third flag) until 
 
 ## Stop for final Owner release approval
 
-Documentation reconciled to Owner freeze tip `893e8f98f6e41a245c991f09660c62e552619376`, Preview `dpl_Eh3KVdbecWsEny7z4KQR7aWpBuwQ` (`https://tejas-cjswe4prt-dhe-projects.vercel.app`), docs HEAD `fb38c90`, and Production `2fb800a` / `dpl_977KttuDDX34YT8PGErYKahh69FS` (18/18 · 90/90).
+Documentation reconciled to **Current PR HEAD / freeze tip** `893e8f98f6e41a245c991f09660c62e552619376`, latest Preview `dpl_Eh3KVdbecWsEny7z4KQR7aWpBuwQ` (`https://tejas-cjswe4prt-dhe-projects.vercel.app`), older UI-only Preview `dpl_JDtK8R42PijgEuuQUYy2MeBdxfZp`, and Production `2fb800a` / `dpl_977KttuDDX34YT8PGErYKahh69FS` (18/18 · 90/90).
 
 **Production unchanged. No application code changed in this reconciliation. No mutations performed. PR #78 remains Draft.**

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/seo";
 
-const disallow = ["/api/", "/learn/", "/beta"];
+const disallow = ["/api/", "/learn/", "/beta", "/verify/", "/results/certificate-specimens"];
 const allow = ["/", "/learn$", "/learn/register"];
 
 const aiBots = [

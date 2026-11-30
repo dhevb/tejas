@@ -124,7 +124,7 @@ Capture after Vercel Preview is ready (attach in PR comment):
 | `npm test` | PASS (182) |
 | `npx tsc --noEmit` | PASS |
 | `npm run lint` | PASS (pre-existing `<img>` warnings only) |
-| `npm run build` | (this push) |
+| `npm run build` | PASS |
 
 ---
 

@@ -99,8 +99,9 @@ export function TejasNavbar() {
         </div>
 
         <div className="hidden shrink-0 items-center gap-2 xl:flex">
-          <Link href="/learn" className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-tejas-ink hover:bg-stone-100" aria-label="E-book and mock tests" title="E-book & mock tests">
-            <BookOpen className="h-5 w-5" aria-hidden />
+          <Link href="/learn" className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-xs font-medium text-tejas-ink hover:bg-stone-100 sm:text-sm" aria-label="E-book and mock tests" title="E-book & mock tests">
+            <BookOpen className="h-4 w-4" aria-hidden />
+            <span>E-book</span>
           </Link>
           <Link href="/learn/login" className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium text-tejas-ink hover:bg-stone-100" aria-label="Student sign in">
             <User className="h-4 w-4" aria-hidden />

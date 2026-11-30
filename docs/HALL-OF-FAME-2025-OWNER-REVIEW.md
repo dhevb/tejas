@@ -61,7 +61,7 @@ Overall Level E PDF school line prints **Sharda Sarvhitkari School, Chandigarh**
 | 10 | 1st | C | ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE | `Anshuman Singh` | Anshuman Singh | Verified |
 | 11 | 1st | D | ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE | `Seerat Kaur` | Seerat Kaur | Verified |
 | 12 | 1st | E | ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE | `Adarsh Kumar Jha` | Adarsh Kumar Jha | Verified |
-| 13 | 1st | D | SCHOOL OF EMINENCE, MOHALI | `Pihu  sharma` | Pihu Sharma | Owner review |
+| 13 | 1st | D | SCHOOL OF EMINENCE, MOHALI | `Pihu  sharma` | Pihu Sharma | Owner approved |
 | 14 | 1st | E | SCHOOL OF EMINENCE, MOHALI | `Hussain Mohammad` | Hussain Mohammad | Verified |
 | 15 | 1st | C | GMSSSS, PANCHKULA | `Damanpreet Singh` | Damanpreet Singh | Verified |
 | 16 | 1st | D | GMSSSS, PANCHKULA | `Vaanya` | Vaanya | Verified |
@@ -76,12 +76,12 @@ Overall Level E PDF school line prints **Sharda Sarvhitkari School, Chandigarh**
 | 25 | 1st | A | SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH | `Aaravya Thakur` | Aaravya Thakur | Verified |
 | 26 | 1st | B | SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH | `Paramveer Singh` | Paramveer Singh | Verified |
 | 27 | 1st | C | SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH | `Amol Kumar` | Amol Kumar | Verified |
-| 28 | 1st | D | SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH | `Kanav` | Kanav | Owner review |
+| 28 | 1st | D | SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH | `Kanav` | Kanav | Owner approved |
 | 29 | 1st | E | SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH | `Nidhi` | Nidhi | Verified |
-| 30 | 1st | A | ANGELS WORLD SCHOOL, MORINDA | `Sehajpreet singh` | Sehajpreet Singh | Owner review |
+| 30 | 1st | A | ANGELS WORLD SCHOOL, MORINDA | `Sehajpreet singh` | Sehajpreet Singh | Owner approved |
 | 31 | 1st | B | ANGELS WORLD SCHOOL, MORINDA | `Mansirat Kaur` | Mansirat Kaur | Verified |
 | 32 | 1st | C | ANGELS WORLD SCHOOL, MORINDA | `Sahibjot Singh` | Sahibjot Singh | Verified |
-| 33 | 1st | D | ANGELS WORLD SCHOOL, MORINDA | `Jagraj singh` | Jagraj Singh | Owner review |
+| 33 | 1st | D | ANGELS WORLD SCHOOL, MORINDA | `Jagraj singh` | Jagraj Singh | Owner approved |
 | 34 | 1st | E | ANGELS WORLD SCHOOL, MORINDA | `Aniket Dhiman` | Aniket Dhiman | Verified |
 | 35 | 1st | E | WISDOM WORLD SCHOOL, KURUKSHETRA | `Garv` | Garv | Verified |
 | 36 | 1st | D | WISDOM WORLD SCHOOL, KURUKSHETRA | `Kanav Goyal` | Kanav Goyal | Verified |
@@ -117,10 +117,10 @@ Overall Level E PDF school line prints **Sharda Sarvhitkari School, Chandigarh**
 | 66 | 3rd | C | ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE | `Abhik Singh` | Abhik Singh | Verified |
 | 67 | 3rd | D | ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE | `Maninder Singh` | Maninder Singh | Verified |
 | 68 | 3rd | E | ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE | `Aryan Kumar` | Aryan Kumar | Verified |
-| 69 | 3rd | D | SCHOOL OF EMINENCE, MOHALI | `Azmat Khaan` | Azmat Khaan | Owner review |
+| 69 | 3rd | D | SCHOOL OF EMINENCE, MOHALI | `Azmat Khaan` | Azmat Khaan | Owner approved |
 | 70 | 3rd | E | SCHOOL OF EMINENCE, MOHALI | `Gurmanjot Singh` | Gurmanjot Singh | Verified |
 | 71 | 3rd | C | GMSSSS, PANCHKULA | `Anshika` | Anshika | Verified |
-| 72 | 3rd | D | GMSSSS, PANCHKULA | `Gauri 8th` | Gauri | Owner review |
+| 72 | 3rd | D | GMSSSS, PANCHKULA | `Gauri 8th` | Gauri | Owner approved |
 | 73 | 3rd | A | JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI | `Ahana Mirza` | Ahana Mirza | Verified |
 | 74 | 3rd | B | JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI | `Vanshika` | Vanshika | Verified |
 | 75 | 3rd | C | JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI | `Daksh Sood` | Daksh Sood | Verified |

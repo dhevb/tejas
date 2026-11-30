@@ -29,10 +29,8 @@ export default function robots(): MetadataRoute.Robots {
         allow,
         disallow,
       })),
-      {
-        userAgent: "Bytespider",
-        disallow: ["/"],
-      },
+      // BLOCKED — OWNER DECISION D6: do not add Bytespider (or GPTBot/ClaudeBot) disallow
+      // until the owner confirms crawler policy. Unapproved site-wide bot blocks are not shipped.
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,

@@ -35,6 +35,8 @@ export type PortalQuestion = {
   explanationAvailable: boolean;
 };
 
+export type PortalPassage = { title: string; text: string };
+
 export type PortalTest = {
   id: string;
   bookId: string;
@@ -58,6 +60,8 @@ export type PortalTest = {
   publicationStatus: PublicationStatus;
   sourceCheck: string;
   assignedClasses: number[];
+  /** Section C reading-comprehension passage (English only). Shown above Q23 in the test UI. */
+  passage?: PortalPassage;
   questions: PortalQuestion[];
 };
 
@@ -326,11 +330,20 @@ export function publicationOf(base: PublicationStatus, override: PublicationStat
   return override ?? base;
 }
 
+/** True when the test has a Section C reading-comprehension block. */
+export function hasReadingComprehension(test: Pick<PortalTest, "questions">): boolean {
+  return test.questions.some((question) => /^Section C\b/i.test(question.section));
+}
+
 export function contentChecked(test: PortalTest): boolean {
+  // A test may start when every question has four options and an answer key.
+  // explanationAvailable is intentionally NOT required: English and Mathematics
+  // booklets ship an answer key only (the UI shows "Correct answer: X").
+  // A Section C reading-comprehension test must also carry its passage.
   return test.questionCount > 0
     && test.answerKeyAvailable
-    && test.explanationAvailable
-    && test.questions.every((question) => question.answerKeyAvailable && question.explanationAvailable && question.options.length === 4);
+    && test.questions.every((question) => question.answerKeyAvailable && question.options.length === 4)
+    && (!hasReadingComprehension(test) || Boolean(test.passage?.title?.trim() && test.passage?.text?.trim()));
 }
 
 export function decideAccess(input: {

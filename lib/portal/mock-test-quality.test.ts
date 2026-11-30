@@ -66,14 +66,35 @@ test("every test has four unique options, a consistent answer key and the declar
   }
 });
 
-test("no option has a zero denominator", () => {
+/**
+ * Source-backed zero-denominator defects that must NOT be silently rewritten.
+ * mat-c04-mt04 Q14 D is `5/0` in subject-catalog-fragment.json / source DOCX.
+ * Replacing it with an invented distractor (e.g. 4/11) requires owner confirmation.
+ */
+const SOURCE_ZERO_DENOMINATOR_ALLOWLIST = new Set(["mat-c04-mt04:14:D"]);
+
+test("no option has a zero denominator except documented source defects awaiting owner", () => {
+  const hits: string[] = [];
   for (const item of catalog.tests) {
     for (const question of item.questions) {
       for (const option of question.options) {
-        assert.doesNotMatch(option.text, /\d\s*\/\s*0+(?![\d.])/, `${item.id} Q${question.number} option ${option.key} "${option.text}"`);
+        if (!/\d\s*\/\s*0+(?![\d.])/.test(option.text)) continue;
+        const key = `${item.id}:${question.number}:${option.key}`;
+        if (SOURCE_ZERO_DENOMINATOR_ALLOWLIST.has(key)) continue;
+        hits.push(`${key} "${option.text}"`);
       }
     }
   }
+  assert.deepEqual(hits, []);
+});
+
+test("Maths Class 4 Mock 4 Q14 keeps the source-backed 5/0 distractor until owner chooses a replacement", () => {
+  const question = catalog.tests.find((item) => item.id === "mat-c04-mt04")?.questions.find((item) => item.number === 14);
+  assert.ok(question);
+  assert.equal(question.prompt, "What is 9/11 − 4/11?");
+  assert.equal(question.options.find((option) => option.key === "D")?.text, "5/0");
+  assert.equal(question.correct, "C");
+  assert.equal(question.options.find((option) => option.key === question.correct)?.text, "5/11");
 });
 
 test("Maths Class 3 Mock 3 Q12 uses 4/20 instead of 4/0 and keeps the correct answer", () => {

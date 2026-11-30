@@ -1,5 +1,5 @@
 import type { OlympiadPortalContent } from "@/content/types";
-import { currentCycle } from "@/content/current-cycle";
+import { currentCycle, pastEnglishOlympiad2025 } from "@/content/current-cycle";
 
 export const englishOlympiad: OlympiadPortalContent = {
   slug: "english",
@@ -20,9 +20,13 @@ export const englishOlympiad: OlympiadPortalContent = {
   icon: "book-open",
   color: "#A3531C",
   grades: currentCycle.grades,
-  duration: { en: "Reading 10 min + Answering 50 min (60 min total)", hi: "पठन 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)" },
+  duration: {
+    en: "OMR Filling 10 min + Answering 50 min (60 min total)",
+    hi: "OMR भरना 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)",
+  },
   questions: 50,
   registrationOpen: true,
+  partner: pastEnglishOlympiad2025.partner,
   eligibility: [
     {
       en: "Students enrolled in recognised schools across Bharat",
@@ -42,11 +46,32 @@ export const englishOlympiad: OlympiadPortalContent = {
     },
   ],
   examPattern: [
-    { section: { en: "Classes 3–5", hi: "कक्षा 3–5" }, questions: 40, marks: 40 },
-    { section: { en: "Classes 6–8", hi: "कक्षा 6–8" }, questions: 45, marks: 45 },
-    { section: { en: "Classes 9–10", hi: "कक्षा 9–10" }, questions: 50, marks: 50 },
+    {
+      section: { en: "Classes 3–5: RC 5 · Parts of Speech 15 · Vocabulary 15 · HOTS 5 (40Q)", hi: "कक्षा 3–5: 40 प्रश्न" },
+      questions: 40,
+      marks: 40,
+    },
+    {
+      section: { en: "Classes 6–8: RC 5 · Grammar 20 · Vocabulary 15 · HOTS 5 (45Q)", hi: "कक्षा 6–8: 45 प्रश्न" },
+      questions: 45,
+      marks: 45,
+    },
+    {
+      section: { en: "Classes 9–10: RC (A&R) 5 · Grammar 20 · Vocabulary 20 · HOTS 5 (50Q)", hi: "कक्षा 9–10: 50 प्रश्न" },
+      questions: 50,
+      marks: 50,
+    },
   ],
-  syllabus: [],
+  syllabus: [
+    {
+      level: { en: "Classes 3–10", hi: "कक्षा 3–10" },
+      classes: { en: "See official syllabus page", hi: "आधिकारिक पाठ्यक्रम पृष्ठ देखें" },
+      topics: [
+        { en: "Full class-wise chapter list published at /syllabus/english", hi: "पूर्ण अध्याय सूची /syllabus/english पर" },
+        { en: "Download the official DHE syllabus (DOCX) from the syllabus page", hi: "पाठ्यक्रम पृष्ठ से आधिकारिक DOCX डाउनलोड करें" },
+      ],
+    },
+  ],
   preparationRoadmap: [
     {
       phase: { en: "Foundation (Weeks 1–2)", hi: "नींव (सप्ताह 1–2)" },
@@ -66,27 +91,18 @@ export const englishOlympiad: OlympiadPortalContent = {
       phase: { en: "Mock & OMR Practice (Weeks 5–6)", hi: "मॉक एवं OMR अभ्यास (सप्ताह 5–6)" },
       description: {
         en: "Practise reading and OMR marking with school material. After e-book payment is verified, five English mock tests open in the student portal when published.",
-        hi: "विद्यालय की सामग्री से पठन और OMR अभ्यास करें। इस वेबसाइट पर अंग्रेज़ी मॉक टेस्ट प्रकाशित नहीं है।",
+        hi: "विद्यालय की सामग्री से पठन और OMR अभ्यास करें। ई-पुस्तक का भुगतान सत्यापित होने और टेस्ट प्रकाशित होने पर पाँच अंग्रेज़ी मॉक टेस्ट छात्र पोर्टल में खुलते हैं।",
       },
     },
   ],
   books: [
     {
-      title: { en: "TEJAS English Olympiad workbook", hi: "TEJAS अंग्रेज़ी ओलंपियाड कार्यपुस्तिका" },
+      title: { en: "TEJAS English e-books (Classes 3–10)", hi: "TEJAS अंग्रेज़ी ई-पुस्तकें (कक्षा 3–10)" },
       author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Not supplied", hi: "उपलब्ध नहीं" },
+      publisher: { en: "Student portal", hi: "छात्र पोर्टल" },
       description: {
-        en: "A workbook file has not been published on this website.",
-        hi: "कार्यपुस्तिका की फाइल इस वेबसाइट पर प्रकाशित नहीं है।",
-      },
-    },
-    {
-      title: { en: "1st DHE English Olympiad — Previous Year Collection", hi: "प्रथम DHE अंग्रेज़ी ओलंपियाड — पिछले वर्ष संग्रह" },
-      author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Not supplied on this website", hi: "इस वेबसाइट पर उपलब्ध नहीं" },
-      description: {
-        en: "Historical 2025 English Olympiad material. Not a current-session partner listing for TEJAS Olympiad 2026–27.",
-        hi: "2025 अंग्रेज़ी ओलंपियाड की ऐतिहासिक सामग्री। TEJAS 2026–27 का वर्तमान साझेदार नहीं।",
+        en: "One e-book per class, each with five mock tests. They open from the student portal after payment is verified and the book is published.",
+        hi: "प्रत्येक कक्षा की एक ई-पुस्तक, पाँच मॉक टेस्ट सहित। भुगतान सत्यापन और प्रकाशन के बाद छात्र पोर्टल में खुलती है।",
       },
     },
   ],
@@ -95,23 +111,23 @@ export const englishOlympiad: OlympiadPortalContent = {
   previousPapers: [
     {
       id: "eng-2025-all",
-      title: { en: "1st DHE English Olympiad — All Levels", hi: "प्रथम DHE अंग्रेज़ी ओलंपियाड — सभी स्तर" },
+      title: { en: "1st DHE English Olympiad — All Classes", hi: "प्रथम DHE अंग्रेज़ी ओलंपियाड — सभी कक्षाएँ" },
       year: 2025,
-      level: { en: "Levels A–E", hi: "स्तर A–E" },
+      level: { en: "Classes I–X", hi: "कक्षा I–X" },
       edition: "SMK 5.0",
     },
   ],
   videoLectures: [],
   awards: [
     {
-      level: { en: "Overall Top 3 (Each Level)", hi: "समग्र शीर्ष 3 (प्रत्येक स्तर)" },
+      level: { en: "Overall Top 3 (Each Class)", hi: "समग्र शीर्ष 3 (प्रत्येक कक्षा)" },
       description: {
         en: "₹3,100, ₹2,100, and ₹1,500, plus ten consolation prizes of ₹500 each, for overall toppers in each class across participating schools. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Outstanding students also receive gold, silver, and bronze medals.",
         hi: "₹3,100, ₹2,100, ₹1,500 और दस सांत्वना पुरस्कार ₹500।",
       },
     },
     {
-      level: { en: "School-wise Top 3 (Each Level)", hi: "विद्यालयवार शीर्ष 3" },
+      level: { en: "School-wise Top 3 (Each Class)", hi: "विद्यालयवार शीर्ष 3" },
       description: {
         en: "Medals, certificates, and recognition for school-level champions in each participating class (Classes 3–10)",
         hi: "कक्षा 3–10 में विद्यालय स्तर चैंपियन के लिए पदक और प्रमाणपत्र",
@@ -127,8 +143,8 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       level: { en: "TEJAS National Felicitation", hi: "TEJAS राष्ट्रीय सम्मान" },
       description: {
-        en: "Top achievers honoured at the TEJAS National Felicitation Ceremony — independent event, details TBA",
-        hi: "TEJAS राष्ट्रीय सम्मान समारोह में शीर्ष achievers",
+        en: "Top achievers are honoured at the TEJAS National Felicitation Ceremony. The organiser will announce the details.",
+        hi: "TEJAS राष्ट्रीय सम्मान समारोह में शीर्ष विजेताओं का सम्मान। विवरण आयोजक घोषित करेंगे।",
       },
     },
   ],
@@ -149,15 +165,15 @@ export const englishOlympiad: OlympiadPortalContent = {
         hi: "TEJAS अंग्रेज़ी ओलंपियाड कब है?",
       },
       answer: {
-        en: "TEJAS English is on 10 December 2026. Registration opened on 3 November 2026 and remains open. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
-        hi: "TEJAS अंग्रेज़ी 10 दिसंबर 2026 को है। पंजीकरण 3 नवंबर 2026 से खुला है और अभी खुला है।",
+        en: "TEJAS English is on 10 December 2026. Schools register from 3 November 2026 to 30 November 2026. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
+        hi: "TEJAS अंग्रेज़ी 10 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },
     {
-      question: { en: "What marks and duration are published for TEJAS English?", hi: "TEJAS अंग्रेज़ी के अंक और अवधि?" },
+      question: { en: "Is there negative marking?", hi: "क्या नेगेटिव मार्किंग है?" },
       answer: {
-        en: "Total marks: Classes 3–5 = 40, Classes 6–8 = 45, Classes 9–10 = 50. OMR Filling 10 minutes, Answering 50 minutes, Total Duration 60 minutes.",
-        hi: "कुल अंक: कक्षा 3–5 = 40, 6–8 = 45, 9–10 = 50। पठन 10 मिनट, उत्तर 50 मिनट, कुल 60 मिनट।",
+        en: "The 1st DHE English Olympiad (2025) used MCQ papers on OMR sheets, and its published description says there was no negative marking. TEJAS Olympiad 2026–27 notes on this website do not state a negative-marking rule.",
+        hi: "प्रथम DHE अंग्रेज़ी ओलंपियाड (2025) में OMR पर MCQ थे। 2026–27 के नोट्स में नेगेटिव मार्किंग का नियम नहीं लिखा है।",
       },
     },
     {
@@ -217,7 +233,7 @@ export const englishOlympiad: OlympiadPortalContent = {
       title: { en: "Benefits for Schools", hi: "विद्यालयों के लिए लाभ" },
       points: [
         { en: "Data-driven academic insights from Olympiad performance", hi: "ओलंपियाड प्रदर्शन से डेटा-संचालित अंतर्दृष्टि" },
-        { en: "Multi-level recognition and motivation system", hi: "बहु-स्तरीय मान्यता प्रणाली" },
+        { en: "Class-wise recognition and motivation system", hi: "कक्षा-वार मान्यता और प्रेरणा प्रणाली" },
         { en: "Visibility at Shiksha Mahakumbh national platform", hi: "शिक्षा महाकुंभ राष्ट्रीय मंच पर दृश्यता" },
       ],
     },
@@ -250,10 +266,10 @@ export const englishOlympiad: OlympiadPortalContent = {
     },
   ],
   hallOfFameHighlights: [
-    { name: "Kanav Goyal", school: "Wisdom World School, Kurukshetra", level: { en: "Level D — 1st", hi: "स्तर D — प्रथम" }, year: 2025 },
-    { name: "Nidhi", school: "Sharda Sarvhitkari School, Chandigarh", level: { en: "Level E — 1st", hi: "स्तर E — प्रथम" }, year: 2025 },
-    { name: "Kasak Thakur", school: "Kundan International School, Chandigarh", level: { en: "Level B — 1st", hi: "स्तर B — प्रथम" }, year: 2025 },
-    { name: "Nashra", school: "St. Vivekanand Millennium School, Pinjore", level: { en: "Level A — 1st", hi: "स्तर A — प्रथम" }, year: 2025 },
+    { name: "Kanav Goyal", school: "Wisdom World School, Kurukshetra", level: { en: "Classes VII–VIII — 1st", hi: "कक्षा VII–VIII — प्रथम" }, year: 2025 },
+    { name: "Nidhi", school: "Sharda Sarvhitkari School, Chandigarh", level: { en: "Classes IX–X — 1st", hi: "कक्षा IX–X — प्रथम" }, year: 2025 },
+    { name: "Kasak Thakur", school: "Kundan International School, Chandigarh", level: { en: "Classes III–IV — 1st", hi: "कक्षा III–IV — प्रथम" }, year: 2025 },
+    { name: "Nashra", school: "St. Vivekanand Millennium School, Pinjore", level: { en: "Classes I–II — 1st", hi: "कक्षा I–II — प्रथम" }, year: 2025 },
   ],
   skillsDeveloped: [
     { en: "Vocabulary building and contextual usage", hi: "शब्दावली निर्माण" },
@@ -276,15 +292,15 @@ export const englishOlympiad: OlympiadPortalContent = {
   sampleQuestions: [
     {
       question: { en: "Choose the synonym of 'Benevolent': (a) Kind (b) Cruel (c) Silent (d) Swift", hi: "Benevolent का पर्यायवाची चुनें" },
-      hint: { en: "Level D — Vocabulary", hi: "स्तर D — शब्दावली" },
+      hint: { en: "Vocabulary", hi: "शब्दावली" },
     },
     {
       question: { en: "Read: 'The early bird catches the worm.' What does this proverb mean?", hi: "यह कहावत क्या अर्थ देती है?" },
-      hint: { en: "Level C — Comprehension", hi: "स्तर C — बोध" },
+      hint: { en: "Comprehension", hi: "बोध" },
     },
     {
       question: { en: "Identify the error: 'She don't like apples.'", hi: "त्रुटि पहचानें" },
-      hint: { en: "Level E — Grammar", hi: "स्तर E — व्याकरण" },
+      hint: { en: "Grammar", hi: "व्याकरण" },
     },
   ],
 };

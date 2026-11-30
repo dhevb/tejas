@@ -20,7 +20,10 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   icon: "calculator",
   color: "#1A2B5D",
   grades: currentCycle.grades,
-  duration: { en: "Reading 10 min + Answering 50 min (60 min total)", hi: "पठन 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)" },
+  duration: {
+    en: "OMR Filling 10 min + Answering 50 min (60 min total)",
+    hi: "OMR भरना 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)",
+  },
   questions: 50,
   registrationOpen: true,
   eligibility: [
@@ -33,13 +36,36 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
       hi: "TEJAS ओलंपियाड वेबसाइट पर विद्यालय पंजीकरण। आयोजक समग्र शिक्षा विभाग (DHE) है।",
     },
     {
-      en: "Grade-appropriate level assignment (Levels B–E for current TEJAS Edition)",
-      hi: "कक्षा-अनुकूल स्तर निर्धारण",
+      en: "Class range: Classes 3–10",
+      hi: "कक्षा सीमा: कक्षा 3–10",
     },
   ],
   examPattern: [
-    { section: { en: "Classes 3–5", hi: "कक्षा 3–5" }, questions: 40, marks: 40 },
-    { section: { en: "Classes 6–10", hi: "कक्षा 6–10" }, questions: 50, marks: 50 },
+    {
+      section: { en: "Number Systems & Arithmetic", hi: "संख्या प्रणाली एवं अंकगणित" },
+      questions: 15,
+      marks: 15,
+    },
+    {
+      section: { en: "Algebra & Patterns", hi: "बीजगणित एवं पैटर्न" },
+      questions: 12,
+      marks: 12,
+    },
+    {
+      section: { en: "Geometry & Mensuration", hi: "ज्यामिति एवं मापन" },
+      questions: 10,
+      marks: 10,
+    },
+    {
+      section: { en: "Logical Reasoning & Data", hi: "तार्किक तर्क एवं डेटा" },
+      questions: 8,
+      marks: 8,
+    },
+    {
+      section: { en: "Higher-Order Problem Solving", hi: "उच्च स्तरीय समस्या समाधान" },
+      questions: 5,
+      marks: 5,
+    },
   ],
   syllabus: [],
   preparationRoadmap: [
@@ -53,23 +79,27 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       phase: { en: "Practice (Weeks 3–4)", hi: "अभ्यास (सप्ताह 3–4)" },
       description: {
-        en: "Revise the school mathematics course. This website has not published a Mathematics sample paper.",
-        hi: "विद्यालय का गणित पाठ्यक्रम दोहराएँ। इस वेबसाइट पर गणित का नमूना प्रश्नपत्र प्रकाशित नहीं है।",
+        en: "Revise the school mathematics course and the class e-book. Practise the chapters listed in the official syllabus.",
+        hi: "विद्यालय का गणित पाठ्यक्रम और कक्षा की ई-पुस्तक दोहराएँ। आधिकारिक पाठ्यक्रम में दिए अध्यायों का अभ्यास करें।",
       },
     },
     {
       phase: { en: "Mock Tests (Weeks 5–6)", hi: "मॉक टेस्ट (सप्ताह 5–6)" },
       description: {
-        en: "Full-length timed tests with OMR practice. Aim for accuracy first, then speed.",
-        hi: "OMR अभ्यास के साथ पूर्ण लंबाई समयबद्ध टेस्ट।",
+        en: "Five mock tests come with each Mathematics e-book. They open from the student portal after payment is verified and the test is published. Aim for accuracy first, then speed.",
+        hi: "प्रत्येक गणित ई-पुस्तक के साथ पाँच मॉक टेस्ट हैं। वे भुगतान सत्यापन और प्रकाशन के बाद छात्र पोर्टल में खुलते हैं।",
       },
     },
   ],
   books: [
     {
-      title: { en: "TEJAS Mathematics Olympiad workbook", hi: "TEJAS गणित ओलंपियाड कार्यपुस्तिका" },
+      title: { en: "TEJAS Mathematics e-books (Classes 3–10)", hi: "TEJAS गणित ई-पुस्तकें (कक्षा 3–10)" },
       author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Not supplied", hi: "उपलब्ध नहीं" },
+      publisher: { en: "Student portal", hi: "छात्र पोर्टल" },
+      description: {
+        en: "One e-book per class, each with five mock tests. They open from the student portal after payment is verified and the book is published.",
+        hi: "प्रत्येक कक्षा की एक ई-पुस्तक, पाँच मॉक टेस्ट सहित। भुगतान सत्यापन और प्रकाशन के बाद छात्र पोर्टल में खुलती है।",
+      },
     },
     {
       title: { en: "NCERT Mathematics — Grade-wise Revision", hi: "NCERT गणित — कक्षावार संशोधन" },
@@ -83,7 +113,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   videoLectures: [],
   awards: [
     {
-      level: { en: "National Top Achievers", hi: "राष्ट्रीय शीर्ष achievers" },
+      level: { en: "Overall Toppers (Each Class)", hi: "समग्र शीर्ष (प्रत्येक कक्षा)" },
       description: {
         en: "₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Gold, silver, and bronze medals for outstanding students.",
         hi: "पदक, प्रमाणपत्र और TEJAS राष्ट्रीय सम्मान",
@@ -108,7 +138,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       question: { en: "When is TEJAS Mathematics Olympiad?", hi: "TEJAS गणित ओलंपियाड कब है?" },
       answer: {
-        en: "TEJAS Mathematics is on 9 December 2026. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions.",
+        en: "TEJAS Mathematics is on 9 December 2026. Schools register from 3 November 2026 to 30 November 2026.",
         hi: "TEJAS गणित 9 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },
@@ -178,11 +208,11 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   sampleQuestions: [
     {
       question: { en: "If 3x + 7 = 22, find x.", hi: "3x + 7 = 22 में x ज्ञात करें" },
-      hint: { en: "Level D — Algebra", hi: "स्तर D — बीजगणित" },
+      hint: { en: "Algebra", hi: "बीजगणित" },
     },
     {
       question: { en: "What is 25% of 480?", hi: "480 का 25% क्या है?" },
-      hint: { en: "Level C — Percentages", hi: "स्तर C — प्रतिशत" },
+      hint: { en: "Percentages", hi: "प्रतिशत" },
     },
   ],
 };

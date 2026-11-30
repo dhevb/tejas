@@ -97,7 +97,7 @@ export interface OlympiadPortalContent {
   skillsDeveloped: LocalizedString[];
   learningOutcomes: LocalizedString[];
   careerPathways: LocalizedString[];
-  sampleQuestions: { question: LocalizedString; hint?: LocalizedString }[];
+  sampleQuestions: { question: LocalizedString; options?: LocalizedString[]; hint?: LocalizedString }[];
 }
 
 export interface EditionTimelineEvent {

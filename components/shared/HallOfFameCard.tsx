@@ -28,7 +28,7 @@ export function HallOfFameCard({ entry, className }: HallOfFameCardProps) {
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tejas-gold/15 text-tejas-gold-dark">
           <Icon className="h-6 w-6" aria-hidden />
         </div>
-        <Badge variant="gold">#{entry.rank}</Badge>
+        {entry.category !== "school" && <Badge variant="gold">#{entry.rank}</Badge>}
       </div>
       <h3 className="mt-4 text-lg font-bold text-tejas-ink">{entry.name}</h3>
       <p className="text-sm font-medium text-tejas-saffron">{entry.achievement}</p>

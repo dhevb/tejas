@@ -1,19 +1,27 @@
 import type { OlympiadPortalContent } from "@/content/types";
 
+/**
+ * TEJAS Future Tech is built around two Internet of Things (IoT) e-books.
+ *   Book 1 (Classes 6–8): Understanding IoT and IoT with Arduino
+ *   Book 2 (Classes 9–10): IoT with ESP32 and IoT with Raspberry Pi
+ * Sample questions below are copied word-for-word (prompt + four options) from the
+ * Future Tech mock tests in content/portal/catalog.json. No answer is shown on this page.
+ * Duration labels follow owner-approved PR #88 wording (OMR Filling 10 + Answering 50 = 60).
+ */
 export const technologyOlympiad: OlympiadPortalContent = {
   slug: "technology",
   name: { en: "TEJAS Future Tech", hi: "TEJAS फ्यूचर टेक" },
   tagline: {
-    en: "TEJAS Future Tech Olympiad — Classes 6–10",
-    hi: "TEJAS फ्यूचर टेक ओलंपियाड — कक्षा 6–10",
+    en: "TEJAS Future Tech Olympiad — IoT for Classes 6–10",
+    hi: "TEJAS फ्यूचर टेक ओलंपियाड — कक्षा 6–10 के लिए IoT",
   },
   description: {
-    en: "TEJAS Future Tech Olympiad is examined offline on 11 December 2026 for Classes 6–10. It assesses digital literacy, computational thinking, and awareness of emerging technologies.",
-    hi: "TEJAS फ्यूचर टेक ओलंपियाड कक्षा 6–10 के लिए है। परीक्षा 11 दिसंबर 2026 को है।",
+    en: "TEJAS Future Tech Olympiad is examined offline on 11 December 2026 for Classes 6–10. It is based on two IoT books: Book 1 (Classes 6–8) covers Understanding IoT and IoT with Arduino; Book 2 (Classes 9–10) covers IoT with ESP32 and IoT with Raspberry Pi.",
+    hi: "TEJAS फ्यूचर टेक ओलंपियाड कक्षा 6–10 के लिए है। परीक्षा 11 दिसंबर 2026 को है। पुस्तक 1 (कक्षा 6–8): IoT को समझना और Arduino के साथ IoT। पुस्तक 2 (कक्षा 9–10): ESP32 और Raspberry Pi के साथ IoT।",
   },
   whySubject: {
-    en: "Technology-enabled education is part of the work of the Department of Holistic Education. TEJAS Future Tech Olympiad is the current stream for Classes 6–10.",
-    hi: "TEJAS फ्यूचर टेक ओलंपियाड कक्षा 6–10 के लिए है। आयोजक समग्र शिक्षा विभाग है।",
+    en: "The Internet of Things connects everyday objects to sensors, small computers, and the internet. TEJAS Future Tech introduces it step by step through Arduino for Classes 6–8, and ESP32 and Raspberry Pi for Classes 9–10. The organiser is the Department of Holistic Education.",
+    hi: "TEJAS फ्यूचर टेक IoT को कदम-दर-कदम समझाता है: कक्षा 6–8 के लिए Arduino, और कक्षा 9–10 के लिए ESP32 और Raspberry Pi। आयोजक समग्र शिक्षा विभाग है।",
   },
   status: "active",
   icon: "cpu",
@@ -22,7 +30,10 @@ export const technologyOlympiad: OlympiadPortalContent = {
     en: "Classes 6–10",
     hi: "कक्षा 6–10",
   },
-  duration: { en: "Reading 10 min + Answering 50 min (60 min total)", hi: "पठन 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)" },
+  duration: {
+    en: "OMR Filling 10 min + Answering 50 min (60 min total)",
+    hi: "OMR भरना 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)",
+  },
   questions: 50,
   registrationOpen: true,
   eligibility: [
@@ -35,46 +46,63 @@ export const technologyOlympiad: OlympiadPortalContent = {
       hi: "TEJAS ओलंपियाड वेबसाइट पर विद्यालय पंजीकरण। आयोजक समग्र शिक्षा विभाग (DHE) है।",
     },
     {
-      en: "No prior coding experience is required",
-      hi: "पहले से coding अनुभव आवश्यक नहीं",
+      en: "Classes 6–8 prepare from Book 1. Classes 9–10 prepare from Book 2 (and Book 1, as listed in the official syllabus).",
+      hi: "कक्षा 6–8 पुस्तक 1 से तैयारी करें। कक्षा 9–10 पुस्तक 2 से तैयारी करें (आधिकारिक पाठ्यक्रम के अनुसार पुस्तक 1 भी)।",
     },
   ],
   examPattern: [
-    { section: { en: "Future Tech — Junior (Classes 6–8)", hi: "फ्यूचर टेक — जूनियर (कक्षा 6–8)" }, questions: 40, marks: 40 },
-    { section: { en: "Future Tech — Senior (Classes 9–10)", hi: "फ्यूचर टेक — सीनियर (कक्षा 9–10)" }, questions: 50, marks: 50 },
+    {
+      section: { en: "Future Tech — Junior (Classes 6–8)", hi: "फ्यूचर टेक — जूनियर (कक्षा 6–8)" },
+      questions: 40,
+      marks: 40,
+    },
+    {
+      section: { en: "Future Tech — Senior (Classes 9–10)", hi: "फ्यूचर टेक — सीनियर (कक्षा 9–10)" },
+      questions: 50,
+      marks: 50,
+    },
   ],
   syllabus: [],
   preparationRoadmap: [
     {
-      phase: { en: "Digital Basics (Weeks 1–2)", hi: "डिजिटल मूल (सप्ताह 1–2)" },
+      phase: { en: "Understand IoT (Weeks 1–2)", hi: "IoT को समझें (सप्ताह 1–2)" },
       description: {
-        en: "Review computer fundamentals, internet safety, and basic software tools for your grade.",
-        hi: "कंप्यूटर मूल बातें, इंटरनेट सुरक्षा की समीक्षा।",
+        en: "Read Book 1, Understanding IoT: what makes a device an IoT device, and the main components of an IoT system such as sensors, actuators, and connectivity.",
+        hi: "पुस्तक 1 पढ़ें: IoT क्या है और IoT प्रणाली के मुख्य घटक।",
       },
     },
     {
-      phase: { en: "Logic & Innovation (Weeks 3–4)", hi: "तर्क एवं नवाचार (सप्ताह 3–4)" },
+      phase: { en: "Boards and projects (Weeks 3–4)", hi: "बोर्ड और परियोजनाएँ (सप्ताह 3–4)" },
       description: {
-        en: "Practice flowcharts, pseudocode, and read about AI/robotics news in Bharat.",
-        hi: "फ्लोचार्ट, pseudocode अभ्यास और AI/robotics समाचार पढ़ें।",
+        en: "Classes 6–8: study IoT with Arduino in Book 1. Classes 9–10: study IoT with ESP32 and IoT with Raspberry Pi in Book 2.",
+        hi: "कक्षा 6–8: पुस्तक 1 में Arduino के साथ IoT। कक्षा 9–10: पुस्तक 2 में ESP32 और Raspberry Pi के साथ IoT।",
       },
     },
     {
       phase: { en: "Mock Tests (Weeks 5–6)", hi: "मॉक टेस्ट (सप्ताह 5–6)" },
       description: {
-        en: "Published Future Tech mock tests open from the student portal after payment is verified. This page does not start a test.",
-        hi: "प्रकाशित फ्यूचर टेक मॉक टेस्ट छात्र पोर्टल में भुगतान सत्यापन के बाद खुलते हैं।",
+        en: "Each Future Tech e-book includes five mock tests. They open from the student portal after payment is verified and the test is published. This page does not start a test.",
+        hi: "प्रत्येक फ्यूचर टेक ई-पुस्तक में पाँच मॉक टेस्ट हैं। वे भुगतान सत्यापन और प्रकाशन के बाद छात्र पोर्टल में खुलते हैं।",
       },
     },
   ],
   books: [
     {
-      title: { en: "TEJAS Future Tech e-books", hi: "TEJAS फ्यूचर टेक ई-पुस्तक" },
+      title: { en: "Book 1 — Understanding IoT and IoT with Arduino", hi: "पुस्तक 1 — IoT को समझना और Arduino के साथ IoT" },
       author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Student portal", hi: "छात्र पोर्टल" },
+      publisher: { en: "Classes 6–8 · Student portal e-book", hi: "कक्षा 6–8 · छात्र पोर्टल ई-पुस्तक" },
       description: {
-        en: "Book 1 is for Classes 6–8 and Book 2 is for Classes 9–10. They open from the student portal when published and the payment is verified. This page does not open a file.",
-        hi: "पुस्तक 1 कक्षा VI–VIII और पुस्तक 2 कक्षा IX–X। छात्र पोर्टल से खुलती हैं।",
+        en: "TEJAS Future Tech Book 1 for Classes 6–8, with five mock tests. Opens from the student portal after payment is verified and the book is published.",
+        hi: "कक्षा 6–8 के लिए TEJAS फ्यूचर टेक पुस्तक 1, पाँच मॉक टेस्ट सहित। भुगतान सत्यापन और प्रकाशन के बाद छात्र पोर्टल में खुलती है।",
+      },
+    },
+    {
+      title: { en: "Book 2 — IoT with ESP32 and IoT with Raspberry Pi", hi: "पुस्तक 2 — ESP32 और Raspberry Pi के साथ IoT" },
+      author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
+      publisher: { en: "Classes 9–10 · Student portal e-book", hi: "कक्षा 9–10 · छात्र पोर्टल ई-पुस्तक" },
+      description: {
+        en: "TEJAS Future Tech Book 2 for Classes 9–10, with five mock tests. Opens from the student portal after payment is verified and the book is published.",
+        hi: "कक्षा 9–10 के लिए TEJAS फ्यूचर टेक पुस्तक 2, पाँच मॉक टेस्ट सहित। भुगतान सत्यापन और प्रकाशन के बाद छात्र पोर्टल में खुलती है।",
       },
     },
   ],
@@ -84,49 +112,49 @@ export const technologyOlympiad: OlympiadPortalContent = {
   videoLectures: [],
   awards: [
     {
-      level: { en: "National Top Achievers", hi: "राष्ट्रीय शीर्ष achievers" },
+      level: { en: "Overall Toppers (Each Class)", hi: "समग्र शीर्ष (प्रत्येक कक्षा)" },
       description: {
         en: "₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Gold, silver, and bronze medals for outstanding students.",
-        hi: "TEJAS राष्ट्रीय सम्मान में पदक और प्रमाणपत्र",
-      },
-    },
-    {
-      level: { en: "Innovation Recognition", hi: "नवाचार मान्यता" },
-      description: {
-        en: "Special recognition for outstanding tech aptitude at school level",
-        hi: "विद्यालय स्तर पर उत्कृष्ट tech aptitude के लिए विशेष मान्यता",
+        hi: "प्रत्येक कक्षा के समग्र शीर्ष छात्रों के लिए ₹3,100, ₹2,100, ₹1,500 और ₹500 के दस सांत्वना पुरस्कार। पदक और प्रमाणपत्र।",
       },
     },
     {
       level: { en: "All Participants", hi: "सभी प्रतिभागी" },
       description: {
-        en: "Digital participation certificate",
-        hi: "डिजिटल सहभागिता प्रमाणपत्र",
+        en: "Every participant receives an e-certificate.",
+        hi: "प्रत्येक प्रतिभागी को ई-प्रमाणपत्र मिलता है।",
       },
     },
   ],
   faqs: [
     {
+      question: { en: "Which books does TEJAS Future Tech use?", hi: "TEJAS फ्यूचर टेक किन पुस्तकों पर आधारित है?" },
+      answer: {
+        en: "Book 1 (Classes 6–8): Understanding IoT and IoT with Arduino. Book 2 (Classes 9–10): IoT with ESP32 and IoT with Raspberry Pi. Each e-book includes five mock tests and opens from the student portal after payment is verified and the book is published.",
+        hi: "पुस्तक 1 (कक्षा 6–8): IoT को समझना और Arduino के साथ IoT। पुस्तक 2 (कक्षा 9–10): ESP32 और Raspberry Pi के साथ IoT।",
+      },
+    },
+    {
       question: { en: "Do I need to know coding?", hi: "क्या coding आना चाहिए?" },
       answer: {
-        en: "No prior coding is required. Future Tech is for Classes 6–10 and focuses on digital literacy, logical thinking, and technology awareness appropriate to each grade.",
-        hi: "निचले स्तरों के लिए prior coding आवश्यक नहीं।",
+        en: "Prepare from the TEJAS Future Tech book for your class group. The books introduce IoT with Arduino (Book 1) and with ESP32 and Raspberry Pi (Book 2). See the official syllabus for the chapter list.",
+        hi: "अपने कक्षा समूह की TEJAS फ्यूचर टेक पुस्तक से तैयारी करें। अध्याय सूची के लिए आधिकारिक पाठ्यक्रम देखें।",
       },
     },
     {
       question: { en: "When is TEJAS Future Tech Olympiad?", hi: "TEJAS फ्यूचर टेक ओलंपियाड कब है?" },
       answer: {
-        en: "TEJAS Future Tech is on 11 December 2026. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions.",
+        en: "TEJAS Future Tech is on 11 December 2026. Schools register from 3 November 2026 to 30 November 2026.",
         hi: "TEJAS फ्यूचर टेक 11 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },
   ],
   teacherGuide: [
     {
-      title: { en: "Integrating Tech in Classroom", hi: "कक्षा में Tech एकीकरण" },
+      title: { en: "Using the IoT books in class", hi: "कक्षा में IoT पुस्तकों का उपयोग" },
       points: [
-        { en: "Use computer lab sessions for Olympiad-style MCQ practice", hi: "कंप्यूटर लैब में MCQ अभ्यास" },
-        { en: "Discuss cyber safety and digital ethics regularly", hi: "साइबर सुरक्षा और डिजिटल नैतिकता पर चर्चा" },
+        { en: "Assign Book 1 to Classes 6–8 and Book 2 to Classes 9–10", hi: "कक्षा 6–8 को पुस्तक 1 और कक्षा 9–10 को पुस्तक 2 दें" },
+        { en: "Use each book's Practice Questions chapter for MCQ revision", hi: "MCQ अभ्यास के लिए प्रत्येक पुस्तक का अभ्यास प्रश्न अध्याय उपयोग करें" },
       ],
     },
   ],
@@ -135,7 +163,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
       title: { en: "Safe Technology Use", hi: "सुरक्षित प्रौद्योगिकी उपयोग" },
       points: [
         { en: "Supervise internet usage and teach privacy basics", hi: "इंटरनेट उपयोग की देखरेख" },
-        { en: "Encourage curiosity about how technology works", hi: "प्रौद्योगिकी कैसे काम करती है — जिज्ञासा" },
+        { en: "Encourage curiosity about how sensors and connected devices work", hi: "सेंसर और जुड़े उपकरण कैसे काम करते हैं — जिज्ञासा को प्रोत्साहित करें" },
       ],
     },
   ],
@@ -143,8 +171,8 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       title: { en: "Infrastructure Requirements", hi: "अवसंरचना आवश्यकताएँ" },
       points: [
-        { en: "Exam conducted via OMR — no computer lab required for exam day", hi: "OMR द्वारा परीक्षा — exam day पर computer lab आवश्यक नहीं" },
-        { en: "Optional computer lab for preparation sessions", hi: "तैयारी के लिए वैकल्पिक computer lab" },
+        { en: "The examination is offline on OMR sheets at the school", hi: "परीक्षा विद्यालय में OMR शीट पर ऑफ़लाइन होती है" },
+        { en: "A computer lab or Arduino, ESP32, or Raspberry Pi kit is optional for preparation", hi: "तैयारी के लिए computer lab या Arduino, ESP32, Raspberry Pi किट वैकल्पिक है" },
       ],
     },
   ],
@@ -162,27 +190,77 @@ export const technologyOlympiad: OlympiadPortalContent = {
   ],
   hallOfFameHighlights: [],
   skillsDeveloped: [
-    { en: "Digital literacy and safe internet practices", hi: "डिजिटल साक्षरता" },
-    { en: "Computational thinking and algorithmic logic", hi: "Computational thinking" },
-    { en: "Awareness of AI, robotics, and emerging tech", hi: "AI, robotics जागरूकता" },
+    { en: "Understanding sensors, actuators, and connected devices", hi: "सेंसर, एक्चुएटर और जुड़े उपकरणों की समझ" },
+    { en: "Reading simple Arduino, ESP32, and Raspberry Pi projects", hi: "सरल Arduino, ESP32 और Raspberry Pi परियोजनाओं को समझना" },
+    { en: "Logical reasoning with real-life IoT situations", hi: "वास्तविक IoT स्थितियों के साथ तार्किक सोच" },
   ],
   learningOutcomes: [
-    { en: "Responsible technology use and digital citizenship", hi: "जिम्मेदार technology उपयोग" },
-    { en: "Foundation for coding, innovation, and STEM careers", hi: "coding और STEM careers की नींव" },
+    { en: "Explain what an IoT system is and name its main components", hi: "IoT प्रणाली और उसके मुख्य घटकों को समझाना" },
+    { en: "Recognise how Arduino, ESP32, and Raspberry Pi are used in IoT projects", hi: "IoT परियोजनाओं में Arduino, ESP32 और Raspberry Pi के उपयोग को पहचानना" },
   ],
   careerPathways: [
-    { en: "Software engineering and AI/ML", hi: "Software engineering और AI/ML" },
-    { en: "Cybersecurity and network administration", hi: "Cybersecurity" },
-    { en: "Product design, EdTech, and startups", hi: "Product design, EdTech और startups" },
+    { en: "Electronics and embedded systems", hi: "इलेक्ट्रॉनिक्स और एम्बेडेड सिस्टम" },
+    { en: "IoT, automation, and robotics", hi: "IoT, ऑटोमेशन और रोबोटिक्स" },
+    { en: "Software engineering and data", hi: "सॉफ़्टवेयर इंजीनियरिंग और डेटा" },
   ],
   sampleQuestions: [
     {
-      question: { en: "Which device stores permanent data in a computer? (a) RAM (b) ROM (c) CPU (d) Monitor", hi: "स्थायी डेटा कौन सा उपकरण संग्रहीत करता है?" },
-      hint: { en: "Level C — Digital basics", hi: "स्तर C" },
+      question: {
+        en: "Which of these is an example of an IoT system?",
+        hi: "Which of these is an example of an IoT system?",
+      },
+      options: [
+        { en: "A table fan that is switched on with its regulator", hi: "A table fan that is switched on with its regulator" },
+        { en: "A battery torch that glows when its button is pressed", hi: "A battery torch that glows when its button is pressed" },
+        {
+          en: "A smart water meter in a Pune housing society that sends daily water use to the residents' mobile app",
+          hi: "A smart water meter in a Pune housing society that sends daily water use to the residents' mobile app",
+        },
+        { en: "A pressure cooker that whistles when the steam builds up", hi: "A pressure cooker that whistles when the steam builds up" },
+      ],
+      hint: { en: "From Book 1 Mock Test 1, Question 1 (Classes 6–8)", hi: "पुस्तक 1 मॉक टेस्ट 1, प्रश्न 1 (कक्षा 6–8)" },
     },
     {
-      question: { en: "What is the next step after 'Start' in a flowchart that checks if a number is even?", hi: "Flowchart में even check के बाद अगला कदम?" },
-      hint: { en: "Level D — Logic", hi: "स्तर D — Logic" },
+      question: {
+        en: "Ananya's mixer-grinder is electric and has a powerful motor. Why is it still NOT an IoT device?",
+        hi: "Ananya's mixer-grinder is electric and has a powerful motor. Why is it still NOT an IoT device?",
+      },
+      options: [
+        {
+          en: "It works only when someone operates it and does not share data with other devices or the internet.",
+          hi: "It works only when someone operates it and does not share data with other devices or the internet.",
+        },
+        { en: "It uses electricity instead of batteries.", hi: "It uses electricity instead of batteries." },
+        { en: "It has a motor, and IoT devices never have motors.", hi: "It has a motor, and IoT devices never have motors." },
+        { en: "It is used in the kitchen, and IoT is used only in offices.", hi: "It is used in the kitchen, and IoT is used only in offices." },
+      ],
+      hint: { en: "From Book 1 Mock Test 1, Question 2 (Classes 6–8)", hi: "पुस्तक 1 मॉक टेस्ट 1, प्रश्न 2 (कक्षा 6–8)" },
+    },
+    {
+      question: {
+        en: "According to the book, what is the main reason the ESP32 is better suited than the Arduino Uno for internet-connected projects?",
+        hi: "According to the book, what is the main reason the ESP32 is better suited than the Arduino Uno for internet-connected projects?",
+      },
+      options: [
+        { en: "It has built-in Wi-Fi and Bluetooth.", hi: "It has built-in Wi-Fi and Bluetooth." },
+        { en: "It needs an extra shield to connect to Wi-Fi.", hi: "It needs an extra shield to connect to Wi-Fi." },
+        { en: "It runs a full desktop operating system.", hi: "It runs a full desktop operating system." },
+        { en: "It has no GPIO pins, so wiring is simpler.", hi: "It has no GPIO pins, so wiring is simpler." },
+      ],
+      hint: { en: "From Book 2 Mock Test 1, Question 1 (Classes 9–10)", hi: "पुस्तक 2 मॉक टेस्ट 1, प्रश्न 1 (कक्षा 9–10)" },
+    },
+    {
+      question: {
+        en: "Aarav reads a light sensor on both an Arduino Uno and an ESP32. Why can the ESP32 give him a more precise reading?",
+        hi: "Aarav reads a light sensor on both an Arduino Uno and an ESP32. Why can the ESP32 give him a more precise reading?",
+      },
+      options: [
+        { en: "It works on 5 V logic, while the Uno works on 3.3 V.", hi: "It works on 5 V logic, while the Uno works on 3.3 V." },
+        { en: "It has fewer GPIO pins, so less noise is picked up.", hi: "It has fewer GPIO pins, so less noise is picked up." },
+        { en: "Its analog-to-digital converter is 12-bit, while the Uno's is 10-bit.", hi: "Its analog-to-digital converter is 12-bit, while the Uno's is 10-bit." },
+        { en: "It reads analog values only through Bluetooth.", hi: "It reads analog values only through Bluetooth." },
+      ],
+      hint: { en: "From Book 2 Mock Test 1, Question 2 (Classes 9–10)", hi: "पुस्तक 2 मॉक टेस्ट 1, प्रश्न 2 (कक्षा 9–10)" },
     },
   ],
 };

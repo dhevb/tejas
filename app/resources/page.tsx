@@ -7,7 +7,7 @@ import { resources, resourceCategories, getResourcesByCategory } from "@/data/re
 
 export const metadata = createMetadata({
   title: "Resources",
-  description: "Links that open a real TEJAS page or the Shiksha Mahakumbh website. Files that are not hosted here are not listed as downloads.",
+  description: "E-books, mock tests, syllabus and official documents for TEJAS English, TEJAS Mathematics and TEJAS Future Tech.",
   path: "/resources",
 });
 
@@ -17,7 +17,7 @@ export default function ResourcesPage() {
       <PageHero
         eyebrow="Resources"
         title="Learning Resources Hub"
-        subtitle="Only pages and sites that exist are linked. Workbooks, question banks, videos, and certificates are not listed until a file is published."
+        subtitle="E-books, mock tests, syllabus and official documents for all three streams: TEJAS English, TEJAS Mathematics and TEJAS Future Tech."
         primaryCta={{ label: "Prepare Hub", href: "/prepare" }}
         secondaryCta={{ label: "Olympiads", href: "/olympiads" }}
       />
@@ -29,7 +29,7 @@ export default function ResourcesPage() {
             return (
               <div key={cat.id} className={catIndex > 0 ? "mt-20" : ""}>
                 <FadeIn>
-                  <SectionHeader title={cat.label.en} />
+                  <SectionHeader title={cat.label.en} subtitle={cat.label.hi} />
                 </FadeIn>
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((r, i) => (

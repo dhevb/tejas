@@ -38,7 +38,7 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
       <button
         type="button"
         className={cn(
-          "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-xs font-medium transition xl:px-2.5 xl:text-sm 2xl:px-3",
+          "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-2 text-xs font-medium transition xl:px-2 xl:text-sm 2xl:px-2.5",
           isOpen || sectionActive ? "bg-tejas-saffron-soft/70 text-tejas-saffron" : "text-tejas-ink hover:text-tejas-saffron"
         )}
         aria-expanded={isOpen}

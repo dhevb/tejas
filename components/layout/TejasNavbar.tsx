@@ -48,7 +48,7 @@ export function TejasNavbar() {
       </div>
 
       <nav
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-20 w-full max-w-7xl min-w-0 items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8"
         aria-label="Main navigation"
       >
         <Link
@@ -62,11 +62,16 @@ export function TejasNavbar() {
           </div>
         </Link>
 
-        <div className="hidden max-w-sm flex-1 justify-center 2xl:flex">
+        <div className="hidden min-w-0 max-w-sm flex-1 justify-center 2xl:flex">
           <SearchBox className="w-full max-w-xs" />
         </div>
 
-        <div className="hidden items-center gap-0.5 xl:flex">
+        {/*
+          Desktop link row must fit inside max-w-7xl at 1366px with the Register CTA.
+          Syllabus / Learning are already in mainNav — do not duplicate them as outline buttons
+          (that cluster previously forced document scrollWidth ≈ innerWidth + 70).
+        */}
+        <div className="hidden min-w-0 items-center gap-0.5 xl:flex">
           {mainNav.map((item) =>
             item.megaMenu ? (
               <MegaMenu
@@ -81,7 +86,7 @@ export function TejasNavbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "whitespace-nowrap rounded-lg px-2 py-2 text-xs font-medium transition-colors xl:px-2.5 xl:text-sm 2xl:px-3",
+                  "whitespace-nowrap rounded-lg px-1.5 py-2 text-xs font-medium transition-colors xl:px-2 xl:text-sm 2xl:px-2.5",
                   pathname === item.href || pathname.startsWith(item.href + "/")
                     ? "text-tejas-saffron bg-tejas-saffron-soft/50"
                     : "text-tejas-ink hover:text-tejas-saffron"
@@ -93,19 +98,9 @@ export function TejasNavbar() {
           )}
         </div>
 
-        <div className="hidden items-center gap-2 xl:flex">
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
           <Link href="/learn/login" className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium text-tejas-ink hover:bg-stone-100" aria-label="Student sign in">
             <User className="h-4 w-4" aria-hidden />
-          </Link>
-          <Link href="/syllabus">
-            <Button variant="outline" size="sm" className="whitespace-nowrap">
-              Syllabus
-            </Button>
-          </Link>
-          <Link href="/learn">
-            <Button variant="outline" size="sm" className="whitespace-nowrap">
-              E-book
-            </Button>
           </Link>
           <Button asChild size="sm" className="whitespace-nowrap">
             <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("navbar")}>
@@ -149,16 +144,16 @@ export function TejasNavbar() {
             })}
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2">
-            <Link href="/syllabus" onClick={() => setOpen(false)}>
-              <Button variant="outline" size="sm" className="w-full">
+            <Button asChild variant="outline" size="sm" className="w-full">
+              <Link href="/syllabus" onClick={() => setOpen(false)}>
                 Syllabus
-              </Button>
-            </Link>
-            <Link href="/learn" onClick={() => setOpen(false)}>
-              <Button variant="outline" size="sm" className="w-full">
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm" className="w-full">
+              <Link href="/learn" onClick={() => setOpen(false)}>
                 E-book
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <Button asChild size="sm" className="w-full">
               <Link
                 href="/schools/register"

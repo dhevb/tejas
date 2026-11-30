@@ -7,7 +7,7 @@
 | Block | PDF page | Expected | Registry | Audit |
 |-------|----------|----------|----------|-------|
 | Overall Level A–E | 5 | 15 | 15 | All verified against printed RESULT list |
-| School-wise 1st / 2nd / 3rd | 7 | 81 | 81 | 75 verified · 6 flagged for owner · 0 mismatches |
+| School-wise 1st / 2nd / 3rd | 7 | 81 | 81 | 81 verified · 0 pending owner flags · 0 mismatches |
 | **Listed rows** | | **96** | **96** | Listed rows only — **not** claimed as 96 unique people |
 
 Audit script: `scripts/_hof_audit_2025.py` · Raw JSON: `docs/_hof_audit_raw.json`.
@@ -17,7 +17,7 @@ Rules used in this audit:
 - Compare against the PDF text, not memory or other brochures.
 - Preserve printed spelling and capitalization in the “PDF printed” column.
 - Do not invent missing surnames, schools, or ranks.
-- Flag irregular print for owner decision; do not treat flags as proven errors.
+- Preserve the PDF's exact transcription in the audit evidence; apply only explicit owner-approved public display decisions.
 
 ---
 
@@ -133,63 +133,20 @@ Overall Level E PDF school line prints **Sharda Sarvhitkari School, Chandigarh**
 
 ---
 
-## C. Entries that need owner confirmation
+## C. Owner decisions recorded
 
-Only the six irregular source prints below. They are **questions for the owner**, not permissions to rewrite the source.
+The owner reviewed all six flagged entries. The approved public display is:
 
-### C1. Pihu Sharma — School of Eminence, Mohali — School 1st, Level D
+| Entry | Owner decision | Public Hall of Fame display |
+|---|---|---|
+| Pihu — School of Eminence, Level D | Approve `Pihu Sharma` | Pihu Sharma |
+| Kanav — Sharda, Level D | Keep the printed given name; do not add a surname | Kanav |
+| Sehajpreet — Angels World School, Level A | Approve `Sehajpreet Singh` | Sehajpreet Singh |
+| Jagraj — Angels World School, Level D | Approve `Jagraj Singh` | Jagraj Singh |
+| Azmat — School of Eminence, Level D | Approve `Azmat Khaan` | Azmat Khaan |
+| Gauri — GMSSSS, Level D | Keep `Gauri`; do not append `8th` or invent a surname | Gauri |
 
-1. **Exact text printed in PDF:** `Pihu  sharma`
-2. **Current Hall of Fame display text:** Pihu Sharma
-3. **Page / list context:** 7 · School of Eminence, Mohali · 1st rank · Level D
-4. **Why owner confirmation is needed:** PDF shows irregular double-space and lowercase “sharma”. Registry title-cases for display while noting the print.
-5. **Recommended safe display (if still uncertain):** Keep display as Pihu Sharma with owner-review note, or show exactly `Pihu  sharma` as printed.
-6. **Owner decision:** ☐ Approve current display · ☐ Correct (write correction: ___________) · ☐ Keep as printed · ☐ Exclude
-
-### C2. Kanav — Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh — School 1st, Level D
-
-1. **Exact text printed in PDF:** `Kanav`
-2. **Current Hall of Fame display text:** Kanav
-3. **Page / list context:** 7 · Sharda … Chandigarh · 1st rank · Level D
-4. **Why owner confirmation is needed:** Surname not printed. A different PDF row names **Kanav Goyal** (Wisdom World School) as overall Level D 1st and school-wise Wisdom 1st Level D. These are separate printed rows; do not merge without owner confirmation.
-5. **Recommended safe display (if still uncertain):** Keep display as `Kanav` (no invented surname). Keep distinct from Kanav Goyal.
-6. **Owner decision:** ☐ Approve current display · ☐ Correct (write correction: ___________) · ☐ Keep as printed · ☐ Exclude
-
-### C3. Sehajpreet Singh — Angels World School, Morinda — School 1st, Level A
-
-1. **Exact text printed in PDF:** `Sehajpreet singh`
-2. **Current Hall of Fame display text:** Sehajpreet Singh
-3. **Page / list context:** 7 · Angels World School, Morinda · 1st rank · Level A
-4. **Why owner confirmation is needed:** PDF prints lowercase `singh`. Rank column on this school block uses `1` rather than Roman `I`.
-5. **Recommended safe display (if still uncertain):** Preserve surname spelling Singh/singh per owner choice; do not change given name.
-6. **Owner decision:** ☐ Approve current display · ☐ Correct (write correction: ___________) · ☐ Keep as printed · ☐ Exclude
-
-### C4. Jagraj Singh — Angels World School, Morinda — School 1st, Level D
-
-1. **Exact text printed in PDF:** `Jagraj singh`
-2. **Current Hall of Fame display text:** Jagraj Singh
-3. **Page / list context:** 7 · Angels World School, Morinda · 1st rank · Level D
-4. **Why owner confirmation is needed:** PDF prints lowercase `singh`.
-5. **Recommended safe display (if still uncertain):** Preserve surname spelling Singh/singh per owner choice; do not change given name.
-6. **Owner decision:** ☐ Approve current display · ☐ Correct (write correction: ___________) · ☐ Keep as printed · ☐ Exclude
-
-### C5. Azmat Khaan — School of Eminence, Mohali — School 3rd, Level D
-
-1. **Exact text printed in PDF:** `Azmat Khaan`
-2. **Current Hall of Fame display text:** Azmat Khaan
-3. **Page / list context:** 7 · School of Eminence, Mohali · 3rd rank · Level D
-4. **Why owner confirmation is needed:** Unusual romanization `Khaan`. Display already matches the printed spelling.
-5. **Recommended safe display (if still uncertain):** Keep `Azmat Khaan` unless the owner supplies a different approved spelling with evidence.
-6. **Owner decision:** ☐ Approve current display · ☐ Correct (write correction: ___________) · ☐ Keep as printed · ☐ Exclude
-
-### C6. Gauri — GMSSSS, Panchkula — School 3rd, Level D
-
-1. **Exact text printed in PDF:** `Gauri 8th`
-2. **Current Hall of Fame display text:** Gauri
-3. **Page / list context:** 7 · GMSSSS, Panchkula · 3rd rank · Level D
-4. **Why owner confirmation is needed:** PDF name field includes `8th` (likely class). Surname not printed. Registry shows given name only and notes the class fragment.
-5. **Recommended safe display (if still uncertain):** Keep `Gauri` without inventing a surname; optionally show `Gauri 8th` exactly as printed if the owner prefers literal fields.
-6. **Owner decision:** ☐ Approve current display · ☐ Correct (write correction: ___________) · ☐ Keep as printed · ☐ Exclude
+The PDF's printed text is retained in the source audit evidence. These decisions affect only the public display labels/owner-review annotations; they do not alter the historical source PDF, school, level, or prize rank.
 
 ---
 

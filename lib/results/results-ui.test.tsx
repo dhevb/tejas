@@ -16,6 +16,7 @@ import { VerifyPanel, NEVER_SHOWN_NOTICE } from "@/components/results/VerifyPane
 import {
   DEMO_CODES,
   FORBIDDEN_PUBLIC_FIELDS,
+  demoRecordIsEligible,
   getDemoRecord,
   isDemoCode,
   normaliseCode,
@@ -130,6 +131,26 @@ test("demo records contain no forbidden public fields and are all marked synthet
     }
   }
   assert.doesNotMatch(allDemoText(), /\d{10}|@|\b\d{4}-\d{2}-\d{2}\b/);
+});
+
+test("every synthetic demo record stays inside published stream class eligibility", () => {
+  for (const code of DEMO_CODES) {
+    const rec = getDemoRecord(code)!;
+    assert.equal(demoRecordIsEligible(rec), true, `${code} ${rec.stream} ${rec.classLabel}`);
+  }
+  assert.equal(
+    demoRecordIsEligible({
+      studentName: "Bad",
+      classLabel: "Class 11",
+      stream: "TEJAS Future Tech",
+      schoolName: "X",
+      awardKind: "medal",
+      medalTier: "gold",
+      edition: "TEJAS Olympiad 2026–27",
+      synthetic: true,
+    }),
+    false,
+  );
 });
 
 test("code normalisation strips unsafe characters and caps length", () => {

@@ -83,7 +83,7 @@ const DEMO_RECORDS: Record<string, PublicVerificationRecord> = {
   },
   "DEMO-GOLD": {
     studentName: "Sample Student C",
-    classLabel: "Class 11",
+    classLabel: "Class 10",
     stream: "TEJAS Future Tech",
     schoolName: "Illustration Senior Secondary School, Placeholder Nagar",
     awardKind: "medal",
@@ -92,6 +92,27 @@ const DEMO_RECORDS: Record<string, PublicVerificationRecord> = {
     synthetic: true,
   },
 };
+
+/** Class ranges used only to keep synthetic demos inside published eligibility. */
+const DEMO_STREAM_CLASSES: Record<DemoStream, { min: number; max: number }> = {
+  "TEJAS English": { min: 3, max: 10 },
+  "TEJAS Mathematics": { min: 3, max: 10 },
+  "TEJAS Future Tech": { min: 6, max: 10 },
+};
+
+export function classNumberFromLabel(label: string): number | null {
+  const match = label.match(/Class\s+(\d{1,2})/i);
+  if (!match) return null;
+  const n = Number(match[1]);
+  return Number.isInteger(n) ? n : null;
+}
+
+export function demoRecordIsEligible(record: PublicVerificationRecord): boolean {
+  const classNumber = classNumberFromLabel(record.classLabel);
+  if (classNumber == null) return false;
+  const range = DEMO_STREAM_CLASSES[record.stream];
+  return classNumber >= range.min && classNumber <= range.max;
+}
 
 export const DEMO_CODES = Object.keys(DEMO_RECORDS);
 

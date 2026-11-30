@@ -79,12 +79,9 @@ export default function SchoolRegisterPage() {
             </Link>
             , then pay from inside that account after login. Do not mix the two fees.
           </p>
-          <p className="mt-2 font-hindi text-sm leading-relaxed text-tejas-muted">
-            यह फ़ॉर्म स्कूल ओलंपियाड भागीदारी के लिए है। ई-बुक खरीद अलग छात्र-खाता प्रक्रिया है (/learn) — इस फ़ॉर्म से ई-बुक नहीं मिलती।
-          </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/syllabus" className="text-sm font-semibold text-tejas-blue underline">
-              Syllabus · पाठ्यक्रम
+              Syllabus
             </Link>
             <Link href="/learn" className="text-sm font-semibold text-tejas-blue underline">
               E-book parent guide

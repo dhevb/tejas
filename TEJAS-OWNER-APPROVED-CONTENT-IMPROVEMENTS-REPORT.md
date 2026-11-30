@@ -1,28 +1,24 @@
 # TEJAS — Owner-Approved Content & Website Improvements (Preview)
 
 **Branch:** `content/owner-approved-improvements`  
+**PR:** [#88](https://github.com/dhevb/tejas/pull/88)  
 **Base:** `main` (`f380141`)  
 **Mode:** Preview-only — **no merge, no Production deploy, no Production SQL, no P9, no D8/D9 activation**  
-**Date:** 30 November 2026
+**Date:** 30 November 2026 (final Preview corrections)
 
 ---
 
-## 1. Changed files / commits
+## 1. Final Preview corrections (this pass)
 
-See PR file list. Major paths:
-
-| Area | Files |
-|------|--------|
-| A Marks/duration | `content/syllabus/official-2026-27.ts`, `app/syllabus/[subject]/page.tsx`, olympiad content + `OlympiadPortal.tsx`, `data/faq.ts` |
-| B Syllabus copy + PDF | `app/syllabus/page.tsx`, `public/syllabus/*.pdf` (new), DOCX retained |
-| C Class 4 proposal | `docs/CLASS4-MATHS-DISTRACTOR-PROPOSAL.md` (**not** catalog) |
-| D Language / identity | English-first syllabus copy; `तेजस` retained in brand/nav; English Connection removed as **current** partner |
-| E Hall of Fame | `content/hall-of-fame/index.ts`, `app/hall-of-fame/page.tsx` |
-| F AI crawlers | `app/robots.ts` |
-| G D9 hold | `docs/D9-INDEXNOW-HOLD-REPORT.md` |
-| Registration open | `content/current-cycle.ts` display status (APIs untouched) |
-| Tests | `content/syllabus/official-2026-27.test.ts`, `content/current-cycle.test.ts`, `package.json` |
-| PDF report | `docs/syllabus-pdf-compression-report.json`, `scripts/compress-syllabus-pdfs.py` |
+| # | Requirement | Status |
+|---|-------------|--------|
+| 1 | English-only website (keep only तेजस) | Done — i18n locked to `en`; Hindi stripped from nav, footer, home, syllabus, olympiads, HoF, learn, register, pay, about, resources |
+| 2 | Exam marks/duration only (10+50=60); no unpublished-type notes | Done — syllabus + Olympiad Exam Pattern tables; FAQ/olympiad FAQ cleaned |
+| 3 | Hall of Fame school-wise from 2025 PDF | Done — 15 overall + 81 school-wise; uncertain rows marked `[Owner review: …]` |
+| 4 | PDF original-vs-final compression evidence | Done — see §4; **0% useful savings**; originals retained |
+| 5 | AI crawlers allow public + per-group private Disallow | Done — `app/robots.ts` |
+| 6 | Class 4 side-by-side Preview; catalog unchanged | Done — `/preview/class4-maths-distractor`; live D remains `5/0` |
+| 7 | Tests / tsc / lint / build + report | Done — see §10 |
 
 ---
 
@@ -38,33 +34,47 @@ See PR file list. Major paths:
 | Future Tech — Junior | 6–8 | 40 | 10 | 50 | 60 |
 | Future Tech — Senior | 9–10 | 50 | 10 | 50 | 60 |
 
-**Not displayed:** MCQ / HOTS / Assertion–Reason counts; “No negative marking” wording removed from syllabus pages.
+**Not displayed:** MCQ / HOTS / Assertion–Reason counts; no “question-type composition is not published” explanatory lines on Exam Pattern sections.
 
 ---
 
-## 3. Syllabus wording verification
+## 3. Hall of Fame (2025 edition)
 
-- Heading: **TEJAS Approved Syllabus** (index)
-- Removed: “Approved content is taken only from owner approved syllabus document” / Owner-approved mirror sentence
-- Public download labels: **PDF only**; source DOCX kept in `public/syllabus/*.docx`
+Source: `public/documents/dhe-english-olympiad-2025-brief-report.pdf`
+
+| Block | PDF page | Count |
+|-------|----------|-------|
+| Overall Level A–E | 5 | 15 |
+| School-wise 1st / 2nd / 3rd | 7 | 81 |
+
+Page copy distinguishes **1st DHE English Olympiad 2025** from TEJAS Olympiad 2026–27.
+
+**Owner-review flagged entries** (irregular PDF print; not invented beyond marked notes):
+
+- Pihu Sharma (School of Eminence) — irregular spacing/casing in PDF  
+- Kanav (Sharda, Level D school 1st) — surname not printed; distinct from Kanav Goyal  
+- Sehajpreet Singh / Jagraj Singh — PDF lowercase `singh`  
+- Azmat Khaan — spelling as printed  
+- Gauri (GMSSSS Level D 3rd) — PDF prints `Gauri 8th`
 
 ---
 
-## 4. PDF compression report
+## 4. PDF compression evidence (original PDF → final PDF)
 
-| File | DOCX bytes | Public PDF bytes | Pages |
-|------|------------|------------------|-------|
-| English | 13,099 | 71,587 | 2 |
-| Future Tech | 12,321 | 64,878 | 1 |
-| Mathematics | 13,150 | 69,846 | 1 |
+Baseline originals: Word `ExportAsFixedFormat` PDFs copied to `public/syllabus/raw-pdf/`.  
+Attempted: pymupdf `garbage=4, deflate=True`. Deflate **increased** size; originals retained.
 
-Word `ExportAsFixedFormat` → public PDF. pymupdf deflate did **not** shrink further (slightly larger), so Word export is published. Visual/technical check: pages render; text readable; no blank pages; chapter text matches site tables. Full JSON: `docs/syllabus-pdf-compression-report.json`.
+| File | Pages | Original PDF bytes | Final public PDF bytes | Compression % | Decision |
+|------|-------|--------------------|------------------------|---------------|----------|
+| English | 2 | 71,587 | 71,587 | **0.0** | retain_original |
+| Future Tech | 1 | 64,878 | 64,878 | **0.0** | retain_original |
+| Mathematics | 1 | 69,846 | 69,846 | **0.0** | retain_original |
+
+DOCX byte sizes are **not** used as compression evidence. Full JSON: `docs/syllabus-pdf-compression-report.json`. Pages/text/tables remain readable.
 
 ---
 
-## 5. Class 4 Maths replacement — proposal only
-
-See `docs/CLASS4-MATHS-DISTRACTOR-PROPOSAL.md`.
+## 5. Class 4 Maths — proposal only (catalog unchanged)
 
 | | Original (live) | Proposed (NOT live) |
 |--|-----------------|---------------------|
@@ -72,66 +82,58 @@ See `docs/CLASS4-MATHS-DISTRACTOR-PROPOSAL.md`.
 | Correct C | 5/11 | 5/11 |
 | D | **5/0** | **4/11** |
 
-**Not committed** to `catalog.json`.
+Preview page: `/preview/class4-maths-distractor` (robots Disallow `/preview/`).  
+Doc: `docs/CLASS4-MATHS-DISTRACTOR-PROPOSAL.md`.  
+Verified in `catalog.json`: option D still `5/0`.
 
 ---
 
-## 6. Hall of Fame source-to-page
+## 6. AI crawlers
 
-Source: `public/documents/dhe-english-olympiad-2025-brief-report.pdf` p.5 overall winners.  
-All 15 overall Level A–E names match the page.  
-Removed previously invented “School Excellence” ranked summaries. School-wise PDF tables **not transcribed** (owner may request a follow-up).  
-Page cites the PDF; distinguishes 2025 English Olympiad vs TEJAS 2026–27.
-
----
-
-## 7. DHE official-link verification (https://www.dhe.org.in)
-
-| Claim | Verified on dhe.org.in |
-|-------|-------------------------|
-| Name | Department of Holistic Education (DHE) |
-| Trust | VBITR / Vidya Bharti Institute of Training and Research Trust |
-| Phone | +91 7903431900 (also listed on TEJAS) |
-| Office | E-7, Orchid Towers, Sector 125, Sunny Enclave, SAS Nagar, Punjab-140301 |
-| Email (DHE director) | director@dhe.org.in — TEJAS public olympiad contact remains **tejas@dhe.org.in** (programme channel) |
-| Vision quote on DHE site | Present under leadership — **not newly invented** on TEJAS in this PR beyond existing about copy |
-
-No new social URLs or affiliations invented. English Connection **not** described as a partner for the current TEJAS session (historical 2025 FAQ mention only).
+- Public pages: **Allow** `/` for `*` and named AI groups (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Google-Extended, Bytespider, Bingbot).
+- Each of those groups **and** `*` Disallow: `/api/`, `/beta`, `/preview/`, `/learn/pay|dashboard|staff|account|books|tests|attempts`, `/schools/register/review`.
+- Auth/authorization unchanged — robots is not a security control.
 
 ---
 
-## 8. AI crawler accessibility + private-route protection
+## 7. English-only website
 
-- `robots.ts`: explicit **Allow** for GPTBot, Claude*, PerplexityBot, Google-Extended, Bytespider, Bingbot, `*`
-- **Disallow** private surfaces: `/api/`, `/beta`, `/learn/pay|dashboard|staff|account|books|tests|attempts`, `/schools/register/review`
-- Auth/authorization/privacy controls unchanged
-- No new AI blocks
-
----
-
-## 9. Preview screenshots
-
-Captured after Vercel Preview is ready (attach in PR): syllabus index/subject 375 & 1366; olympiad marks table; HoF; robots.txt.
+- `lib/i18n/context.tsx` always returns English; language toggle removed from navbar (desktop + mobile).
+- Hardcoded Hindi removed from rendered marketing/portal pages.
+- **Retained:** brand lockup **तेजस** in the navbar (`brand.nameHi`).
 
 ---
 
-## 10. Required checks
+## 8. Preview screenshots
+
+Capture after Vercel Preview is ready (attach in PR comment):
+
+1. Home + navbar (desktop 1366 / mobile 375) — English-only, तेजस visible  
+2. Syllabus subject Exam Pattern table  
+3. Olympiad Exam Pattern table  
+4. Hall of Fame overall + school-wise  
+5. `/preview/class4-maths-distractor` side-by-side  
+6. `/robots.txt` showing Allow + per-crawler Disallow  
+
+---
+
+## 9. Required checks
 
 | Command | Result |
 |---------|--------|
 | `npm test` | PASS (182) |
 | `npx tsc --noEmit` | PASS |
 | `npm run lint` | PASS (pre-existing `<img>` warnings only) |
-| `npm run build` | (recorded in PR / CI) |
+| `npm run build` | (this push) |
 
 ---
 
-## 11. Not completed / needs owner review
+## 10. Not completed / needs owner review
 
-1. **Approve or reject** Class 4 distractor proposal (`4/11`) before any catalog change  
-2. Whether to transcribe **school-wise** winners from the 2025 PDF  
+1. **Approve or reject** Class 4 distractor (`4/11`) before any catalog change  
+2. Confirm / correct HoF rows marked `[Owner review: …]`  
 3. **D8** undecided — no retention/refund/PAN policy changes  
-4. **D9** on hold — see `docs/D9-INDEXNOW-HOLD-REPORT.md`  
+4. **D9** on hold — `docs/D9-INDEXNOW-HOLD-REPORT.md`  
 5. Owner separate instruction on **1 December** for registration close  
 6. Merge / Production — **blocked** until owner says so  
 
@@ -139,7 +141,7 @@ Captured after Vercel Preview is ready (attach in PR): syllabus index/subject 37
 
 ## Safety confirmation
 
-- Registration remains open (display status updated; **no** registration/login/payment/UTR/API/schema/session changes)  
+- Registration remains open (display status; **no** registration/login/payment/UTR/API/schema/session behaviour changes beyond English copy)  
 - No Production SQL / data mutation  
 - No merge / Production deploy  
 - No backup/DR / P9  

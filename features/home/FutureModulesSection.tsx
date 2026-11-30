@@ -24,7 +24,6 @@ export function FutureModulesSection() {
               <FadeIn key={mod.label} delay={i * 0.05}>
                 <ComingSoonCard
                   title={mod.label}
-                  titleHi={mod.labelHi}
                   description={`${mod.label} will integrate seamlessly into the TEJAS platform.`}
                   icon={<Icon className="h-5 w-5" aria-hidden />}
                 />

@@ -26,11 +26,10 @@ export default async function SubjectSyllabusPage({ params }: Props) {
 
   return (
     <main>
-      <PageHero title={syllabus.title} subtitle={`${syllabus.titleHi}. ${syllabus.intro}`} />
+      <PageHero title={syllabus.title} subtitle={syllabus.intro} />
       <section className="mx-auto max-w-5xl space-y-8 px-4 py-10">
         <p className="rounded-2xl border border-tejas-border bg-white px-4 py-3 text-sm text-tejas-ink">
           <strong>{syllabus.classRange}</strong>
-          <span className="mt-1 block text-tejas-muted">{syllabus.classRangeHi}</span>
         </p>
 
         <div className="flex flex-wrap gap-3">
@@ -53,10 +52,9 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">Total marks and duration</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink">Exam Pattern</h2>
           <p className="mt-2 text-sm text-tejas-muted">
-            Reading time 10 minutes · Answering time 50 minutes · Total duration 60 minutes for every applicable stream.
-            Question-type counts are not published on this page.
+            Class or group, total marks, reading time (10 minutes), answering time (50 minutes), and total duration (60 minutes).
           </p>
           <div className="mt-3 overflow-x-auto rounded-2xl border border-tejas-border">
             <table className="min-w-full text-left text-sm">

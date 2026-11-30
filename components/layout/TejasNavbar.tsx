@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X, ExternalLink, Globe, User } from "lucide-react";
+import { Menu, X, ExternalLink, User } from "lucide-react";
 import { mainNav } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -11,12 +11,10 @@ import { brand } from "@/design-system/tokens";
 import { TejasEmblem } from "@/components/brand/TejasEmblem";
 import { MegaMenu } from "./MegaMenu";
 import { SearchBox } from "@/components/shared/SearchBox";
-import { useI18n } from "@/lib/i18n/context";
 import { AnalyticsEvents } from "@/lib/analytics/events";
 
 export function TejasNavbar() {
   const pathname = usePathname();
-  const { locale, setLocale } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeMega, setActiveMega] = useState<string | null>(null);
@@ -37,8 +35,6 @@ export function TejasNavbar() {
       )}
     >
       <div className="border-b border-stone-200/60 bg-tejas-blue px-4 py-1.5 text-center text-xs text-white/90">
-        <span className="font-hindi">समग्र शिक्षा विभाग</span>
-        <span className="mx-2 opacity-50">·</span>
         <span>Proudly powered by </span>
         <a
           href="https://www.dhe.org.in"
@@ -91,28 +87,19 @@ export function TejasNavbar() {
                     : "text-tejas-ink hover:text-tejas-saffron"
                 )}
               >
-                {locale === "hi" && item.labelHi ? item.labelHi : item.label}
+                {item.label}
               </Link>
             )
           )}
         </div>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <button
-            type="button"
-            onClick={() => setLocale(locale === "en" ? "hi" : "en")}
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-medium text-tejas-muted hover:text-tejas-ink"
-            aria-label="Toggle language"
-          >
-            <Globe className="h-4 w-4" aria-hidden />
-            {locale === "en" ? "हिं" : "EN"}
-          </button>
           <Link href="/learn/login" className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium text-tejas-ink hover:bg-stone-100" aria-label="Student sign in">
             <User className="h-4 w-4" aria-hidden />
           </Link>
           <Link href="/syllabus">
             <Button variant="outline" size="sm" className="whitespace-nowrap">
-              {locale === "hi" ? "पाठ्यक्रम" : "Syllabus"}
+              Syllabus
             </Button>
           </Link>
           <Link href="/learn">
@@ -144,7 +131,6 @@ export function TejasNavbar() {
           <div className="flex flex-col gap-1">
             {mainNav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
-              const label = locale === "hi" && item.labelHi ? item.labelHi : item.label;
               return (
                 <Link
                   key={item.href}
@@ -157,10 +143,7 @@ export function TejasNavbar() {
                   )}
                   aria-current={active ? "page" : undefined}
                 >
-                  {label}
-                  {item.href === "/syllabus" && locale === "en" ? (
-                    <span className="ml-2 text-xs font-medium text-tejas-muted">पाठ्यक्रम</span>
-                  ) : null}
+                  {item.label}
                 </Link>
               );
             })}
@@ -168,7 +151,7 @@ export function TejasNavbar() {
           <div className="mt-4 grid grid-cols-3 gap-2">
             <Link href="/syllabus" onClick={() => setOpen(false)}>
               <Button variant="outline" size="sm" className="w-full">
-                {locale === "hi" ? "पाठ्यक्रम" : "Syllabus"}
+                Syllabus
               </Button>
             </Link>
             <Link href="/learn" onClick={() => setOpen(false)}>

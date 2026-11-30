@@ -5,41 +5,52 @@ import { siteConfig } from "@/config/seo";
  * Public site content is intentionally crawlable, including major AI crawlers.
  * Owner decision (30 Nov 2026): do not block AI crawlers from public pages.
  *
- * Private surfaces stay protected by authentication / app routing — not by robots:
+ * Private surfaces are Disallowed for * and each named AI crawler group.
+ * robots.txt is not a security control — authentication / authorization still apply:
  * - /api/* (APIs)
- * - /learn/* student portal (except marketing entry points already gated in-app)
- * Owner dashboards, payment flows, UTR and personal data remain auth-protected.
+ * - student portal private routes
+ * - payment, account, owner-review surfaces
  */
+const PRIVATE_DISALLOW = [
+  "/api/",
+  "/beta",
+  "/preview/",
+  "/learn/pay",
+  "/learn/dashboard",
+  "/learn/staff",
+  "/learn/account",
+  "/learn/books/",
+  "/learn/tests/",
+  "/learn/attempts/",
+  "/schools/register/review",
+] as const;
+
+const AI_CRAWLERS = [
+  "GPTBot",
+  "ChatGPT-User",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Google-Extended",
+  "Bytespider",
+  "Bingbot",
+] as const;
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/api/",
-          "/beta",
-          "/learn/pay",
-          "/learn/dashboard",
-          "/learn/staff",
-          "/learn/account",
-          "/learn/books/",
-          "/learn/tests/",
-          "/learn/attempts/",
-          "/schools/register/review",
-        ],
+        disallow: [...PRIVATE_DISALLOW],
       },
-      // Explicit allow entries — do not add new AI-crawler blocks.
-      { userAgent: "GPTBot", allow: "/" },
-      { userAgent: "ChatGPT-User", allow: "/" },
-      { userAgent: "OAI-SearchBot", allow: "/" },
-      { userAgent: "ClaudeBot", allow: "/" },
-      { userAgent: "Claude-SearchBot", allow: "/" },
-      { userAgent: "Claude-User", allow: "/" },
-      { userAgent: "PerplexityBot", allow: "/" },
-      { userAgent: "Google-Extended", allow: "/" },
-      { userAgent: "Bytespider", allow: "/" },
-      { userAgent: "Bingbot", allow: "/" },
+      ...AI_CRAWLERS.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow: [...PRIVATE_DISALLOW],
+      })),
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,

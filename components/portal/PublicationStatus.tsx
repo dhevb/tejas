@@ -2,9 +2,9 @@ import { publicBookPublication } from "@/lib/portal/store";
 import { formatInr } from "@/lib/registration/fee";
 
 const STREAM_ORDER = [
-  { id: "english", en: "English", hi: "अंग्रेज़ी" },
-  { id: "mathematics", en: "Mathematics", hi: "गणित" },
-  { id: "technology", en: "Future Tech", hi: "फ्यूचर टेक" },
+  { id: "english", en: "English" },
+  { id: "mathematics", en: "Mathematics" },
+  { id: "technology", en: "Future Tech" },
 ] as const;
 
 /**
@@ -17,10 +17,9 @@ export async function PublicationStatus() {
   if (!publication.ok) {
     return (
       <div className="space-y-2 text-sm leading-relaxed text-tejas-muted" role="status">
-        <p>Status currently unavailable. / स्थिति इस समय उपलब्ध नहीं है।</p>
+        <p>Status currently unavailable.</p>
         <p>
           This page does not claim any book is published when the live publication table cannot be read.
-          / प्रकाशन तालिका पढ़ी नहीं जा सकी, इसलिए कोई पुस्तक प्रकाशित नहीं बताई गई।
         </p>
       </div>
     );
@@ -44,28 +43,19 @@ export async function PublicationStatus() {
     <div className="space-y-4 text-sm leading-relaxed text-tejas-ink">
       <p className="text-tejas-muted">
         Live counts from the publication table for this environment. Catalog defaults stay closed until an
-        approved overlay marks an item published. / इस वातावरण की प्रकाशन तालिका से जीवित संख्याएँ।
+        approved overlay marks an item published.
       </p>
 
       <dl className="grid gap-3 sm:grid-cols-3">
         {groups.map((group) => (
           <div key={group.id} className="rounded-2xl border border-tejas-border bg-tejas-ivory/50 p-4">
-            <dt className="font-bold text-tejas-blue">
-              {group.en}
-              <span className="mt-0.5 block font-hindi text-sm font-semibold text-tejas-ink">{group.hi}</span>
-            </dt>
+            <dt className="font-bold text-tejas-blue">{group.en}</dt>
             <dd className="mt-3 space-y-1 text-tejas-muted">
               <p>
                 Books published: <span className="font-semibold text-tejas-ink">{group.publishedBooks}</span> of {group.totalBooks}
               </p>
-              <p className="font-hindi text-xs">
-                प्रकाशित पुस्तकें: {group.publishedBooks} / {group.totalBooks}
-              </p>
               <p>
                 Mock tests published: <span className="font-semibold text-tejas-ink">{group.publishedTests}</span> of {group.totalTests}
-              </p>
-              <p className="font-hindi text-xs">
-                प्रकाशित मॉक टेस्ट: {group.publishedTests} / {group.totalTests}
               </p>
             </dd>
           </div>
@@ -74,16 +64,12 @@ export async function PublicationStatus() {
 
       <p className="rounded-2xl border border-tejas-border bg-white px-4 py-3 font-semibold text-tejas-ink">
         Total: {allPublishedBooks} of {allBooks} books · {allPublishedTests} of {allTests} mock tests published
-        <span className="mt-1 block font-hindi text-sm font-medium text-tejas-muted">
-          कुल: {allPublishedBooks}/{allBooks} पुस्तकें · {allPublishedTests}/{allTests} मॉक टेस्ट प्रकाशित
-        </span>
       </p>
 
       <p className="text-tejas-muted">
         Reading and mock tests open in the student portal only after <strong className="font-semibold text-tejas-ink">verified</strong>{" "}
         payment of {formatInr(publication.feeInr)} for that stream <strong className="font-semibold text-tejas-ink">and</strong> publication
-        of the item. Reported payment is not enough. / पढ़ने और मॉक टेस्ट के लिए सत्यापित भुगतान ({formatInr(publication.feeInr)} प्रति विषय)
-        और प्रकाशन दोनों आवश्यक हैं। केवल रिपोर्ट किया गया भुगतान पर्याप्त नहीं है।
+        of the item. Reported payment is not enough.
       </p>
     </div>
   );

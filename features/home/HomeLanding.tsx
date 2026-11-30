@@ -66,7 +66,7 @@ const steps = [
 
 const learning = [
   { href: "/learn", title: "E-book & mock tests", text: "Parent guide: create account → login → pay ₹49/stream from the dashboard → open entitled books after verification." },
-  { href: "/syllabus", title: "Syllabus · पाठ्यक्रम", text: "Official 2026–27 English, Mathematics and Future Tech syllabus — subject, then class." },
+  { href: "/syllabus", title: "Syllabus", text: "Official 2026–27 English, Mathematics and Future Tech syllabus — subject, then class." },
   { href: "/olympiads", title: "Olympiad guides", text: "What each stream covers, who may enter, and when it is examined." },
   { href: "/prepare", title: "Prepare hub", text: "Preparation notes already published. This is not a live course or a scored test." },
   { href: "/resources", title: "Resources", text: "Guides and published material for students, teachers, and parents." },
@@ -262,7 +262,7 @@ export function HomeLanding() {
               <Button size="lg" className="w-full sm:w-auto">E-book parent guide</Button>
             </Link>
             <Link href="/syllabus">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">Syllabus · पाठ्यक्रम</Button>
+              <Button variant="outline" size="lg" className="w-full sm:w-auto">Syllabus</Button>
             </Link>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -336,7 +336,7 @@ export function HomeLanding() {
           <p className="inline-flex items-center gap-2"><GraduationCap className="h-4 w-4 text-tejas-saffron" aria-hidden /> Also on TEJAS</p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="More TEJAS pages">
             <Link href="/olympiads" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Olympiads</Link>
-            <Link href="/syllabus" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Syllabus · पाठ्यक्रम</Link>
+            <Link href="/syllabus" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Syllabus</Link>
             <Link href="/learn" className="font-semibold text-tejas-blue hover:text-tejas-saffron">E-book</Link>
             <Link href="/schools/register" className="font-semibold text-tejas-blue hover:text-tejas-saffron">School registration</Link>
             <Link href="/about" className="font-semibold text-tejas-blue hover:text-tejas-saffron">About</Link>

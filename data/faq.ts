@@ -35,7 +35,7 @@ export const faqItems: FAQItem[] = [
     category: "Exams",
     question: "What is the exam format?",
     answer:
-      "TEJAS Olympiad 2026–27 publishes total marks by subject and class, with reading time 10 minutes, answering time 50 minutes, and total duration 60 minutes. Question-type composition is not published on this website. Examinations are offline at participating schools.",
+      "TEJAS Olympiad 2026–27 publishes total marks by subject and class, with reading time 10 minutes, answering time 50 minutes, and total duration 60 minutes. Examinations are offline at participating schools.",
   },
   {
     category: "Exams",

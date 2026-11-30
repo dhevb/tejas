@@ -35,7 +35,7 @@ export function PayForm({
     event.preventDefault();
     if (pending) return;
     if (!selected) {
-      setError("Select one unpaid subject. / एक अवैतनिक विषय चुनें।");
+      setError("Select one unpaid subject.");
       return;
     }
     setPending(true);
@@ -67,23 +67,23 @@ export function PayForm({
         body = null;
       }
       if (!response.ok || !body?.ok) {
-        setError(body?.error || "The payment proof could not be saved. / भुगतान प्रमाण सहेजा नहीं जा सका।");
+        setError(body?.error || "The payment proof could not be saved.");
         return;
       }
       if (body.outcome === "automatic") {
         setMessage(
-          `${body.reason ?? "Payment approved from the screenshot match."} Access opens for this subject only when published. Screenshot match is not a bank-statement confirmation. / केवल इस विषय के लिए; बैंक स्टेटमेंट पुष्टि नहीं है।`,
+          `${body.reason ?? "Payment approved from the screenshot match."} Access opens for this subject only when published. Screenshot match is not a bank-statement confirmation.`,
         );
       } else {
         setMessage(
-          `${body.reason ?? "Payment proof saved (Reported)."} The e-book stays locked until verification. Reported ≠ Verified. / प्रमाण दर्ज (Reported)। सत्यापन (Verified) के बाद ही ई-बुक खुलेगी।`,
+          `${body.reason ?? "Payment proof saved (Reported)."} The e-book stays locked until verification. Reported ≠ Verified.`,
         );
       }
     } catch (error) {
       const timedOut = error instanceof DOMException && error.name === "AbortError";
       setError(
         timedOut
-          ? "The request timed out. Try again. / समय समाप्त — फिर कोशिश करें।"
+          ? "The request timed out. Try again."
           : "The payment proof could not be confirmed. Check the connection and try again.",
       );
     } finally {
@@ -95,7 +95,7 @@ export function PayForm({
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-4" encType="multipart/form-data">
       <div className="rounded-2xl border border-tejas-border bg-tejas-blue/5 px-3 py-3 text-sm text-tejas-ink">
-        <p className="font-semibold">Parent guide · अभिभावक गाइड</p>
+        <p className="font-semibold">Parent guide</p>
         <ol className="mt-2 list-decimal space-y-1 pl-4 text-tejas-muted">
           <li>Transfer exactly ₹49 for one subject only (separate transfer per subject).</li>
           <li>Copy the bank UTR exactly — do not change letters or spaces.</li>
@@ -107,7 +107,7 @@ export function PayForm({
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold">Subject to pay for · विषय (एक UTR = एक विषय)</legend>
+        <legend className="text-sm font-semibold">Subject to pay for (one UTR = one subject)</legend>
         <p className="text-xs text-tejas-muted">
           Already purchased subjects are not listed. Do not reuse an old UTR for another subject.
         </p>
@@ -131,7 +131,7 @@ export function PayForm({
         <p className="text-sm font-semibold text-tejas-blue">Amount for this UTR: {formatInr(total)}</p>
       </fieldset>
       <label className="block text-sm font-semibold">
-        UTR / transaction reference · यूटीआर
+        UTR / transaction reference
         <input
           className={fieldClass}
           name="transactionReference"
@@ -142,7 +142,7 @@ export function PayForm({
         <span className="mt-1 block text-xs text-tejas-muted">Copy from the bank SMS/app exactly. Usually 12+ characters.</span>
       </label>
       <label className="block text-sm font-semibold">
-        Payment screenshot · भुगतान स्क्रीनशॉट (JPG or PNG)
+        Payment screenshot (JPG or PNG)
         <input className={fieldClass} name="receipt" type="file" required accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
       </label>
       <p className="text-xs leading-relaxed text-tejas-muted">
@@ -151,7 +151,7 @@ export function PayForm({
       {error ? <p className="text-sm text-tejas-error" role="alert">{error}</p> : null}
       {message ? <p className="text-sm text-tejas-emerald" role="status">{message}</p> : null}
       <Button type="submit" disabled={pending || !selected}>
-        {pending ? "Uploading…" : "Submit screenshot and UTR · जमा करें"}
+        {pending ? "Uploading…" : "Submit screenshot and UTR"}
       </Button>
     </form>
   );

@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { ComingSoonCard } from "@/components/shared/ComingSoonCard";
 import { hallOfFameCategories, getHallOfFameByCategory } from "@/data/hall-of-fame";
-import { HOF_SOURCE_NOTE, HOF_SOURCE_PDF } from "@/content/hall-of-fame";
+import { HOF_SOURCE_NOTE, HOF_SOURCE_PDF, hallOfFameRegistry } from "@/content/hall-of-fame";
 
 export const metadata = createMetadata({
   title: "Hall of Fame",
@@ -17,6 +17,7 @@ export const metadata = createMetadata({
 export default function HallOfFamePage() {
   const populated = hallOfFameCategories.filter((c) => getHallOfFameByCategory(c.id).length > 0);
   const upcoming = hallOfFameCategories.filter((c) => getHallOfFameByCategory(c.id).length === 0);
+  const ownerReviewCount = hallOfFameRegistry.filter((e) => e.achievement.en.includes("[Owner review:")).length;
 
   return (
     <>
@@ -32,7 +33,13 @@ export default function HallOfFamePage() {
             <a className="font-semibold text-tejas-blue underline" href={HOF_SOURCE_PDF}>
               2025 brief report (PDF)
             </a>
-            . Only overall Level A–E winners from that report are listed below. School-wise tables in the PDF are not invented here.
+            . Overall Level A–E winners (PDF page 5) and school-wise 1st/2nd/3rd tables (PDF page 7) are listed below.
+            {ownerReviewCount > 0 ? (
+              <>
+                {" "}
+                {ownerReviewCount} entries are marked for owner review where the PDF print was irregular or incomplete.
+              </>
+            ) : null}
           </p>
           <FadeIn>
             <CertificatePreview studentName="Kanav Goyal" olympiad="1st DHE English Olympiad" rank="Overall 1st — Level D" edition="2025" />
@@ -43,11 +50,11 @@ export default function HallOfFamePage() {
             return (
               <div key={cat.id} className={catIndex === 0 ? "mt-20" : "mt-16"}>
                 <FadeIn delay={0.05}>
-                  <SectionHeader eyebrow="2025" title={cat.label.en} subtitle={cat.label.hi} />
+                  <SectionHeader eyebrow="2025" title={cat.label.en} subtitle={`${entries.length} published names`} />
                 </FadeIn>
-                <div className={`grid gap-6 ${cat.id === "national" ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
+                <div className={`grid gap-6 ${cat.id === "national" ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-3"}`}>
                   {entries.map((entry, i) => (
-                    <FadeIn key={entry.id} delay={i * 0.03}>
+                    <FadeIn key={entry.id} delay={Math.min(i, 12) * 0.02}>
                       <HallOfFameCard entry={{
                         id: entry.id,
                         name: entry.name,
@@ -73,7 +80,7 @@ export default function HallOfFamePage() {
                   className="mt-20"
                   eyebrow="Growing Archive"
                   title="Future Categories"
-                  subtitle="These categories have no published names."
+                  subtitle="These categories have no published names in the 2025 brief report."
                 />
               </FadeIn>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -81,7 +88,6 @@ export default function HallOfFamePage() {
                   <ComingSoonCard
                     key={cat.id}
                     title={cat.label.en}
-                    titleHi={cat.label.hi}
                     description="No name is listed in this category."
                   />
                 ))}

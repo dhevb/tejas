@@ -74,7 +74,6 @@ export default function AboutPage() {
               <div className="max-w-3xl">
                 <h2 className="text-2xl font-bold text-tejas-ink">The Movement</h2>
                 <p className="mt-4 text-lg text-tejas-muted leading-relaxed">{brandContent.movement.en}</p>
-                <p className="mt-4 font-hindi text-tejas-muted">{brandContent.movement.hi}</p>
                 <p className="mt-6 text-lg text-tejas-muted leading-relaxed">
                   While some activities were previously organized under the Shiksha Mahakumbh Abhiyan,
                   TEJAS is a <strong className="text-tejas-ink">standalone, long-term national initiative</strong> with
@@ -100,7 +99,6 @@ export default function AboutPage() {
           <FadeIn>
             <QuoteCard
               quote={brandContent.vision.en}
-              quoteHi={brandContent.vision.hi}
               author="Our Vision"
               role={`${brand.parentOrg} (DHE)`}
               className="max-w-4xl mx-auto border-white/10 bg-white/5 [&_p]:text-white/90 [&_span]:text-tejas-gold"

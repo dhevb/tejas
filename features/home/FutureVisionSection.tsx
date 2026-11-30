@@ -19,7 +19,6 @@ export function FutureVisionSection() {
         <FadeIn delay={0.1}>
           <QuoteCard
             quote={brandContent.vision.en}
-            quoteHi={brandContent.vision.hi}
             author="TEJAS Vision"
             role="Department of Holistic Education (DHE)"
             className="max-w-4xl mx-auto border-white/10 bg-white/5 text-white [&_p]:text-white/90 [&_span]:text-tejas-gold"

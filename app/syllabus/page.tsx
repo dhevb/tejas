@@ -32,7 +32,6 @@ export default function SyllabusIndexPage() {
                     ? "Mathematics — Classes 3–10"
                     : "Future Tech — Classes 6–10"}
               </h2>
-              <p className="mt-1 text-sm text-tejas-muted">{item.titleHi}</p>
               <p className="mt-3 text-sm text-tejas-ink">{item.classRange}</p>
               <p className="mt-4 text-sm font-semibold text-tejas-blue">Open class-wise syllabus →</p>
             </Link>

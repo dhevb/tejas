@@ -81,9 +81,6 @@ export function OlympiadCard({
       <h3 className="mt-4 text-lg font-bold text-tejas-ink group-hover:text-tejas-saffron transition-colors">
         {name}
       </h3>
-      {nameHi && (
-        <p className="font-hindi text-sm text-tejas-muted">{nameHi}</p>
-      )}
       <p className="mt-2 flex-1 text-sm text-tejas-muted leading-relaxed">
         {description}
       </p>

@@ -156,7 +156,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       question: { en: "What marks and duration are published for TEJAS English?", hi: "TEJAS अंग्रेज़ी के अंक और अवधि?" },
       answer: {
-        en: "Total marks: Classes 3–5 = 40, Classes 6–8 = 45, Classes 9–10 = 50. Reading time 10 minutes, answering time 50 minutes, total duration 60 minutes. Question-type composition is not published on this website.",
+        en: "Total marks: Classes 3–5 = 40, Classes 6–8 = 45, Classes 9–10 = 50. Reading time 10 minutes, answering time 50 minutes, total duration 60 minutes.",
         hi: "कुल अंक: कक्षा 3–5 = 40, 6–8 = 45, 9–10 = 50। पठन 10 मिनट, उत्तर 50 मिनट, कुल 60 मिनट।",
       },
     },

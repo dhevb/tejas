@@ -23,9 +23,6 @@ export function TejasFooter() {
               {brand.fullName} — Bharat&apos;s National Talent Development Ecosystem by the{" "}
               {brand.parentOrg}.
             </p>
-            <p className="mt-2 font-hindi text-sm text-white/60">
-              भारत का राष्ट्रीय प्रतिभा विकास पारिस्थितिकी तंत्र
-            </p>
             <address className="mt-5 space-y-1 text-sm not-italic text-white/75">
               <p>{currentCycle.administeredBy.en}</p>
               <p>{currentCycle.address}</p>

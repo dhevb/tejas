@@ -73,7 +73,6 @@ export function OlympiadPortal({ olympiad }: Props) {
               <h1 className="mt-4 text-4xl font-bold md:text-5xl">
                 {t(olympiad.name)} Olympiad
               </h1>
-              <p className="mt-2 font-hindi text-lg text-white/70">{olympiad.name.hi}</p>
               <p className="mt-4 max-w-2xl text-white/80 leading-relaxed">{t(olympiad.description)}</p>
               {!isComingSoon && <p className="mt-4 max-w-2xl text-sm font-semibold text-white">{RESULT_PAGE_SENTENCE}</p>}
               <div className="mt-6 flex flex-wrap gap-4 text-sm">
@@ -96,7 +95,7 @@ export function OlympiadPortal({ olympiad }: Props) {
                 {["english", "mathematics", "technology"].includes(olympiad.slug) ? (
                   <Link href={`/syllabus/${olympiad.slug}`}>
                     <Button variant="outline" className="border-white/40 text-white hover:bg-white/10">
-                      Syllabus · पाठ्यक्रम
+                      Syllabus
                     </Button>
                   </Link>
                 ) : null}
@@ -127,7 +126,7 @@ export function OlympiadPortal({ olympiad }: Props) {
         <section id="overview" className="scroll-mt-32 pb-16">
           <FadeIn>
             <h2 className="text-2xl font-bold text-tejas-ink">Overview</h2>
-            <p className="mt-2 font-hindi text-tejas-muted">{t(olympiad.tagline)}</p>
+            <p className="mt-2 text-tejas-muted">{t(olympiad.tagline)}</p>
             <p className="mt-4 max-w-3xl text-tejas-muted leading-relaxed">{t(olympiad.description)}</p>
           </FadeIn>
         </section>
@@ -187,11 +186,11 @@ export function OlympiadPortal({ olympiad }: Props) {
         </section>
 
         <section id="pattern" className="scroll-mt-32 border-t border-stone-200 py-16">
-          <h2 className="text-2xl font-bold text-tejas-ink">Marks and duration</h2>
+          <h2 className="text-2xl font-bold text-tejas-ink">Exam Pattern</h2>
           <p className="mt-4 max-w-3xl text-tejas-muted leading-relaxed">
             {isComingSoon
               ? "This stream is not open. No examination marks or duration have been published."
-              : "Total marks by class are published on the official syllabus pages. Reading time is 10 minutes, answering time is 50 minutes, and total duration is 60 minutes. Question-type composition is not published here."}{" "}
+              : "Published marks and duration by class or group. Full chapter lists are on the syllabus pages."}{" "}
             {!isComingSoon ? (
               <a className="font-semibold text-tejas-blue underline" href={`/syllabus/${olympiad.slug === "technology" ? "technology" : olympiad.slug}`}>
                 Open syllabus
@@ -205,6 +204,9 @@ export function OlympiadPortal({ olympiad }: Props) {
                   <tr>
                     <th className="px-3 py-2">Classes / Group</th>
                     <th className="px-3 py-2">Total marks</th>
+                    <th className="px-3 py-2">Reading time</th>
+                    <th className="px-3 py-2">Answering time</th>
+                    <th className="px-3 py-2">Total duration</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -212,6 +214,9 @@ export function OlympiadPortal({ olympiad }: Props) {
                     <tr key={band.section.en} className="border-t border-stone-200">
                       <td className="px-3 py-2">{band.section.en}</td>
                       <td className="px-3 py-2">{band.marks}</td>
+                      <td className="px-3 py-2">10 min</td>
+                      <td className="px-3 py-2">50 min</td>
+                      <td className="px-3 py-2">60 min</td>
                     </tr>
                   ))}
                 </tbody>

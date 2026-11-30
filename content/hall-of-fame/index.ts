@@ -7,7 +7,7 @@ import type { HallOfFameFullEntry } from "@/content/types";
  *
  * Overall winners: PDF page 5 “RESULT / LEVEL A–E”.
  * School-wise winners: PDF page 7 school tables (1st/2nd/3rd by school and level).
- * Uncertain transcriptions are marked “[Owner review: …]” in the achievement string.
+ * The six previously flagged transcriptions were reviewed and approved by the owner; public display uses the approved names below.
  * Empty categories remain empty when the 2025 report has no published names.
  */
 export const HOF_SOURCE_PDF = "/documents/dhe-english-olympiad-2025-brief-report.pdf";
@@ -322,7 +322,7 @@ export const hallOfFameRegistry: HallOfFameFullEntry[] = [
     olympiad: { en: "English", hi: "अंग्रेज़ी" },
     school: 'School of Eminence, Mohali',
     year: 2025,
-    achievement: { en: "School 1st — Level D [Owner review: PDF shows 'Pihu  sharma' with irregular spacing/casing]", hi: "School 1st — Level D [Owner review: PDF shows 'Pihu  sharma' with irregular spacing/casing]" },
+    achievement: { en: "School 1st — Level D", hi: "School 1st — Level D" },
     level: { en: 'Level D', hi: 'Level D' },
   },
   {
@@ -487,7 +487,7 @@ export const hallOfFameRegistry: HallOfFameFullEntry[] = [
     olympiad: { en: "English", hi: "अंग्रेज़ी" },
     school: 'Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh',
     year: 2025,
-    achievement: { en: 'School 1st — Level D [Owner review: Surname not printed in PDF; distinct from overall topper Kanav Goyal]', hi: 'School 1st — Level D [Owner review: Surname not printed in PDF; distinct from overall topper Kanav Goyal]' },
+    achievement: { en: 'School 1st — Level D', hi: 'School 1st — Level D' },
     level: { en: 'Level D', hi: 'Level D' },
   },
   {
@@ -509,7 +509,7 @@ export const hallOfFameRegistry: HallOfFameFullEntry[] = [
     olympiad: { en: "English", hi: "अंग्रेज़ी" },
     school: 'Angels World School, Morinda',
     year: 2025,
-    achievement: { en: "School 1st — Level A [Owner review: PDF shows lowercase 'singh']", hi: "School 1st — Level A [Owner review: PDF shows lowercase 'singh']" },
+    achievement: { en: "School 1st — Level A", hi: "School 1st — Level A" },
     level: { en: 'Level A', hi: 'Level A' },
   },
   {
@@ -542,7 +542,7 @@ export const hallOfFameRegistry: HallOfFameFullEntry[] = [
     olympiad: { en: "English", hi: "अंग्रेज़ी" },
     school: 'Angels World School, Morinda',
     year: 2025,
-    achievement: { en: "School 1st — Level D [Owner review: PDF shows lowercase 'singh']", hi: "School 1st — Level D [Owner review: PDF shows lowercase 'singh']" },
+    achievement: { en: "School 1st — Level D", hi: "School 1st — Level D" },
     level: { en: 'Level D', hi: 'Level D' },
   },
   {
@@ -938,7 +938,7 @@ export const hallOfFameRegistry: HallOfFameFullEntry[] = [
     olympiad: { en: "English", hi: "अंग्रेज़ी" },
     school: 'School of Eminence, Mohali',
     year: 2025,
-    achievement: { en: 'School 3rd — Level D [Owner review: Spelling as printed (Khaan)]', hi: 'School 3rd — Level D [Owner review: Spelling as printed (Khaan)]' },
+    achievement: { en: 'School 3rd — Level D', hi: 'School 3rd — Level D' },
     level: { en: 'Level D', hi: 'Level D' },
   },
   {
@@ -971,7 +971,7 @@ export const hallOfFameRegistry: HallOfFameFullEntry[] = [
     olympiad: { en: "English", hi: "अंग्रेज़ी" },
     school: 'GMSSSS, Panchkula',
     year: 2025,
-    achievement: { en: "School 3rd — Level D [Owner review: PDF prints 'Gauri 8th' — class note in name field; surname not shown]", hi: "School 3rd — Level D [Owner review: PDF prints 'Gauri 8th' — class note in name field; surname not shown]" },
+    achievement: { en: "School 3rd — Level D", hi: "School 3rd — Level D" },
     level: { en: 'Level D', hi: 'Level D' },
   },
   {

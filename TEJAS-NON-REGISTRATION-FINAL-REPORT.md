@@ -17,16 +17,16 @@ Review findings for PRs **#80–#87** were fixed on their phase branches, all ch
 
 | PR | Phase | Branch | Base | Head SHA | Vercel | Preview URL |
 |----|-------|--------|------|----------|--------|-------------|
-| [#80](https://github.com/dhevb/tejas/pull/80) | P0–P2a + partial | `fix/p0-p1-p2a-master-prompt-v2` | `main` | `21eeab0` | SUCCESS | https://tejas-git-fix-p0-p1-p2a-master-prompt-v2-dhe-projects.vercel.app |
-| [#82](https://github.com/dhevb/tejas/pull/82) | P2b design | `design/p2b-site-improvements` | foundation | `ded1ae3` | SUCCESS | https://tejas-git-design-p2b-site-improvements-dhe-projects.vercel.app |
-| [#87](https://github.com/dhevb/tejas/pull/87) | P3 content | `content/p3-complete-cleanup` | foundation | `082300e` | SUCCESS | https://tejas-git-content-p3-complete-cleanup-dhe-projects.vercel.app |
-| [#81](https://github.com/dhevb/tejas/pull/81) | P4b SEO | `seo/p4b-search-readiness` | foundation | `4a683c7` | SUCCESS | https://tejas-git-seo-p4b-search-readiness-dhe-projects.vercel.app |
-| [#84](https://github.com/dhevb/tejas/pull/84) | P5 a11y/perf | `accessibility/p5-performance` | foundation | `8d05d37` | SUCCESS | https://tejas-git-accessibility-p5-performance-dhe-projects.vercel.app |
-| [#83](https://github.com/dhevb/tejas/pull/83) | P6 mock quality | `content/p6-mock-test-quality` | foundation | `fd2a3ba` | SUCCESS | https://tejas-git-content-p6-mock-test-quality-dhe-projects.vercel.app |
-| [#86](https://github.com/dhevb/tejas/pull/86) | P7 reconciliation | `security/p7-privacy-reconciliation` | foundation | `d2a61c6` | PENDING→deploy | https://tejas-git-security-p7-privacy-reconciliation-dhe-projects.vercel.app |
-| [#85](https://github.com/dhevb/tejas/pull/85) | P8 results design | `feat/p8-results-readiness` | foundation | `487e3f4` | SUCCESS | https://tejas-git-feat-p8-results-readiness-dhe-projects.vercel.app |
+| [#80](https://github.com/dhevb/tejas/pull/80) | P0–P2a + partial | `fix/p0-p1-p2a-master-prompt-v2` | `main` | tip (docs ≥ `61c884e`) | SUCCESS | https://tejas-git-fix-p0-p1-p2a-master-prompt-v2-dhe-projects.vercel.app |
+| [#82](https://github.com/dhevb/tejas/pull/82) | P2b design | `design/p2b-site-improvements` | foundation | `68418b6` | SUCCESS | https://tejas-git-design-p2b-site-improvements-dhe-projects.vercel.app |
+| [#87](https://github.com/dhevb/tejas/pull/87) | P3 content | `content/p3-complete-cleanup` | foundation | `36693e4` | SUCCESS | https://tejas-git-content-p3-complete-cleanup-dhe-projects.vercel.app |
+| [#81](https://github.com/dhevb/tejas/pull/81) | P4b SEO | `seo/p4b-search-readiness` | foundation | `72adfa5` | SUCCESS | https://tejas-git-seo-p4b-search-readiness-dhe-projects.vercel.app |
+| [#84](https://github.com/dhevb/tejas/pull/84) | P5 a11y/perf | `accessibility/p5-performance` | foundation | `65ea430` | SUCCESS | https://tejas-git-accessibility-p5-performance-dhe-projects.vercel.app |
+| [#83](https://github.com/dhevb/tejas/pull/83) | P6 mock quality | `content/p6-mock-test-quality` | foundation | `1a9102c` | SUCCESS | https://tejas-git-content-p6-mock-test-quality-dhe-projects.vercel.app |
+| [#86](https://github.com/dhevb/tejas/pull/86) | P7 reconciliation | `security/p7-privacy-reconciliation` | foundation | `871c170` | SUCCESS | https://tejas-git-security-p7-privacy-reconciliation-dhe-projects.vercel.app |
+| [#85](https://github.com/dhevb/tejas/pull/85) | P8 results design | `feat/p8-results-readiness` | foundation | `8095a82` | SUCCESS | https://tejas-git-feat-p8-results-readiness-dhe-projects.vercel.app |
 
-**Ancestry:** every child `merge-base` with `origin/fix/p0-p1-p2a-master-prompt-v2` equals `21eeab0`.  
+**Ancestry:** children listed above were rebased onto foundation `61c884e` (merge-base verified). Later docs-only commits on #80 do not change application code.  
 **Suggested conflict-safe merge order:** #80 → #82 → #87 → #81 → #84 → #83 → #86 → #85.  
 **Agent did not merge and did not deploy Production.**
 
@@ -64,16 +64,16 @@ Commands: `npm test` · `npx tsc --noEmit` · `npm run lint` · `npm run build`
 
 | Branch head | test | tsc | lint | build |
 |-------------|------|-----|------|-------|
-| #80 `21eeab0` | PASS 19.1s | PASS 8.2s | PASS 22.0s | PASS 71.5s |
-| #82 `ded1ae3` | PASS 20.6s | PASS 18.1s | PASS 8.1s | PASS 63.3s |
-| #87 `082300e` | PASS 20.9s | PASS 19.3s | PASS 14.6s | PASS 65.1s |
-| #81 `4a683c7` | PASS 17.9s | PASS 16.6s | PASS 7.3s | PASS 63.7s |
-| #84 `8d05d37` | PASS 20.8s | PASS 17.8s | PASS 9.5s | PASS 65.5s |
-| #83 `fd2a3ba` | PASS 18.0s | PASS 15.9s | PASS 8.0s | PASS 61.0s |
-| #86 `d2a61c6` | PASS 17.7s | PASS 16.7s | PASS 9.0s | PASS 70.4s |
-| #85 `487e3f4` | PASS 20.1s | PASS 8.7s | PASS 7.6s | PASS 201.3s |
+| #80 `21eeab0` (pre-docs; code same as `61c884e`) | PASS 19.1s | PASS 8.2s | PASS 22.0s | PASS 71.5s |
+| #82 `ded1ae3` → rebased `68418b6` | PASS 20.6s | PASS 18.1s | PASS 8.1s | PASS 63.3s |
+| #87 `082300e` → rebased `36693e4` | PASS 20.9s | PASS 19.3s | PASS 14.6s | PASS 65.1s |
+| #81 `4a683c7` → rebased `72adfa5` | PASS 17.9s | PASS 16.6s | PASS 7.3s | PASS 63.7s |
+| #84 `8d05d37` → rebased `65ea430` | PASS 20.8s | PASS 17.8s | PASS 9.5s | PASS 65.5s |
+| #83 `fd2a3ba` → rebased `1a9102c` | PASS 18.0s | PASS 15.9s | PASS 8.0s | PASS 61.0s |
+| #86 `d2a61c6` → rebased `871c170` | PASS 17.7s | PASS 16.7s | PASS 9.0s | PASS 70.4s |
+| #85 `487e3f4` → rebased `8095a82` | PASS 20.1s | PASS 8.7s | PASS 7.6s | PASS 201.3s |
 
-Logs: local `C:\Users\Admin\Desktop\tejas\qa-results\`.
+Four-command PASS was executed on the listed pre-docs-rebase heads; children were then rebased onto docs-only foundation `61c884e` (code trees unchanged). Logs: local `C:\Users\Admin\Desktop\tejas\qa-results\`.
 
 ---
 

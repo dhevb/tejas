@@ -2,7 +2,7 @@
 
 **Reference:** TEJAS-Cursor-Master-Prompt-v2.md (29 Nov 2026)  
 **Final report:** `TEJAS-NON-REGISTRATION-FINAL-REPORT.md`  
-**Base:** [PR #80](https://github.com/dhevb/tejas/pull/80) (`fix/p0-p1-p2a-master-prompt-v2` @ `21eeab0`) — OPEN  
+**Base:** [PR #80](https://github.com/dhevb/tejas/pull/80) (`fix/p0-p1-p2a-master-prompt-v2` @ `61c884e`) — OPEN  
 **Updated:** 30 Nov 2026 (post review-fix rebase + Preview QA)  
 **Rule:** No P9; no registration/login/payment/UTR/OCR/fee/schema changes; no Production SQL; no silent D1–D9 decisions; no merges by agent.
 
@@ -22,17 +22,17 @@
 
 | Phase | Branch | PR | SHA | Preview |
 |-------|--------|----|-----|---------|
-| P0–P2a + partial | fix/p0-p1-p2a-master-prompt-v2 | [#80](https://github.com/dhevb/tejas/pull/80) | `21eeab0` | https://tejas-git-fix-p0-p1-p2a-master-prompt-v2-dhe-projects.vercel.app |
-| P2b | design/p2b-site-improvements | [#82](https://github.com/dhevb/tejas/pull/82) | `ded1ae3` | https://tejas-git-design-p2b-site-improvements-dhe-projects.vercel.app |
-| P3 | content/p3-complete-cleanup | [#87](https://github.com/dhevb/tejas/pull/87) | `082300e` | https://tejas-git-content-p3-complete-cleanup-dhe-projects.vercel.app |
-| P4b | seo/p4b-search-readiness | [#81](https://github.com/dhevb/tejas/pull/81) | `4a683c7` | https://tejas-git-seo-p4b-search-readiness-dhe-projects.vercel.app |
-| P5 | accessibility/p5-performance | [#84](https://github.com/dhevb/tejas/pull/84) | `8d05d37` | https://tejas-git-accessibility-p5-performance-dhe-projects.vercel.app |
-| P6 | content/p6-mock-test-quality | [#83](https://github.com/dhevb/tejas/pull/83) | `fd2a3ba` | https://tejas-git-content-p6-mock-test-quality-dhe-projects.vercel.app |
-| P7 recon | security/p7-privacy-reconciliation | [#86](https://github.com/dhevb/tejas/pull/86) | `d2a61c6` | https://tejas-git-security-p7-privacy-reconciliation-dhe-projects.vercel.app |
-| P8 | feat/p8-results-readiness | [#85](https://github.com/dhevb/tejas/pull/85) | `487e3f4` | https://tejas-git-feat-p8-results-readiness-dhe-projects.vercel.app |
+| P0–P2a + partial | fix/p0-p1-p2a-master-prompt-v2 | [#80](https://github.com/dhevb/tejas/pull/80) | `61c884e` | https://tejas-git-fix-p0-p1-p2a-master-prompt-v2-dhe-projects.vercel.app |
+| P2b | design/p2b-site-improvements | [#82](https://github.com/dhevb/tejas/pull/82) | `68418b6` | https://tejas-git-design-p2b-site-improvements-dhe-projects.vercel.app |
+| P3 | content/p3-complete-cleanup | [#87](https://github.com/dhevb/tejas/pull/87) | `36693e4` | https://tejas-git-content-p3-complete-cleanup-dhe-projects.vercel.app |
+| P4b | seo/p4b-search-readiness | [#81](https://github.com/dhevb/tejas/pull/81) | `72adfa5` | https://tejas-git-seo-p4b-search-readiness-dhe-projects.vercel.app |
+| P5 | accessibility/p5-performance | [#84](https://github.com/dhevb/tejas/pull/84) | `65ea430` | https://tejas-git-accessibility-p5-performance-dhe-projects.vercel.app |
+| P6 | content/p6-mock-test-quality | [#83](https://github.com/dhevb/tejas/pull/83) | `1a9102c` | https://tejas-git-content-p6-mock-test-quality-dhe-projects.vercel.app |
+| P7 recon | security/p7-privacy-reconciliation | [#86](https://github.com/dhevb/tejas/pull/86) | `871c170` | https://tejas-git-security-p7-privacy-reconciliation-dhe-projects.vercel.app |
+| P8 | feat/p8-results-readiness | [#85](https://github.com/dhevb/tejas/pull/85) | `8095a82` | https://tejas-git-feat-p8-results-readiness-dhe-projects.vercel.app |
 
 **Merge order (owner only):** #80 → #82 → #87 → #81 → #84 → #83 → #86 → #85  
-**Ancestry:** all child merge-bases == `21eeab0`.
+**Ancestry:** all child merge-bases == `61c884e`.
 
 ### Review fixes (30 Nov)
 - #80: Bytespider disallow removed (D6 undecided)

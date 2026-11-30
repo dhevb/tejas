@@ -25,7 +25,7 @@ export function ForSchoolsSection() {
               className="mb-0"
             />
             <Link href="/schools/register" className="mt-8 inline-block">
-              <Button size="lg">School registration</Button>
+              <Button size="lg">Register your school</Button>
             </Link>
           </FadeIn>
           <FadeIn delay={0.1}>

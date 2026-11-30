@@ -31,7 +31,7 @@ function Unit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center rounded-xl bg-tejas-blue px-4 py-3 min-w-[4.5rem]">
       <span className="text-2xl font-bold tabular-nums text-white">{String(value).padStart(2, "0")}</span>
-      <span className="text-xs uppercase tracking-wider text-white/70">{label}</span>
+      <span className="text-sm font-medium uppercase tracking-wider text-white/80">{label}</span>
     </div>
   );
 }

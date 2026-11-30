@@ -50,7 +50,7 @@ export function CertificatePreview({
           </div>
           <div className="flex flex-col items-center gap-1">
             <QrCode className="h-12 w-12 text-tejas-blue/60" aria-hidden />
-            <p className="text-[10px] text-tejas-muted">No verification code</p>
+            <p className="text-xs text-tejas-muted">No verification code</p>
           </div>
         </div>
       </div>

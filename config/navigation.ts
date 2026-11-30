@@ -94,7 +94,7 @@ export const mainNav: NavItem[] = [
     href: "/documents",
   },
   {
-    label: "School Registration",
+    label: "Register your school",
     labelHi: "स्कूल पंजीकरण",
     href: "/schools/register",
   },
@@ -132,14 +132,14 @@ export const footerNav = {
   platform: [
     { label: "About TEJAS", href: "/about" },
     { label: "Olympiads", href: "/olympiads" },
-    { label: "School registration", href: "/schools/register" },
+    { label: "Register your school", href: "/schools/register" },
     { label: "Contact", href: "/contact" },
   ],
   olympiads: [
     { label: "Mathematics", href: "/olympiads/mathematics" },
     { label: "English", href: "/olympiads/english" },
     { label: "Future Tech", href: "/olympiads/technology" },
-    { label: "School registration", href: "/schools/register" },
+    { label: "Register your school", href: "/schools/register" },
     { label: "All Olympiads", href: "/olympiads" },
   ],
   learning: [
@@ -154,7 +154,7 @@ export const footerNav = {
   support: [
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
-    { label: "School registration", href: "/schools/register" },
+    { label: "Register your school", href: "/schools/register" },
     { label: "Individual registration", href: "/schools/register/individual" },
     { label: "Official documents", href: "/documents" },
     { label: "English syllabus", href: "/syllabus/english" },

@@ -69,7 +69,7 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
                         >
                           <span className="flex items-center gap-2 font-medium text-tejas-ink group-hover:text-tejas-saffron">
                             {locale === "hi" && sub.labelHi ? sub.labelHi : sub.label}
-                            {sub.badge && <Badge className="text-[10px] py-0">{sub.badge}</Badge>}
+                            {sub.badge && <Badge className="text-xs py-0">{sub.badge}</Badge>}
                           </span>
                           {sub.description && (
                             <span className="block text-xs text-tejas-muted">

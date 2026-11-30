@@ -43,8 +43,21 @@
     }
   }
 
+  html {
+    font-size: 100%;
+  }
+
   body {
     @apply bg-tejas-ivory text-tejas-ink antialiased;
+    font-size: 1rem; /* 16px body */
+    line-height: 1.6;
+  }
+
+  /* Hindi runs slightly larger (17px) so Devanagari matches Latin x-height. */
+  :lang(hi),
+  .font-hindi {
+    font-size: 1.0625rem;
+    line-height: 1.7;
   }
 
   :lang(hi) {
@@ -55,6 +68,29 @@
   ::selection {
     @apply bg-tejas-saffron/20 text-tejas-ink;
   }
+}
+
+/* Print / Save as PDF (syllabus pages): drop site chrome. */
+@media print {
+  body > header,
+  body > footer,
+  body footer,
+  body header,
+  [aria-label="Quick actions"] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+/* Hindi never renders below 17px, even where Latin copy uses text-xs / text-sm. */
+.font-hindi.text-xs,
+.font-hindi.text-sm,
+:lang(hi).text-xs,
+:lang(hi).text-sm {
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 @layer utilities {

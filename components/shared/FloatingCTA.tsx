@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { useFooterVisible } from "@/hooks/useFooterVisible";
 import { cn } from "@/lib/utils";
 
 interface FloatingCTAProps {
@@ -12,12 +13,14 @@ interface FloatingCTAProps {
 }
 
 export function FloatingCTA({
-  label = "School registration",
+  label = "Register your school",
   href = "/schools/register",
   className,
 }: FloatingCTAProps) {
   const pathname = usePathname();
+  const footerVisible = useFooterVisible();
   if (pathname.startsWith("/schools/register")) return null;
+  if (footerVisible) return null;
   return (
     <div
       className={cn(

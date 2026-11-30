@@ -24,12 +24,7 @@ export function RegisterCTASection() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("homepage_cta")}>
-            <Button size="lg">Register Now</Button>
-          </Link>
-          <Link href="/schools/register">
-            <Button variant="outline" size="lg">
-              School registration
-            </Button>
+            <Button size="lg">Register your school</Button>
           </Link>
         </div>
         <a

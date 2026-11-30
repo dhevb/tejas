@@ -55,10 +55,8 @@ export function createMetadata({
       description,
       images: [siteConfig.ogImage],
     },
-    icons: {
-      icon: "/brand/tejas-logo.jpg",
-      apple: "/brand/tejas-logo.jpg",
-    },
+    // Icons come from the app/favicon.ico and app/apple-icon.png file conventions.
+    // TODO(owner): replace both with a hand-drawn lamp SVG / purpose-built icon set.
     robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
     keywords: [
       "TEJAS",

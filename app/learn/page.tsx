@@ -27,6 +27,15 @@ export const metadata = createMetadata({
   path: "/learn",
 });
 
+/** Presentational five-step overview. The detailed steps below stay the source of truth. */
+const flowSteps = [
+  { icon: UserPlus, titleEn: "Account", titleHi: "खाता बनाएँ" },
+  { icon: LogIn, titleEn: "Log in", titleHi: "लॉग इन करें" },
+  { icon: CreditCard, titleEn: `Pay ${formatInr(PORTAL_EBOOK_FEE_INR)}`, titleHi: `${formatInr(PORTAL_EBOOK_FEE_INR)} भुगतान करें` },
+  { icon: KeyRound, titleEn: "Upload screenshot + UTR", titleHi: "स्क्रीनशॉट और UTR भेजें" },
+  { icon: BookOpen, titleEn: "Book opens", titleHi: "पुस्तक खुलती है" },
+] as const;
+
 const journey = [
   {
     n: "1",
@@ -153,15 +162,12 @@ export default function LearnHomePage() {
           </h1>
           <p className="mt-2 font-hindi text-xl text-white/85">ई-बुक और मॉक टेस्ट</p>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85">
-            Create a student account → sign in → pay {formatInr(PORTAL_EBOOK_FEE_INR)} per stream from the dashboard → report UTR → wait for verification → open published books and included mock tests.
-          </p>
-          <p className="mt-2 max-w-2xl font-hindi text-sm leading-relaxed text-white/75">
-            छात्र खाता बनाएँ → साइन इन → डैशबोर्ड से प्रति विषय ₹49 भुगतान → UTR रिपोर्ट → सत्यापन की प्रतीक्षा → प्रकाशित पुस्तक और मॉक टेस्ट खोलें।
+            {formatInr(PORTAL_EBOOK_FEE_INR)} per stream gives you the e-book and five mock tests. Five simple steps below.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/learn/register">
-              <Button size="lg" className="w-full bg-tejas-saffron text-white hover:bg-tejas-saffron/90 sm:w-auto">
-                Create Student Account
+              <Button size="lg" className="h-16 w-full bg-tejas-saffron px-10 text-lg text-white hover:bg-tejas-saffron/90 sm:w-auto">
+                Create account · खाता बनाएँ
               </Button>
             </Link>
             <Link href="/learn/login">
@@ -175,6 +181,38 @@ export default function LearnHomePage() {
               </Button>
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 pt-10 sm:px-6 lg:px-8" aria-labelledby="flow-heading">
+        <h2 id="flow-heading" className="text-3xl font-bold tracking-tight text-tejas-ink">
+          How it works
+        </h2>
+        <p lang="hi" className="mt-1 font-hindi text-lg text-tejas-muted">पाँच आसान चरण</p>
+        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {flowSteps.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <li
+                key={step.titleEn}
+                className="relative rounded-3xl border border-tejas-border bg-white p-5 text-center shadow-tejas"
+              >
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-tejas-blue text-lg font-bold text-white">
+                  {index + 1}
+                </span>
+                <Icon className="mx-auto mt-3 h-6 w-6 text-tejas-saffron" aria-hidden />
+                <h3 className="mt-2 text-lg font-bold text-tejas-ink">{step.titleEn}</h3>
+                <p lang="hi" className="font-hindi font-semibold text-tejas-blue">{step.titleHi}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="mt-6 text-center">
+          <Link href="/learn/register">
+            <Button size="lg" className="h-16 w-full px-10 text-lg sm:w-auto">
+              Create account · खाता बनाएँ
+            </Button>
+          </Link>
         </div>
       </section>
 
@@ -300,11 +338,11 @@ export default function LearnHomePage() {
           <p>
             School Olympiad registration is separate:{" "}
             <Link className="font-semibold text-tejas-blue underline" href="/schools/register">
-              /schools/register
+              Register your school
             </Link>
             . That form does not purchase an e-book. Official syllabus:{" "}
             <Link className="font-semibold text-tejas-blue underline" href="/syllabus">
-              /syllabus
+              Syllabus · पाठ्यक्रम
             </Link>
             .
           </p>

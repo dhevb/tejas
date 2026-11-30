@@ -27,7 +27,7 @@ export function WhatIsTejasSection() {
               TEJAS is not just an Olympiad. It is Bharat&apos;s long-term national initiative for
               talent discovery, learning, research, innovation, and recognition.
             </p>
-            <p className="mt-4 font-hindi text-tejas-muted">{brand.fullNameHi}</p>
+            <p lang="hi" className="mt-4 font-hindi text-tejas-muted">{brand.fullNameHi}</p>
             <ul className="mt-6 space-y-2 text-sm text-tejas-muted">
               <li>• Olympiads &amp; national assessments</li>
               <li>• Learning resources &amp; mock tests</li>

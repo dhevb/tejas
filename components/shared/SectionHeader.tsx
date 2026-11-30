@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Bilingual } from "@/components/shared/Hindi";
 
 interface SectionHeaderProps {
   eyebrow?: string;
@@ -25,14 +26,14 @@ export function SectionHeader({
     >
       {eyebrow && (
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-tejas-saffron">
-          {eyebrow}
+          <Bilingual text={eyebrow} />
         </p>
       )}
       <h2 className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">
-        {title}
+        <Bilingual text={title} />
       </h2>
       {subtitle && (
-        <p className="mt-4 text-lg text-tejas-muted leading-relaxed">{subtitle}</p>
+        <p className="mt-4 text-lg text-tejas-muted leading-relaxed"><Bilingual text={subtitle} /></p>
       )}
     </div>
   );

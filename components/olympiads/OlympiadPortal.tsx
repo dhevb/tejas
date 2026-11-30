@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Bilingual } from "@/components/shared/Hindi";
 import { useI18n } from "@/lib/i18n/context";
 import type { OlympiadPortalContent } from "@/content/types";
 import { StickySubNav } from "@/components/shared/StickySubNav";
@@ -78,7 +79,7 @@ export function OlympiadPortal({ olympiad }: Props) {
               <h1 className="mt-4 text-4xl font-bold md:text-5xl">
                 {t(olympiad.name)} Olympiad
               </h1>
-              <p className="mt-2 font-hindi text-lg text-white/70">{olympiad.name.hi}</p>
+              <p lang="hi" className="mt-2 font-hindi text-lg text-white/70">{olympiad.name.hi}</p>
               <p className="mt-4 max-w-2xl text-white/80 leading-relaxed">{t(olympiad.description)}</p>
               {!isComingSoon && <p className="mt-4 max-w-2xl text-sm font-semibold text-white">{RESULT_PAGE_SENTENCE}</p>}
               <div className="mt-6 flex flex-wrap gap-4 text-sm">
@@ -101,7 +102,7 @@ export function OlympiadPortal({ olympiad }: Props) {
                 {["english", "mathematics", "technology"].includes(olympiad.slug) ? (
                   <Link href={`/syllabus/${olympiad.slug}`}>
                     <Button variant="outline" className="border-white/40 text-white hover:bg-white/10">
-                      Syllabus · पाठ्यक्रम
+                      <Bilingual text="Syllabus · पाठ्यक्रम" />
                     </Button>
                   </Link>
                 ) : null}
@@ -257,7 +258,7 @@ export function OlympiadPortal({ olympiad }: Props) {
                   <Badge className="mb-2">{t(mock.level)}</Badge>
                   <p className="font-semibold text-tejas-ink">{t(mock.title)}</p>
                   <p className="mt-2 text-sm text-tejas-muted">{mock.questions} Q · {mock.duration}</p>
-                  <Link href="/prepare/mock-tests" className="mt-3 inline-block text-sm font-semibold text-tejas-saffron hover:underline">
+                  <Link href="/prepare/mock-tests" aria-label={`Preview mock test information: ${t(mock.title)}`} className="mt-3 inline-block text-sm font-semibold text-tejas-saffron hover:underline">
                     Preview →
                   </Link>
                 </div>
@@ -321,7 +322,7 @@ export function OlympiadPortal({ olympiad }: Props) {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/hall-of-fame" className="mt-3 inline-block text-sm font-semibold text-tejas-saffron hover:underline">
+                  <Link href="/hall-of-fame" aria-label={`View the full Hall of Fame, including ${t(olympiad.name)} highlights`} className="mt-3 inline-block text-sm font-semibold text-tejas-saffron hover:underline">
                     View Hall of Fame →
                   </Link>
                 </div>

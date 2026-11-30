@@ -28,7 +28,7 @@ export function PrepareZoneSection() {
                 <div className={cn("rounded-2xl bg-gradient-to-br p-6", cat.gradient)}>
                   <h3 className="text-xl font-bold">{cat.title}</h3>
                   <p className="mt-2 text-sm text-white/80">{cat.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium opacity-0 transition group-hover:opacity-100">
+                  <span aria-hidden="true" className="mt-4 inline-flex items-center gap-1 text-sm font-medium opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
                     Explore <ArrowRight className="h-4 w-4" aria-hidden />
                   </span>
                 </div>

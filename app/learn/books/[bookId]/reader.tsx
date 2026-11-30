@@ -21,6 +21,7 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
   const [book, setBook] = useState<LoadedBook | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [progress, setProgress] = useState<number | null>(null);
   const [scale, setScale] = useState(1);
   const [page, setPage] = useState(1);
   const [reloadToken, setReloadToken] = useState(0);
@@ -33,6 +34,7 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
     setBook(null);
     setError("");
     setLoading(true);
+    setProgress(null);
     const saved = Number(typeof window !== "undefined" ? window.sessionStorage.getItem(positionKey(bookId)) : 0);
     setPage(Number.isInteger(saved) && saved > 0 ? saved : 1);
     (async () => {
@@ -43,10 +45,12 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
         // @ts-expect-error /pdfjs/pdf.min.mjs is copied to public/ by copy-pdfjs-assets.mjs
         const pdfjs = (await import(/* webpackIgnore: true */ "/pdfjs/pdf.min.mjs")) as typeof import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
-        const response = await fetch(`/api/learn/books/${encodeURIComponent(bookId)}/file`, {
-          cache: "no-store",
+        const fileUrl = `/api/learn/books/${encodeURIComponent(bookId)}/file`;
+        // Probe the first bytes only. This keeps the readable sign-in / entitlement messages,
+        // checks that the file is really a PDF, and never buffers the whole book.
+        const response = await fetch(fileUrl, {
           credentials: "same-origin",
-          headers: { Accept: "application/pdf" },
+          headers: { Accept: "application/pdf", Range: "bytes=0-1023" },
         });
         if (!response.ok) {
           const body = (await response.json().catch(() => null)) as { error?: string; reason?: string } | null;
@@ -58,21 +62,31 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
         if (!contentType.includes("application/pdf") && !contentType.includes("octet-stream")) {
           throw new Error("The file response was not a PDF. Try again or contact TEJAS support.");
         }
-        const data = new Uint8Array(await response.arrayBuffer());
-        if (data.length < 5 || String.fromCharCode(data[0], data[1], data[2], data[3]) !== "%PDF") {
+        const reader = response.body?.getReader();
+        const first = reader ? (await reader.read()).value : undefined;
+        void reader?.cancel().catch(() => undefined);
+        if (!first || first.length < 5 || String.fromCharCode(first[0], first[1], first[2], first[3]) !== "%PDF") {
           throw new Error("The e-book file looks damaged. Ask TEJAS support to replace this PDF.");
         }
         if (cancelled) return;
+        // pdf.js now reads the book in HTTP Range chunks and renders as bytes arrive.
         const task = pdfjs.getDocument({
-          data,
+          url: fileUrl,
+          withCredentials: true,
           isEvalSupported: false,
-          disableRange: true,
-          disableStream: true,
+          disableRange: false,
+          disableStream: false,
+          disableAutoFetch: true,
+          rangeChunkSize: 262144,
           enableXfa: false,
           wasmUrl: "/pdfjs/wasm/",
           standardFontDataUrl: "/pdfjs/standard_fonts/",
         });
         loadingTask = task;
+        task.onProgress = ({ loaded, total }: { loaded: number; total?: number }) => {
+          if (cancelled || !total || total <= 0) return;
+          setProgress(Math.min(100, Math.round((loaded / total) * 100)));
+        };
         const opened = await task.promise;
         if (cancelled) {
           await opened.destroy();
@@ -81,7 +95,12 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
         pdf = opened;
         setBook({ pdf: opened, annotationMode: pdfjs.AnnotationMode.DISABLE });
       } catch (reason) {
-        if (!cancelled) setError(reason instanceof Error ? reason.message : "The e-book could not be opened.");
+        if (cancelled) return;
+        // pdf.js reports an HTTP failure on a later range request with a numeric status.
+        const status = typeof reason === "object" && reason !== null ? (reason as { status?: unknown }).status : undefined;
+        if (status === 401) setError("Your session expired. Sign in again to continue reading.");
+        else if (status === 403) setError("This e-book is not available for this account.");
+        else setError(reason instanceof Error ? reason.message : "The e-book could not be opened.");
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -171,7 +190,24 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
           <Button type="button" variant="outline" onClick={() => setReloadToken((value) => value + 1)}>Try again</Button>
         </div>
       ) : null}
-      {loading ? <p className="px-4 py-6 text-sm text-tejas-muted">Opening {title}…</p> : null}
+      {loading ? (
+        <div className="space-y-2 px-4 py-6" role="status" aria-live="polite" data-testid="ebook-opening">
+          <p className="text-sm text-tejas-muted">
+            Opening book…{progress !== null ? ` ${progress}%` : ""}
+            <span className="sr-only"> {title}</span>
+          </p>
+          <div
+            className="h-2 w-full max-w-sm overflow-hidden rounded-full bg-tejas-border"
+            role="progressbar"
+            aria-label={`Opening ${title}`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress ?? undefined}
+          >
+            <div className="h-full rounded-full bg-tejas-saffron transition-[width]" style={{ width: `${progress ?? 5}%` }} />
+          </div>
+        </div>
+      ) : null}
       <div
         ref={scrollerRef}
         className="tejas-ebook-pages h-[70vh] overflow-auto overscroll-contain px-3 py-4 sm:h-[78vh]"

@@ -23,7 +23,7 @@ export function TejasFooter() {
               {brand.fullName} — Bharat&apos;s National Talent Development Ecosystem by the{" "}
               {brand.parentOrg}.
             </p>
-            <p className="mt-2 font-hindi text-sm text-white/60">
+            <p lang="hi" className="mt-2 font-hindi text-sm text-white/60">
               भारत का राष्ट्रीय प्रतिभा विकास पारिस्थितिकी तंत्र
             </p>
             <address className="mt-5 space-y-1 text-sm not-italic text-white/75">
@@ -41,9 +41,9 @@ export function TejasFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-tejas-gold">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-tejas-gold">
               Platform
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2">
               {footerNav.platform.map((link) => (
                 <li key={link.href}>
@@ -56,9 +56,9 @@ export function TejasFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-tejas-gold">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-tejas-gold">
               Learning
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2">
               {footerNav.learning.map((link) => (
                 <li key={link.href}>
@@ -71,9 +71,9 @@ export function TejasFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-tejas-gold">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-tejas-gold">
               Olympiads
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2">
               {footerNav.olympiads.map((link) => (
                 <li key={link.href}>
@@ -86,9 +86,9 @@ export function TejasFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-tejas-gold">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-tejas-gold">
               Support
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2">
               {footerNav.support.map((link) => (
                 <li key={link.href}>
@@ -98,9 +98,9 @@ export function TejasFooter() {
                 </li>
               ))}
             </ul>
-            <h3 className="mt-8 text-sm font-semibold uppercase tracking-wider text-tejas-gold">
+            <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-tejas-gold">
               DHE Ecosystem
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2">
               {footerNav.dhe.map((link) => (
                 <li key={link.href}>

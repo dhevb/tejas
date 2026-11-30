@@ -18,6 +18,7 @@ export function FAQSection({
   return (
     <section className="py-16 md:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        {!showHeader && <h2 className="sr-only">Questions and answers</h2>}
         {showHeader && (
           <FadeIn>
             <SectionHeader title={title} subtitle={subtitle} />

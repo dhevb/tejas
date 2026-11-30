@@ -338,6 +338,53 @@ test("the e-book reader renders pages in the app and the file route checks the r
   assert.equal(opened.headers.get("content-disposition"), "inline");
   const bytes = Buffer.from(await opened.arrayBuffer());
   assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
+  assert.equal(opened.headers.get("cache-control"), "private, max-age=86400");
+  assert.equal(opened.headers.get("accept-ranges"), "bytes");
+  assert.equal(opened.headers.get("content-length"), String(bytes.length));
+  const etag = opened.headers.get("etag");
+  assert.ok(etag);
+
+  // HTTP Range: 206 with the exact slice, still entitlement-gated and private.
+  const partial = await bookFileResponse(readerRequest("ft-book-1", { range: "bytes=0-1023" }), student, "ft-book-1");
+  assert.equal(partial.status, 206);
+  assert.equal(partial.headers.get("content-range"), `bytes 0-1023/${bytes.length}`);
+  assert.equal(partial.headers.get("content-length"), "1024");
+  assert.equal(partial.headers.get("accept-ranges"), "bytes");
+  assert.equal(partial.headers.get("cache-control"), "private, max-age=86400");
+  assert.deepEqual(Buffer.from(await partial.arrayBuffer()), bytes.subarray(0, 1024));
+
+  const tail = await bookFileResponse(readerRequest("ft-book-1", { range: "bytes=-100" }), student, "ft-book-1");
+  assert.equal(tail.status, 206);
+  assert.equal(tail.headers.get("content-range"), `bytes ${bytes.length - 100}-${bytes.length - 1}/${bytes.length}`);
+  assert.deepEqual(Buffer.from(await tail.arrayBuffer()), bytes.subarray(bytes.length - 100));
+
+  const beyond = await bookFileResponse(readerRequest("ft-book-1", { range: `bytes=${bytes.length}-` }), student, "ft-book-1");
+  assert.equal(beyond.status, 416);
+  assert.equal(beyond.headers.get("content-range"), `bytes */${bytes.length}`);
+  await beyond.arrayBuffer();
+
+  const staleIfRange = await bookFileResponse(readerRequest("ft-book-1", { range: "bytes=0-9", "if-range": '"stale"' }), student, "ft-book-1");
+  assert.equal(staleIfRange.status, 200);
+  await staleIfRange.body?.cancel();
+  const freshIfRange = await bookFileResponse(readerRequest("ft-book-1", { range: "bytes=0-9", "if-range": etag }), student, "ft-book-1");
+  assert.equal(freshIfRange.status, 206);
+  await freshIfRange.arrayBuffer();
+
+  const notModified = await bookFileResponse(readerRequest("ft-book-1", { "if-none-match": etag }), student, "ft-book-1");
+  assert.equal(notModified.status, 304);
+
+  // A Range header never bypasses entitlement or the reader-only check.
+  const rangeWrongClass = await bookFileResponse(readerRequest("ft-book-2", { range: "bytes=0-1023" }), student, "ft-book-2");
+  assert.equal(rangeWrongClass.status, 403);
+  assert.equal(rangeWrongClass.headers.get("cache-control"), "no-store");
+  const rangeDirect = await bookFileResponse(
+    new Request("http://localhost/api/learn/books/ft-book-1/file", { headers: { host: "localhost", range: "bytes=0-1023" } }),
+    student,
+    "ft-book-1",
+  );
+  assert.equal(rangeDirect.status, 403);
+  assert.equal((await rangeDirect.text()).includes("%PDF"), false);
+
   const missing = await bookFileResponse(readerRequest("not-a-book"), student, "not-a-book");
   assert.equal(missing.status, 404);
   assert.equal((await missing.text()).includes("%PDF"), false);

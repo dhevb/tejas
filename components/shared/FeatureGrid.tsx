@@ -28,7 +28,7 @@ export function FeatureGrid({ items, columns = 3, className }: FeatureGridProps)
             <item.icon className="h-6 w-6" aria-hidden />
           </div>
           <h3 className="mt-5 text-lg font-bold text-tejas-ink">{item.title}</h3>
-          {item.titleHi && <p className="font-hindi text-sm text-tejas-muted">{item.titleHi}</p>}
+          {item.titleHi && <p lang="hi" className="font-hindi text-sm text-tejas-muted">{item.titleHi}</p>}
           <p className="mt-2 text-sm text-tejas-muted leading-relaxed">{item.description}</p>
         </div>
       ))}

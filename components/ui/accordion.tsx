@@ -15,21 +15,23 @@ interface AccordionItemProps {
 function AccordionItem({ question, answer, isOpen, onToggle }: AccordionItemProps) {
   return (
     <div className="border-b border-stone-200 last:border-0">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tejas-saffron rounded-lg"
-        aria-expanded={isOpen}
-      >
-        <span className="font-semibold text-tejas-ink">{question}</span>
-        <ChevronDown
-          className={cn(
-            "h-5 w-5 shrink-0 text-tejas-muted transition-transform",
-            isOpen && "rotate-180"
-          )}
-          aria-hidden
-        />
-      </button>
+      <h3 className="m-0 text-base font-normal">
+        <button
+          type="button"
+          onClick={onToggle}
+          className="flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tejas-saffron rounded-lg"
+          aria-expanded={isOpen}
+        >
+          <span className="font-semibold text-tejas-ink">{question}</span>
+          <ChevronDown
+            className={cn(
+              "h-5 w-5 shrink-0 text-tejas-muted transition-transform",
+              isOpen && "rotate-180"
+            )}
+            aria-hidden
+          />
+        </button>
+      </h3>
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div

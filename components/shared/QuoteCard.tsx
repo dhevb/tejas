@@ -19,7 +19,7 @@ export function QuoteCard({ quote, quoteHi, author, role, className }: QuoteCard
     >
       <Quote className="h-10 w-10 text-tejas-saffron/25" aria-hidden />
       <p className="mt-4 text-xl leading-relaxed text-tejas-ink font-medium">&ldquo;{quote}&rdquo;</p>
-      {quoteHi && <p className="mt-3 font-hindi text-base text-tejas-muted">&ldquo;{quoteHi}&rdquo;</p>}
+      {quoteHi && <p lang="hi" className="mt-3 font-hindi text-base text-tejas-muted">&ldquo;{quoteHi}&rdquo;</p>}
       <footer className="mt-6 border-t border-stone-200/80 pt-4">
         <cite className="not-italic">
           <span className="font-bold text-tejas-blue">{author}</span>

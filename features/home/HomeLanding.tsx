@@ -1,3 +1,5 @@
+import { Bilingual } from "@/components/shared/Hindi";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -118,11 +120,13 @@ export function HomeLanding() {
             </div>
           </div>
           <div>
-            <img
+            <Image
               src="/home/hero-learning.jpg"
               alt="Illustration of an Indian classroom, with a teacher and students writing at wooden desks"
               width={1280}
               height={720}
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="aspect-video w-full rounded-3xl object-cover shadow-tejas-lg ring-1 ring-tejas-border"
             />
             <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
@@ -173,14 +177,22 @@ export function HomeLanding() {
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {streams.map((stream) => (
               <article key={stream.href} className="overflow-hidden rounded-3xl border border-tejas-border bg-white shadow-tejas">
-                <img src={stream.image} alt={stream.alt} width={1000} height={750} className="aspect-[4/3] w-full object-cover" />
+                <Image
+                  src={stream.image}
+                  alt={stream.alt}
+                  width={1000}
+                  height={750}
+                  loading="lazy"
+                  sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 100vw"
+                  className="aspect-[4/3] w-full object-cover"
+                />
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-tejas-blue">{stream.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-tejas-muted">{stream.text}</p>
                   <p className="mt-4 text-sm font-semibold text-tejas-ink">{stream.classes}</p>
                   <p className="text-sm text-tejas-saffron">{stream.when}</p>
                   <Link href={stream.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-tejas-blue hover:text-tejas-saffron">
-                    Explore more <ArrowRight className="h-4 w-4" aria-hidden />
+                    Explore {stream.title} <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                 </div>
               </article>
@@ -277,7 +289,7 @@ export function HomeLanding() {
               <Button size="lg" className="w-full sm:w-auto">E-book parent guide</Button>
             </Link>
             <Link href="/syllabus">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">Syllabus · पाठ्यक्रम</Button>
+              <Button variant="outline" size="lg" className="w-full sm:w-auto"><Bilingual text="Syllabus · पाठ्यक्रम" /></Button>
             </Link>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -285,7 +297,7 @@ export function HomeLanding() {
               <Link key={item.href} href={item.href} className="rounded-2xl border border-tejas-border bg-white p-6 shadow-tejas transition hover:-translate-y-0.5 hover:shadow-tejas-lg">
                 <h3 className="text-lg font-bold text-tejas-blue">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-tejas-muted">{item.text}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-tejas-saffron">Open <ArrowRight className="h-4 w-4" aria-hidden /></span>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-tejas-saffron" aria-hidden="true">Open <ArrowRight className="h-4 w-4" aria-hidden /></span>
               </Link>
             ))}
           </div>
@@ -294,11 +306,13 @@ export function HomeLanding() {
 
       <section className="bg-white py-16 md:py-24" aria-labelledby="schools-heading">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <img
+          <Image
             src="/home/school-courtyard.jpg"
             alt="Illustration of a teacher and students walking in an Indian school courtyard"
             width={1152}
             height={864}
+            loading="lazy"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="aspect-[4/3] w-full rounded-3xl object-cover shadow-tejas ring-1 ring-tejas-border"
           />
           <div>
@@ -330,7 +344,7 @@ export function HomeLanding() {
             ))}
           </ul>
           <Link href="/hall-of-fame" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-tejas-blue hover:text-tejas-saffron">
-            Hall of Fame <ArrowRight className="h-4 w-4" aria-hidden />
+            View the 2025 Hall of Fame <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
       </section>
@@ -342,7 +356,7 @@ export function HomeLanding() {
       />
       <div className="bg-white pb-16 text-center">
         <Link href="/faq" className="inline-flex min-h-11 items-center gap-2 font-semibold text-tejas-saffron hover:underline">
-          Read all questions <ArrowRight className="h-4 w-4" aria-hidden />
+          Read all frequently asked questions <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
 
@@ -351,7 +365,7 @@ export function HomeLanding() {
           <p className="inline-flex items-center gap-2"><GraduationCap className="h-4 w-4 text-tejas-saffron" aria-hidden /> Also on TEJAS</p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="More TEJAS pages">
             <Link href="/olympiads" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Olympiads</Link>
-            <Link href="/syllabus" className="font-semibold text-tejas-blue hover:text-tejas-saffron">Syllabus · पाठ्यक्रम</Link>
+            <Link href="/syllabus" className="font-semibold text-tejas-blue hover:text-tejas-saffron"><Bilingual text="Syllabus · पाठ्यक्रम" /></Link>
             <Link href="/learn" className="font-semibold text-tejas-blue hover:text-tejas-saffron">E-book</Link>
             <Link href="/schools/register" className="font-semibold text-tejas-blue hover:text-tejas-saffron">School registration</Link>
             <Link href="/about" className="font-semibold text-tejas-blue hover:text-tejas-saffron">About</Link>

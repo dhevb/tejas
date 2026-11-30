@@ -11,8 +11,13 @@ interface LocalizedTextProps {
 }
 
 export function LocalizedText({ text, as: Tag = "span", className }: LocalizedTextProps) {
-  const { t } = useI18n();
-  return <Tag className={className}>{t(text)}</Tag>;
+  const { t, locale } = useI18n();
+  // Hindi output must carry lang="hi" so screen readers switch voice.
+  return (
+    <Tag className={className} lang={locale === "hi" ? "hi" : undefined}>
+      {t(text)}
+    </Tag>
+  );
 }
 
 /** Server-safe: pass locale explicitly */

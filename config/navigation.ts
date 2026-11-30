@@ -91,11 +91,6 @@ export const mainNav: NavItem[] = [
     href: "/resources",
   },
   {
-    label: "Documents",
-    labelHi: "दस्तावेज़",
-    href: "/documents",
-  },
-  {
     label: "School Registration",
     labelHi: "स्कूल पंजीकरण",
     href: "/schools/register",

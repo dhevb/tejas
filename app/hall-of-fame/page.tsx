@@ -6,6 +6,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { ComingSoonCard } from "@/components/shared/ComingSoonCard";
 import { hallOfFameCategories, getHallOfFameByCategory } from "@/data/hall-of-fame";
+import { HOF_SOURCE_NOTE, HOF_SOURCE_PDF } from "@/content/hall-of-fame";
 
 export const metadata = createMetadata({
   title: "Hall of Fame",
@@ -26,6 +27,13 @@ export default function HallOfFamePage() {
       />
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-8 text-sm text-tejas-muted">
+            {HOF_SOURCE_NOTE} Source:{" "}
+            <a className="font-semibold text-tejas-blue underline" href={HOF_SOURCE_PDF}>
+              2025 brief report (PDF)
+            </a>
+            . Only overall Level A–E winners from that report are listed below. School-wise tables in the PDF are not invented here.
+          </p>
           <FadeIn>
             <CertificatePreview studentName="Kanav Goyal" olympiad="1st DHE English Olympiad" rank="Overall 1st — Level D" edition="2025" />
           </FadeIn>

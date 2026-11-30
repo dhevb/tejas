@@ -23,8 +23,8 @@ test("current registration and result dates use the approved values", () => {
   assert.equal(REGISTRATION_CLOSES_SHORT, "30 Nov");
   assert.equal(REGISTRATION_CLOSES_LABEL, "30 November 2026");
   assert.equal(RESULT_ANNOUNCEMENT_ON, "2027-01-12");
-  assert.match(currentCycle.registrationStatus.en, /closes on 30 November 2026/);
-  assert.match(currentCycle.registrationStatus.hi, /30 नवंबर 2026/);
+  assert.match(currentCycle.registrationStatus.en, /remains open/i);
+  assert.match(currentCycle.registrationStatus.hi, /खुला है/);
   assert.equal(currentCycle.felicitation.en, "Results to be declared on 12 January 2027");
   assert.equal(RESULT_PAGE_SENTENCE, "Results to be declared on 12 January 2027");
   assert.match(currentCycle.felicitation.hi, /12 जनवरी 2027/);
@@ -62,7 +62,7 @@ test("the three Olympiad pages use the result sentence and do not publish a syll
   assert.match(readFileSync("content/olympiads/mathematics.ts", "utf8"), /Classes 3–10/);
   assert.match(readFileSync("content/olympiads/technology.ts", "utf8"), /Classes 6–10/);
   assert.match(readFileSync("data/faq.ts", "utf8"), /Results to be declared on 12 January 2027/);
-  assert.match(readFileSync("data/faq.ts", "utf8"), /The school's PAN and the authorised staff member's PAN are separate mandatory fields/);
+  assert.match(readFileSync("data/faq.ts", "utf8"), /Enter one PAN on the school form/);
   assert.match(form, /If a student participates in two or more TEJAS streams, enter the student&apos;s details separately for each stream in separate rows\. Each stream entry will be considered a separate registration, and the registration fee will be charged separately for each stream\./);
 });
 

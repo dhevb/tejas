@@ -187,12 +187,37 @@ export function OlympiadPortal({ olympiad }: Props) {
         </section>
 
         <section id="pattern" className="scroll-mt-32 border-t border-stone-200 py-16">
-          <h2 className="text-2xl font-bold text-tejas-ink">Exam Pattern</h2>
+          <h2 className="text-2xl font-bold text-tejas-ink">Marks and duration</h2>
           <p className="mt-4 max-w-3xl text-tejas-muted leading-relaxed">
             {isComingSoon
-              ? "This stream is not open. No examination pattern, duration, or question count has been published."
-              : "The question-paper pattern, duration, and number of questions have not been published in the TEJAS Olympiad 2026–27 notes on this website. The examination date and class range above are the published schedule."}
+              ? "This stream is not open. No examination marks or duration have been published."
+              : "Total marks by class are published on the official syllabus pages. Reading time is 10 minutes, answering time is 50 minutes, and total duration is 60 minutes. Question-type composition is not published here."}{" "}
+            {!isComingSoon ? (
+              <a className="font-semibold text-tejas-blue underline" href={`/syllabus/${olympiad.slug === "technology" ? "technology" : olympiad.slug}`}>
+                Open syllabus
+              </a>
+            ) : null}
           </p>
+          {!isComingSoon && olympiad.examPattern.length > 0 ? (
+            <div className="mt-6 overflow-x-auto rounded-xl border border-stone-200">
+              <table className="min-w-full text-left text-sm">
+                <thead className="bg-tejas-ivory/80 text-tejas-ink">
+                  <tr>
+                    <th className="px-3 py-2">Classes / Group</th>
+                    <th className="px-3 py-2">Total marks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {olympiad.examPattern.map((band) => (
+                    <tr key={band.section.en} className="border-t border-stone-200">
+                      <td className="px-3 py-2">{band.section.en}</td>
+                      <td className="px-3 py-2">{band.marks}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
         </section>
 
         {olympiad.sampleQuestions.length > 0 && (

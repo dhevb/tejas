@@ -53,26 +53,30 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">Exam pattern · परीक्षा पैटर्न</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink">Total marks and duration</h2>
+          <p className="mt-2 text-sm text-tejas-muted">
+            Reading time 10 minutes · Answering time 50 minutes · Total duration 60 minutes for every applicable stream.
+            Question-type counts are not published on this page.
+          </p>
           <div className="mt-3 overflow-x-auto rounded-2xl border border-tejas-border">
             <table className="min-w-full text-left text-sm">
               <thead className="bg-tejas-blue/5 text-tejas-ink">
                 <tr>
                   <th className="px-3 py-2">Classes / Group</th>
-                  <th className="px-3 py-2">Questions</th>
-                  <th className="px-3 py-2">Marks</th>
-                  <th className="px-3 py-2">Time</th>
-                  <th className="px-3 py-2">Sections</th>
+                  <th className="px-3 py-2">Total marks</th>
+                  <th className="px-3 py-2">Reading</th>
+                  <th className="px-3 py-2">Answering</th>
+                  <th className="px-3 py-2">Total duration</th>
                 </tr>
               </thead>
               <tbody>
                 {syllabus.examBands.map((band) => (
                   <tr key={band.classesLabel} className="border-t border-tejas-border">
                     <td className="px-3 py-2 font-medium">{band.classesLabel}</td>
-                    <td className="px-3 py-2">{band.questions}</td>
                     <td className="px-3 py-2">{band.marks}</td>
-                    <td className="px-3 py-2">{band.time}</td>
-                    <td className="px-3 py-2">{band.sections}</td>
+                    <td className="px-3 py-2">{band.readingTimeMinutes} min</td>
+                    <td className="px-3 py-2">{band.answeringTimeMinutes} min</td>
+                    <td className="px-3 py-2">{band.totalDurationMinutes} min</td>
                   </tr>
                 ))}
               </tbody>
@@ -81,7 +85,7 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">Class-wise chapters · कक्षा अनुसार अध्याय</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink">Class-wise chapters</h2>
           <div className="mt-3 space-y-4">
             {syllabus.chapterRows.map((row) => (
               <article key={row.classLabel} className="rounded-2xl border border-tejas-border bg-white p-4">
@@ -108,19 +112,17 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">General instructions · सामान्य निर्देश</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink">General instructions</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-tejas-ink">
-            {syllabus.generalInstructions.map((item, index) => (
-              <li key={item}>
-                {item}
-                <span className="mt-1 block text-tejas-muted">{syllabus.generalInstructionsHi[index]}</span>
-              </li>
+            {syllabus.generalInstructions.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ol>
         </div>
 
         <p className="text-xs text-tejas-muted">
-          Source document: {syllabus.sourceFile}. Website text mirrors the Owner-approved syllabus file. Academic year 2026–27.
+          TEJAS Approved Syllabus · Academic year 2026–27. Public download is the PDF file. Source document kept for internal reference:{" "}
+          {syllabus.sourceFile}.
         </p>
       </section>
     </main>

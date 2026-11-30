@@ -1,0 +1,26 @@
+[
+  {
+    "file": "TEJAS_English_Olympiad_2026-27_Syllabus.pdf",
+    "docx_bytes": 13099,
+    "word_export_bytes": 71587,
+    "public_pdf_bytes": 71587,
+    "pages": 2,
+    "note": "Public PDF = Word ExportAsFixedFormat of source DOCX; pymupdf deflate did not shrink further so Word export is published."
+  },
+  {
+    "file": "TEJAS_Future_Tech_Olympiad_2026-27_Syllabus.pdf",
+    "docx_bytes": 12321,
+    "word_export_bytes": 64878,
+    "public_pdf_bytes": 64878,
+    "pages": 1,
+    "note": "Public PDF = Word ExportAsFixedFormat of source DOCX; pymupdf deflate did not shrink further so Word export is published."
+  },
+  {
+    "file": "TEJAS_Mathematics_Olympiad_2026-27_Syllabus.pdf",
+    "docx_bytes": 13150,
+    "word_export_bytes": 69846,
+    "public_pdf_bytes": 69846,
+    "pages": 1,
+    "note": "Public PDF = Word ExportAsFixedFormat of source DOCX; pymupdf deflate did not shrink further so Word export is published."
+  }
+]

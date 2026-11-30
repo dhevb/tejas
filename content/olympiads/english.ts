@@ -1,5 +1,5 @@
 import type { OlympiadPortalContent } from "@/content/types";
-import { currentCycle, pastEnglishOlympiad2025, REGISTRATION_CLOSES_ON } from "@/content/current-cycle";
+import { currentCycle, REGISTRATION_CLOSES_ON } from "@/content/current-cycle";
 
 export const englishOlympiad: OlympiadPortalContent = {
   slug: "english",
@@ -20,10 +20,9 @@ export const englishOlympiad: OlympiadPortalContent = {
   icon: "book-open",
   color: "#A3531C",
   grades: currentCycle.grades,
-  duration: { en: "50 min + 10 min", hi: "50 मिनट + 10 मिनट" },
+  duration: { en: "Reading 10 min + Answering 50 min (60 min total)", hi: "पठन 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)" },
   questions: 50,
   registrationOpen: true,
-  partner: pastEnglishOlympiad2025.partner,
   eligibility: [
     {
       en: "Students enrolled in recognised schools across Bharat",
@@ -43,32 +42,11 @@ export const englishOlympiad: OlympiadPortalContent = {
     },
   ],
   examPattern: [
-    {
-      section: { en: "Classes 3–5: RC 5 · Parts of Speech 15 · Vocabulary 15 · HOTS 5 (40Q)", hi: "कक्षा 3–5: 40 प्रश्न" },
-      questions: 40,
-      marks: 40,
-    },
-    {
-      section: { en: "Classes 6–8: RC 5 · Grammar 20 · Vocabulary 15 · HOTS 5 (45Q)", hi: "कक्षा 6–8: 45 प्रश्न" },
-      questions: 45,
-      marks: 45,
-    },
-    {
-      section: { en: "Classes 9–10: RC (A&R) 5 · Grammar 20 · Vocabulary 20 · HOTS 5 (50Q)", hi: "कक्षा 9–10: 50 प्रश्न" },
-      questions: 50,
-      marks: 50,
-    },
+    { section: { en: "Classes 3–5", hi: "कक्षा 3–5" }, questions: 40, marks: 40 },
+    { section: { en: "Classes 6–8", hi: "कक्षा 6–8" }, questions: 45, marks: 45 },
+    { section: { en: "Classes 9–10", hi: "कक्षा 9–10" }, questions: 50, marks: 50 },
   ],
-  syllabus: [
-    {
-      level: { en: "Classes 3–10", hi: "कक्षा 3–10" },
-      classes: { en: "See official syllabus page", hi: "आधिकारिक पाठ्यक्रम पृष्ठ देखें" },
-      topics: [
-        { en: "Full class-wise chapter list published at /syllabus/english", hi: "पूर्ण अध्याय सूची /syllabus/english पर" },
-        { en: "Download Owner-approved DOCX from the syllabus page", hi: "पाठ्यक्रम पृष्ठ से स्वीकृत DOCX डाउनलोड करें" },
-      ],
-    },
-  ],
+  syllabus: [],
   preparationRoadmap: [
     {
       phase: { en: "Foundation (Weeks 1–2)", hi: "नींव (सप्ताह 1–2)" },
@@ -103,18 +81,13 @@ export const englishOlympiad: OlympiadPortalContent = {
       },
     },
     {
-      title: { en: "English Connection — Language Enhancement Series", hi: "English Connection — भाषा विकास श्रृंखला" },
-      author: { en: "English Connection", hi: "English Connection" },
-      publisher: { en: "Collaborating Partner", hi: "सहयोगी भागीदार" },
-      description: {
-        en: "Partner series named for the 1st DHE English Olympiad. The file is not attached on this website.",
-        hi: "प्रथम DHE अंग्रेज़ी ओलंपियाड का साझेदार श्रृंखला। फाइल यहाँ संलग्न नहीं है।",
-      },
-    },
-    {
       title: { en: "1st DHE English Olympiad — Previous Year Collection", hi: "प्रथम DHE अंग्रेज़ी ओलंपियाड — पिछले वर्ष संग्रह" },
-      author: { en: "TEJAS Editorial Board", hi: "TEJAS संपादकीय मंडल" },
-      publisher: { en: "TEJAS Publications", hi: "TEJAS प्रकाशन" },
+      author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
+      publisher: { en: "Not supplied on this website", hi: "इस वेबसाइट पर उपलब्ध नहीं" },
+      description: {
+        en: "Historical 2025 English Olympiad material. Not a current-session partner listing for TEJAS Olympiad 2026–27.",
+        hi: "2025 अंग्रेज़ी ओलंपियाड की ऐतिहासिक सामग्री। TEJAS 2026–27 का वर्तमान साझेदार नहीं।",
+      },
     },
   ],
   mockTests: [],
@@ -176,15 +149,15 @@ export const englishOlympiad: OlympiadPortalContent = {
         hi: "TEJAS अंग्रेज़ी ओलंपियाड कब है?",
       },
       answer: {
-        en: "TEJAS English is on 10 December 2026. Schools register from 3 November 2026 to 30 November 2026. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
-        hi: "TEJAS अंग्रेज़ी 10 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
+        en: "TEJAS English is on 10 December 2026. Registration opened on 3 November 2026 and remains open. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
+        hi: "TEJAS अंग्रेज़ी 10 दिसंबर 2026 को है। पंजीकरण 3 नवंबर 2026 से खुला है और अभी खुला है।",
       },
     },
     {
-      question: { en: "Is there negative marking?", hi: "क्या नegative marking है?" },
+      question: { en: "What marks and duration are published for TEJAS English?", hi: "TEJAS अंग्रेज़ी के अंक और अवधि?" },
       answer: {
-        en: "The 1st DHE English Olympiad (2025) used MCQ papers on OMR sheets, and its published description says there was no negative marking. TEJAS Olympiad 2026–27 notes on this website do not state a negative-marking rule.",
-        hi: "प्रथम DHE अंग्रेज़ी ओलंपियाड (2025) में OMR पर MCQ थे। 2026–27 के नोट्स में नेगेटिव मार्किंग का नियम नहीं लिखा है।",
+        en: "Total marks: Classes 3–5 = 40, Classes 6–8 = 45, Classes 9–10 = 50. Reading time 10 minutes, answering time 50 minutes, total duration 60 minutes. Question-type composition is not published on this website.",
+        hi: "कुल अंक: कक्षा 3–5 = 40, 6–8 = 45, 9–10 = 50। पठन 10 मिनट, उत्तर 50 मिनट, कुल 60 मिनट।",
       },
     },
     {

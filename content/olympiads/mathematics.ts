@@ -20,7 +20,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   icon: "calculator",
   color: "#1A2B5D",
   grades: currentCycle.grades,
-  duration: { en: "60 minutes", hi: "60 मिनट" },
+  duration: { en: "Reading 10 min + Answering 50 min (60 min total)", hi: "पठन 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)" },
   questions: 50,
   registrationOpen: true,
   eligibility: [
@@ -38,31 +38,8 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     },
   ],
   examPattern: [
-    {
-      section: { en: "Number Systems & Arithmetic", hi: "संख्या प्रणाली एवं अंकगणित" },
-      questions: 15,
-      marks: 15,
-    },
-    {
-      section: { en: "Algebra & Patterns", hi: "बीजगणित एवं पैटर्न" },
-      questions: 12,
-      marks: 12,
-    },
-    {
-      section: { en: "Geometry & Mensuration", hi: "ज्यामिति एवं मापन" },
-      questions: 10,
-      marks: 10,
-    },
-    {
-      section: { en: "Logical Reasoning & Data", hi: "तार्किक तर्क एवं डेटा" },
-      questions: 8,
-      marks: 8,
-    },
-    {
-      section: { en: "Higher-Order Problem Solving", hi: "उच्च स्तरीय समस्या समाधान" },
-      questions: 5,
-      marks: 5,
-    },
+    { section: { en: "Classes 3–5", hi: "कक्षा 3–5" }, questions: 40, marks: 40 },
+    { section: { en: "Classes 6–10", hi: "कक्षा 6–10" }, questions: 50, marks: 50 },
   ],
   syllabus: [],
   preparationRoadmap: [

@@ -3,7 +3,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { officialSyllabi } from "@/content/syllabus/official-2026-27";
 
 export const metadata = {
-  title: "Olympiad syllabus 2026–27 | TEJAS",
+  title: "TEJAS Approved Syllabus 2026–27 | TEJAS",
   description: "Official English, Mathematics and Future Tech syllabus for TEJAS Olympiad 2026–27.",
 };
 
@@ -11,12 +11,12 @@ export default function SyllabusIndexPage() {
   return (
     <main>
       <PageHero
-        title="Syllabus · पाठ्यक्रम 2026–27"
-        subtitle="Choose a subject, then your class. English (Classes 3–10), Mathematics (Classes 3–10), Future Tech (Classes 6–10). Content is taken only from the Owner-approved syllabus documents. आधिकारिक पाठ्यक्रम — केवल स्वीकृत दस्तावेज़।"
+        title="TEJAS Approved Syllabus"
+        subtitle="Choose a subject, then your class. English (Classes 3–10), Mathematics (Classes 3–10), Future Tech (Classes 6–10). Official PDF syllabus downloads are available on each subject page."
       />
       <section className="mx-auto max-w-5xl space-y-6 px-4 py-10">
         <p className="text-sm text-tejas-muted">
-          यह स्कूल ओलंपियाड परीक्षा का पाठ्यक्रम है। ई-बुक खरीद (/learn) अलग प्रक्रिया है।
+          This is the school Olympiad examination syllabus. E-book purchase (/learn) is a separate process.
         </p>
         <div className="grid gap-4 md:grid-cols-3">
           {officialSyllabi.map((item) => (

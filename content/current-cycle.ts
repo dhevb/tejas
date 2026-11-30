@@ -28,8 +28,8 @@ export const currentCycle = {
     hi: "कक्षा 3–10",
   } satisfies LocalizedString,
   registrationStatus: {
-    en: "Registration opens on 3 November 2026 and closes on 30 November 2026.",
-    hi: "पंजीकरण 3 नवंबर 2026 से 30 नवंबर 2026 तक खुला है।",
+    en: "Registration opened on 3 November 2026 and remains open. Closing instructions will be issued separately by the owner.",
+    hi: "पंजीकरण 3 नवंबर 2026 को खुला और अभी खुला है। बंद करने का निर्देश स्वामी अलग से देंगे।",
   } satisfies LocalizedString,
   examDates: {
     en: "Mathematics 9 December 2026, English 10 December 2026, Future Tech 11 December 2026.",

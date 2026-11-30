@@ -23,8 +23,8 @@ export const technologyOlympiad: OlympiadPortalContent = {
     en: "Classes 6–10",
     hi: "कक्षा 6–10",
   },
-  duration: { en: "45 minutes", hi: "45 मिनट" },
-  questions: 40,
+  duration: { en: "Reading 10 min + Answering 50 min (60 min total)", hi: "पठन 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)" },
+  questions: 50,
   registrationOpen: true,
   eligibility: [
     {
@@ -41,26 +41,8 @@ export const technologyOlympiad: OlympiadPortalContent = {
     },
   ],
   examPattern: [
-    {
-      section: { en: "Digital Literacy & Tools", hi: "डिजिटल साक्षरता एवं उपकरण" },
-      questions: 12,
-      marks: 12,
-    },
-    {
-      section: { en: "Computational Thinking", hi: "Computational Thinking" },
-      questions: 10,
-      marks: 10,
-    },
-    {
-      section: { en: "Internet, Safety & Ethics", hi: "इंटरनेट, सुरक्षा एवं नैतिकता" },
-      questions: 8,
-      marks: 8,
-    },
-    {
-      section: { en: "Emerging Tech Awareness (AI, IoT, Robotics)", hi: "उभरती तकनीक जागरूकता" },
-      questions: 10,
-      marks: 10,
-    },
+    { section: { en: "Future Tech — Junior (Classes 6–8)", hi: "फ्यूचर टेक — जूनियर (कक्षा 6–8)" }, questions: 40, marks: 40 },
+    { section: { en: "Future Tech — Senior (Classes 9–10)", hi: "फ्यूचर टेक — सीनियर (कक्षा 9–10)" }, questions: 50, marks: 50 },
   ],
   syllabus: [],
   preparationRoadmap: [

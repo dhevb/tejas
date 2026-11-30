@@ -30,3 +30,7 @@ tejas-*-pass-*.bin
 # Local QA harness outputs (never commit secrets/evidence dumps)
 .local-qa/
 
+# Optional compressed e-book copies (scripts/compress-ebooks.sh). Never replace production PDFs automatically.
+/content/portal/sources/*.compressed.pdf
+/content/portal/sources/ebook-compression-manifest.tsv
+

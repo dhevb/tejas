@@ -1,0 +1,6 @@
+# Real statements and exports must never be committed.
+private/
+*.statement.csv
+*.statement.xlsx
+*.real.csv
+*.real.xlsx

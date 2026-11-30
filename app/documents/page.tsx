@@ -3,7 +3,7 @@ import { createMetadata } from "@/config/seo";
 import { PageHero } from "@/components/shared/PageHero";
 import { FadeIn } from "@/components/shared/FadeIn";
 import {
-  REGISTRATION_CLOSES_LABEL,
+  REGISTRATION_OPEN_STATUS_DETAIL,
   RESULT_PAGE_SENTENCE,
   currentCycle,
 } from "@/content/current-cycle";
@@ -22,14 +22,14 @@ const documents = [
   {
     title: "TEJAS Olympiad 2026–27 brochure",
     description:
-      "The official brochure: streams, registration 3–30 November 2026, results 12 January 2027, cash prizes, medals and e-certificates, the 2025 legacy, and the published office address.",
+      "The official brochure: streams, the originally printed registration window of 3–30 November 2026, results 12 January 2027, cash prizes, medals and e-certificates, the 2025 legacy, and the published office address. Live website registration remains open pending owner closing instructions.",
     href: "/documents/tejas-olympiad-2026-27-brochure.pdf",
     file: "tejas-olympiad-2026-27-brochure.pdf",
   },
   {
     title: "Invitation dated 31 October 2026",
     description:
-      "Letter DHE/TEJAS/26-27/03 from Sonu Agnihotri Sharma, Convener. It states the examination dates, registration from 3 to 30 November 2026, results on 12 January 2027, fees, books, cash prizes, medals and e-certificates.",
+      "Letter DHE/TEJAS/26-27/03 from Sonu Agnihotri Sharma, Convener. It states the examination dates, the originally printed registration window, results on 12 January 2027, fees, books, cash prizes, medals and e-certificates. Live website registration remains open.",
     href: "/documents/tejas-olympiad-2026-27-invitation.pdf",
     file: "tejas-olympiad-2026-27-invitation.pdf",
   },
@@ -84,12 +84,11 @@ export default function DocumentsPage() {
               <h2 className="text-lg font-bold">Confirmed programme facts</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">
                 <li>
-                  Registration opens on 3 November 2026 and closes on {REGISTRATION_CLOSES_LABEL}. The same window is
-                  used on the invitation, the brochure, and the school form at{" "}
+                  {REGISTRATION_OPEN_STATUS_DETAIL} Register at{" "}
                   <Link className="font-semibold text-tejas-blue underline" href={currentCycle.registrationHref}>
                     /schools/register
                   </Link>
-                  .
+                  . Printed brochure and invitation dates describe the originally printed window only.
                 </li>
                 <li>{RESULT_PAGE_SENTENCE}.</li>
                 <li>{AWARDS_SUMMARY}</li>
@@ -98,7 +97,7 @@ export default function DocumentsPage() {
                   <Link className="font-semibold text-tejas-blue underline" href={currentCycle.registrationHref}>
                     /schools/register
                   </Link>
-                  . The brochure QR opens the same school registration page.
+                  .
                 </li>
               </ul>
             </div>

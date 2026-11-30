@@ -26,11 +26,10 @@ export default async function SubjectSyllabusPage({ params }: Props) {
 
   return (
     <main>
-      <PageHero title={syllabus.title} subtitle={`${syllabus.titleHi}. ${syllabus.intro}`} />
+      <PageHero title={syllabus.title} subtitle={syllabus.intro} />
       <section className="mx-auto max-w-5xl space-y-8 px-4 py-10">
         <p className="rounded-2xl border border-tejas-border bg-white px-4 py-3 text-sm text-tejas-ink">
           <strong>{syllabus.classRange}</strong>
-          <span className="mt-1 block text-tejas-muted">{syllabus.classRangeHi}</span>
         </p>
 
         <div className="flex flex-wrap gap-3">
@@ -53,26 +52,29 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">Exam pattern · परीक्षा पैटर्न</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink">Exam Pattern</h2>
+          <p className="mt-2 text-sm text-tejas-muted">
+            Class or group, total marks, OMR Filling (10 minutes), Answering (50 minutes), and Total Duration (60 minutes).
+          </p>
           <div className="mt-3 overflow-x-auto rounded-2xl border border-tejas-border">
             <table className="min-w-full text-left text-sm">
               <thead className="bg-tejas-blue/5 text-tejas-ink">
                 <tr>
                   <th className="px-3 py-2">Classes / Group</th>
-                  <th className="px-3 py-2">Questions</th>
-                  <th className="px-3 py-2">Marks</th>
-                  <th className="px-3 py-2">Time</th>
-                  <th className="px-3 py-2">Sections</th>
+                  <th className="px-3 py-2">Total marks</th>
+                  <th className="px-3 py-2">OMR Filling</th>
+                  <th className="px-3 py-2">Answering</th>
+                  <th className="px-3 py-2">Total Duration</th>
                 </tr>
               </thead>
               <tbody>
                 {syllabus.examBands.map((band) => (
                   <tr key={band.classesLabel} className="border-t border-tejas-border">
                     <td className="px-3 py-2 font-medium">{band.classesLabel}</td>
-                    <td className="px-3 py-2">{band.questions}</td>
                     <td className="px-3 py-2">{band.marks}</td>
-                    <td className="px-3 py-2">{band.time}</td>
-                    <td className="px-3 py-2">{band.sections}</td>
+                    <td className="px-3 py-2">{band.omrFillingTimeMinutes} min</td>
+                    <td className="px-3 py-2">{band.answeringTimeMinutes} min</td>
+                    <td className="px-3 py-2">{band.totalDurationMinutes} min</td>
                   </tr>
                 ))}
               </tbody>
@@ -81,7 +83,7 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">Class-wise chapters · कक्षा अनुसार अध्याय</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink">Class-wise chapters</h2>
           <div className="mt-3 space-y-4">
             {syllabus.chapterRows.map((row) => (
               <article key={row.classLabel} className="rounded-2xl border border-tejas-border bg-white p-4">
@@ -108,19 +110,17 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-tejas-ink">General instructions · सामान्य निर्देश</h2>
+          <h2 className="text-xl font-semibold text-tejas-ink">General instructions</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-tejas-ink">
-            {syllabus.generalInstructions.map((item, index) => (
-              <li key={item}>
-                {item}
-                <span className="mt-1 block text-tejas-muted">{syllabus.generalInstructionsHi[index]}</span>
-              </li>
+            {syllabus.generalInstructions.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ol>
         </div>
 
         <p className="text-xs text-tejas-muted">
-          Source document: {syllabus.sourceFile}. Website text mirrors the Owner-approved syllabus file. Academic year 2026–27.
+          TEJAS Approved Syllabus · Academic year 2026–27. Public download is the PDF file. Source document kept for internal reference:{" "}
+          {syllabus.sourceFile}.
         </p>
       </section>
     </main>

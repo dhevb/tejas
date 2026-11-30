@@ -25,11 +25,9 @@ export function FloatingCTA({
         className
       )}
     >
-      <Link href={href}>
-        <Button size="lg" className="shadow-tejas-lg ring-4 ring-tejas-saffron/20">
-          {label}
-        </Button>
-      </Link>
+      <Button asChild size="lg" className="shadow-tejas-lg ring-4 ring-tejas-saffron/20">
+        <Link href={href}>{label}</Link>
+      </Button>
     </div>
   );
 }

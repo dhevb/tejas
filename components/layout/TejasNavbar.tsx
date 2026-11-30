@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X, ExternalLink, Globe, User } from "lucide-react";
+import { Menu, X, ExternalLink, User, BookOpen } from "lucide-react";
 import { mainNav } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -11,12 +11,10 @@ import { brand } from "@/design-system/tokens";
 import { TejasEmblem } from "@/components/brand/TejasEmblem";
 import { MegaMenu } from "./MegaMenu";
 import { SearchBox } from "@/components/shared/SearchBox";
-import { useI18n } from "@/lib/i18n/context";
 import { AnalyticsEvents } from "@/lib/analytics/events";
 
 export function TejasNavbar() {
   const pathname = usePathname();
-  const { locale, setLocale } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeMega, setActiveMega] = useState<string | null>(null);
@@ -37,8 +35,6 @@ export function TejasNavbar() {
       )}
     >
       <div className="border-b border-stone-200/60 bg-tejas-blue px-4 py-1.5 text-center text-xs text-white/90">
-        <span className="font-hindi">समग्र शिक्षा विभाग</span>
-        <span className="mx-2 opacity-50">·</span>
         <span>Proudly powered by </span>
         <a
           href="https://www.dhe.org.in"
@@ -52,7 +48,7 @@ export function TejasNavbar() {
       </div>
 
       <nav
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-20 w-full max-w-7xl min-w-0 items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8"
         aria-label="Main navigation"
       >
         <Link
@@ -66,11 +62,16 @@ export function TejasNavbar() {
           </div>
         </Link>
 
-        <div className="hidden max-w-sm flex-1 justify-center 2xl:flex">
+        <div className="hidden min-w-0 max-w-sm flex-1 justify-center 2xl:flex">
           <SearchBox className="w-full max-w-xs" />
         </div>
 
-        <div className="hidden items-center gap-0.5 xl:flex">
+        {/*
+          Desktop link row must fit inside max-w-7xl at 1366px with the Register CTA.
+          Syllabus / Learning are already in mainNav — do not duplicate them as outline buttons
+          (that cluster previously forced document scrollWidth ≈ innerWidth + 70).
+        */}
+        <div className="hidden min-w-0 items-center gap-0.5 xl:flex">
           {mainNav.map((item) =>
             item.megaMenu ? (
               <MegaMenu
@@ -85,46 +86,31 @@ export function TejasNavbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "whitespace-nowrap rounded-lg px-2 py-2 text-xs font-medium transition-colors xl:px-2.5 xl:text-sm 2xl:px-3",
+                  "whitespace-nowrap rounded-lg px-1.5 py-2 text-xs font-medium transition-colors xl:px-2 xl:text-sm 2xl:px-2.5",
                   pathname === item.href || pathname.startsWith(item.href + "/")
                     ? "text-tejas-saffron bg-tejas-saffron-soft/50"
                     : "text-tejas-ink hover:text-tejas-saffron"
                 )}
               >
-                {locale === "hi" && item.labelHi ? item.labelHi : item.label}
+                {item.label}
               </Link>
             )
           )}
         </div>
 
-        <div className="hidden items-center gap-2 xl:flex">
-          <button
-            type="button"
-            onClick={() => setLocale(locale === "en" ? "hi" : "en")}
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-medium text-tejas-muted hover:text-tejas-ink"
-            aria-label="Toggle language"
-          >
-            <Globe className="h-4 w-4" aria-hidden />
-            {locale === "en" ? "हिं" : "EN"}
-          </button>
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <Link href="/learn" className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-xs font-medium text-tejas-ink hover:bg-stone-100 sm:text-sm" aria-label="E-book and mock tests" title="E-book & mock tests">
+            <BookOpen className="h-4 w-4" aria-hidden />
+            <span>E-book</span>
+          </Link>
           <Link href="/learn/login" className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium text-tejas-ink hover:bg-stone-100" aria-label="Student sign in">
             <User className="h-4 w-4" aria-hidden />
           </Link>
-          <Link href="/syllabus">
-            <Button variant="outline" size="sm" className="whitespace-nowrap">
-              {locale === "hi" ? "पाठ्यक्रम" : "Syllabus"}
-            </Button>
-          </Link>
-          <Link href="/learn">
-            <Button variant="outline" size="sm" className="whitespace-nowrap">
-              E-book
-            </Button>
-          </Link>
-          <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("navbar")}>
-            <Button size="sm" className="whitespace-nowrap">
+          <Button asChild size="sm" className="whitespace-nowrap">
+            <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("navbar")}>
               Register Now
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
 
         <button
@@ -144,7 +130,6 @@ export function TejasNavbar() {
           <div className="flex flex-col gap-1">
             {mainNav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
-              const label = locale === "hi" && item.labelHi ? item.labelHi : item.label;
               return (
                 <Link
                   key={item.href}
@@ -157,30 +142,34 @@ export function TejasNavbar() {
                   )}
                   aria-current={active ? "page" : undefined}
                 >
-                  {label}
-                  {item.href === "/syllabus" && locale === "en" ? (
-                    <span className="ml-2 text-xs font-medium text-tejas-muted">पाठ्यक्रम</span>
-                  ) : null}
+                  {item.label}
                 </Link>
               );
             })}
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2">
-            <Link href="/syllabus" onClick={() => setOpen(false)}>
-              <Button variant="outline" size="sm" className="w-full">
-                {locale === "hi" ? "पाठ्यक्रम" : "Syllabus"}
-              </Button>
-            </Link>
-            <Link href="/learn" onClick={() => setOpen(false)}>
-              <Button variant="outline" size="sm" className="w-full">
+            <Button asChild variant="outline" size="sm" className="w-full">
+              <Link href="/syllabus" onClick={() => setOpen(false)}>
+                Syllabus
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm" className="w-full">
+              <Link href="/learn" onClick={() => setOpen(false)} className="inline-flex items-center justify-center gap-1.5">
+                <BookOpen className="h-4 w-4" aria-hidden />
                 E-book
-              </Button>
-            </Link>
-            <Link href="/schools/register" onClick={() => { setOpen(false); AnalyticsEvents.registerClick("navbar"); }}>
-              <Button size="sm" className="w-full">
+              </Link>
+            </Button>
+            <Button asChild size="sm" className="w-full">
+              <Link
+                href="/schools/register"
+                onClick={() => {
+                  setOpen(false);
+                  AnalyticsEvents.registerClick("navbar");
+                }}
+              >
                 Register
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       )}

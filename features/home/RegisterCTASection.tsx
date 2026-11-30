@@ -23,14 +23,14 @@ export function RegisterCTASection() {
           {currentCycle.registrationStatus.en} {currentCycle.fee.en}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("homepage_cta")}>
-            <Button size="lg">Register Now</Button>
-          </Link>
-          <Link href="/schools/register">
-            <Button variant="outline" size="lg">
-              School registration
-            </Button>
-          </Link>
+          <Button asChild size="lg">
+            <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("homepage_cta")}>
+              Register Now
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href="/schools/register">School registration</Link>
+          </Button>
         </div>
         <a
           href={`mailto:${currentCycle.olympiadEmail}`}

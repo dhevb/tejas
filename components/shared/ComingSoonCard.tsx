@@ -35,9 +35,7 @@ export function ComingSoonCard({
           <Badge variant="outline">Coming Soon</Badge>
         </div>
         <h3 className="mt-4 font-bold text-tejas-ink">{title}</h3>
-        {titleHi && <p className="font-hindi text-sm text-tejas-muted">{titleHi}</p>}
         <p className="mt-2 text-sm text-tejas-muted leading-relaxed">{description}</p>
-        {descriptionHi && <p className="mt-1 font-hindi text-xs text-tejas-muted/80">{descriptionHi}</p>}
       </div>
     </div>
   );

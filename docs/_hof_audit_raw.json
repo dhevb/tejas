@@ -1,0 +1,1673 @@
+{
+  "pdf": "public\\documents\\dhe-english-olympiad-2025-brief-report.pdf",
+  "page_counts": {
+    "doc_pages": 12
+  },
+  "expected": {
+    "overall": 15,
+    "school": 81,
+    "listed": 96
+  },
+  "registry_counts": {
+    "national": 15,
+    "school": 81,
+    "total": 96
+  },
+  "pdf_school_list_count": 81,
+  "overall": [
+    {
+      "level": "A",
+      "rank": 1,
+      "pdf_name": "Nashra",
+      "pdf_school": "St. Vivekanand Millennium School, Pinjore",
+      "registry": {
+        "id": "eng-a-1",
+        "name": "Nashra",
+        "rank": 1,
+        "category": "national",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "Overall 1st — Level A",
+        "level": "Level A (Class I–II)"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "A",
+      "rank": 2,
+      "pdf_name": "Yuvraj Dhillon",
+      "pdf_school": "University Sr. Sec. School, Kurukshetra",
+      "registry": {
+        "id": "eng-a-2",
+        "name": "Yuvraj Dhillon",
+        "rank": 2,
+        "category": "national",
+        "school": "University Sr. Sec. School, Kurukshetra",
+        "achievement": "Overall 2nd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "A",
+      "rank": 3,
+      "pdf_name": "Bhuvika",
+      "pdf_school": "Vidya Mandir Public School, Pathankot",
+      "registry": {
+        "id": "eng-a-3",
+        "name": "Bhuvika",
+        "rank": 3,
+        "category": "national",
+        "school": "Vidya Mandir Public School, Pathankot",
+        "achievement": "Overall 3rd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "B",
+      "rank": 1,
+      "pdf_name": "Kasak Thakur",
+      "pdf_school": "Kundan International School, Chandigarh",
+      "registry": {
+        "id": "eng-b-1",
+        "name": "Kasak Thakur",
+        "rank": 1,
+        "category": "national",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "Overall 1st — Level B",
+        "level": "Level B (Class III–IV)"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "B",
+      "rank": 2,
+      "pdf_name": "Mansirat Kaur",
+      "pdf_school": "Angels World School, Morinda",
+      "registry": {
+        "id": "eng-b-2",
+        "name": "Mansirat Kaur",
+        "rank": 2,
+        "category": "national",
+        "school": "Angels World School, Morinda",
+        "achievement": "Overall 2nd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "B",
+      "rank": 3,
+      "pdf_name": "Aishmeen Rehal",
+      "pdf_school": "Angels World School, Morinda",
+      "registry": {
+        "id": "eng-b-3",
+        "name": "Aishmeen Rehal",
+        "rank": 3,
+        "category": "national",
+        "school": "Angels World School, Morinda",
+        "achievement": "Overall 3rd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "C",
+      "rank": 1,
+      "pdf_name": "Samrat Chauhan",
+      "pdf_school": "Wisdom World School, Kurukshetra",
+      "registry": {
+        "id": "eng-c-1",
+        "name": "Samrat Chauhan",
+        "rank": 1,
+        "category": "national",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "Overall 1st — Level C",
+        "level": "Level C (Class V–VI)"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "C",
+      "rank": 2,
+      "pdf_name": "Driti Goel",
+      "pdf_school": "Wisdom World School, Kurukshetra",
+      "registry": {
+        "id": "eng-c-2",
+        "name": "Driti Goel",
+        "rank": 2,
+        "category": "national",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "Overall 2nd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "C",
+      "rank": 3,
+      "pdf_name": "Ravleen Chopra",
+      "pdf_school": "Wisdom World School, Kurukshetra",
+      "registry": {
+        "id": "eng-c-3",
+        "name": "Ravleen Chopra",
+        "rank": 3,
+        "category": "national",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "Overall 3rd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "D",
+      "rank": 1,
+      "pdf_name": "Kanav Goyal",
+      "pdf_school": "Wisdom World School, Kurukshetra",
+      "registry": {
+        "id": "eng-d-1",
+        "name": "Kanav Goyal",
+        "rank": 1,
+        "category": "national",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "Overall 1st — Level D",
+        "level": "Level D (Class VII–VIII)"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "D",
+      "rank": 2,
+      "pdf_name": "Navya Parti",
+      "pdf_school": "Wisdom World School, Kurukshetra",
+      "registry": {
+        "id": "eng-d-2",
+        "name": "Navya Parti",
+        "rank": 2,
+        "category": "national",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "Overall 2nd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "D",
+      "rank": 3,
+      "pdf_name": "Ridhi Jangra",
+      "pdf_school": "Kundan International School, Chandigarh",
+      "registry": {
+        "id": "eng-d-3",
+        "name": "Ridhi Jangra",
+        "rank": 3,
+        "category": "national",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "Overall 3rd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "E",
+      "rank": 1,
+      "pdf_name": "Nidhi",
+      "pdf_school": "Sharda Sarvhitkari School, Chandigarh",
+      "registry": {
+        "id": "eng-e-1",
+        "name": "Nidhi",
+        "rank": 1,
+        "category": "national",
+        "school": "Sharda Sarvhitkari School, Chandigarh",
+        "achievement": "Overall 1st — Level E",
+        "level": "Level E (Class IX–X)"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "E",
+      "rank": 2,
+      "pdf_name": "Gurleen Kaur",
+      "pdf_school": "Sharda Sarvhitkari School, Chandigarh",
+      "registry": {
+        "id": "eng-e-2",
+        "name": "Gurleen Kaur",
+        "rank": 2,
+        "category": "national",
+        "school": "Sharda Sarvhitkari School, Chandigarh",
+        "achievement": "Overall 2nd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "level": "E",
+      "rank": 3,
+      "pdf_name": "Avanti Srivastava",
+      "pdf_school": "Kundan International School, Chandigarh",
+      "registry": {
+        "id": "eng-e-3",
+        "name": "Avanti Srivastava",
+        "rank": 3,
+        "category": "national",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "Overall 3rd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    }
+  ],
+  "school": [
+    {
+      "pdf_printed_name": "Harshika Kashyap",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "GITA NIKETAN AWASIYA VIDYALAYA, KURUKSHETRA",
+      "registry": {
+        "id": "school-gita-i-c",
+        "name": "Harshika Kashyap",
+        "rank": 1,
+        "category": "school",
+        "school": "Gita Niketan Awasiya Vidyalaya, Kurukshetra",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Akshit Mittal",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "GITA NIKETAN AWASIYA VIDYALAYA, KURUKSHETRA",
+      "registry": {
+        "id": "school-gita-i-d",
+        "name": "Akshit Mittal",
+        "rank": 1,
+        "category": "school",
+        "school": "Gita Niketan Awasiya Vidyalaya, Kurukshetra",
+        "achievement": "School 1st — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Rishima",
+      "rank": 1,
+      "level": "E",
+      "pdf_school": "GITA NIKETAN AWASIYA VIDYALAYA, KURUKSHETRA",
+      "registry": {
+        "id": "school-gita-i-e",
+        "name": "Rishima",
+        "rank": 1,
+        "category": "school",
+        "school": "Gita Niketan Awasiya Vidyalaya, Kurukshetra",
+        "achievement": "School 1st — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Akshima Gupta",
+      "rank": 1,
+      "level": "A",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-i-a",
+        "name": "Akshima Gupta",
+        "rank": 1,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 1st — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Amber Sharma",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-i-c",
+        "name": "Amber Sharma",
+        "rank": 1,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Ridhi Jangra",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-i-d",
+        "name": "Ridhi Jangra",
+        "rank": 1,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 1st — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Kasak Thakur",
+      "rank": 1,
+      "level": "B",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-i-b",
+        "name": "Kasak Thakur",
+        "rank": 1,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 1st — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Nashra",
+      "rank": 1,
+      "level": "A",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-i-a",
+        "name": "Nashra",
+        "rank": 1,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 1st — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aarush Singh",
+      "rank": 1,
+      "level": "B",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-i-b",
+        "name": "Aarush Singh",
+        "rank": 1,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 1st — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Anshuman Singh",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-i-c",
+        "name": "Anshuman Singh",
+        "rank": 1,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Seerat Kaur",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-i-d",
+        "name": "Seerat Kaur",
+        "rank": 1,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 1st — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Adarsh Kumar Jha",
+      "rank": 1,
+      "level": "E",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-i-e",
+        "name": "Adarsh Kumar Jha",
+        "rank": 1,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 1st — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Pihu  sharma",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "SCHOOL OF EMINENCE, MOHALI",
+      "registry": {
+        "id": "school-soe-i-d",
+        "name": "Pihu Sharma",
+        "rank": 1,
+        "category": "school",
+        "school": "School of Eminence, Mohali",
+        "achievement": "School 1st — Level D [Owner review: PDF shows 'Pihu  sharma' with irregular spacing/casing]",
+        "level": "Level D"
+      },
+      "status": "owner_review",
+      "notes": [
+        "already flagged in registry"
+      ]
+    },
+    {
+      "pdf_printed_name": "Hussain Mohammad",
+      "rank": 1,
+      "level": "E",
+      "pdf_school": "SCHOOL OF EMINENCE, MOHALI",
+      "registry": {
+        "id": "school-soe-i-e",
+        "name": "Hussain Mohammad",
+        "rank": 1,
+        "category": "school",
+        "school": "School of Eminence, Mohali",
+        "achievement": "School 1st — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Damanpreet Singh",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "GMSSSS, PANCHKULA",
+      "registry": {
+        "id": "school-gmssss-i-c",
+        "name": "Damanpreet Singh",
+        "rank": 1,
+        "category": "school",
+        "school": "GMSSSS, Panchkula",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Vaanya",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "GMSSSS, PANCHKULA",
+      "registry": {
+        "id": "school-gmssss-i-d",
+        "name": "Vaanya",
+        "rank": 1,
+        "category": "school",
+        "school": "GMSSSS, Panchkula",
+        "achievement": "School 1st — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Arohi",
+      "rank": 1,
+      "level": "A",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-i-a",
+        "name": "Arohi",
+        "rank": 1,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 1st — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aadhvik Rana",
+      "rank": 1,
+      "level": "B",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-i-b",
+        "name": "Aadhvik Rana",
+        "rank": 1,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 1st — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Basant Ballabh",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-i-c",
+        "name": "Basant Ballabh",
+        "rank": 1,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Suhana Mishra",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-i-d",
+        "name": "Suhana Mishra",
+        "rank": 1,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 1st — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Harjot Singh",
+      "rank": 1,
+      "level": "E",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-i-e",
+        "name": "Harjot Singh",
+        "rank": 1,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 1st — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Arnaw",
+      "rank": 1,
+      "level": "B",
+      "pdf_school": "SH. KULWANT RAI SARVHITKARI VIDYA MANDIR, CHANDIGARH",
+      "registry": {
+        "id": "school-skr-i-b",
+        "name": "Arnaw",
+        "rank": 1,
+        "category": "school",
+        "school": "Sh. Kulwant Rai Sarvhitkari Vidya Mandir, Chandigarh",
+        "achievement": "School 1st — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Jaizim",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "SH. KULWANT RAI SARVHITKARI VIDYA MANDIR, CHANDIGARH",
+      "registry": {
+        "id": "school-skr-i-c",
+        "name": "Jaizim",
+        "rank": 1,
+        "category": "school",
+        "school": "Sh. Kulwant Rai Sarvhitkari Vidya Mandir, Chandigarh",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Rudransh Koundal",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "SH. KULWANT RAI SARVHITKARI VIDYA MANDIR, CHANDIGARH",
+      "registry": {
+        "id": "school-skr-i-d",
+        "name": "Rudransh Koundal",
+        "rank": 1,
+        "category": "school",
+        "school": "Sh. Kulwant Rai Sarvhitkari Vidya Mandir, Chandigarh",
+        "achievement": "School 1st — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aaravya Thakur",
+      "rank": 1,
+      "level": "A",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-i-a",
+        "name": "Aaravya Thakur",
+        "rank": 1,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 1st — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Paramveer Singh",
+      "rank": 1,
+      "level": "B",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-i-b",
+        "name": "Paramveer Singh",
+        "rank": 1,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 1st — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Amol Kumar",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-i-c",
+        "name": "Amol Kumar",
+        "rank": 1,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Kanav",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-i-d",
+        "name": "Kanav",
+        "rank": 1,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 1st — Level D [Owner review: Surname not printed in PDF; distinct from overall topper Kanav Goyal]",
+        "level": "Level D"
+      },
+      "status": "owner_review",
+      "notes": [
+        "already flagged in registry"
+      ]
+    },
+    {
+      "pdf_printed_name": "Nidhi",
+      "rank": 1,
+      "level": "E",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-i-e",
+        "name": "Nidhi",
+        "rank": 1,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 1st — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Sehajpreet singh",
+      "rank": 1,
+      "level": "A",
+      "pdf_school": "ANGELS WORLD SCHOOL, MORINDA",
+      "registry": {
+        "id": "school-angels-i-a",
+        "name": "Sehajpreet Singh",
+        "rank": 1,
+        "category": "school",
+        "school": "Angels World School, Morinda",
+        "achievement": "School 1st — Level A [Owner review: PDF shows lowercase 'singh']",
+        "level": "Level A"
+      },
+      "status": "owner_review",
+      "notes": [
+        "already flagged in registry"
+      ]
+    },
+    {
+      "pdf_printed_name": "Mansirat Kaur",
+      "rank": 1,
+      "level": "B",
+      "pdf_school": "ANGELS WORLD SCHOOL, MORINDA",
+      "registry": {
+        "id": "school-angels-i-b",
+        "name": "Mansirat Kaur",
+        "rank": 1,
+        "category": "school",
+        "school": "Angels World School, Morinda",
+        "achievement": "School 1st — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Sahibjot Singh",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "ANGELS WORLD SCHOOL, MORINDA",
+      "registry": {
+        "id": "school-angels-i-c",
+        "name": "Sahibjot Singh",
+        "rank": 1,
+        "category": "school",
+        "school": "Angels World School, Morinda",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Jagraj singh",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "ANGELS WORLD SCHOOL, MORINDA",
+      "registry": {
+        "id": "school-angels-i-d",
+        "name": "Jagraj Singh",
+        "rank": 1,
+        "category": "school",
+        "school": "Angels World School, Morinda",
+        "achievement": "School 1st — Level D [Owner review: PDF shows lowercase 'singh']",
+        "level": "Level D"
+      },
+      "status": "owner_review",
+      "notes": [
+        "already flagged in registry"
+      ]
+    },
+    {
+      "pdf_printed_name": "Aniket Dhiman",
+      "rank": 1,
+      "level": "E",
+      "pdf_school": "ANGELS WORLD SCHOOL, MORINDA",
+      "registry": {
+        "id": "school-angels-i-e",
+        "name": "Aniket Dhiman",
+        "rank": 1,
+        "category": "school",
+        "school": "Angels World School, Morinda",
+        "achievement": "School 1st — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Garv",
+      "rank": 1,
+      "level": "E",
+      "pdf_school": "WISDOM WORLD SCHOOL, KURUKSHETRA",
+      "registry": {
+        "id": "school-wws-i-e",
+        "name": "Garv",
+        "rank": 1,
+        "category": "school",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "School 1st — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Kanav Goyal",
+      "rank": 1,
+      "level": "D",
+      "pdf_school": "WISDOM WORLD SCHOOL, KURUKSHETRA",
+      "registry": {
+        "id": "school-wws-i-d",
+        "name": "Kanav Goyal",
+        "rank": 1,
+        "category": "school",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "School 1st — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Samrat Chauhan",
+      "rank": 1,
+      "level": "C",
+      "pdf_school": "WISDOM WORLD SCHOOL, KURUKSHETRA",
+      "registry": {
+        "id": "school-wws-i-c",
+        "name": "Samrat Chauhan",
+        "rank": 1,
+        "category": "school",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "School 1st — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Ritika Thakur",
+      "rank": 2,
+      "level": "E",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-ii-e",
+        "name": "Ritika Thakur",
+        "rank": 2,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 2nd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Yuvan",
+      "rank": 2,
+      "level": "B",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-ii-b",
+        "name": "Yuvan",
+        "rank": 2,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 2nd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Vaani",
+      "rank": 2,
+      "level": "A",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL,PINJORE",
+      "registry": {
+        "id": "school-svm-ii-a",
+        "name": "Vaani",
+        "rank": 2,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 2nd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aarav Sharma",
+      "rank": 2,
+      "level": "B",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL,PINJORE",
+      "registry": {
+        "id": "school-svm-ii-b",
+        "name": "Aarav Sharma",
+        "rank": 2,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 2nd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aashima",
+      "rank": 2,
+      "level": "C",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL,PINJORE",
+      "registry": {
+        "id": "school-svm-ii-c",
+        "name": "Aashima",
+        "rank": 2,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 2nd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Tanuj Goyat",
+      "rank": 2,
+      "level": "D",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL,PINJORE",
+      "registry": {
+        "id": "school-svm-ii-d",
+        "name": "Tanuj Goyat",
+        "rank": 2,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 2nd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Chitrakshi Singh",
+      "rank": 2,
+      "level": "E",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL,PINJORE",
+      "registry": {
+        "id": "school-svm-ii-e",
+        "name": "Chitrakshi Singh",
+        "rank": 2,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 2nd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aradhya",
+      "rank": 2,
+      "level": "D",
+      "pdf_school": "SCHOOL OF EMINENCE, MOHALI",
+      "registry": {
+        "id": "school-soe-ii-d",
+        "name": "Aradhya",
+        "rank": 2,
+        "category": "school",
+        "school": "School of Eminence, Mohali",
+        "achievement": "School 2nd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Yugpreet Singh",
+      "rank": 2,
+      "level": "E",
+      "pdf_school": "SCHOOL OF EMINENCE, MOHALI",
+      "registry": {
+        "id": "school-soe-ii-e",
+        "name": "Yugpreet Singh",
+        "rank": 2,
+        "category": "school",
+        "school": "School of Eminence, Mohali",
+        "achievement": "School 2nd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Lavanya",
+      "rank": 2,
+      "level": "C",
+      "pdf_school": "GMSSSS, PANCHKULA",
+      "registry": {
+        "id": "school-gmssss-ii-c",
+        "name": "Lavanya",
+        "rank": 2,
+        "category": "school",
+        "school": "GMSSSS, Panchkula",
+        "achievement": "School 2nd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aditi",
+      "rank": 2,
+      "level": "D",
+      "pdf_school": "GMSSSS, PANCHKULA",
+      "registry": {
+        "id": "school-gmssss-ii-d",
+        "name": "Aditi",
+        "rank": 2,
+        "category": "school",
+        "school": "GMSSSS, Panchkula",
+        "achievement": "School 2nd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Dipanshu",
+      "rank": 2,
+      "level": "A",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-ii-a",
+        "name": "Dipanshu",
+        "rank": 2,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 2nd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Shreya Dwivedi",
+      "rank": 2,
+      "level": "B",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-ii-b",
+        "name": "Shreya Dwivedi",
+        "rank": 2,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 2nd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Kriti Patel",
+      "rank": 2,
+      "level": "C",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-ii-c",
+        "name": "Kriti Patel",
+        "rank": 2,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 2nd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Eklavya Yadav",
+      "rank": 2,
+      "level": "D",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-ii-d",
+        "name": "Eklavya Yadav",
+        "rank": 2,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 2nd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Navdeep Vasudeva",
+      "rank": 2,
+      "level": "E",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-ii-e",
+        "name": "Navdeep Vasudeva",
+        "rank": 2,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 2nd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Diksha",
+      "rank": 2,
+      "level": "A",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-ii-a",
+        "name": "Diksha",
+        "rank": 2,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 2nd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aarav Sharma",
+      "rank": 2,
+      "level": "B",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-ii-b",
+        "name": "Aarav Sharma",
+        "rank": 2,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 2nd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Rudra Kumar",
+      "rank": 2,
+      "level": "C",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-ii-c",
+        "name": "Rudra Kumar",
+        "rank": 2,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 2nd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Manasvi Bhardwaj",
+      "rank": 2,
+      "level": "D",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-ii-d",
+        "name": "Manasvi Bhardwaj",
+        "rank": 2,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 2nd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Gurleen Kaur",
+      "rank": 2,
+      "level": "E",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-ii-e",
+        "name": "Gurleen Kaur",
+        "rank": 2,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 2nd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Granthik Singh",
+      "rank": 2,
+      "level": "E",
+      "pdf_school": "WISDOM WORLD SCHOOL, KURUKSHETRA",
+      "registry": {
+        "id": "school-wws-ii-e",
+        "name": "Granthik Singh",
+        "rank": 2,
+        "category": "school",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "School 2nd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Driti Goel",
+      "rank": 2,
+      "level": "C",
+      "pdf_school": "WISDOM WORLD SCHOOL, KURUKSHETRA",
+      "registry": {
+        "id": "school-wws-ii-c",
+        "name": "Driti Goel",
+        "rank": 2,
+        "category": "school",
+        "school": "Wisdom World School, Kurukshetra",
+        "achievement": "School 2nd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Ruhanika Shekhar",
+      "rank": 3,
+      "level": "A",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-iii-a",
+        "name": "Ruhanika Shekhar",
+        "rank": 3,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 3rd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Tanisha",
+      "rank": 3,
+      "level": "E",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-iii-e",
+        "name": "Tanisha",
+        "rank": 3,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 3rd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Lavit Mahajan",
+      "rank": 3,
+      "level": "D",
+      "pdf_school": "KUNDAN INTERNATIONAL SCHOOL CHANDIGARH",
+      "registry": {
+        "id": "school-kundan-iii-d",
+        "name": "Lavit Mahajan",
+        "rank": 3,
+        "category": "school",
+        "school": "Kundan International School, Chandigarh",
+        "achievement": "School 3rd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Ojas",
+      "rank": 3,
+      "level": "A",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-iii-a",
+        "name": "Ojas",
+        "rank": 3,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 3rd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Yuvaan",
+      "rank": 3,
+      "level": "B",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-iii-b",
+        "name": "Yuvaan",
+        "rank": 3,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 3rd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Abhik Singh",
+      "rank": 3,
+      "level": "C",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-iii-c",
+        "name": "Abhik Singh",
+        "rank": 3,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 3rd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Maninder Singh",
+      "rank": 3,
+      "level": "D",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-iii-d",
+        "name": "Maninder Singh",
+        "rank": 3,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 3rd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aryan Kumar",
+      "rank": 3,
+      "level": "E",
+      "pdf_school": "ST. VIVEKANAND MILLENNIUM SCHOOL, PINJORE",
+      "registry": {
+        "id": "school-svm-iii-e",
+        "name": "Aryan Kumar",
+        "rank": 3,
+        "category": "school",
+        "school": "St. Vivekanand Millennium School, Pinjore",
+        "achievement": "School 3rd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Azmat Khaan",
+      "rank": 3,
+      "level": "D",
+      "pdf_school": "SCHOOL OF EMINENCE, MOHALI",
+      "registry": {
+        "id": "school-soe-iii-d",
+        "name": "Azmat Khaan",
+        "rank": 3,
+        "category": "school",
+        "school": "School of Eminence, Mohali",
+        "achievement": "School 3rd — Level D [Owner review: Spelling as printed (Khaan)]",
+        "level": "Level D"
+      },
+      "status": "owner_review",
+      "notes": [
+        "already flagged in registry"
+      ]
+    },
+    {
+      "pdf_printed_name": "Gurmanjot Singh",
+      "rank": 3,
+      "level": "E",
+      "pdf_school": "SCHOOL OF EMINENCE, MOHALI",
+      "registry": {
+        "id": "school-soe-iii-e",
+        "name": "Gurmanjot Singh",
+        "rank": 3,
+        "category": "school",
+        "school": "School of Eminence, Mohali",
+        "achievement": "School 3rd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Anshika",
+      "rank": 3,
+      "level": "C",
+      "pdf_school": "GMSSSS, PANCHKULA",
+      "registry": {
+        "id": "school-gmssss-iii-c",
+        "name": "Anshika",
+        "rank": 3,
+        "category": "school",
+        "school": "GMSSSS, Panchkula",
+        "achievement": "School 3rd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Gauri 8th",
+      "rank": 3,
+      "level": "D",
+      "pdf_school": "GMSSSS, PANCHKULA",
+      "registry": {
+        "id": "school-gmssss-iii-d",
+        "name": "Gauri",
+        "rank": 3,
+        "category": "school",
+        "school": "GMSSSS, Panchkula",
+        "achievement": "School 3rd — Level D [Owner review: PDF prints 'Gauri 8th' — class note in name field; surname not shown]",
+        "level": "Level D"
+      },
+      "status": "owner_review",
+      "notes": [
+        "already flagged in registry"
+      ]
+    },
+    {
+      "pdf_printed_name": "Ahana Mirza",
+      "rank": 3,
+      "level": "A",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-iii-a",
+        "name": "Ahana Mirza",
+        "rank": 3,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 3rd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Vanshika",
+      "rank": 3,
+      "level": "B",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-iii-b",
+        "name": "Vanshika",
+        "rank": 3,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 3rd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Daksh Sood",
+      "rank": 3,
+      "level": "C",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-iii-c",
+        "name": "Daksh Sood",
+        "rank": 3,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 3rd — Level C",
+        "level": "Level C"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Lakhan",
+      "rank": 3,
+      "level": "D",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-iii-d",
+        "name": "Lakhan",
+        "rank": 3,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 3rd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aastha Kumari",
+      "rank": 3,
+      "level": "E",
+      "pdf_school": "JITENDERVEER SARVHITKARI MODEL SR. SEC. SCHOOL, MOHALI",
+      "registry": {
+        "id": "school-jit-iii-e",
+        "name": "Aastha Kumari",
+        "rank": 3,
+        "category": "school",
+        "school": "Jitenderveer Sarvhitkari Model Sr. Sec. School, Mohali",
+        "achievement": "School 3rd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aarav Singh",
+      "rank": 3,
+      "level": "A",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-iii-a",
+        "name": "Aarav Singh",
+        "rank": 3,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 3rd — Level A",
+        "level": "Level A"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Abhedya",
+      "rank": 3,
+      "level": "B",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-iii-b",
+        "name": "Abhedya",
+        "rank": 3,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 3rd — Level B",
+        "level": "Level B"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aashima",
+      "rank": 3,
+      "level": "D",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-iii-d",
+        "name": "Aashima",
+        "rank": 3,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 3rd — Level D",
+        "level": "Level D"
+      },
+      "status": "verified",
+      "notes": []
+    },
+    {
+      "pdf_printed_name": "Aditya Banyal",
+      "rank": 3,
+      "level": "E",
+      "pdf_school": "SHARDA SARVHITKARI MODEL SR. SEC. SCHOOL, CHANDIGARH",
+      "registry": {
+        "id": "school-sharda-iii-e",
+        "name": "Aditya Banyal",
+        "rank": 3,
+        "category": "school",
+        "school": "Sharda Sarvhitkari Model Sr. Sec. School, Chandigarh",
+        "achievement": "School 3rd — Level E",
+        "level": "Level E"
+      },
+      "status": "verified",
+      "notes": []
+    }
+  ],
+  "unused_registry_school_entries": [],
+  "summary": {
+    "overall_verified": 15,
+    "overall_other": [],
+    "school_verified": 75,
+    "school_owner_review": 6,
+    "school_mismatch": []
+  }
+}

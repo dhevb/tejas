@@ -32,112 +32,91 @@ const journey = [
     n: "1",
     icon: UserPlus,
     titleEn: "Create student account",
-    titleHi: "छात्र खाता बनाएँ",
     bodyEn:
       "Open Create Student Account. Enter student name, parent/guardian name, 10-digit mobile, email (used to log in), school name, one or more streams, and class. Create a password of at least 8 characters. Account creation does not take payment.",
-    bodyHi:
-      "«Create Student Account» खोलें। विद्यार्थी का नाम, अभिभावक का नाम, 10 अंकों का मोबाइल, ईमेल (लॉगिन के लिए), स्कूल, एक या अधिक विषय (stream) और कक्षा भरें। कम से कम 8 अक्षर का पासवर्ड बनाएँ। खाता बनाने पर भुगतान नहीं होता।",
     cta: { href: "/learn/register", label: "Create Student Account" },
   },
   {
     n: "2",
     icon: LogIn,
     titleEn: "Sign in",
-    titleHi: "साइन इन करें",
     bodyEn:
       "After the account is created you are signed in automatically. Later, use Student Login (header icon or /learn/login) with the same email and password. There is no self-service forgot-password link yet — contact support if the password is lost.",
-    bodyHi:
-      "खाता बनने के बाद आप स्वतः साइन इन हो जाते हैं। बाद में Student Login (/learn/login) से उसी ईमेल और पासवर्ड से प्रवेश करें। फॉरगॉट-पासवर्ड लिंक अभी नहीं है — पासवर्ड भूलने पर सहायता से संपर्क करें।",
     cta: { href: "/learn/login", label: "Student Login" },
   },
   {
     n: "3",
     icon: CreditCard,
     titleEn: "Open payment inside the student dashboard",
-    titleHi: "डैशबोर्ड से भुगतान खोलें",
     bodyEn:
       "Payment starts only after login, from the student dashboard (My Learning) → Payment (/learn/pay). The public registration form does not collect the e-book fee. Select the unpaid stream you want to pay for.",
-    bodyHi:
-      "भुगतान केवल लॉगिन के बाद छात्र डैशबोर्ड → Payment (/learn/pay) से शुरू होता है। सार्वजनिक रजिस्ट्रेशन फ़ॉर्म ई-बुक शुल्क नहीं लेता। जिस unpaid विषय का भुगतान करना है उसे चुनें।",
     cta: { href: "/learn/dashboard", label: "Open student dashboard" },
   },
   {
     n: "4",
     icon: BookOpen,
     titleEn: `Pay ${formatInr(PORTAL_EBOOK_FEE_INR)} per applicable stream`,
-    titleHi: `प्रत्येक लागू विषय के लिए ${formatInr(PORTAL_EBOOK_FEE_INR)}`,
     bodyEn:
       "Each applicable stream costs ₹49. Included mock tests are not charged separately. Already purchased streams are not charged again. Pay one unpaid stream at a time with its own bank transfer — one grouped transfer for several streams is not supported yet.",
-    bodyHi:
-      "प्रत्येक लागू विषय का शुल्क ₹49 है। शामिल मॉक टेस्ट अलग से नहीं लगते। पहले खरीदे गए विषय दोबारा नहीं लगते। अभी एक समय में एक unpaid विषय का अलग बैंक ट्रांसफ़र और अलग UTR आवश्यक है।",
   },
   {
     n: "5",
     icon: KeyRound,
     titleEn: "Report payment (UTR)",
-    titleHi: "भुगतान रिपोर्ट करें (UTR)",
     bodyEn:
       "After the bank transfer, enter the UTR / transaction reference on the payment page for that stream. Example only (not a real payment): UTR 123456789012. Do not invent or reuse a UTR, and do not submit the same payment repeatedly.",
-    bodyHi:
-      "बैंक ट्रांसफ़र के बाद उसी विषय के भुगतान पेज पर UTR / लेन-देन संदर्भ दर्ज करें। केवल उदाहरण (वास्तविक भुगतान नहीं): UTR 123456789012। गलत या दोहरा UTR न डालें; एक ही भुगतान बार-बार सबमिट न करें।",
   },
   {
     n: "6",
     icon: ShieldCheck,
     titleEn: "Payment verification",
-    titleHi: "भुगतान सत्यापन",
     bodyEn:
       "“Payment reported” is not the same as “Payment verified”. Access opens only after staff verification and only for material that is published. The dashboard shows Pending verification until verified.",
-    bodyHi:
-      "«Payment reported» का अर्थ «Payment verified» नहीं है। पहुँच केवल सत्यापन के बाद खुलती है, और केवल प्रकाशित सामग्री के लिए। सत्यापन से पहले डैशबोर्ड पर Pending verification दिखता है।",
   },
   {
     n: "7",
     icon: CheckCircle2,
     titleEn: "Open e-book and mock tests",
-    titleHi: "ई-बुक और मॉक टेस्ट खोलें",
     bodyEn:
       "When verified and published, open the entitled e-book from My Books. Each purchased stream includes five mock tests for that book, subject to class rules. Future Tech Book 1 remains readable with a Book 2 entitlement (Book 1 mock tests stay with a Book 1 purchase).",
-    bodyHi:
-      "सत्यापन और प्रकाशन के बाद My Books से अधिकृत ई-बुक खोलें। प्रत्येक खरीदे गए विषय में उस पुस्तक के पाँच मॉक टेस्ट शामिल हैं (कक्षा नियमों के साथ)। Future Tech Book 2 पात्रता के साथ Book 1 पढ़ने के लिए उपलब्ध रहता है।",
   },
 ] as const;
 
 const mistakes = [
   {
-    title: "Wrong mobile number / गलत मोबाइल",
+    title: "Wrong mobile number",
     action: "Correct the number only through support with proof of identity. Do not create a second account to “fix” it.",
   },
   {
-    title: "Wrong class or stream / गलत कक्षा या विषय",
+    title: "Wrong class or stream",
     action: "Class and streams are locked after registration. Ask staff for a documented correction. Do not pay again hoping it will change the class.",
   },
   {
-    title: "Forgot password / पासवर्ड भूल गए",
+    title: "Forgot password",
     action: "There is no automated reset yet. Email tejas@dhe.org.in or call the support numbers below with the registered email and student name.",
   },
   {
-    title: "Already purchased a stream / विषय पहले खरीदा",
+    title: "Already purchased a stream",
     action: "The pay page marks that stream as Already purchased. Do not transfer ₹49 again for it.",
   },
   {
-    title: "Payment successful but not showing / भुगतान हुआ पर नहीं दिख रहा",
+    title: "Payment successful but not showing",
     action: "Sign in again and open Payment. Confirm you reported the UTR for the correct stream. Wait for verification — do not make a second payment while status is pending.",
   },
   {
-    title: "Incorrect UTR / गलत UTR",
+    title: "Incorrect UTR",
     action: "Contact support with the bank SMS/receipt. Do not invent a new UTR or pay a second time solely because of a typing error.",
   },
   {
-    title: "Payment reported but not verified / रिपोर्ट हुआ, सत्यापित नहीं",
+    title: "Payment reported but not verified",
     action: "Wait for staff verification. Reported ≠ verified. Do not pay again while pending.",
   },
   {
-    title: "Book not yet published / पुस्तक अभी प्रकाशित नहीं",
+    title: "Book not yet published",
     action: "Publication status below is live from the system. Unpublished books stay locked even after verified payment.",
   },
   {
-    title: "Mock test not opening / मॉक टेस्ट नहीं खुल रहा",
+    title: "Mock test not opening",
     action: "Needs verified entitlement for that stream, a published test, and the correct class. Check dashboard status before contacting support.",
   },
 ] as const;
@@ -147,16 +126,12 @@ export default function LearnHomePage() {
     <div className="bg-tejas-ivory">
       <section className="bg-tejas-blue text-white">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-gold">Student portal · अभिभावक मार्गदर्शिका</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-gold">Student portal · parent guide</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
             E-book and mock tests
           </h1>
-          <p className="mt-2 font-hindi text-xl text-white/85">ई-बुक और मॉक टेस्ट</p>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85">
             Create a student account → sign in → pay {formatInr(PORTAL_EBOOK_FEE_INR)} per stream from the dashboard → report UTR → wait for verification → open published books and included mock tests.
-          </p>
-          <p className="mt-2 max-w-2xl font-hindi text-sm leading-relaxed text-white/75">
-            छात्र खाता बनाएँ → साइन इन → डैशबोर्ड से प्रति विषय ₹49 भुगतान → UTR रिपोर्ट → सत्यापन की प्रतीक्षा → प्रकाशित पुस्तक और मॉक टेस्ट खोलें।
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/learn/register">
@@ -171,7 +146,7 @@ export default function LearnHomePage() {
             </Link>
             <Link href="/syllabus">
               <Button size="lg" variant="outline" className="w-full border-white/40 text-white hover:bg-white/10 sm:w-auto">
-                Syllabus · पाठ्यक्रम
+                Syllabus
               </Button>
             </Link>
           </div>
@@ -185,19 +160,19 @@ export default function LearnHomePage() {
       <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6 lg:px-8" aria-label="Key facts">
         <div className="grid gap-3 sm:grid-cols-3">
           <article className="rounded-3xl border border-tejas-border bg-white p-5 shadow-tejas">
-            <h2 className="text-lg font-bold text-tejas-blue">Price · शुल्क</h2>
+            <h2 className="text-lg font-bold text-tejas-blue">Price</h2>
             <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
               {formatInr(PORTAL_EBOOK_FEE_INR)} per applicable stream. Included mock tests are not billed again. Separate from school Olympiad registration (₹150/stream).
             </p>
           </article>
           <article className="rounded-3xl border border-tejas-border bg-white p-5 shadow-tejas">
-            <h2 className="text-lg font-bold text-tejas-blue">Eligibility · पात्रता</h2>
+            <h2 className="text-lg font-bold text-tejas-blue">Eligibility</h2>
             <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
               English & Mathematics: Classes 3–10. Future Tech: Classes 6–10. One account, one class; multiple streams may be purchased when eligible.
             </p>
           </article>
           <article className="rounded-3xl border border-tejas-border bg-white p-5 shadow-tejas">
-            <h2 className="text-lg font-bold text-tejas-blue">Payment location · भुगतान कहाँ</h2>
+            <h2 className="text-lg font-bold text-tejas-blue">Payment location</h2>
             <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
               Only inside the signed-in student dashboard → Payment. Not on the public create-account form, and not on school registration.
             </p>
@@ -209,7 +184,6 @@ export default function LearnHomePage() {
         <h2 className="text-3xl font-bold tracking-tight text-tejas-ink">
           How to Register and Access E-books
         </h2>
-        <p className="mt-2 font-hindi text-lg text-tejas-muted">ई-बुक के लिए रजिस्ट्रेशन और पढ़ने की प्रक्रिया</p>
         <ol className="mt-8 space-y-4">
           {journey.map((step) => {
             const Icon = step.icon;
@@ -224,9 +198,7 @@ export default function LearnHomePage() {
                       <Icon className="h-5 w-5 text-tejas-saffron" aria-hidden />
                       <h3 className="text-lg font-bold text-tejas-ink">{step.titleEn}</h3>
                     </div>
-                    <p className="mt-1 font-hindi text-sm font-semibold text-tejas-blue">{step.titleHi}</p>
                     <p className="mt-3 text-sm leading-relaxed text-tejas-muted">{step.bodyEn}</p>
-                    <p className="mt-2 font-hindi text-sm leading-relaxed text-tejas-muted">{step.bodyHi}</p>
                     {"cta" in step && step.cta ? (
                       <Link href={step.cta.href} className="mt-4 inline-block">
                         <Button size="sm">{step.cta.label}</Button>
@@ -243,7 +215,7 @@ export default function LearnHomePage() {
       <section className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8" aria-labelledby="publication-heading">
         <div className="rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas">
           <h2 id="publication-heading" className="text-xl font-bold text-tejas-blue">
-            Live publication status · प्रकाशन स्थिति
+            Live publication status
           </h2>
           <p className="mt-2 text-sm text-tejas-muted">
             Subject totals below are read from the live publication table for this environment. Counts are not hardcoded. Reading still needs verified payment plus publication.
@@ -257,7 +229,7 @@ export default function LearnHomePage() {
       <section className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8" aria-labelledby="help-heading">
         <div className="mb-4 flex items-center gap-2">
           <HelpCircle className="h-6 w-6 text-tejas-saffron" aria-hidden />
-          <h2 id="help-heading" className="text-2xl font-bold text-tejas-ink">Common mistakes · सामान्य गलतियाँ</h2>
+          <h2 id="help-heading" className="text-2xl font-bold text-tejas-ink">Common mistakes</h2>
         </div>
         <p className="mb-4 text-sm text-tejas-muted">
           Do not make a second payment only because verification is still pending.
@@ -274,7 +246,7 @@ export default function LearnHomePage() {
           <div className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-tejas-saffron" aria-hidden />
             <div>
-              <h3 className="font-bold text-tejas-ink">Support · सहायता</h3>
+              <h3 className="font-bold text-tejas-ink">Support</h3>
               <p className="mt-2 text-sm text-tejas-muted">
                 Email:{" "}
                 <a className="font-semibold text-tejas-blue underline" href={`mailto:${currentCycle.academicEnquiries}`}>

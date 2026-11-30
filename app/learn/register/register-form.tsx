@@ -52,22 +52,22 @@ export function RegisterForm() {
 
   function validateStep(current: number): string | null {
     if (current === 1) {
-      if (fullName.trim().length < 2) return "Enter the student name. / विद्यार्थी का नाम लिखें।";
-      if (parentName.trim().length < 2) return "Enter the parent or guardian name. / अभिभावक का नाम लिखें।";
+      if (fullName.trim().length < 2) return "Enter the student name.";
+      if (parentName.trim().length < 2) return "Enter the parent or guardian name.";
       if (!/^[6-9]\d{9}$/.test(mobile.replace(/\s/g, ""))) {
         return "Enter a 10-digit Indian mobile number starting with 6–9. Example: 9876543210";
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
         return "Enter a valid email. Example: parent@gmail.com — this email is used to log in.";
       }
-      if (schoolName.trim().length < 3) return "Enter the school name. / स्कूल का नाम लिखें।";
+      if (schoolName.trim().length < 3) return "Enter the school name.";
     }
     if (current === 2) {
-      if (selectedStreams.length === 0) return "Select at least one subject (stream). / कम से कम एक विषय चुनें।";
-      if (!classLevel) return "Select the student’s class. / कक्षा चुनें।";
+      if (selectedStreams.length === 0) return "Select at least one subject (stream).";
+      if (!classLevel) return "Select the student’s class.";
     }
     if (current === 3) {
-      if (password.length < 8) return "Password must be at least 8 characters. / पासवर्ड कम से कम 8 अक्षर का होना चाहिए।";
+      if (password.length < 8) return "Password must be at least 8 characters.";
     }
     return null;
   }
@@ -124,7 +124,7 @@ export function RegisterForm() {
   return (
     <form onSubmit={onSubmit} className="mx-auto max-w-xl space-y-5 rounded-3xl border border-tejas-border bg-white p-5 shadow-tejas sm:p-6">
       <div className="rounded-2xl bg-tejas-blue/5 px-3 py-3 text-sm text-tejas-ink">
-        <p className="font-semibold">Individual e-book account · व्यक्तिगत ई-बुक खाता</p>
+        <p className="font-semibold">Individual e-book account</p>
         <p className="mt-1 text-tejas-muted">
           This is <strong>not</strong> school Olympiad registration. Schools use{" "}
           <Link className="font-semibold text-tejas-blue underline" href="/schools/register">
@@ -147,7 +147,6 @@ export function RegisterForm() {
             >
               <span className="block font-semibold">Step {item.id}</span>
               <span className="mt-0.5 block">{item.en}</span>
-              <span className="block opacity-90">{item.hi}</span>
             </li>
           );
         })}
@@ -156,27 +155,27 @@ export function RegisterForm() {
       {step === 1 ? (
         <div className="space-y-4">
           <label className="block text-sm font-semibold text-tejas-ink">
-            Student name · विद्यार्थी का नाम
+            Student name
             <input className={fieldClass} value={fullName} onChange={(e) => setFullName(e.target.value)} required autoComplete="name" placeholder="Example: Ananya Sharma" />
             <span className={hintClass}>Use the name as in school records. Letters only.</span>
           </label>
           <label className="block text-sm font-semibold text-tejas-ink">
-            Parent or guardian name · अभिभावक का नाम
+            Parent or guardian name
             <input className={fieldClass} value={parentName} onChange={(e) => setParentName(e.target.value)} required placeholder="Example: Rakesh Sharma" />
             <span className={hintClass}>We ask this so the school and TEJAS can contact a parent if needed.</span>
           </label>
           <label className="block text-sm font-semibold text-tejas-ink">
-            Mobile · मोबाइल
+            Mobile
             <input className={fieldClass} value={mobile} onChange={(e) => setMobile(e.target.value)} required inputMode="tel" autoComplete="tel" placeholder="9876543210" />
             <span className={hintClass}>10 digits, starting with 6–9. Do not add +91.</span>
           </label>
           <label className="block text-sm font-semibold text-tejas-ink">
-            Email · ईमेल (login ID)
+            Email (login ID)
             <input className={fieldClass} value={email} onChange={(e) => setEmail(e.target.value)} type="email" required autoComplete="email" placeholder="parent@gmail.com" />
             <span className={hintClass}>One email = one student account. Keep this email to log in later.</span>
           </label>
           <label className="block text-sm font-semibold text-tejas-ink">
-            School name · स्कूल का नाम
+            School name
             <input className={fieldClass} value={schoolName} onChange={(e) => setSchoolName(e.target.value)} required placeholder="Example: ABC Public School" />
           </label>
         </div>
@@ -185,10 +184,9 @@ export function RegisterForm() {
       {step === 2 ? (
         <div className="space-y-4">
           <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-tejas-ink">Subjects · विषय (एक या अधिक)</legend>
+            <legend className="text-sm font-semibold text-tejas-ink">Subjects (one or more)</legend>
             <p className={hintClass}>
               Fee is <strong>{formatInr(PORTAL_EBOOK_FEE_INR)} per subject</strong>. Do not pay again for a subject you already purchased.
-              / प्रति विषय {formatInr(PORTAL_EBOOK_FEE_INR)}। पहले खरीदे गए विषय के लिए दोबारा भुगतान न करें।
             </p>
             {streams.map((stream) => {
               const checked = selectedStreams.includes(stream.id);
@@ -209,9 +207,9 @@ export function RegisterForm() {
             </p>
           </fieldset>
           <label className="block text-sm font-semibold text-tejas-ink">
-            Class · कक्षा
+            Class
             <select className={fieldClass} value={classLevel} required onChange={(event) => setClassLevel(event.target.value)}>
-              <option value="">Select class / कक्षा चुनें</option>
+              <option value="">Select class</option>
               {classOptions.map((level) => (
                 <option key={level} value={level}>
                   Class {level}
@@ -226,7 +224,7 @@ export function RegisterForm() {
       {step === 3 ? (
         <div className="space-y-4">
           <label className="block text-sm font-semibold text-tejas-ink">
-            Create a password · पासवर्ड बनाएँ
+            Create a password
             <input
               className={fieldClass}
               value={password}
@@ -240,7 +238,7 @@ export function RegisterForm() {
             <span className={hintClass}>Do not share the password. You will use email + password on /learn/login.</span>
           </label>
           <div className="rounded-2xl border border-tejas-border bg-tejas-blue/5 px-3 py-3 text-sm text-tejas-ink">
-            <p className="font-semibold">After account creation · खाता बनने के बाद</p>
+            <p className="font-semibold">After account creation</p>
             <ol className="mt-2 list-decimal space-y-1 pl-4 text-tejas-muted">
               <li>Open the student library (dashboard).</li>
               <li>Pay ₹49 per unpaid subject with a separate bank transfer.</li>
@@ -249,7 +247,7 @@ export function RegisterForm() {
                 <strong>Reported</strong> means proof received; <strong>Verified</strong> means TEJAS accepted it — then the e-book can open when published.
               </li>
             </ol>
-            <p className="mt-2 text-tejas-muted">सहायता: tejas@dhe.org.in · +91 99886 90588 · +91 79034 31900</p>
+            <p className="mt-2 text-tejas-muted">Support: tejas@dhe.org.in · +91 99886 90588 · +91 79034 31900</p>
           </div>
         </div>
       ) : null}
@@ -263,16 +261,16 @@ export function RegisterForm() {
       <div className="flex flex-wrap gap-3">
         {step > 1 ? (
           <Button type="button" variant="outline" onClick={() => { setError(""); setStep((s) => s - 1); }}>
-            Back · वापस
+            Back
           </Button>
         ) : null}
         {step < 3 ? (
           <Button type="button" onClick={goNext}>
-            Next · आगे
+            Next
           </Button>
         ) : (
           <Button type="submit" disabled={pending || !classLevel || selectedStreams.length === 0}>
-            {pending ? "Creating account…" : "Create account · खाता बनाएँ"}
+            {pending ? "Creating account…" : "Create account"}
           </Button>
         )}
       </div>

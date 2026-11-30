@@ -29,7 +29,7 @@ export default function ResourcesPage() {
             return (
               <div key={cat.id} className={catIndex > 0 ? "mt-20" : ""}>
                 <FadeIn>
-                  <SectionHeader title={cat.label.en} subtitle={cat.label.hi} />
+                  <SectionHeader title={cat.label.en} />
                 </FadeIn>
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((r, i) => (

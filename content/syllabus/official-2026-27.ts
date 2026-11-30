@@ -1,15 +1,16 @@
 /**
  * Official TEJAS Olympiad 2026–27 syllabus content.
- * Source: Owner-supplied DOCX (copied under public/syllabus/).
- * Do not invent chapters, marks, duration, or patterns beyond these files.
+ * Marks and duration: owner-approved 30 Nov 2026 display table.
+ * Source DOCX kept under public/syllabus/ (and originals); public downloads are PDF only.
+ * Do not invent MCQ/HOTS/Assertion–Reason counts or negative-marking rules.
  */
 
 export type SyllabusExamBand = {
   classesLabel: string;
-  questions: number;
   marks: number;
-  time: string;
-  sections: string;
+  omrFillingTimeMinutes: number;
+  answeringTimeMinutes: number;
+  totalDurationMinutes: number;
 };
 
 export type SyllabusChapterRow = {
@@ -37,6 +38,21 @@ export type OfficialSyllabus = {
   sourceFile: string;
 };
 
+/** Owner-approved duration for every applicable stream. */
+export const SYLLABUS_EXAM_DURATION = {
+  omrFillingTimeMinutes: 10,
+  answeringTimeMinutes: 50,
+  totalDurationMinutes: 60,
+} as const;
+
+function durationBand(classesLabel: string, marks: number): SyllabusExamBand {
+  return {
+    classesLabel,
+    marks,
+    ...SYLLABUS_EXAM_DURATION,
+  };
+}
+
 export const officialSyllabi: OfficialSyllabus[] = [
   {
     id: "english",
@@ -49,27 +65,9 @@ export const officialSyllabi: OfficialSyllabus[] = [
     introHi:
       "अंग्रेज़ी ओलंपियाड कक्षा 3–10 के लिए है। प्रश्न प्रत्येक कक्षा की TEJAS अंग्रेज़ी पुस्तक की विषय-सूची के अध्यायों से आते हैं।",
     examBands: [
-      {
-        classesLabel: "3–5",
-        questions: 40,
-        marks: 40,
-        time: "50 min + 10 min",
-        sections: "Reading Comprehension 5 · Parts of Speech 15 · Vocabulary 15 · HOTS 5",
-      },
-      {
-        classesLabel: "6–8",
-        questions: 45,
-        marks: 45,
-        time: "50 min + 10 min",
-        sections: "Reading Comprehension 5 · Grammar 20 · Vocabulary 15 · HOTS 5",
-      },
-      {
-        classesLabel: "9–10",
-        questions: 50,
-        marks: 50,
-        time: "50 min + 10 min",
-        sections: "Reading Comprehension (Assertion & Reasoning) 5 · Grammar 20 · Vocabulary 20 · HOTS 5",
-      },
+      durationBand("Classes 3–5", 40),
+      durationBand("Classes 6–8", 45),
+      durationBand("Classes 9–10", 50),
     ],
     chapterRows: [
       {
@@ -146,20 +144,22 @@ export const officialSyllabi: OfficialSyllabus[] = [
       },
     ],
     generalInstructions: [
-      "All questions are compulsory and carry 1 mark each; there is no negative marking.",
-      "Each question has four options; only one is correct. Mark it on the OMR answer sheet with a blue or black ball-point pen.",
+      "All questions are compulsory. Mark answers on the OMR answer sheet with a blue or black ball-point pen.",
+      "Each question has four options; only one is correct.",
+      "OMR Filling: 10 minutes. Answering: 50 minutes. Total Duration: 60 minutes.",
       "Calculators, mobile phones and other electronic devices are not allowed.",
       "Students should prepare from the TEJAS Olympiad Preparation Book of their class; sample papers are available for practice.",
     ],
     generalInstructionsHi: [
-      "सभी प्रश्न अनिवार्य हैं; प्रत्येक प्रश्न 1 अंक का है; कोई नकारात्मक अंकन नहीं है।",
-      "प्रत्येक प्रश्न के चार विकल्प हैं; केवल एक सही है। OMR पर नीले या काले बॉल-पॉइंट पेन से चिह्नित करें।",
+      "सभी प्रश्न अनिवार्य हैं। OMR पर नीले या काले बॉल-पॉइंट पेन से उत्तर चिह्नित करें।",
+      "प्रत्येक प्रश्न के चार विकल्प हैं; केवल एक सही है।",
+      "पठन समय: 10 मिनट। उत्तर समय: 50 मिनट। कुल अवधि: 60 मिनट।",
       "कैलकुलेटर, मोबाइल फोन और अन्य इलेक्ट्रॉनिक उपकरण वर्जित हैं।",
       "विद्यार्थी अपनी कक्षा की TEJAS ओलंपियाड तैयारी पुस्तक से तैयारी करें।",
     ],
-    downloadHref: "/syllabus/TEJAS_English_Olympiad_2026-27_Syllabus.docx",
-    downloadLabel: "Download official English syllabus (DOCX)",
-    sourceFile: "TEJAS_English_Olympiad_2026-27_Syllabus_1.docx",
+    downloadHref: "/syllabus/TEJAS_English_Olympiad_2026-27_Syllabus.pdf",
+    downloadLabel: "Download official English syllabus (PDF)",
+    sourceFile: "TEJAS_English_Olympiad_2026-27_Syllabus.docx",
   },
   {
     id: "mathematics",
@@ -172,20 +172,8 @@ export const officialSyllabi: OfficialSyllabus[] = [
     introHi:
       "गणित ओलंपियाड कक्षा 3–10 के लिए है। प्रश्न प्रत्येक कक्षा की TEJAS गणित पुस्तक की विषय-सूची से आते हैं।",
     examBands: [
-      {
-        classesLabel: "3–5",
-        questions: 50,
-        marks: 50,
-        time: "60 min",
-        sections: "50 multiple-choice questions",
-      },
-      {
-        classesLabel: "6–10",
-        questions: 50,
-        marks: 50,
-        time: "60 min",
-        sections: "45 multiple-choice + 5 Assertion & Reasoning",
-      },
+      durationBand("Classes 3–5", 40),
+      durationBand("Classes 6–10", 50),
     ],
     chapterRows: [
       {
@@ -238,20 +226,22 @@ export const officialSyllabi: OfficialSyllabus[] = [
       },
     ],
     generalInstructions: [
-      "All questions are compulsory and carry 1 mark each; there is no negative marking.",
-      "Each question has four options; only one is correct. Mark it on the OMR answer sheet with a blue or black ball-point pen.",
+      "All questions are compulsory. Mark answers on the OMR answer sheet with a blue or black ball-point pen.",
+      "Each question has four options; only one is correct.",
+      "OMR Filling: 10 minutes. Answering: 50 minutes. Total Duration: 60 minutes.",
       "Calculators, mobile phones and other electronic devices are not allowed.",
       "Students should prepare from the TEJAS Olympiad Preparation Book of their class; sample papers are available for practice.",
     ],
     generalInstructionsHi: [
-      "सभी प्रश्न अनिवार्य हैं; प्रत्येक प्रश्न 1 अंक का है; कोई नकारात्मक अंकन नहीं है।",
-      "प्रत्येक प्रश्न के चार विकल्प हैं; केवल एक सही है। OMR पर नीले या काले बॉल-पॉइंट पेन से चिह्नित करें।",
+      "सभी प्रश्न अनिवार्य हैं। OMR पर नीले या काले बॉल-पॉइंट पेन से उत्तर चिह्नित करें।",
+      "प्रत्येक प्रश्न के चार विकल्प हैं; केवल एक सही है।",
+      "पठन समय: 10 मिनट। उत्तर समय: 50 मिनट। कुल अवधि: 60 मिनट।",
       "कैलकुलेटर, मोबाइल फोन और अन्य इलेक्ट्रॉनिक उपकरण वर्जित हैं।",
       "विद्यार्थी अपनी कक्षा की TEJAS ओलंपियाड तैयारी पुस्तक से तैयारी करें।",
     ],
-    downloadHref: "/syllabus/TEJAS_Mathematics_Olympiad_2026-27_Syllabus.docx",
-    downloadLabel: "Download official Mathematics syllabus (DOCX)",
-    sourceFile: "TEJAS_Maths_Olympiad_2026-27_Syllabus.docx",
+    downloadHref: "/syllabus/TEJAS_Mathematics_Olympiad_2026-27_Syllabus.pdf",
+    downloadLabel: "Download official Mathematics syllabus (PDF)",
+    sourceFile: "TEJAS_Mathematics_Olympiad_2026-27_Syllabus.docx",
   },
   {
     id: "technology",
@@ -264,20 +254,8 @@ export const officialSyllabi: OfficialSyllabus[] = [
     introHi:
       "फ्यूचर टेक (IoT) ओलंपियाड कक्षा 6–10 के लिए दो समूहों में है। जूनियर समूह पुस्तक 1 पर आधारित है; सीनियर समूह पुस्तक 1 और 2 पर।",
     examBands: [
-      {
-        classesLabel: "Junior Group (Classes 6–8)",
-        questions: 40,
-        marks: 40,
-        time: "60 min",
-        sections: "Introduction to IoT 15 · IoT with Arduino 25",
-      },
-      {
-        classesLabel: "Senior Group (Classes 9–10)",
-        questions: 50,
-        marks: 50,
-        time: "60 min",
-        sections: "Introduction to IoT 10 · IoT with Arduino 10 · IoT with ESP32 15 · IoT with Raspberry Pi 15",
-      },
+      durationBand("Future Tech — Junior (Classes 6–8)", 40),
+      durationBand("Future Tech — Senior (Classes 9–10)", 50),
     ],
     chapterRows: [
       {
@@ -296,20 +274,22 @@ export const officialSyllabi: OfficialSyllabus[] = [
       },
     ],
     generalInstructions: [
-      "All questions are compulsory and carry 1 mark each; there is no negative marking.",
-      "Each question has four options; only one is correct. Mark it on the OMR answer sheet with a blue or black ball-point pen.",
+      "All questions are compulsory. Mark answers on the OMR answer sheet with a blue or black ball-point pen.",
+      "Each question has four options; only one is correct.",
+      "OMR Filling: 10 minutes. Answering: 50 minutes. Total Duration: 60 minutes.",
       "Calculators, mobile phones and other electronic devices are not allowed.",
       "Students should prepare from the TEJAS Olympiad Preparation Book of their class; sample papers are available for practice.",
     ],
     generalInstructionsHi: [
-      "सभी प्रश्न अनिवार्य हैं; प्रत्येक प्रश्न 1 अंक का है; कोई नकारात्मक अंकन नहीं है।",
-      "प्रत्येक प्रश्न के चार विकल्प हैं; केवल एक सही है। OMR पर नीले या काले बॉल-पॉइंट पेन से चिह्नित करें।",
+      "सभी प्रश्न अनिवार्य हैं। OMR पर नीले या काले बॉल-पॉइंट पेन से उत्तर चिह्नित करें।",
+      "प्रत्येक प्रश्न के चार विकल्प हैं; केवल एक सही है।",
+      "पठन समय: 10 मिनट। उत्तर समय: 50 मिनट। कुल अवधि: 60 मिनट।",
       "कैलकुलेटर, मोबाइल फोन और अन्य इलेक्ट्रॉनिक उपकरण वर्जित हैं।",
       "विद्यार्थी अपनी कक्षा की TEJAS ओलंपियाड तैयारी पुस्तक से तैयारी करें।",
     ],
-    downloadHref: "/syllabus/TEJAS_Future_Tech_Olympiad_2026-27_Syllabus.docx",
-    downloadLabel: "Download official Future Tech syllabus (DOCX)",
-    sourceFile: "TEJAS_Future_Tech_Olympiad_2026-27_Syllabus_1.docx",
+    downloadHref: "/syllabus/TEJAS_Future_Tech_Olympiad_2026-27_Syllabus.pdf",
+    downloadLabel: "Download official Future Tech syllabus (PDF)",
+    sourceFile: "TEJAS_Future_Tech_Olympiad_2026-27_Syllabus.docx",
   },
 ];
 

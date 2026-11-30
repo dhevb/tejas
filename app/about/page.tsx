@@ -11,6 +11,7 @@ import { siteConfig } from "@/config/seo";
 import { brand } from "@/design-system/tokens";
 import { brandContent } from "@/content/brand";
 import { BookOpen, Brain, Shield, Lightbulb, Users } from "lucide-react";
+import { OfficialDocumentsSection } from "@/components/shared/OfficialDocumentsSection";
 
 export const metadata = createMetadata({
   title: "About TEJAS",
@@ -74,7 +75,6 @@ export default function AboutPage() {
               <div className="max-w-3xl">
                 <h2 className="text-2xl font-bold text-tejas-ink">The Movement</h2>
                 <p className="mt-4 text-lg text-tejas-muted leading-relaxed">{brandContent.movement.en}</p>
-                <p className="mt-4 font-hindi text-tejas-muted">{brandContent.movement.hi}</p>
                 <p className="mt-6 text-lg text-tejas-muted leading-relaxed">
                   While some activities were previously organized under the Shiksha Mahakumbh Abhiyan,
                   TEJAS is a <strong className="text-tejas-ink">standalone, long-term national initiative</strong> with
@@ -95,12 +95,13 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <OfficialDocumentsSection />
+
       <section className="tejas-section bg-tejas-blue text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <QuoteCard
               quote={brandContent.vision.en}
-              quoteHi={brandContent.vision.hi}
               author="Our Vision"
               role={`${brand.parentOrg} (DHE)`}
               className="max-w-4xl mx-auto border-white/10 bg-white/5 [&_p]:text-white/90 [&_span]:text-tejas-gold"
@@ -123,7 +124,7 @@ export default function AboutPage() {
             <FadeIn delay={0.1}>
               <h2 className="text-2xl font-bold text-tejas-ink">For Schools</h2>
               <ul className="mt-4 space-y-3 text-tejas-muted">
-                <li>School registration is open on this website from 3 to 30 November 2026. Results to be declared on 12 January 2027.</li>
+                <li>School registration opened on 3 November 2026 and remains open until the owner issues closing instructions. Results to be declared on 12 January 2027.</li>
                 <li>The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120.</li>
                 <li>The registration form collects the registration fee only. Printed books and the ₹49 e-book are separate payments.</li>
               </ul>

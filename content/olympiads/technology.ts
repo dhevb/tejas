@@ -1,5 +1,4 @@
 import type { OlympiadPortalContent } from "@/content/types";
-import { REGISTRATION_CLOSES_ON } from "@/content/current-cycle";
 
 export const technologyOlympiad: OlympiadPortalContent = {
   slug: "technology",
@@ -23,8 +22,8 @@ export const technologyOlympiad: OlympiadPortalContent = {
     en: "Classes 6–10",
     hi: "कक्षा 6–10",
   },
-  duration: { en: "45 minutes", hi: "45 मिनट" },
-  questions: 40,
+  duration: { en: "Reading 10 min + Answering 50 min (60 min total)", hi: "पठन 10 मिनट + उत्तर 50 मिनट (कुल 60 मिनट)" },
+  questions: 50,
   registrationOpen: true,
   eligibility: [
     {
@@ -41,26 +40,8 @@ export const technologyOlympiad: OlympiadPortalContent = {
     },
   ],
   examPattern: [
-    {
-      section: { en: "Digital Literacy & Tools", hi: "डिजिटल साक्षरता एवं उपकरण" },
-      questions: 12,
-      marks: 12,
-    },
-    {
-      section: { en: "Computational Thinking", hi: "Computational Thinking" },
-      questions: 10,
-      marks: 10,
-    },
-    {
-      section: { en: "Internet, Safety & Ethics", hi: "इंटरनेट, सुरक्षा एवं नैतिकता" },
-      questions: 8,
-      marks: 8,
-    },
-    {
-      section: { en: "Emerging Tech Awareness (AI, IoT, Robotics)", hi: "उभरती तकनीक जागरूकता" },
-      questions: 10,
-      marks: 10,
-    },
+    { section: { en: "Future Tech — Junior (Classes 6–8)", hi: "फ्यूचर टेक — जूनियर (कक्षा 6–8)" }, questions: 40, marks: 40 },
+    { section: { en: "Future Tech — Senior (Classes 9–10)", hi: "फ्यूचर टेक — सीनियर (कक्षा 9–10)" }, questions: 50, marks: 50 },
   ],
   syllabus: [],
   preparationRoadmap: [
@@ -135,7 +116,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       question: { en: "When is TEJAS Future Tech Olympiad?", hi: "TEJAS फ्यूचर टेक ओलंपियाड कब है?" },
       answer: {
-        en: "TEJAS Future Tech is on 11 December 2026. Schools register from 3 November 2026 to 30 November 2026.",
+        en: "TEJAS Future Tech is on 11 December 2026. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions.",
         hi: "TEJAS फ्यूचर टेक 11 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },
@@ -171,11 +152,6 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       label: { en: "TEJAS Future Tech — registration opens", hi: "पंजीकरण प्रारंभ" },
       date: "2026-11-03",
-      status: "upcoming",
-    },
-    {
-      label: { en: "TEJAS Future Tech — registration closes", hi: "पंजीकरण समाप्ति" },
-      date: REGISTRATION_CLOSES_ON,
       status: "upcoming",
     },
     {

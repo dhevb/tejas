@@ -4,9 +4,8 @@ import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 import type { OlympiadPortalContent } from "@/content/types";
 import { StickySubNav } from "@/components/shared/StickySubNav";
-import { Countdown } from "@/components/shared/Countdown";
 import { formatDisplayDate } from "@/lib/format-date";
-import { REGISTRATION_CLOSES_ON, RESULT_PAGE_SENTENCE } from "@/content/current-cycle";
+import { RESULT_PAGE_SENTENCE } from "@/content/current-cycle";
 import { CertificatePreview } from "@/components/shared/CertificatePreview";
 import { ResourceCard } from "@/components/shared/ResourceCard";
 import { FAQAccordion } from "@/components/ui/accordion";
@@ -73,7 +72,6 @@ export function OlympiadPortal({ olympiad }: Props) {
               <h1 className="mt-4 text-4xl font-bold md:text-5xl">
                 {t(olympiad.name)} Olympiad
               </h1>
-              <p className="mt-2 font-hindi text-lg text-white/70">{olympiad.name.hi}</p>
               <p className="mt-4 max-w-2xl text-white/80 leading-relaxed">{t(olympiad.description)}</p>
               {!isComingSoon && <p className="mt-4 max-w-2xl text-sm font-semibold text-white">{RESULT_PAGE_SENTENCE}</p>}
               <div className="mt-6 flex flex-wrap gap-4 text-sm">
@@ -89,26 +87,26 @@ export function OlympiadPortal({ olympiad }: Props) {
                 {isComingSoon ? (
                   <Button disabled>Coming Soon</Button>
                 ) : (
-                  <Link href="/schools/register">
-                    <Button>Register a school</Button>
-                  </Link>
+                  <Button asChild>
+                    <Link href="/schools/register">Register a school</Link>
+                  </Button>
                 )}
                 {["english", "mathematics", "technology"].includes(olympiad.slug) ? (
-                  <Link href={`/syllabus/${olympiad.slug}`}>
-                    <Button variant="outline" className="border-white/40 text-white hover:bg-white/10">
-                      Syllabus · पाठ्यक्रम
-                    </Button>
-                  </Link>
-                ) : null}
-                <Link href="/learn">
-                  <Button variant="outline" className="border-white/40 text-white hover:bg-white/10">
-                    E-book guide
+                  <Button asChild variant="outline" className="border-white/40 text-white hover:bg-white/10">
+                    <Link href={`/syllabus/${olympiad.slug}`}>Syllabus</Link>
                   </Button>
-                </Link>
+                ) : null}
+                <Button asChild variant="outline" className="border-white/40 text-white hover:bg-white/10">
+                  <Link href="/learn">E-book guide</Link>
+                </Button>
               </div>
             </div>
             {!isComingSoon && (
-              <Countdown targetDate={REGISTRATION_CLOSES_ON} label="Registration closes" />
+              <div className="rounded-2xl border border-white/20 bg-white/10 p-5 text-center text-white">
+                <p className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration</p>
+                <p className="mt-2 text-lg font-bold">Remains open</p>
+                <p className="mt-2 text-sm text-white/80">Opened 3 November 2026. Closing instructions will be issued separately by the owner.</p>
+              </div>
             )}
           </div>
         </div>
@@ -127,7 +125,7 @@ export function OlympiadPortal({ olympiad }: Props) {
         <section id="overview" className="scroll-mt-32 pb-16">
           <FadeIn>
             <h2 className="text-2xl font-bold text-tejas-ink">Overview</h2>
-            <p className="mt-2 font-hindi text-tejas-muted">{t(olympiad.tagline)}</p>
+            <p className="mt-2 text-tejas-muted">{t(olympiad.tagline)}</p>
             <p className="mt-4 max-w-3xl text-tejas-muted leading-relaxed">{t(olympiad.description)}</p>
           </FadeIn>
         </section>
@@ -190,9 +188,40 @@ export function OlympiadPortal({ olympiad }: Props) {
           <h2 className="text-2xl font-bold text-tejas-ink">Exam Pattern</h2>
           <p className="mt-4 max-w-3xl text-tejas-muted leading-relaxed">
             {isComingSoon
-              ? "This stream is not open. No examination pattern, duration, or question count has been published."
-              : "The question-paper pattern, duration, and number of questions have not been published in the TEJAS Olympiad 2026–27 notes on this website. The examination date and class range above are the published schedule."}
+              ? "This stream is not open. No examination marks or duration have been published."
+              : "Published marks and duration by class or group. Full chapter lists are on the syllabus pages."}{" "}
+            {!isComingSoon ? (
+              <a className="font-semibold text-tejas-blue underline" href={`/syllabus/${olympiad.slug === "technology" ? "technology" : olympiad.slug}`}>
+                Open syllabus
+              </a>
+            ) : null}
           </p>
+          {!isComingSoon && olympiad.examPattern.length > 0 ? (
+            <div className="mt-6 overflow-x-auto rounded-xl border border-stone-200">
+              <table className="min-w-full text-left text-sm">
+                <thead className="bg-tejas-ivory/80 text-tejas-ink">
+                  <tr>
+                    <th className="px-3 py-2">Classes / Group</th>
+                    <th className="px-3 py-2">Total marks</th>
+                    <th className="px-3 py-2">OMR Filling</th>
+                    <th className="px-3 py-2">Answering</th>
+                    <th className="px-3 py-2">Total Duration</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {olympiad.examPattern.map((band) => (
+                    <tr key={band.section.en} className="border-t border-stone-200">
+                      <td className="px-3 py-2">{band.section.en}</td>
+                      <td className="px-3 py-2">{band.marks}</td>
+                      <td className="px-3 py-2">10 min</td>
+                      <td className="px-3 py-2">50 min</td>
+                      <td className="px-3 py-2">60 min</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
         </section>
 
         {olympiad.sampleQuestions.length > 0 && (
@@ -387,12 +416,16 @@ export function OlympiadPortal({ olympiad }: Props) {
           <h2 className="text-2xl font-bold text-tejas-ink">{isComingSoon ? "This stream is not open" : "Ready to Participate?"}</h2>
           <p className="mt-2 text-tejas-muted">{isComingSoon ? "School registration for TEJAS Olympiad 2026–27 covers Mathematics, English, and Future Tech only." : "Register through your school on the TEJAS Olympiad website. The organiser is the Department of Holistic Education (DHE)."}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            {isComingSoon ? <Button disabled>Coming Soon</Button> : (
-              <Link href="/schools/register"><Button>Register a school</Button></Link>
+            {isComingSoon ? (
+              <Button disabled>Coming Soon</Button>
+            ) : (
+              <Button asChild>
+                <Link href="/schools/register">Register a school</Link>
+              </Button>
             )}
-            <Link href="/schools/register">
-              <Button variant="outline">School registration</Button>
-            </Link>
+            <Button asChild variant="outline">
+              <Link href="/schools/register">School registration</Link>
+            </Button>
           </div>
         </section>
       </div>

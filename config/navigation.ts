@@ -91,11 +91,6 @@ export const mainNav: NavItem[] = [
     href: "/resources",
   },
   {
-    label: "Documents",
-    labelHi: "दस्तावेज़",
-    href: "/documents",
-  },
-  {
     label: "School Registration",
     labelHi: "स्कूल पंजीकरण",
     href: "/schools/register",
@@ -137,7 +132,7 @@ export const footerNav = {
   ],
   learning: [
     { label: "E-book & mock tests", href: "/learn" },
-    { label: "Syllabus / पाठ्यक्रम", href: "/syllabus" },
+    { label: "Syllabus", href: "/syllabus" },
     { label: "Prepare Hub", href: "/prepare" },
     { label: "Mock Tests", href: "/prepare/mock-tests" },
     { label: "Resources", href: "/resources" },

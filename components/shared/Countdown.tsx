@@ -35,7 +35,7 @@ function Unit({ value, label }: { value: number; label: string }) {
   );
 }
 
-export function Countdown({ targetDate, label = "Registration closes in", className }: CountdownProps) {
+export function Countdown({ targetDate, label = "Registration window", className }: CountdownProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {

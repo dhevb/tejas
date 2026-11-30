@@ -1,8 +1,14 @@
 # Owner Dec 1 — Content QA report (18 books / 90 mocks)
 
-**Branch:** `content/owner-approved-dec-1`  
+**Branch:** `content/owner-approved-dec-1` · commit `80b3b9e`  
 **Mode:** Preview-first · **no Production publication** · **no merge to main** without separate owner approval  
 **Gate script:** `node scripts/_owner_dec1_content_qa.mjs` → `docs/_owner-dec1-content-qa.json`
+
+### Preview URL
+
+- Alias: https://tejas-git-content-owner-approved-dec-1-dhe-projects.vercel.app  
+- Class 4 evidence: https://tejas-git-content-owner-approved-dec-1-dhe-projects.vercel.app/preview/class4-maths-distractor  
+- Deployment: `dpl` via Vercel Preview for `80b3b9e` (Deployment Protection may require team SSO for anonymous HTTP)
 
 ---
 
@@ -47,7 +53,7 @@ Evidence: unique book/test IDs; each book maps to 5 mocks; no orphan tests; `ass
 | DOCX SHA256 | `283c56894a7f2abdbd9ded2559250bdb014888756d1ed49376886b4be33672f0` | all five `mat-c04-*` tests synced |
 | Scoring / unrelated Qs | unchanged | PASS |
 | Automated test | `lib/portal/class4-distractor.test.ts` | included in `npm test` |
-| Preview page | `/preview/class4-maths-distractor` | live `loadCatalog()` |
+| Preview page | `/preview/class4-maths-distractor` | **PASS on Preview** — live catalog shows D=`4/11`, C=`5/11` (correct), prompt `9/11 − 4/11` |
 
 ---
 
@@ -62,7 +68,7 @@ Evidence: unique book/test IDs; each book maps to 5 mocks; no orphan tests; `ass
 | Class / stream eligibility fields | PASS | |
 | Missing / duplicate / mismatched IDs | PASS | |
 | Zero-denominator options | **FAIL** | Class 3 `mat-c03-mt03` Q12 D=`4/0` only |
-| Mobile/desktop Preview access | Pending deploy URL evidence after push | |
+| Mobile/desktop Preview access | PASS (desktop authenticated Preview) | Class 4 page verified in browser; Deployment Protection blocks anonymous curl |
 | Compression | **Separate / incomplete** | Do not claim complete |
 
 ---

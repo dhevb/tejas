@@ -18,9 +18,9 @@
 | 6 | Content QA | Every test (all 90): question count = declared, exactly 4 options keyed A–D, non-empty, no duplicate option values (whitespace-normalised, case-sensitive), `correct` = compact key = explanation-row key, answer key flag set. |
 | 7 | Review approval | `reviewStatus` / `publicationStatus` untouched. **TODO(owner):** organisational approval of the mock tests; QA test fails if anything is flipped to `approved`. |
 
-## Extra finding (needs owner confirmation)
+## Extra finding (owner decision still open)
 
-The zero-denominator scan found a second case beyond the one requested: `mat-c04-mt04` Q14 option D was `5/0` (question “9/11 − 4/11?”, correct C `5/11`). It was changed to `4/11` (a plausible wrong answer, not equal to any other option) so the “no zero-denominator” QA test can pass. **TODO(owner):** confirm or choose a different distractor. Correct answer unchanged.
+The zero-denominator scan found a second case beyond the one requested: `mat-c04-mt04` Q14 option D is `5/0` in the source material (question “9/11 − 4/11?”, correct C `5/11`). An earlier unapproved change to `4/11` was **reverted** to the source-backed `5/0`. The QA allowlist documents this single remaining zero-denominator distractor. **TODO(owner):** choose and confirm any replacement distractor; do not invent one in-repo without that decision. Correct answer unchanged.
 
 ## Notes / caveats
 
@@ -28,11 +28,9 @@ The zero-denominator scan found a second case beyond the one requested: `mat-c04
 - `catalog.json` diff is large (≈2,200 lines) mainly from the flag changes; formatting/EOL preserved (`JSON.stringify(…, 2)` + LF round-trips the original).
 - Original dup-option check (case-insensitive) flagged 5 questions (capitalisation/punctuation drills, e.g. “Where is the Lotus Temple?” vs “…!”). These options differ by case or punctuation and are intentional, so the QA test compares exact normalised text.
 
-## Verification
+## Verification (post-rebase head `fd2a3ba`)
 
-- `npm test`: 189 tests, 189 pass (includes 10 new P6 tests)
-- `npx tsc --noEmit`: clean
-- `npm run lint`: no errors (2 pre-existing `<img>` warnings)
-- `npm run build`: success
+- `npm test` / `npx tsc --noEmit` / `npm run lint` / `npm run build`: **PASS** on rebased head
 - `git diff base -- app/api/learn/tests`: empty (freeze respected)
-- Not done: live browser/E2E check of the test page with a signed-in student (needs a student session and published test).
+- Preview: https://tejas-git-content-p6-mock-test-quality-dhe-projects.vercel.app
+- Not done: live browser/E2E check of the test page with a signed-in student (needs a student session and published test) — **NOT TESTED** under registration freeze.

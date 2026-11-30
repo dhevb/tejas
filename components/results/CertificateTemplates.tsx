@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import React, { type ReactNode } from "react";
 import { Award, Medal, QrCode, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {

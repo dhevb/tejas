@@ -62,16 +62,7 @@ export const englishOlympiad: OlympiadPortalContent = {
       marks: 50,
     },
   ],
-  syllabus: [
-    {
-      level: { en: "Classes 3–10", hi: "कक्षा 3–10" },
-      classes: { en: "See official syllabus page", hi: "आधिकारिक पाठ्यक्रम पृष्ठ देखें" },
-      topics: [
-        { en: "Full class-wise chapter list published at /syllabus/english", hi: "पूर्ण अध्याय सूची /syllabus/english पर" },
-        { en: "Download the official DHE syllabus (DOCX) from the syllabus page", hi: "पाठ्यक्रम पृष्ठ से आधिकारिक DOCX डाउनलोड करें" },
-      ],
-    },
-  ],
+  syllabus: [],
   preparationRoadmap: [
     {
       phase: { en: "Foundation (Weeks 1–2)", hi: "नींव (सप्ताह 1–2)" },
@@ -165,7 +156,7 @@ export const englishOlympiad: OlympiadPortalContent = {
         hi: "TEJAS अंग्रेज़ी ओलंपियाड कब है?",
       },
       answer: {
-        en: "TEJAS English is on 10 December 2026. Schools register from 3 November 2026 to 30 November 2026. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
+        en: "TEJAS English is on 10 December 2026. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
         hi: "TEJAS अंग्रेज़ी 10 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },

@@ -137,6 +137,9 @@ export const footerNav = {
   learning: [
     { label: "E-book & mock tests", href: "/learn" },
     { label: "Syllabus", href: "/syllabus" },
+    { label: "English syllabus", href: "/syllabus/english" },
+    { label: "Mathematics syllabus", href: "/syllabus/mathematics" },
+    { label: "Future Tech syllabus", href: "/syllabus/technology" },
     { label: "Prepare Hub", href: "/prepare" },
     { label: "Mock Tests", href: "/prepare/mock-tests" },
     { label: "Resources", href: "/resources" },
@@ -147,6 +150,8 @@ export const footerNav = {
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
     { label: "School registration", href: "/schools/register" },
+    { label: "Individual registration", href: "/schools/register/individual" },
+    { label: "TEJAS at a glance", href: "/about/tejas-olympiad" },
     { label: "Official documents", href: "/documents" },
   ],
   dhe: [

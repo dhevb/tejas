@@ -144,7 +144,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       question: { en: "When is TEJAS Future Tech Olympiad?", hi: "TEJAS फ्यूचर टेक ओलंपियाड कब है?" },
       answer: {
-        en: "TEJAS Future Tech is on 11 December 2026. Schools register from 3 November 2026 to 30 November 2026.",
+        en: "TEJAS Future Tech is on 11 December 2026. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions.",
         hi: "TEJAS फ्यूचर टेक 11 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },

@@ -138,7 +138,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       question: { en: "When is TEJAS Mathematics Olympiad?", hi: "TEJAS गणित ओलंपियाड कब है?" },
       answer: {
-        en: "TEJAS Mathematics is on 9 December 2026. Schools register from 3 November 2026 to 30 November 2026.",
+        en: "TEJAS Mathematics is on 9 December 2026. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions.",
         hi: "TEJAS गणित 9 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },

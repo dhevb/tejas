@@ -49,6 +49,9 @@ export default async function SubjectSyllabusPage({ params }: Props) {
           >
             Olympiad page
           </Link>
+          <Link className="inline-flex rounded-full border border-tejas-border px-4 py-2 text-sm font-semibold text-tejas-ink" href="/learn">
+            E-book &amp; mock tests
+          </Link>
         </div>
 
         <div>

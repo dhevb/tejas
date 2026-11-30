@@ -1,3 +1,4 @@
+import React from "react";
 import { ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { RESULTS_OPEN_LABEL, RESULTS_OPEN_SHORT, awardLabel, type VerifyOutcome } from "@/lib/results/demo";

@@ -19,6 +19,15 @@ export const REGISTRATION_OPEN_STATUS_DETAIL =
 /** Site-wide content review stamp for SEO dateModified (display / JSON-LD only). */
 export const CONTENT_LAST_UPDATED_ON = "2026-12-01";
 
+/** Official offline exam dates by stream slug (calendar / SEO / llms). */
+export const EXAM_DATE_BY_STREAM = {
+  mathematics: "2026-12-09",
+  english: "2026-12-10",
+  technology: "2026-12-11",
+} as const;
+
+export type ExamStreamSlug = keyof typeof EXAM_DATE_BY_STREAM;
+
 /** Owner-approved result declaration date for TEJAS Olympiad 2026–27. */
 export const RESULT_ANNOUNCEMENT_ON = "2027-01-12";
 export const RESULT_PAGE_SENTENCE = "Results to be declared on 12 January 2027";

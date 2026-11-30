@@ -9,7 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/about",
+    "/about/tejas-olympiad",
     "/olympiads",
+    "/syllabus",
+    "/syllabus/english",
+    "/syllabus/mathematics",
+    "/syllabus/technology",
     "/prepare",
     "/prepare/mock-tests",
     "/prepare/ebook",

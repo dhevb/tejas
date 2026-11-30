@@ -3,8 +3,8 @@ import { brand } from "@/design-system/tokens";
 import {
   CONTENT_LAST_UPDATED_ON,
   EXAM_DATE_BY_STREAM,
-  REGISTRATION_CLOSES_LABEL,
   REGISTRATION_OPENS_ON,
+  REGISTRATION_OPEN_STATUS_DETAIL,
   RESULT_PAGE_SENTENCE,
   currentCycle,
 } from "@/content/current-cycle";
@@ -18,7 +18,7 @@ import { formatDisplayDate } from "@/lib/format-date";
  *
  * Allow-list only: public current-cycle facts, the public official syllabus, and the public FAQ.
  * Never include: e-book or mock-test content, answer keys, payment or bank details, registrations,
- * student/school/staff records, personal names or phone numbers. Keep it that way — see llms.test.ts.
+ * student/school/staff records, personal names or phone numbers.
  */
 
 const STREAM_LABEL: Record<string, string> = {
@@ -40,7 +40,7 @@ function url(path: string): string {
 
 function examDateLines(): string[] {
   return (Object.keys(EXAM_DATE_BY_STREAM) as (keyof typeof EXAM_DATE_BY_STREAM)[]).map(
-    (slug) => `- ${STREAM_LABEL[slug]}: ${formatDisplayDate(EXAM_DATE_BY_STREAM[slug])}`
+    (slug) => `- ${STREAM_LABEL[slug]}: ${formatDisplayDate(EXAM_DATE_BY_STREAM[slug])}`,
   );
 }
 
@@ -72,7 +72,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Key dates",
     ...examDateLines(),
-    `- Registration: opened ${formatDisplayDate(REGISTRATION_OPENS_ON)}; window closes ${REGISTRATION_CLOSES_LABEL}; late registration stays open on the form`,
+    `- Registration: opened ${formatDisplayDate(REGISTRATION_OPENS_ON)}; remains open until the owner issues closing instructions`,
     `- ${RESULT_PAGE_SENTENCE}`,
     "",
     "## Contact",
@@ -103,9 +103,8 @@ export function buildLlmsFullTxt(): string {
     `- Classes: ${currentCycle.grades.en} (Future Tech: Classes 6–10)`,
     ...examDateLines(),
     "- Exam mode: offline, at the participating schools",
-    // TODO(owner): D1 — exam duration not confirmed; intentionally not stated here.
-    "- Exam duration: to be confirmed by the organiser",
-    `- ${currentCycle.registrationStatus.en}`,
+    "- Exam duration: OMR Filling 10 minutes + Answering 50 minutes = Total Duration 60 minutes (owner-approved PR #88)",
+    `- ${REGISTRATION_OPEN_STATUS_DETAIL}`,
     `- ${currentCycle.fee.en}`,
     `- ${RESULT_PAGE_SENTENCE}`,
     `- ${currentCycle.felicitation.en}`,
@@ -120,7 +119,7 @@ export function buildLlmsFullTxt(): string {
       `Page: ${url(`/olympiads/${olympiad.slug}`)}`,
       `Classes: ${olympiad.grades.en}`,
       olympiad.description.en,
-      ...olympiad.eligibility.map((item) => `- Eligibility: ${item.en}`)
+      ...olympiad.eligibility.map((item) => `- Eligibility: ${item.en}`),
     );
   }
 
@@ -132,11 +131,12 @@ export function buildLlmsFullTxt(): string {
       `Page: ${url(`/syllabus/${syllabus.id}`)}`,
       syllabus.intro,
       "",
-      "Exam pattern (questions / marks / sections):"
+      "Exam pattern (marks / duration):",
     );
     for (const band of syllabus.examBands) {
-      // Time is omitted on purpose: duration is pending owner decision D1.
-      out.push(`- Classes ${band.classesLabel}: ${band.questions} questions, ${band.marks} marks. ${band.sections}`);
+      out.push(
+        `- ${band.classesLabel}: ${band.marks} marks. OMR Filling ${band.omrFillingTimeMinutes} min + Answering ${band.answeringTimeMinutes} min = ${band.totalDurationMinutes} min total.`,
+      );
     }
     out.push("", "Class-wise chapters:");
     for (const row of syllabus.chapterRows) {

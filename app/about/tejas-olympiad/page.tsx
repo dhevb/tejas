@@ -5,8 +5,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { LastUpdated } from "@/components/seo/LastUpdated";
 import {
   EXAM_DATE_BY_STREAM,
-  REGISTRATION_CLOSES_LABEL,
   REGISTRATION_OPENS_ON,
+  REGISTRATION_OPEN_STATUS_DETAIL,
   RESULT_PAGE_SENTENCE,
   currentCycle,
 } from "@/content/current-cycle";
@@ -46,14 +46,12 @@ const qa = [
   },
   {
     question: "How long is the TEJAS exam?",
-    // TODO(owner): D1 — owner has not confirmed one approved exam duration per stream/class band.
-    // Replace this answer (and the "Exam duration" row above) once D1 is decided. Do not infer from sample data.
     answer:
-      "The exam duration has not been confirmed for this page yet. It will be added after the organiser confirms it. See the syllabus for each stream's published exam pattern.",
+      "OMR Filling: 10 minutes. Answering: 50 minutes. Total Duration: 60 minutes. See the official syllabus for each stream's marks by class group.",
   },
   {
     question: "How do schools register and what does it cost?",
-    answer: `Schools register on the TEJAS website. Registration opened on ${formatDisplayDate(REGISTRATION_OPENS_ON)} and the published window closes on ${REGISTRATION_CLOSES_LABEL}; late registration stays available through the same form. ${currentCycle.fee.en}`,
+    answer: `Schools register on the TEJAS website. ${REGISTRATION_OPEN_STATUS_DETAIL} ${currentCycle.fee.en}`,
   },
   {
     question: "How can students prepare?",
@@ -72,11 +70,13 @@ const glance: { label: string; value: string }[] = [
     value: `Mathematics ${formatDisplayDate(EXAM_DATE_BY_STREAM.mathematics)}; English ${formatDisplayDate(EXAM_DATE_BY_STREAM.english)}; Future Tech ${formatDisplayDate(EXAM_DATE_BY_STREAM.technology)}`,
   },
   { label: "Exam mode", value: "Offline, at the participating schools" },
-  // TODO(owner): D1 — exam duration. Shown as "To be confirmed" until the owner approves a value.
-  { label: "Exam duration", value: "To be confirmed" },
+  {
+    label: "Exam duration",
+    value: "OMR Filling 10 min + Answering 50 min = Total Duration 60 min",
+  },
   {
     label: "Registration",
-    value: `Opened ${formatDisplayDate(REGISTRATION_OPENS_ON)}; window closes ${REGISTRATION_CLOSES_LABEL}; late registration stays open on the form`,
+    value: REGISTRATION_OPEN_STATUS_DETAIL,
   },
   { label: "Registration fee", value: "₹150 per student per stream (school retains ₹30, remits ₹120)" },
   { label: "E-book and mock tests", value: "₹49 per stream, separate from registration" },

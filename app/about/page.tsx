@@ -11,6 +11,7 @@ import { siteConfig } from "@/config/seo";
 import { brand } from "@/design-system/tokens";
 import { brandContent } from "@/content/brand";
 import { BookOpen, Brain, Shield, Lightbulb, Users } from "lucide-react";
+import { OfficialDocumentsSection } from "@/components/shared/OfficialDocumentsSection";
 
 export const metadata = createMetadata({
   title: "About TEJAS",
@@ -93,6 +94,8 @@ export default function AboutPage() {
           <FeatureGrid items={pillars} columns={3} />
         </div>
       </section>
+
+      <OfficialDocumentsSection />
 
       <section className="tejas-section bg-tejas-blue text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -25,17 +25,19 @@ Footer “School registration” links come from `config/navigation.ts` → `/sc
 
 Legitimate external links preserved: DHE (`https://www.dhe.org.in`), email, telephone, Shiksha Mahakumbh.
 
-**Pre-commit Preview click evidence (deployed head `d7a5840`):**
+**Post-deploy Preview click evidence (head `d7acce7`):**
 
-| Step | Result |
-|------|--------|
-| Browser | Cursor IDE browser |
-| Start | `https://tejas-git-content-owner-approved-improvements-dhe-projects.vercel.app/?qa=cta-omr-open-v1` |
-| CDP inventory | All visible Register / School registration anchors → same Preview host + `/schools/register`; `target=""`; **zero** `forms.gle` / Google Forms links |
-| Click path | Hero registration control → final URL `…vercel.app/schools/register` (Preview hostname; path `/schools/register`) |
-| Redirects | Client navigation only; no third-party registration domain |
+| Control | Component | href | Click result |
+|---------|-----------|------|--------------|
+| Desktop navbar Register Now | `TejasNavbar.tsx` | `/schools/register` | Final URL Preview host + `/schools/register`; `nestedButton: false` |
+| Homepage Register Your School / Register Now | `HomeLanding` / `RegisterCTASection` | `/schools/register` | Same Preview `/schools/register` |
+| Floating “Register for TEJAS” | `FloatingCTA.tsx` | `/schools/register` | Present on homepage; same internal href |
+| Footer School registration | `config/navigation.ts` | `/schools/register` | Internal only |
+| Mobile menu Register | `TejasNavbar.tsx` | `/schools/register` | Same href |
 
-**Cannot claim the owner’s exact “leaves TEJAS” path as reproduced against an external form on this Preview.** Observed behaviour on Preview: internal `/schools/register`. Nested button-in-link remained on that older deploy; `asChild` is in this commit for re-verification on the new Preview URL after deploy.
+CDP inventory on new deploy: **zero** `forms.gle` / Google Forms links. DHE/email/tel external links unchanged.
+
+**Owner “leaves TEJAS” report:** Not reproduced as an external-form redirect on this Preview. Observed destination is always the Preview hostname `/schools/register`. Likely prior cause was nested `<a><button>` flaky clicks and/or brochure QR pointing at absolute Production URL (`tejas.dhe.org.in/schools/register`, still TEJAS, not a Google Form).
 
 ---
 

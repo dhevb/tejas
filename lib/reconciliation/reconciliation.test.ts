@@ -24,6 +24,7 @@ import {
   parseAmountPaise,
   parseStatementFile,
   parseStatementTable,
+  redactNarration,
 } from "@/lib/reconciliation/statement";
 import type { PaymentReconRow } from "@/lib/reconciliation/types";
 import { registrationsToCsv } from "@/lib/registration/reports";
@@ -214,18 +215,42 @@ test("parseAmountPaise handles rupee formats and Cr/Dr", () => {
   assert.equal(parseAmountPaise(""), null);
 });
 
-test("sample CSV statement with preamble parses credits, skips debits, redacts PAN", () => {
+test("sample CSV statement with preamble parses credits, skips debits, and never exports raw narration", () => {
   const parsed = parseStatementFile(fixture("sample-bank-statement.csv"), "statement.csv");
   assert.equal(parsed.entries.length, 6);
   assert.equal(parsed.skippedDebits, 1);
   assert.equal(parsed.entries[0]!.date, "2026-11-01");
   assert.equal(parsed.entries[0]!.amountPaise, 120000);
+  for (const entry of parsed.entries) {
+    assert.match(entry.label, /^Statement credit \(row \d+\)$/);
+    assert.equal("narration" in entry, false);
+  }
   const unknown = parsed.entries.find((entry) => entry.utr === "SYN425000000099")!;
-  assert.ok(!unknown.narration.includes("ABCDE1234F"));
-  assert.ok(unknown.narration.includes("[PAN removed]"));
-  // UTR only in narration is still found as a token and displayed.
+  assert.ok(unknown.rawNarration?.includes("ABCDE1234F"), "raw kept internal only");
+  assert.doesNotMatch(unknown.label, /ABCDE1234F|99886|457261/);
+  // UTR only in narration is still found as a token for matching.
   const upi = parsed.entries.find((entry) => entry.tokens.includes("SYN425000000002"))!;
   assert.equal(upi.utr, "SYN425000000002");
+});
+
+test("redactNarration removes PAN, mobile and account-shaped identifiers", () => {
+  const scrubbed = redactNarration("NEFT ABCDE1234F 9988690588 a/c 45726198627 other text");
+  assert.doesNotMatch(scrubbed, /ABCDE1234F/);
+  assert.doesNotMatch(scrubbed, /9988690588/);
+  assert.doesNotMatch(scrubbed, /45726198627/);
+  assert.match(scrubbed, /\[redacted\]/);
+});
+
+test("negative or debit-signed values in the Credit column are never counted as credits", () => {
+  const table = parseStatementTable([
+    ["Date", "Narration", "Credit", "Debit"],
+    ["01-11-2026", "NEG CREDIT SYN425000000901", "-1200.00", ""],
+    ["01-11-2026", "DR MARKED SYN425000000902", "50.00 Dr", ""],
+    ["01-11-2026", "GOOD CREDIT SYN425000000903", "49.00", ""],
+  ]);
+  assert.equal(table.entries.length, 1);
+  assert.equal(table.entries[0]!.utr, "SYN425000000903");
+  assert.ok(table.skippedDebits >= 2);
 });
 
 test("single Amount + Dr/Cr statement skips debits", () => {
@@ -262,10 +287,63 @@ test("statement parsing never evaluates formulas and rejects bad input", () => {
     ["Narration", "Credit"],
     ["=1+1 SYN425000000777", "10"],
   ]);
-  assert.equal(table.entries[0]!.narration, "=1+1 SYN425000000777", "narration is kept as data, not evaluated");
-  // Output CSV guards it again.
+  assert.equal(table.entries[0]!.rawNarration, "=1+1 SYN425000000777", "raw kept internal, not evaluated");
+  assert.match(table.entries[0]!.label, /^Statement credit/);
   const result = reconcile([], table);
-  assert.ok(reconciliationToCsv(result).includes("'=1+1 SYN425000000777"));
+  const csv = reconciliationToCsv(result);
+  assert.doesNotMatch(csv, /=1\+1/);
+  assert.doesNotMatch(csv, /SYN425000000777.*ABCDE|narration/i);
+  assert.match(csv, /Statement credit \(row/);
+});
+
+test("bounded body reader rejects oversized bodies even without Content-Length", async () => {
+  const { readRequestBodyBounded, BodyTooLargeError } = await import("@/lib/reconciliation/body-limit");
+  const oversized = new Uint8Array(1024);
+  const stream = new ReadableStream({
+    start(controller) {
+      for (let i = 0; i < 6; i += 1) controller.enqueue(oversized);
+      controller.close();
+    },
+  });
+  const request = new Request("https://example.test/upload", { method: "POST", body: stream });
+  await assert.rejects(() => readRequestBodyBounded(request, 2048), BodyTooLargeError);
+
+  const small = new Request("https://example.test/upload", {
+    method: "POST",
+    headers: { "content-length": "4" },
+    body: "abcd",
+  });
+  const bytes = await readRequestBodyBounded(small, 10);
+  assert.equal(bytes.byteLength, 4);
+
+  const lyingLength = new Request("https://example.test/upload", {
+    method: "POST",
+    headers: { "content-length": "2" },
+    body: "abcdefghij",
+  });
+  await assert.rejects(() => readRequestBodyBounded(lyingLength, 5), BodyTooLargeError);
+
+  const declaredTooBig = new Request("https://example.test/upload", {
+    method: "POST",
+    headers: { "content-length": "999999" },
+    body: "x",
+  });
+  await assert.rejects(() => readRequestBodyBounded(declaredTooBig, 100), BodyTooLargeError);
+});
+
+test("public reconciliation exports never include raw narration or PAN/mobile/account shapes", () => {
+  const statement = parseStatementFile(fixture("sample-bank-statement.csv"), "s.csv");
+  const result = reconcile(SYNTHETIC_APP_ROWS, statement);
+  const csv = reconciliationToCsv(result);
+  assert.doesNotMatch(csv, /ABCDE1234F/);
+  assert.doesNotMatch(csv, /\b[6-9]\d{9}\b/);
+  assert.doesNotMatch(csv, /Bank narration/i);
+  for (const item of [...result.matched.map((m) => m.bank), ...result.inBankNotInApp.map((m) => m.bank)]) {
+    assert.match(item.label, /^Statement credit/);
+    assert.equal("narration" in item, false);
+    assert.equal("tokens" in item, false);
+    assert.equal("rawNarration" in item, false);
+  }
 });
 
 // ---------------------------------------------------------------- Matching

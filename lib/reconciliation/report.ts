@@ -5,14 +5,14 @@ import { formatIst } from "@/lib/reconciliation/payment-rows";
 import type { BankEntry, PaymentReconRow, ReconciliationResult } from "@/lib/reconciliation/types";
 
 const APP_HEADERS = ["Date/time (IST)", "Channel", "Reference or student id", "Payer", "Entered UTR", "OCR UTR", "Expected amount (INR)", "App status"];
-const BANK_HEADERS = ["Bank row", "Bank date", "Bank UTR/reference", "Bank amount (INR)", "Bank narration"];
+const BANK_HEADERS = ["Bank row", "Bank date", "Bank UTR/reference", "Bank amount (INR)", "Bank label"];
 
 function appCells(row: PaymentReconRow): Array<string | number> {
   return [formatIst(row.at), row.channel, row.reference, row.payer, row.enteredUtr, row.ocrUtr, row.expectedAmount ?? "", row.status];
 }
 
 function bankCells(entry: BankEntry): Array<string | number> {
-  return [entry.rowNumber, entry.date ?? "", entry.utr, entry.amountPaise / 100, entry.narration];
+  return [entry.rowNumber, entry.date ?? "", entry.utr, entry.amountPaise / 100, entry.label];
 }
 
 export function reconciliationToCsv(result: ReconciliationResult): string {

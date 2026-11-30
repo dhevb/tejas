@@ -20,11 +20,25 @@ export class StatementError extends Error {
 type Cell = string | number | Date | boolean | null | undefined;
 
 const PAN_RE = /\b[A-Z]{5}[0-9]{4}[A-Z]\b/gi;
-const NARRATION_MAX = 140;
+const MOBILE_RE = /(?:\+91[\s-]?)?[6-9]\d{9}\b/g;
+const ACCOUNT_RE = /\b\d{9,18}\b/g;
 
+/**
+ * Scrub identifiers from free text. Public exports must not use this output —
+ * prefer {@link safeBankLabel}. Kept for unit tests and defensive internal use.
+ */
 export function redactNarration(value: string): string {
-  const cleaned = value.replace(/\s+/g, " ").trim().replace(PAN_RE, "[PAN removed]");
-  return cleaned.length > NARRATION_MAX ? `${cleaned.slice(0, NARRATION_MAX)}…` : cleaned;
+  return value
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(PAN_RE, "[redacted]")
+    .replace(MOBILE_RE, "[redacted]")
+    .replace(ACCOUNT_RE, "[redacted]");
+}
+
+/** Generic label for owner review / exports — never includes raw narration. */
+export function safeBankLabel(rowNumber: number): string {
+  return `Statement credit (row ${rowNumber})`;
 }
 
 function norm(value: Cell): string {
@@ -189,8 +203,9 @@ export function parseStatementTable(table: Cell[][]): StatementParse {
     let amount: { paise: number; side: "cr" | "dr" | null } | null = null;
     if (cols.credit >= 0) {
       amount = parseAmountPaise(row[cols.credit]);
-      if (!amount || amount.paise === 0) {
-        if (cols.debit >= 0 && parseAmountPaise(row[cols.debit])) skippedDebits += 1;
+      // Credit column must be a positive credit. Debit-signed / negative values are never treated as credits.
+      if (!amount || amount.paise === 0 || amount.side === "dr") {
+        if (amount?.side === "dr" || (cols.debit >= 0 && parseAmountPaise(row[cols.debit]))) skippedDebits += 1;
         else skippedBlank += 1;
         continue;
       }
@@ -209,13 +224,15 @@ export function parseStatementTable(table: Cell[][]): StatementParse {
     const utrCell = cols.utr >= 0 ? cellText(row[cols.utr]) : "";
     const narrationRaw = cols.narration >= 0 ? cellText(row[cols.narration]) : "";
     const date = cols.date >= 0 ? parseStatementDate(row[cols.date]) : null;
+    const rowNumber = index + 1;
     entries.push({
-      rowNumber: index + 1,
+      rowNumber,
       date,
       utr: displayUtr(utrCell, narrationRaw),
-      narration: redactNarration(narrationRaw),
+      label: safeBankLabel(rowNumber),
       amountPaise: amount.paise,
       tokens: tokensFrom(utrCell, narrationRaw),
+      rawNarration: narrationRaw,
     });
   }
   return { entries, skippedDebits, skippedBlank, headerRow: headerRow + 1, warnings };

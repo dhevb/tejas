@@ -1,3 +1,4 @@
+import { BodyTooLargeError, readRequestBodyBounded } from "@/lib/reconciliation/body-limit";
 import { loadPaymentRows } from "@/lib/reconciliation/load-payment-rows";
 import { reconcile } from "@/lib/reconciliation/match";
 import { filterReconRows, parseFilters } from "@/lib/reconciliation/payment-rows";
@@ -9,6 +10,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" };
+/** Multipart overhead allowance on top of the 5 MB file limit. */
+const MAX_REQUEST_BYTES = MAX_STATEMENT_BYTES + 256 * 1024;
 
 function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
@@ -25,6 +28,7 @@ function sameOrigin(request: Request): boolean {
  * POST multipart: file (.csv/.xlsx, <= 5 MB), optional from/to/channel, format=json|csv|xlsx.
  * The statement is parsed in memory only. It is not stored, logged or committed.
  * Matching is by UTR + amount. Payment statuses are never changed.
+ * Raw bank narration is never returned or exported.
  */
 export async function POST(request: Request) {
   if (!(await registrationOwnerAuthorised())) {
@@ -33,20 +37,34 @@ export async function POST(request: Request) {
   if (!sameOrigin(request)) {
     return Response.json({ ok: false, error: "Cross-origin upload refused." }, { status: 403, headers: NO_STORE });
   }
-  const declared = Number(request.headers.get("content-length") ?? "0");
-  if (Number.isFinite(declared) && declared > MAX_STATEMENT_BYTES + 64 * 1024) {
-    return Response.json({ ok: false, error: "The statement file is larger than 5 MB." }, { status: 413, headers: NO_STORE });
+
+  let body: Uint8Array;
+  try {
+    body = await readRequestBodyBounded(request, MAX_REQUEST_BYTES);
+  } catch (error) {
+    if (error instanceof BodyTooLargeError) {
+      return Response.json({ ok: false, error: error.message }, { status: 413, headers: NO_STORE });
+    }
+    return Response.json({ ok: false, error: "Upload the statement as a form file." }, { status: 400, headers: NO_STORE });
   }
 
   let form: FormData;
   try {
-    form = await request.formData();
+    const rebuilt = new Request(request.url, {
+      method: "POST",
+      headers: request.headers,
+      body: body as BodyInit,
+    });
+    form = await rebuilt.formData();
   } catch {
     return Response.json({ ok: false, error: "Upload the statement as a form file." }, { status: 400, headers: NO_STORE });
   }
   const file = form.get("file");
   if (!(file instanceof File)) {
     return Response.json({ ok: false, error: "Choose a .csv or .xlsx bank statement." }, { status: 400, headers: NO_STORE });
+  }
+  if (typeof file.size === "number" && file.size > MAX_STATEMENT_BYTES) {
+    return Response.json({ ok: false, error: "The statement file is larger than 5 MB." }, { status: 413, headers: NO_STORE });
   }
   const formatValue = String(form.get("format") ?? "json").toLowerCase();
   if (formatValue !== "json" && formatValue !== "csv" && formatValue !== "xlsx") {
@@ -63,7 +81,11 @@ export async function POST(request: Request) {
 
   let statement;
   try {
-    statement = parseStatementFile(Buffer.from(await file.arrayBuffer()), file.name);
+    const bytes = Buffer.from(await file.arrayBuffer());
+    if (bytes.length > MAX_STATEMENT_BYTES) {
+      return Response.json({ ok: false, error: "The statement file is larger than 5 MB." }, { status: 413, headers: NO_STORE });
+    }
+    statement = parseStatementFile(bytes, file.name);
   } catch (error) {
     const message = error instanceof StatementError ? error.message : "The statement file could not be read.";
     return Response.json({ ok: false, error: message }, { status: 400, headers: NO_STORE });

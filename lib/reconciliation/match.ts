@@ -29,7 +29,7 @@ function publicBank(entry: ParsedBankEntry): BankEntry {
     rowNumber: entry.rowNumber,
     date: entry.date,
     utr: entry.utr,
-    narration: entry.narration,
+    label: entry.label,
     amountPaise: entry.amountPaise,
   };
 }

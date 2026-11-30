@@ -45,13 +45,16 @@ export type BankEntry = {
   date: string | null;
   /** Reference/UTR column value as shown in the statement (may be empty). */
   utr: string;
-  /** Narration with PAN-shaped tokens redacted and length capped. */
-  narration: string;
+  /**
+   * Safe generic label only — never raw bank narration (may contain account/mobile/PAN).
+   * Matching tokens stay internal on ParsedBankEntry and are never exported.
+   */
+  label: string;
   amountPaise: number;
 };
 
 /** Internal parsed form: BankEntry plus candidate tokens used for matching. Never returned to clients. */
-export type ParsedBankEntry = BankEntry & { tokens: string[] };
+export type ParsedBankEntry = BankEntry & { tokens: string[]; /** Raw narration kept only for tokenisation; never exported. */ rawNarration?: string };
 
 export type StatementParse = {
   entries: ParsedBankEntry[];

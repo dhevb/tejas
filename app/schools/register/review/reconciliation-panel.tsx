@@ -12,7 +12,7 @@ type AppRow = {
   expectedAmount: number | null;
   status: string;
 };
-type BankRow = { rowNumber: number; date: string | null; utr: string; narration: string; amountPaise: number };
+type BankRow = { rowNumber: number; date: string | null; utr: string; label: string; amountPaise: number };
 type Result = {
   matched: { app: AppRow; bank: BankRow }[];
   inAppNotInBank: { app: AppRow; note: string }[];
@@ -195,7 +195,7 @@ export function ReconciliationPanel() {
                 <table className="w-full min-w-[720px] border-collapse">
                   <thead>
                     <tr>
-                      {["Bank row", "Date", "UTR / reference", "Amount", "Narration", "Note"].map((h) => (
+                      {["Bank row", "Date", "UTR / reference", "Amount", "Label", "Note"].map((h) => (
                         <th key={h} className={`${cellClass} font-semibold text-tejas-ink`}>{h}</th>
                       ))}
                     </tr>
@@ -207,7 +207,7 @@ export function ReconciliationPanel() {
                         <td className={cellClass}>{item.bank.date ?? "—"}</td>
                         <td className={cellClass}>{item.bank.utr || "—"}</td>
                         <td className={cellClass}>{inr(item.bank.amountPaise)}</td>
-                        <td className={cellClass}>{item.bank.narration}</td>
+                        <td className={cellClass}>{item.bank.label}</td>
                         <td className={cellClass}>{item.note}</td>
                       </tr>
                     ))}

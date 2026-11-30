@@ -1,5 +1,5 @@
 import type { OlympiadPortalContent } from "@/content/types";
-import { currentCycle, REGISTRATION_CLOSES_ON } from "@/content/current-cycle";
+import { currentCycle } from "@/content/current-cycle";
 
 export const mathematicsOlympiad: OlympiadPortalContent = {
   slug: "mathematics",
@@ -108,7 +108,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       question: { en: "When is TEJAS Mathematics Olympiad?", hi: "TEJAS गणित ओलंपियाड कब है?" },
       answer: {
-        en: "TEJAS Mathematics is on 9 December 2026. Schools register from 3 November 2026 to 30 November 2026.",
+        en: "TEJAS Mathematics is on 9 December 2026. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions.",
         hi: "TEJAS गणित 9 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },
@@ -152,11 +152,6 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       label: { en: "TEJAS Mathematics — registration opens", hi: "पंजीकरण प्रारंभ" },
       date: "2026-11-03",
-      status: "upcoming",
-    },
-    {
-      label: { en: "TEJAS Mathematics — registration closes", hi: "पंजीकरण समाप्ति" },
-      date: REGISTRATION_CLOSES_ON,
       status: "upcoming",
     },
     {

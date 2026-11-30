@@ -8,7 +8,7 @@
 export type SyllabusExamBand = {
   classesLabel: string;
   marks: number;
-  readingTimeMinutes: number;
+  omrFillingTimeMinutes: number;
   answeringTimeMinutes: number;
   totalDurationMinutes: number;
 };
@@ -40,7 +40,7 @@ export type OfficialSyllabus = {
 
 /** Owner-approved duration for every applicable stream. */
 export const SYLLABUS_EXAM_DURATION = {
-  readingTimeMinutes: 10,
+  omrFillingTimeMinutes: 10,
   answeringTimeMinutes: 50,
   totalDurationMinutes: 60,
 } as const;
@@ -146,7 +146,7 @@ export const officialSyllabi: OfficialSyllabus[] = [
     generalInstructions: [
       "All questions are compulsory. Mark answers on the OMR answer sheet with a blue or black ball-point pen.",
       "Each question has four options; only one is correct.",
-      "Reading time: 10 minutes. Answering time: 50 minutes. Total duration: 60 minutes.",
+      "OMR Filling: 10 minutes. Answering: 50 minutes. Total Duration: 60 minutes.",
       "Calculators, mobile phones and other electronic devices are not allowed.",
       "Students should prepare from the TEJAS Olympiad Preparation Book of their class; sample papers are available for practice.",
     ],
@@ -228,7 +228,7 @@ export const officialSyllabi: OfficialSyllabus[] = [
     generalInstructions: [
       "All questions are compulsory. Mark answers on the OMR answer sheet with a blue or black ball-point pen.",
       "Each question has four options; only one is correct.",
-      "Reading time: 10 minutes. Answering time: 50 minutes. Total duration: 60 minutes.",
+      "OMR Filling: 10 minutes. Answering: 50 minutes. Total Duration: 60 minutes.",
       "Calculators, mobile phones and other electronic devices are not allowed.",
       "Students should prepare from the TEJAS Olympiad Preparation Book of their class; sample papers are available for practice.",
     ],
@@ -276,7 +276,7 @@ export const officialSyllabi: OfficialSyllabus[] = [
     generalInstructions: [
       "All questions are compulsory. Mark answers on the OMR answer sheet with a blue or black ball-point pen.",
       "Each question has four options; only one is correct.",
-      "Reading time: 10 minutes. Answering time: 50 minutes. Total duration: 60 minutes.",
+      "OMR Filling: 10 minutes. Answering: 50 minutes. Total Duration: 60 minutes.",
       "Calculators, mobile phones and other electronic devices are not allowed.",
       "Students should prepare from the TEJAS Olympiad Preparation Book of their class; sample papers are available for practice.",
     ],

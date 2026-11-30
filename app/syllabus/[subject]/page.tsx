@@ -54,7 +54,7 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         <div>
           <h2 className="text-xl font-semibold text-tejas-ink">Exam Pattern</h2>
           <p className="mt-2 text-sm text-tejas-muted">
-            Class or group, total marks, reading time (10 minutes), answering time (50 minutes), and total duration (60 minutes).
+            Class or group, total marks, OMR Filling (10 minutes), Answering (50 minutes), and Total Duration (60 minutes).
           </p>
           <div className="mt-3 overflow-x-auto rounded-2xl border border-tejas-border">
             <table className="min-w-full text-left text-sm">
@@ -62,9 +62,9 @@ export default async function SubjectSyllabusPage({ params }: Props) {
                 <tr>
                   <th className="px-3 py-2">Classes / Group</th>
                   <th className="px-3 py-2">Total marks</th>
-                  <th className="px-3 py-2">Reading</th>
+                  <th className="px-3 py-2">OMR Filling</th>
                   <th className="px-3 py-2">Answering</th>
-                  <th className="px-3 py-2">Total duration</th>
+                  <th className="px-3 py-2">Total Duration</th>
                 </tr>
               </thead>
               <tbody>
@@ -72,7 +72,7 @@ export default async function SubjectSyllabusPage({ params }: Props) {
                   <tr key={band.classesLabel} className="border-t border-tejas-border">
                     <td className="px-3 py-2 font-medium">{band.classesLabel}</td>
                     <td className="px-3 py-2">{band.marks}</td>
-                    <td className="px-3 py-2">{band.readingTimeMinutes} min</td>
+                    <td className="px-3 py-2">{band.omrFillingTimeMinutes} min</td>
                     <td className="px-3 py-2">{band.answeringTimeMinutes} min</td>
                     <td className="px-3 py-2">{band.totalDurationMinutes} min</td>
                   </tr>

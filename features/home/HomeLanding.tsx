@@ -13,7 +13,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { currentCycle, pastEnglishOlympiad2025, REGISTRATION_CLOSES_LABEL, REGISTRATION_CLOSES_SHORT } from "@/content/current-cycle";
+import {
+  currentCycle,
+  pastEnglishOlympiad2025,
+  REGISTRATION_OPEN_STATUS_DETAIL,
+  REGISTRATION_OPEN_STATUS_LABEL,
+  REGISTRATION_OPENS_LABEL,
+} from "@/content/current-cycle";
 import { hallOfFameRegistry } from "@/content/hall-of-fame";
 import { faqItems } from "@/data/faq";
 
@@ -57,7 +63,7 @@ const reasons = [
 ] as const;
 
 const steps = [
-  { n: "1", title: "School registration", text: "A school submits the form between 3 and 30 November 2026." },
+  { n: "1", title: "School registration", text: "A school submits the form on this website. Registration remains open until the owner issues closing instructions." },
   { n: "2", title: "Student sheet", text: "The school uploads the student sheet and chooses a stream for each student." },
   { n: "3", title: "Preparation", text: "Subject pages and published guides are available. They do not start an online test." },
   { n: "4", title: "Examination", text: "Mathematics, English, and Future Tech are held on 9, 10, and 11 December 2026." },
@@ -99,12 +105,12 @@ export function HomeLanding() {
               Talent Exploration for Junior Aspiring Scholars. Mathematics and English for Classes 3–10, and Future Tech for Classes 6–10, organised by the Department of Holistic Education (DHE), VBITR, Kurukshetra.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/olympiads">
-                <Button size="lg" className="w-full sm:w-auto">Explore Olympiads</Button>
-              </Link>
-              <Link href="/schools/register">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto">Register Your School</Button>
-              </Link>
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <Link href="/olympiads">Explore Olympiads</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+                <Link href="/schools/register">Register Your School</Link>
+              </Button>
             </div>
           </div>
           <div>
@@ -138,7 +144,7 @@ export function HomeLanding() {
               ["3", "Olympiad streams", "Mathematics, English, Future Tech"],
               ["3–10", "Mathematics and English", "Future Tech is Classes 6–10"],
               ["₹150", "Registration fee", "School retains ₹30; ₹120 to TEJAS"],
-              [REGISTRATION_CLOSES_SHORT, "Last registration day", `Closes ${REGISTRATION_CLOSES_LABEL}`],
+              ["Open", "Registration status", REGISTRATION_OPEN_STATUS_LABEL],
             ].map(([value, label, note]) => (
               <div key={label} className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
                 <dt className="text-sm font-medium text-tejas-muted">{label}</dt>
@@ -216,8 +222,8 @@ export function HomeLanding() {
           <div className="mt-8 grid gap-4 lg:grid-cols-4">
             <article className="rounded-2xl bg-tejas-blue p-5 text-white lg:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration</p>
-              <p className="mt-3 text-2xl font-bold">3–30 November 2026</p>
-              <p className="mt-2 text-sm text-white/75">The school form closes on 30 November 2026.</p>
+              <p className="mt-3 text-2xl font-bold">Opened {REGISTRATION_OPENS_LABEL}</p>
+              <p className="mt-2 text-sm text-white/75">{REGISTRATION_OPEN_STATUS_DETAIL}</p>
             </article>
             {[
               ["Mathematics", "9 December 2026"],
@@ -243,12 +249,12 @@ export function HomeLanding() {
             <p className="mt-4 text-lg text-white/80">Give your students an opportunity to explore their abilities, strengthen their skills and discover their potential.</p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Link href="/schools/register">
-              <Button size="lg" className="w-full sm:w-auto">Register Your School</Button>
-            </Link>
-            <Link href="/faq">
-              <Button variant="outline" size="lg" className="w-full border-white/40 text-white hover:bg-white/10 sm:w-auto">Registration Guidelines</Button>
-            </Link>
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <Link href="/schools/register">Register Your School</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="w-full border-white/40 text-white hover:bg-white/10 sm:w-auto">
+              <Link href="/faq">Registration Guidelines</Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -258,12 +264,12 @@ export function HomeLanding() {
           <h2 id="learning-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Learning and resources</h2>
           <p className="mt-3 max-w-2xl text-tejas-muted">Only published pages are linked here. An online examination engine is not open.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link href="/learn">
-              <Button size="lg" className="w-full sm:w-auto">E-book parent guide</Button>
-            </Link>
-            <Link href="/syllabus">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">Syllabus</Button>
-            </Link>
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <Link href="/learn">E-book parent guide</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+              <Link href="/syllabus">Syllabus</Link>
+            </Button>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {learning.map((item) => (
@@ -294,8 +300,12 @@ export function HomeLanding() {
             </p>
             <p className="mt-3 text-sm text-tejas-muted">{currentCycle.administeredBy.en}.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="/schools/register"><Button size="lg" className="w-full sm:w-auto">Open the registration form</Button></Link>
-              <Link href="/schools/register"><Button variant="outline" size="lg" className="w-full sm:w-auto">School registration</Button></Link>
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <Link href="/schools/register">Open the registration form</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+                <Link href="/schools/register">School registration</Link>
+              </Button>
             </div>
           </div>
         </div>

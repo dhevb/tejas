@@ -32,6 +32,40 @@ test("current registration and result dates use the approved values", () => {
   assert.match(currentCycle.fee.en, /₹49/);
 });
 
+test("public UI copy does not claim registration closes on 30 November", () => {
+  const banned = [
+    "closes on 30 November",
+    "Closes 30 November",
+    "Registration closes",
+    "registration closes",
+    "Last registration day",
+    "from 3 to 30 November 2026",
+    "from 3 November 2026 to 30 November 2026",
+    "3–30 November 2026",
+    "Register between 3 and 30 November",
+  ];
+  const hits: string[] = [];
+  for (const root of ROOTS) {
+    for (const file of sourceFiles(root)) {
+      const norm = file.replace(/\\/g, "/");
+      if (norm.endsWith("content/current-cycle.ts")) continue;
+      const source = readFileSync(file, "utf8");
+      // Brochure/invitation descriptions may mention the originally printed window.
+      if (norm.endsWith("app/documents/page.tsx")) {
+        for (const phrase of banned) {
+          if (phrase === "3–30 November 2026") continue;
+          if (source.includes(phrase)) hits.push(`${file}: ${phrase}`);
+        }
+        continue;
+      }
+      for (const phrase of banned) {
+        if (source.includes(phrase)) hits.push(`${file}: ${phrase}`);
+      }
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
 test("public source does not keep the retired deadline or the February 2027 result sentence", () => {
   const retired = ["20 November 2026", "20 Nov", "20th November", "2026-11-20", "3–20 November", "February 2027", "फरवरी 2027", "20 नवंबर 2026", "Results are declared"];
   const hits: string[] = [];
@@ -52,7 +86,7 @@ test("the three Olympiad pages use the result sentence and do not publish a syll
   assert.equal(RESULT_PAGE_SENTENCE, "Results to be declared on 12 January 2027");
   assert.match(portal, /RESULT_PAGE_SENTENCE/);
   assert.equal(portal.includes('id="syllabus"'), false);
-  assert.equal(portal.includes(">Syllabus<"), false);
+  assert.match(portal, /href=\{`\/syllabus\/\$\{olympiad\.slug\}`\}>Syllabus</);
   for (const file of ["content/olympiads/english.ts", "content/olympiads/mathematics.ts", "content/olympiads/technology.ts"]) {
     const source = readFileSync(file, "utf8");
     assert.match(source, /syllabus:\s*\[\]/);

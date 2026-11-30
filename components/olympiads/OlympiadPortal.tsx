@@ -4,9 +4,8 @@ import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 import type { OlympiadPortalContent } from "@/content/types";
 import { StickySubNav } from "@/components/shared/StickySubNav";
-import { Countdown } from "@/components/shared/Countdown";
 import { formatDisplayDate } from "@/lib/format-date";
-import { REGISTRATION_CLOSES_ON, RESULT_PAGE_SENTENCE } from "@/content/current-cycle";
+import { RESULT_PAGE_SENTENCE } from "@/content/current-cycle";
 import { CertificatePreview } from "@/components/shared/CertificatePreview";
 import { ResourceCard } from "@/components/shared/ResourceCard";
 import { FAQAccordion } from "@/components/ui/accordion";
@@ -88,26 +87,26 @@ export function OlympiadPortal({ olympiad }: Props) {
                 {isComingSoon ? (
                   <Button disabled>Coming Soon</Button>
                 ) : (
-                  <Link href="/schools/register">
-                    <Button>Register a school</Button>
-                  </Link>
+                  <Button asChild>
+                    <Link href="/schools/register">Register a school</Link>
+                  </Button>
                 )}
                 {["english", "mathematics", "technology"].includes(olympiad.slug) ? (
-                  <Link href={`/syllabus/${olympiad.slug}`}>
-                    <Button variant="outline" className="border-white/40 text-white hover:bg-white/10">
-                      Syllabus
-                    </Button>
-                  </Link>
-                ) : null}
-                <Link href="/learn">
-                  <Button variant="outline" className="border-white/40 text-white hover:bg-white/10">
-                    E-book guide
+                  <Button asChild variant="outline" className="border-white/40 text-white hover:bg-white/10">
+                    <Link href={`/syllabus/${olympiad.slug}`}>Syllabus</Link>
                   </Button>
-                </Link>
+                ) : null}
+                <Button asChild variant="outline" className="border-white/40 text-white hover:bg-white/10">
+                  <Link href="/learn">E-book guide</Link>
+                </Button>
               </div>
             </div>
             {!isComingSoon && (
-              <Countdown targetDate={REGISTRATION_CLOSES_ON} label="Registration closes" />
+              <div className="rounded-2xl border border-white/20 bg-white/10 p-5 text-center text-white">
+                <p className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration</p>
+                <p className="mt-2 text-lg font-bold">Remains open</p>
+                <p className="mt-2 text-sm text-white/80">Opened 3 November 2026. Closing instructions will be issued separately by the owner.</p>
+              </div>
             )}
           </div>
         </div>
@@ -204,9 +203,9 @@ export function OlympiadPortal({ olympiad }: Props) {
                   <tr>
                     <th className="px-3 py-2">Classes / Group</th>
                     <th className="px-3 py-2">Total marks</th>
-                    <th className="px-3 py-2">Reading time</th>
-                    <th className="px-3 py-2">Answering time</th>
-                    <th className="px-3 py-2">Total duration</th>
+                    <th className="px-3 py-2">OMR Filling</th>
+                    <th className="px-3 py-2">Answering</th>
+                    <th className="px-3 py-2">Total Duration</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -417,12 +416,16 @@ export function OlympiadPortal({ olympiad }: Props) {
           <h2 className="text-2xl font-bold text-tejas-ink">{isComingSoon ? "This stream is not open" : "Ready to Participate?"}</h2>
           <p className="mt-2 text-tejas-muted">{isComingSoon ? "School registration for TEJAS Olympiad 2026–27 covers Mathematics, English, and Future Tech only." : "Register through your school on the TEJAS Olympiad website. The organiser is the Department of Holistic Education (DHE)."}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            {isComingSoon ? <Button disabled>Coming Soon</Button> : (
-              <Link href="/schools/register"><Button>Register a school</Button></Link>
+            {isComingSoon ? (
+              <Button disabled>Coming Soon</Button>
+            ) : (
+              <Button asChild>
+                <Link href="/schools/register">Register a school</Link>
+              </Button>
             )}
-            <Link href="/schools/register">
-              <Button variant="outline">School registration</Button>
-            </Link>
+            <Button asChild variant="outline">
+              <Link href="/schools/register">School registration</Link>
+            </Button>
           </div>
         </section>
       </div>

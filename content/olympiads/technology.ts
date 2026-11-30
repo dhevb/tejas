@@ -1,5 +1,4 @@
 import type { OlympiadPortalContent } from "@/content/types";
-import { REGISTRATION_CLOSES_ON } from "@/content/current-cycle";
 
 export const technologyOlympiad: OlympiadPortalContent = {
   slug: "technology",
@@ -117,7 +116,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       question: { en: "When is TEJAS Future Tech Olympiad?", hi: "TEJAS फ्यूचर टेक ओलंपियाड कब है?" },
       answer: {
-        en: "TEJAS Future Tech is on 11 December 2026. Schools register from 3 November 2026 to 30 November 2026.",
+        en: "TEJAS Future Tech is on 11 December 2026. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions.",
         hi: "TEJAS फ्यूचर टेक 11 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
       },
     },
@@ -153,11 +152,6 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       label: { en: "TEJAS Future Tech — registration opens", hi: "पंजीकरण प्रारंभ" },
       date: "2026-11-03",
-      status: "upcoming",
-    },
-    {
-      label: { en: "TEJAS Future Tech — registration closes", hi: "पंजीकरण समाप्ति" },
-      date: REGISTRATION_CLOSES_ON,
       status: "upcoming",
     },
     {

@@ -107,11 +107,11 @@ export function TejasNavbar() {
               E-book
             </Button>
           </Link>
-          <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("navbar")}>
-            <Button size="sm" className="whitespace-nowrap">
+          <Button asChild size="sm" className="whitespace-nowrap">
+            <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("navbar")}>
               Register Now
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
 
         <button
@@ -159,11 +159,17 @@ export function TejasNavbar() {
                 E-book
               </Button>
             </Link>
-            <Link href="/schools/register" onClick={() => { setOpen(false); AnalyticsEvents.registerClick("navbar"); }}>
-              <Button size="sm" className="w-full">
+            <Button asChild size="sm" className="w-full">
+              <Link
+                href="/schools/register"
+                onClick={() => {
+                  setOpen(false);
+                  AnalyticsEvents.registerClick("navbar");
+                }}
+              >
                 Register
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       )}

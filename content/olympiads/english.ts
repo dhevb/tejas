@@ -1,5 +1,5 @@
 import type { OlympiadPortalContent } from "@/content/types";
-import { currentCycle, REGISTRATION_CLOSES_ON } from "@/content/current-cycle";
+import { currentCycle } from "@/content/current-cycle";
 
 export const englishOlympiad: OlympiadPortalContent = {
   slug: "english",
@@ -156,7 +156,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       question: { en: "What marks and duration are published for TEJAS English?", hi: "TEJAS अंग्रेज़ी के अंक और अवधि?" },
       answer: {
-        en: "Total marks: Classes 3–5 = 40, Classes 6–8 = 45, Classes 9–10 = 50. Reading time 10 minutes, answering time 50 minutes, total duration 60 minutes.",
+        en: "Total marks: Classes 3–5 = 40, Classes 6–8 = 45, Classes 9–10 = 50. OMR Filling 10 minutes, Answering 50 minutes, Total Duration 60 minutes.",
         hi: "कुल अंक: कक्षा 3–5 = 40, 6–8 = 45, 9–10 = 50। पठन 10 मिनट, उत्तर 50 मिनट, कुल 60 मिनट।",
       },
     },
@@ -241,11 +241,6 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       label: { en: "TEJAS English — registration opens", hi: "पंजीकरण प्रारंभ" },
       date: "2026-11-03",
-      status: "upcoming",
-    },
-    {
-      label: { en: "TEJAS English — registration closes", hi: "पंजीकरण समाप्ति" },
-      date: REGISTRATION_CLOSES_ON,
       status: "upcoming",
     },
     {

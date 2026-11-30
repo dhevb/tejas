@@ -7,7 +7,8 @@ import { SchoolRegistrationForm } from "./school-registration-form";
 
 export const metadata = createMetadata({
   title: "School registration",
-  description: "Register a school for TEJAS Olympiad 2026–27. Registration opens on 3 November 2026 and closes on 30 November 2026. Results to be declared on 12 January 2027.",
+  description:
+    "Register a school for TEJAS Olympiad 2026–27. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions. Results to be declared on 12 January 2027.",
   path: "/schools/register",
 });
 
@@ -30,12 +31,13 @@ export default function SchoolRegisterPage() {
           </p>
           <dl className="mt-8 grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-              <dt className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration opens</dt>
+              <dt className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration opened</dt>
               <dd className="mt-1 text-2xl font-bold">3 November 2026</dd>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-              <dt className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration closes</dt>
-              <dd className="mt-1 text-2xl font-bold">30 November 2026</dd>
+              <dt className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration status</dt>
+              <dd className="mt-1 text-2xl font-bold">Remains open</dd>
+              <p className="mt-2 text-sm text-white/75">{currentCycle.registrationStatus.en}</p>
             </div>
           </dl>
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-white/75">{currentCycle.examDates.en} The examinations are offline, at the participating schools.</p>

@@ -1,10 +1,20 @@
 import type { LocalizedString } from "./types";
 
-/** Owner-approved current registration window. Display and countdown use this date. */
+/** Registration opened on this date. Public UI: remains open until owner issues closing instructions. */
 export const REGISTRATION_OPENS_ON = "2026-11-03";
+export const REGISTRATION_OPENS_LABEL = "3 November 2026";
+/**
+ * Brochure originally printed a 30 November window end.
+ * Kept as a historical brochure date only — do NOT use for public “registration closes” claims.
+ * Forms/APIs stay open; the owner will issue separate closing instructions.
+ */
 export const REGISTRATION_CLOSES_ON = "2026-11-30";
 export const REGISTRATION_CLOSES_SHORT = "30 Nov";
 export const REGISTRATION_CLOSES_LABEL = "30 November 2026";
+export const REGISTRATION_REMAINS_OPEN = true;
+export const REGISTRATION_OPEN_STATUS_LABEL = "Registration remains open";
+export const REGISTRATION_OPEN_STATUS_DETAIL =
+  "Opened on 3 November 2026 and remains open. Closing instructions will be issued separately by the owner.";
 
 /** Owner-approved result declaration date for TEJAS Olympiad 2026–27. */
 export const RESULT_ANNOUNCEMENT_ON = "2027-01-12";

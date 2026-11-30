@@ -2,37 +2,43 @@
   {
     "file": "TEJAS_English_Olympiad_2026-27_Syllabus.pdf",
     "pages": 2,
-    "original_pdf_bytes": 71587,
-    "final_public_pdf_bytes": 71587,
-    "attempted_deflate_bytes": 72395,
+    "original_pdf_bytes": 72492,
+    "final_public_pdf_bytes": 72492,
+    "attempted_deflate_bytes": null,
     "compression_ratio_pct": 0.0,
-    "decision": "retain_original",
+    "decision": "word_export_omr_update",
     "blank_pages": [],
-    "first_page_preview": "TEJAS Olympiad 2026\u201327 \u00b7 English Syllabus\nDepartment of Holistic Education (DHE) \u00b7 Page 1\nTEJAS English Olympiad 2026\u201327\nSyllabus \u00b7 Department of Holistic Educa",
-    "note": "Original = Word ExportAsFixedFormat PDF in public/syllabus/raw-pdf. Final = published public PDF. DOCX size is not used for compression evidence."
-  },
-  {
-    "file": "TEJAS_Future_Tech_Olympiad_2026-27_Syllabus.pdf",
-    "pages": 1,
-    "original_pdf_bytes": 64878,
-    "final_public_pdf_bytes": 64878,
-    "attempted_deflate_bytes": 65231,
-    "compression_ratio_pct": 0.0,
-    "decision": "retain_original",
-    "blank_pages": [],
-    "first_page_preview": "TEJAS Olympiad 2026\u201327 \u00b7 Future Tech Syllabus\nDepartment of Holistic Education (DHE) \u00b7 Page 1\nTEJAS Future Tech Olympiad 2026\u201327\nSyllabus \u00b7 Department of Holist",
-    "note": "Original = Word ExportAsFixedFormat PDF in public/syllabus/raw-pdf. Final = published public PDF. DOCX size is not used for compression evidence."
+    "has_omr_filling": true,
+    "has_reading_time_label": false,
+    "first_page_preview": "TEJAS Olympiad 2026\u201327 \u00b7 English Syllabus\\nDepartment of Holistic Education (DHE) \u00b7 Page 1\\nTEJAS English Olympiad 2026\u201327\\nSyllabus \u00b7 Department of Holistic Education (DHE)\\nThe Engli",
+    "note": "Regenerated from DOCX via Word ExportAsFixedFormat after OMR Filling 10 + Answering 50 + Total 60 wording update. Public download remains PDF; DOCX kept as internal source."
   },
   {
     "file": "TEJAS_Mathematics_Olympiad_2026-27_Syllabus.pdf",
     "pages": 1,
-    "original_pdf_bytes": 69846,
-    "final_public_pdf_bytes": 69846,
-    "attempted_deflate_bytes": 70550,
+    "original_pdf_bytes": 70035,
+    "final_public_pdf_bytes": 70035,
+    "attempted_deflate_bytes": null,
     "compression_ratio_pct": 0.0,
-    "decision": "retain_original",
+    "decision": "word_export_omr_update",
     "blank_pages": [],
-    "first_page_preview": "TEJAS Olympiad 2026\u201327 \u00b7 Mathematics Syllabus\nDepartment of Holistic Education (DHE) \u00b7 Page 1\nTEJAS Mathematics Olympiad 2026\u201327\nSyllabus \u00b7 Department of Holist",
-    "note": "Original = Word ExportAsFixedFormat PDF in public/syllabus/raw-pdf. Final = published public PDF. DOCX size is not used for compression evidence."
+    "has_omr_filling": true,
+    "has_reading_time_label": false,
+    "first_page_preview": "TEJAS Olympiad 2026\u201327 \u00b7 Mathematics Syllabus\\nDepartment of Holistic Education (DHE) \u00b7 Page 1\\nTEJAS Mathematics Olympiad 2026\u201327\\nSyllabus \u00b7 Department of Holistic Education (DHE)\\nT",
+    "note": "Regenerated from DOCX via Word ExportAsFixedFormat after OMR Filling 10 + Answering 50 + Total 60 wording update. Public download remains PDF; DOCX kept as internal source."
+  },
+  {
+    "file": "TEJAS_Future_Tech_Olympiad_2026-27_Syllabus.pdf",
+    "pages": 1,
+    "original_pdf_bytes": 65122,
+    "final_public_pdf_bytes": 65122,
+    "attempted_deflate_bytes": null,
+    "compression_ratio_pct": 0.0,
+    "decision": "word_export_omr_update",
+    "blank_pages": [],
+    "has_omr_filling": true,
+    "has_reading_time_label": false,
+    "first_page_preview": "TEJAS Olympiad 2026\u201327 \u00b7 Future Tech Syllabus\\nDepartment of Holistic Education (DHE) \u00b7 Page 1\\nTEJAS Future Tech Olympiad 2026\u201327\\nSyllabus \u00b7 Department of Holistic Education (DHE)\\nT",
+    "note": "Regenerated from DOCX via Word ExportAsFixedFormat after OMR Filling 10 + Answering 50 + Total 60 wording update. Public download remains PDF; DOCX kept as internal source."
   }
 ]

@@ -24,9 +24,9 @@ export function ForSchoolsSection() {
               align="left"
               className="mb-0"
             />
-            <Link href="/schools/register" className="mt-8 inline-block">
-              <Button size="lg">School registration</Button>
-            </Link>
+            <Button asChild size="lg" className="mt-8">
+              <Link href="/schools/register">School registration</Link>
+            </Button>
           </FadeIn>
           <FadeIn delay={0.1}>
             <div className="grid gap-4 sm:grid-cols-2">

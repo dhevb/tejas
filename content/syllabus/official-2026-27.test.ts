@@ -32,13 +32,13 @@ test("owner-approved marks bands for every subject/class", () => {
   );
 });
 
-test("every exam band uses reading 10 + answering 50 = 60", () => {
+test("every exam band uses OMR filling 10 + answering 50 = 60", () => {
   for (const syllabus of officialSyllabi) {
     for (const band of syllabus.examBands) {
-      assert.equal(band.readingTimeMinutes, SYLLABUS_EXAM_DURATION.readingTimeMinutes);
+      assert.equal(band.omrFillingTimeMinutes, SYLLABUS_EXAM_DURATION.omrFillingTimeMinutes);
       assert.equal(band.answeringTimeMinutes, SYLLABUS_EXAM_DURATION.answeringTimeMinutes);
       assert.equal(band.totalDurationMinutes, SYLLABUS_EXAM_DURATION.totalDurationMinutes);
-      assert.equal(band.totalDurationMinutes, band.readingTimeMinutes + band.answeringTimeMinutes);
+      assert.equal(band.totalDurationMinutes, band.omrFillingTimeMinutes + band.answeringTimeMinutes);
     }
   }
 });

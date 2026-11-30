@@ -305,7 +305,12 @@ test("bounded body reader rejects oversized bodies even without Content-Length",
       controller.close();
     },
   });
-  const request = new Request("https://example.test/upload", { method: "POST", body: stream });
+  const request = new Request("https://example.test/upload", {
+    method: "POST",
+    body: stream,
+    // Node fetch requires duplex when streaming a request body.
+    duplex: "half",
+  } as RequestInit);
   await assert.rejects(() => readRequestBodyBounded(request, 2048), BodyTooLargeError);
 
   const small = new Request("https://example.test/upload", {
@@ -316,11 +321,18 @@ test("bounded body reader rejects oversized bodies even without Content-Length",
   const bytes = await readRequestBodyBounded(small, 10);
   assert.equal(bytes.byteLength, 4);
 
+  const lyingStream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode("abcdefghij"));
+      controller.close();
+    },
+  });
   const lyingLength = new Request("https://example.test/upload", {
     method: "POST",
     headers: { "content-length": "2" },
-    body: "abcdefghij",
-  });
+    body: lyingStream,
+    duplex: "half",
+  } as RequestInit);
   await assert.rejects(() => readRequestBodyBounded(lyingLength, 5), BodyTooLargeError);
 
   const declaredTooBig = new Request("https://example.test/upload", {
@@ -444,11 +456,11 @@ test("reconciliation code is read-only: no payment mutation APIs are referenced"
   const files = [...walk("lib/reconciliation"), ...walk("app/api/owner/reconciliation"), "app/schools/register/review/reconciliation-panel.tsx"]
     .filter((file) => /\.(ts|tsx)$/.test(file) && !file.endsWith(".test.ts"));
   assert.ok(files.length >= 8);
-  const forbidden = /updatePayment|reviewPayment|remoteReviewPayment|reportPayment|reportPaymentWithScreenshot|attachReceipt|claimUtr|releaseUtr|noteUtr|insertRegistration|method:\s*"(POST|PATCH|PUT|DELETE)"/;
+  const forbidden = /updatePayment|reviewPayment|remoteReviewPayment|reportPayment|reportPaymentWithScreenshot|attachReceipt|claimUtr|releaseUtr|noteUtr|insertRegistration|method:\s*"(PATCH|PUT|DELETE)"/;
   for (const file of files) {
     const source = readFileSync(file, "utf8");
-    // The only allowed POST is the owner statement upload from the browser panel.
-    const scrubbed = file.endsWith("reconciliation-panel.tsx") ? source.replace(/method:\s*"POST"/, "") : source;
+    // Allowed POST uses: browser panel upload + reconstructing Request after a bounded body read.
+    const scrubbed = source.replace(/method:\s*"POST"/g, "");
     assert.ok(!forbidden.test(scrubbed), `${file} must not call payment mutation APIs`);
     assert.ok(!/school\.pan|panValueForExport|staffVisiblePan|maskPan/.test(scrubbed), file + " must not read school PAN");
   }

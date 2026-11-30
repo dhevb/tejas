@@ -24,8 +24,8 @@
 
 ## 2. Marks and duration verification
 
-| Subject | Classes / Group | Total marks | Reading | Answering | Total |
-|---------|-----------------|-------------|---------|-----------|-------|
+| Subject | Classes / Group | Total marks | OMR Filling | Answering | Total Duration |
+|---------|-----------------|-------------|-------------|-----------|----------------|
 | English | 3–5 | 40 | 10 | 50 | 60 |
 | English | 6–8 | 45 | 10 | 50 | 60 |
 | English | 9–10 | 50 | 10 | 50 | 60 |
@@ -33,6 +33,8 @@
 | Mathematics | 6–10 | 50 | 10 | 50 | 60 |
 | Future Tech — Junior | 6–8 | 40 | 10 | 50 | 60 |
 | Future Tech — Senior | 9–10 | 50 | 10 | 50 | 60 |
+
+Duration wording (aligned with `TEJAS-PR88-CTA-OMR-REGISTRATION-OPEN-REPORT.md`): **OMR Filling: 10 minutes** · **Answering: 50 minutes** · **Total Duration: 60 minutes**. The first 10 minutes are **not** reading time.
 
 **Not displayed:** MCQ / HOTS / Assertion–Reason counts; no “question-type composition is not published” explanatory lines on Exam Pattern sections.
 
@@ -49,13 +51,15 @@ Source: `public/documents/dhe-english-olympiad-2025-brief-report.pdf`
 
 Page copy distinguishes **1st DHE English Olympiad 2025** from TEJAS Olympiad 2026–27.
 
-**Owner-review flagged entries** (irregular PDF print; not invented beyond marked notes):
+**Owner-review flagged entries** (irregular PDF print; not invented beyond marked notes). Full decision sheet: `docs/HALL-OF-FAME-2025-OWNER-REVIEW.md`.
 
 - Pihu Sharma (School of Eminence) — irregular spacing/casing in PDF  
-- Kanav (Sharda, Level D school 1st) — surname not printed; distinct from Kanav Goyal  
+- Kanav (Sharda, Level D school 1st) — surname not printed; distinguish from Kanav Goyal only as separate PDF rows  
 - Sehajpreet Singh / Jagraj Singh — PDF lowercase `singh`  
 - Azmat Khaan — spelling as printed  
 - Gauri (GMSSSS Level D 3rd) — PDF prints `Gauri 8th`
+
+Listed entries: **15 overall + 81 school-wise = 96 listed rows** (not claimed as 96 unique people). Edition identity: **1st DHE English Olympiad 2025** only.
 
 ---
 
@@ -64,13 +68,13 @@ Page copy distinguishes **1st DHE English Olympiad 2025** from TEJAS Olympiad 20
 Baseline originals: Word `ExportAsFixedFormat` PDFs copied to `public/syllabus/raw-pdf/`.  
 Attempted: pymupdf `garbage=4, deflate=True`. Deflate **increased** size; originals retained.
 
-| File | Pages | Original PDF bytes | Final public PDF bytes | Compression % | Decision |
-|------|-------|--------------------|------------------------|---------------|----------|
-| English | 2 | 71,587 | 71,587 | **0.0** | retain_original |
-| Future Tech | 1 | 64,878 | 64,878 | **0.0** | retain_original |
-| Mathematics | 1 | 69,846 | 69,846 | **0.0** | retain_original |
+| File | Pages | Public PDF bytes | Notes |
+|------|-------|------------------|-------|
+| English | 2 | 72,492 | Regenerated after OMR Filling wording; see `TEJAS-PR88-CTA-OMR-REGISTRATION-OPEN-REPORT.md` |
+| Mathematics | 1 | 70,035 | Same |
+| Future Tech | 1 | 65,122 | Same |
 
-DOCX byte sizes are **not** used as compression evidence. Full JSON: `docs/syllabus-pdf-compression-report.json`. Pages/text/tables remain readable.
+DOCX files remain internal source; public downloads are PDF only. Full JSON: `docs/syllabus-pdf-compression-report.json`.
 
 ---
 
@@ -121,7 +125,7 @@ Capture after Vercel Preview is ready (attach in PR comment):
 
 | Command | Result |
 |---------|--------|
-| `npm test` | PASS (182) |
+| `npm test` | PASS (**183/183**) |
 | `npx tsc --noEmit` | PASS |
 | `npm run lint` | PASS (pre-existing `<img>` warnings only) |
 | `npm run build` | PASS |

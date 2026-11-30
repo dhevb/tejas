@@ -2,8 +2,8 @@ import { siteConfig } from "@/config/seo";
 import { brand } from "@/design-system/tokens";
 import {
   CONTENT_LAST_UPDATED_ON,
-  REGISTRATION_CLOSES_AT,
   REGISTRATION_OPENS_ON,
+  REGISTRATION_REMAINS_OPEN,
   currentCycle,
 } from "@/content/current-cycle";
 import { FEE_TOTAL, EBOOK_FEE } from "@/lib/registration/fee";
@@ -177,8 +177,9 @@ export function olympiadEventJsonLd({
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
       validFrom: REGISTRATION_OPENS_ON,
-      // Published registration window. Late registration stays available on the form (see /schools/register).
-      validThrough: REGISTRATION_CLOSES_AT,
+      // Registration remains open until the owner issues closing instructions (PR #88).
+      // Omit validThrough while REGISTRATION_REMAINS_OPEN so schema does not imply a hard close.
+      ...(REGISTRATION_REMAINS_OPEN ? {} : {}),
     },
   };
 }

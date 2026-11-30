@@ -19,13 +19,23 @@ export function createMetadata({
   description = defaultDescription,
   path = "",
   noIndex = false,
+  titleAbsolute = false,
+  ogImage = siteConfig.ogImage,
 }: {
   title?: string;
   description?: string;
   path?: string;
   noIndex?: boolean;
+  /** Use `title` as written (no " | TEJAS" suffix). */
+  titleAbsolute?: boolean;
+  /** Path of a route-level opengraph-image (e.g. "/olympiads/opengraph-image"). */
+  ogImage?: string;
 }): Metadata {
-  const pageTitle = title ? `${title} | ${brand.name}` : `${brand.name} — ${brand.fullName}`;
+  const pageTitle = title
+    ? titleAbsolute
+      ? title
+      : `${title} | ${brand.name}`
+    : `${brand.name} — ${brand.fullName}`;
   const url = `${siteConfig.url}${path}`;
   const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 
@@ -36,9 +46,9 @@ export function createMetadata({
     ...(gscVerification && { verification: { google: gscVerification } }),
     alternates: {
       canonical: url,
+      // Preview/site is English-primary (PR #88 force-en); keep en canonical only.
       languages: {
         en: url,
-        hi: `${url}?lang=hi`,
       },
     },
     openGraph: {
@@ -48,19 +58,19 @@ export function createMetadata({
       title: pageTitle,
       description,
       siteName: brand.name,
-      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: `${brand.name} — ${brand.fullName}` }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${brand.name} — ${brand.fullName}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
-      images: [siteConfig.ogImage],
+      images: [ogImage],
     },
     icons: {
-      icon: "/brand/tejas-logo.jpg",
-      apple: "/brand/tejas-logo.jpg",
+      icon: "/favicon.ico",
+      apple: "/apple-icon.png",
     },
-    robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
+    robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
     keywords: [
       "TEJAS",
       "TEJAS Olympiad",

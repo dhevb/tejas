@@ -16,6 +16,9 @@ export const REGISTRATION_OPEN_STATUS_LABEL = "Registration remains open";
 export const REGISTRATION_OPEN_STATUS_DETAIL =
   "Opened on 3 November 2026 and remains open. Closing instructions will be issued separately by the owner.";
 
+/** Site-wide content review stamp for SEO dateModified (display / JSON-LD only). */
+export const CONTENT_LAST_UPDATED_ON = "2026-12-01";
+
 /** Owner-approved result declaration date for TEJAS Olympiad 2026–27. */
 export const RESULT_ANNOUNCEMENT_ON = "2027-01-12";
 export const RESULT_PAGE_SENTENCE = "Results to be declared on 12 January 2027";

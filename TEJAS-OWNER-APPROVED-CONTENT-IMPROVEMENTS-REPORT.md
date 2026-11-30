@@ -14,7 +14,7 @@
 |---|-------------|--------|
 | 1 | English-only website (keep only तेजस) | Done — i18n locked to `en`; Hindi stripped from nav, footer, home, syllabus, olympiads, HoF, learn, register, pay, about, resources |
 | 2 | Exam marks/duration only (10+50=60); no unpublished-type notes | Done — syllabus + Olympiad Exam Pattern tables; FAQ/olympiad FAQ cleaned |
-| 3 | Hall of Fame school-wise from 2025 PDF | Done — 15 overall + 81 school-wise; uncertain rows marked `[Owner review: …]` |
+| 3 | Hall of Fame school-wise from 2025 PDF | Done — 15 overall + 81 school-wise; all six flagged rows reviewed by the owner and approved display corrections applied; 0 pending owner flags. |
 | 4 | PDF original-vs-final compression evidence | Done — see §4; **0% useful savings**; originals retained |
 | 5 | AI crawlers allow public + per-group private Disallow | Done — `app/robots.ts` |
 | 6 | Class 4 side-by-side Preview; catalog unchanged | Done — `/preview/class4-maths-distractor`; live D remains `5/0` |
@@ -51,13 +51,14 @@ Source: `public/documents/dhe-english-olympiad-2025-brief-report.pdf`
 
 Page copy distinguishes **1st DHE English Olympiad 2025** from TEJAS Olympiad 2026–27.
 
-**Owner-review flagged entries** (irregular PDF print; not invented beyond marked notes). Full decision sheet: `docs/HALL-OF-FAME-2025-OWNER-REVIEW.md`.
+**Owner decisions completed:** all six entries were reviewed; public display corrections are applied. Full source transcription and decision record: `docs/HALL-OF-FAME-2025-OWNER-REVIEW.md`.
 
-- Pihu Sharma (School of Eminence) — irregular spacing/casing in PDF  
-- Kanav (Sharda, Level D school 1st) — surname not printed; distinguish from Kanav Goyal only as separate PDF rows  
-- Sehajpreet Singh / Jagraj Singh — PDF lowercase `singh`  
-- Azmat Khaan — spelling as printed  
-- Gauri (GMSSSS Level D 3rd) — PDF prints `Gauri 8th`
+- Pihu Sharma — approved display name  
+- Kanav — retain the printed single name; do not add a surname  
+- Sehajpreet Singh — approved capitalization  
+- Jagraj Singh — approved capitalization  
+- Azmat Khaan — approved display spelling  
+- Gauri — retain `Gauri`; omit the printed `8th` suffix
 
 Listed entries: **15 overall + 81 school-wise = 96 listed rows** (not claimed as 96 unique people). Edition identity: **1st DHE English Olympiad 2025** only.
 
@@ -135,7 +136,7 @@ Capture after Vercel Preview is ready (attach in PR comment):
 ## 10. Not completed / needs owner review
 
 1. **Approve or reject** Class 4 distractor (`4/11`) before any catalog change  
-2. Confirm / correct HoF rows marked `[Owner review: …]`  
+2. Hall of Fame owner review — **completed**; six display decisions applied and recorded  
 3. **D8** undecided — no retention/refund/PAN policy changes  
 4. **D9** on hold — `docs/D9-INDEXNOW-HOLD-REPORT.md`  
 5. Owner separate instruction on **1 December** for registration close  

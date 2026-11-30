@@ -121,7 +121,11 @@ export const footerNav = {
     { label: "About TEJAS", href: "/about" },
     { label: "Olympiads", href: "/olympiads" },
     { label: "School registration", href: "/schools/register" },
+    { label: "Results", href: "/results" },
     { label: "Contact", href: "/contact" },
+    { label: "Privacy (draft)", href: "/privacy" },
+    { label: "Terms (draft)", href: "/terms" },
+    { label: "Refund policy (draft)", href: "/refund-policy" },
   ],
   olympiads: [
     { label: "Mathematics", href: "/olympiads/mathematics" },

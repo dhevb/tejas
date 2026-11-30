@@ -25,6 +25,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/scholarships",
     "/faq",
     "/contact",
+    "/privacy",
+    "/terms",
+    "/refund-policy",
+    "/results",
     "/beta",
   ];
 

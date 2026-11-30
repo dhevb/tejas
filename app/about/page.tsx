@@ -5,15 +5,22 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { FeatureGrid } from "@/components/shared/FeatureGrid";
 import { TejasEmblem } from "@/components/brand/TejasEmblem";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { organizationJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import Link from "next/link";
+import { LastUpdated } from "@/components/seo/LastUpdated";
+import { organizationJsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo/json-ld";
 import { siteConfig } from "@/config/seo";
 import { brand } from "@/design-system/tokens";
 import { brandContent } from "@/content/brand";
 import { BookOpen, Brain, Shield, Lightbulb, Users } from "lucide-react";
 
+const aboutTitle = "About TEJAS Olympiad 2026–27 | Department of Holistic Education (DHE)";
+const aboutDescription =
+  "About TEJAS Olympiad 2026–27 by the Department of Holistic Education (DHE), Vidya Bharti Institute of Training & Research Trust.";
+
 export const metadata = createMetadata({
-  title: "About TEJAS Olympiad — Department of Holistic Education",
-  description: "About TEJAS Olympiad 2026–27 by the Department of Holistic Education (DHE), Vidya Bharti Institute of Training & Research Trust.",
+  title: aboutTitle,
+  titleAbsolute: true,
+  description: aboutDescription,
   path: "/about",
 });
 
@@ -51,6 +58,7 @@ export default function AboutPage() {
       <JsonLd
         data={[
           organizationJsonLd(),
+          webPageJsonLd({ name: aboutTitle, description: aboutDescription, path: "/about", type: "AboutPage" }),
           breadcrumbJsonLd([
             { name: "Home", url: siteConfig.url },
             { name: "About TEJAS", url: `${siteConfig.url}/about` },
@@ -59,7 +67,7 @@ export default function AboutPage() {
       />
       <PageHero
         eyebrow="About"
-        title="About TEJAS Olympiad"
+        title="About TEJAS Olympiad 2026–27"
         subtitle={`${brand.fullName} — organised by the ${brand.parentOrg}. Standalone. Long-term. National.`}
         primaryCta={{ label: "Explore Olympiads", href: "/olympiads" }}
         secondaryCta={{ label: "Register your school", href: "/schools/register" }}
@@ -116,6 +124,14 @@ export default function AboutPage() {
               </ul>
             </FadeIn>
           </div>
+          <p className="mt-8 text-sm text-tejas-muted">
+            Quick facts, dates and fees:{" "}
+            <Link href="/about/tejas-olympiad" className="font-semibold text-tejas-blue underline">
+              TEJAS Olympiad 2026–27 at a glance
+            </Link>
+            .
+          </p>
+          <LastUpdated className="mt-4" />
         </div>
       </section>
     </>

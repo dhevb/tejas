@@ -131,6 +131,7 @@ export const futureModules = [
 export const footerNav = {
   platform: [
     { label: "About TEJAS", href: "/about" },
+    { label: "TEJAS at a glance", href: "/about/tejas-olympiad" },
     { label: "Olympiads", href: "/olympiads" },
     { label: "School registration", href: "/schools/register" },
     { label: "Contact", href: "/contact" },

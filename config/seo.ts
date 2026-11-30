@@ -19,13 +19,23 @@ export function createMetadata({
   description = defaultDescription,
   path = "",
   noIndex = false,
+  titleAbsolute = false,
+  ogImage = siteConfig.ogImage,
 }: {
   title?: string;
   description?: string;
   path?: string;
   noIndex?: boolean;
+  /** Use `title` as written (no " | TEJAS" suffix). For keyword-first titles that already carry the brand. */
+  titleAbsolute?: boolean;
+  /** Path of a route-level opengraph-image (e.g. "/olympiads/opengraph-image"). Defaults to the site card. */
+  ogImage?: string;
 }): Metadata {
-  const pageTitle = title ? `${title} | ${brand.name}` : `${brand.name} — ${brand.fullName}`;
+  const pageTitle = title
+    ? titleAbsolute
+      ? title
+      : `${title} | ${brand.name}`
+    : `${brand.name} — ${brand.fullName}`;
   const url = `${siteConfig.url}${path}`;
   const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 
@@ -47,13 +57,13 @@ export function createMetadata({
       title: pageTitle,
       description,
       siteName: brand.name,
-      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: `${brand.name} — ${brand.fullName}` }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${brand.name} — ${brand.fullName}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
-      images: [siteConfig.ogImage],
+      images: [ogImage],
     },
     icons: {
       icon: "/brand/tejas-logo.jpg",

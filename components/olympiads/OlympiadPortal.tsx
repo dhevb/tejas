@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 import type { OlympiadPortalContent } from "@/content/types";
+import { LastUpdated } from "@/components/seo/LastUpdated";
 import { StickySubNav } from "@/components/shared/StickySubNav";
 import { Countdown } from "@/components/shared/Countdown";
 import { formatDisplayDate } from "@/lib/format-date";
@@ -76,7 +77,7 @@ export function OlympiadPortal({ olympiad }: Props) {
                 )}
               </div>
               <h1 className="mt-4 text-4xl font-bold md:text-5xl">
-                {t(olympiad.name)} Olympiad
+                {t(olympiad.name)} Olympiad{isComingSoon ? "" : " 2026–27"}
               </h1>
               <p className="mt-2 font-hindi text-lg text-white/70">{olympiad.name.hi}</p>
               <p className="mt-4 max-w-2xl text-white/80 leading-relaxed">{t(olympiad.description)}</p>
@@ -398,6 +399,41 @@ export function OlympiadPortal({ olympiad }: Props) {
           <h2 className="mb-6 text-2xl font-bold text-tejas-ink">FAQs</h2>
           <FAQAccordion items={faqItems} />
         </section>
+
+        {!isComingSoon && ["english", "mathematics", "technology"].includes(olympiad.slug) ? (
+          <section id="related" className="scroll-mt-32 border-t border-stone-200 py-16" aria-labelledby="related-heading">
+            <h2 id="related-heading" className="text-2xl font-bold text-tejas-ink">
+              Prepare for {t(olympiad.name)} Olympiad
+            </h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+              <li>
+                <Link
+                  href={`/syllabus/${olympiad.slug}`}
+                  className="block rounded-xl border border-stone-200 p-4 text-sm font-semibold text-tejas-blue hover:border-tejas-blue"
+                >
+                  {t(olympiad.name)} Olympiad syllabus 2026–27, class-wise
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/learn"
+                  className="block rounded-xl border border-stone-200 p-4 text-sm font-semibold text-tejas-blue hover:border-tejas-blue"
+                >
+                  E-book and five mock tests, ₹49 per stream
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about/tejas-olympiad"
+                  className="block rounded-xl border border-stone-200 p-4 text-sm font-semibold text-tejas-blue hover:border-tejas-blue"
+                >
+                  TEJAS Olympiad 2026–27 at a glance
+                </Link>
+              </li>
+            </ul>
+            <LastUpdated className="mt-6" />
+          </section>
+        ) : null}
 
         <section id="register" className="scroll-mt-32 border-t border-stone-200 py-16 text-center">
           <h2 className="text-2xl font-bold text-tejas-ink">{isComingSoon ? "This stream is not open" : "Ready to Participate?"}</h2>

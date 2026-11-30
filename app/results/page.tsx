@@ -6,6 +6,7 @@ export const metadata = createMetadata({
   title: "TEJAS Olympiad 2026–27 Results",
   description: "TEJAS Olympiad 2026–27 results will be declared on 12 January 2027.",
   path: "/results",
+  ogImage: "/results/opengraph-image",
 });
 
 export default function ResultsPage() {

@@ -1,4 +1,7 @@
-import { createMetadata } from "@/config/seo";
+import { createMetadata, siteConfig } from "@/config/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { LastUpdated } from "@/components/seo/LastUpdated";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo/json-ld";
 import { PageHero } from "@/components/shared/PageHero";
 import { HallOfFameCard } from "@/components/shared/HallOfFameCard";
 import { CertificatePreview } from "@/components/shared/CertificatePreview";
@@ -7,9 +10,14 @@ import { SectionHeader } from "@/components/shared/SectionHeader";
 import { ComingSoonCard } from "@/components/shared/ComingSoonCard";
 import { hallOfFameCategories, getHallOfFameByCategory } from "@/data/hall-of-fame";
 
+const title = "TEJAS Olympiad Hall of Fame: 1st DHE English Olympiad 2025 Toppers";
+const description =
+  "Names published from the 1st DHE English Olympiad in 2025. TEJAS Olympiad 2026–27 has no Hall of Fame list yet.";
+
 export const metadata = createMetadata({
-  title: "Hall of Fame",
-  description: "Names published from the 1st DHE English Olympiad in 2025. TEJAS Olympiad 2026–27 has no Hall of Fame list yet.",
+  title,
+  titleAbsolute: true,
+  description,
   path: "/hall-of-fame",
 });
 
@@ -19,9 +27,18 @@ export default function HallOfFamePage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ name: title, description, path: "/hall-of-fame" }),
+          breadcrumbJsonLd([
+            { name: "Home", url: siteConfig.url },
+            { name: "Hall of Fame", url: `${siteConfig.url}/hall-of-fame` },
+          ]),
+        ]}
+      />
       <PageHero
         eyebrow="Legacy Archive"
-        title="Hall of Fame"
+        title="TEJAS Hall of Fame: 1st DHE English Olympiad 2025"
         subtitle="These names are from the 1st DHE English Olympiad in 2025. They are not results for TEJAS Olympiad 2026–27."
       />
       <section className="py-16 md:py-24">
@@ -80,6 +97,7 @@ export default function HallOfFamePage() {
               </div>
             </>
           )}
+          <LastUpdated className="mt-12" />
         </div>
       </section>
     </>

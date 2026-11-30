@@ -98,9 +98,9 @@ export function HomeLanding() {
         <div className="pointer-events-none absolute inset-0 tejas-pattern opacity-70" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:px-8 lg:py-20">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-saffron">TEJAS Olympiad 2026–27</p>
-            <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight text-tejas-blue sm:text-5xl lg:text-6xl">
-              Find your spark...
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-saffron">Find your spark...</p>
+            <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight text-tejas-blue sm:text-5xl">
+              TEJAS Olympiad 2026–27: Maths, English &amp; Future Tech
             </h1>
             <p className="mt-4 text-xl font-medium text-tejas-ink sm:text-2xl">
               Discover your talent. Explore your potential. Build your future.

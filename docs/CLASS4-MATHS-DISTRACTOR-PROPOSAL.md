@@ -1,40 +1,33 @@
-# Class 4 Mathematics distractor — owner review proposal (NOT implemented)
+# Class 4 Mathematics distractor — owner-approved fix
 
-**Status:** Preview / report only. **Do not merge into live `catalog.json` until the owner explicitly approves.**  
-**Branch:** `content/owner-approved-improvements`  
+**Status:** Owner approved 1 Dec 2026 — **implemented on Preview branch** `content/owner-approved-dec-1`.  
 **Source question id:** `TEJAS-MATH-04-MT04-Q014` · catalog test `mat-c04-mt04` · Q14  
-**Source booklet:** `content/portal/sources/math-class-04-mocks.docx` (unchanged)
+**Source booklet:** `content/portal/sources/math-class-04-mocks.docx` (updated)
 
 ---
 
-## Side-by-side
+## Live values (after owner approval)
 
-| | **Original (live / source-backed)** | **Proposed (NOT live)** |
-|--|--------------------------------------|-------------------------|
-| Prompt | What is 9/11 − 4/11? | What is 9/11 − 4/11? *(unchanged)* |
-| A | 5/22 | 5/22 *(unchanged)* |
-| B | 13/11 | 13/11 *(unchanged)* |
-| C | 5/11 **(correct)** | 5/11 **(correct, unchanged)** |
-| D | **5/0** | **4/11** |
-| Explanation | Correct: subtract numerators over the common denominator → (9−4)/11 = 5/11. | Same correct reasoning. Distractor D `4/11` is the minuend’s leftover-looking numerator (students who keep 4 instead of computing 9−4), without a zero denominator. |
+| | Value |
+|--|--|
+| Prompt | What is 9/11 − 4/11? |
+| A | 5/22 |
+| B | 13/11 |
+| C | **5/11 (correct, unchanged)** |
+| D | **4/11** (was `5/0`) |
 
----
+Reasoning unchanged: subtract numerators over the common denominator → (9−4)/11 = 5/11. Distractor D `4/11` is the minuend’s leftover-looking numerator without a zero denominator.
 
-## Why a change is proposed
+## Updated representations
 
-Option D `5/0` is present in the source booklet but is a zero-denominator expression. The owner asked to address the Class 4 Mathematics source issue after inspecting a replacement first.
+- `content/portal/catalog.json`
+- `content/portal/subject-catalog-fragment.json`
+- `content/portal/sources/math-class-04-mocks.docx` (+ matching `sourceSha256` on all five `mat-c04-*` tests: `283c56894a7f2abdbd9ded2559250bdb014888756d1ed49376886b4be33672f0`)
+- Preview page `/preview/class4-maths-distractor` (shows applied state)
+- Test: `lib/portal/class4-distractor.test.ts`
 
-## What was **not** done
+## Unchanged
 
-- No edit to `content/portal/catalog.json`
-- No edit to `subject-catalog-fragment.json`
-- No edit to the source DOCX
-- No change to scoring / submit APIs
-
-## Owner action required
-
-Reply with one of:
-
-1. **Approve `4/11`** — then implement in catalog + tests on a follow-up Preview PR  
-2. **Choose a different distractor** — supply the exact option text  
-3. **Keep `5/0`** — leave source-backed value as-is  
+- Correct answer remains **C**
+- No unrelated questions
+- No scoring API / schema changes

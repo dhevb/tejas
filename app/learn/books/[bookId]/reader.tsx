@@ -241,15 +241,22 @@ function BookPage({
         pdfPage.cleanup();
         return;
       }
+      // Match canvas backing-store pixels to device pixels. Without `transform`,
+      // PDF.js paints at CSS scale into a larger bitmap and the browser upscales
+      // a sparse paint — soft/blurry on DPR>1 (Retina, most phones).
       const viewport = pdfPage.getViewport({ scale });
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(viewport.width * pixelRatio);
-      canvas.height = Math.floor(viewport.height * pixelRatio);
-      canvas.style.width = `${viewport.width}px`;
-      canvas.style.height = `${viewport.height}px`;
+      const pixelRatio = Math.max(1, window.devicePixelRatio || 1);
+      const cssWidth = Math.floor(viewport.width);
+      const cssHeight = Math.floor(viewport.height);
+      canvas.width = Math.floor(cssWidth * pixelRatio);
+      canvas.height = Math.floor(cssHeight * pixelRatio);
+      canvas.style.width = `${cssWidth}px`;
+      canvas.style.height = `${cssHeight}px`;
+      const transform = pixelRatio !== 1 ? [pixelRatio, 0, 0, pixelRatio, 0, 0] : undefined;
       const renderTask = pdfPage.render({
         canvas,
         viewport,
+        transform,
         intent: "display",
         annotationMode: book.annotationMode,
       });

@@ -1,8 +1,16 @@
 # Complete remaining content QA — Preview report
 
-**Branch:** `content/complete-remaining-qa` (from `origin/main` @ `246b814`)  
+**Branch:** `content/complete-remaining-qa` · commit `c4eed88` (from `origin/main` @ `246b814`)  
 **Mode:** Preview only · no merge · no Production · no publication flip  
 **Owner authorization:** Complete remaining content QA (Class 4 apply + full 18/90)
+
+### Preview URL
+
+https://tejas-git-content-complete-remaining-qa-dhe-projects.vercel.app  
+
+- Class 4: `/preview/class4-maths-distractor` — Applied · D=`4/11` · C=`5/11`  
+- Class 3: `/preview/class3-maths-q12-distractor` — Applied · D=`3/10` · C=`4/10`  
+- Desktop + mobile Preview access verified for Class 3 and Class 4 pages (mobile via 390×844 device metrics).
 
 ---
 

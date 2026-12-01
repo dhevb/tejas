@@ -149,7 +149,7 @@ export const englishOlympiad: OlympiadPortalContent = {
         hi: "TEJAS अंग्रेज़ी ओलंपियाड कब है?",
       },
       answer: {
-        en: "TEJAS English is on 10 December 2026. Registration opened on 3 November 2026 and remains open. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
+        en: "TEJAS English is on 10 December 2026. Registration opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
         hi: "TEJAS अंग्रेज़ी 10 दिसंबर 2026 को है। पंजीकरण 3 नवंबर 2026 से खुला है और अभी खुला है।",
       },
     },

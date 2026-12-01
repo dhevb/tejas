@@ -124,7 +124,7 @@ export default function AboutPage() {
             <FadeIn delay={0.1}>
               <h2 className="text-2xl font-bold text-tejas-ink">For Schools</h2>
               <ul className="mt-4 space-y-3 text-tejas-muted">
-                <li>School registration opened on 3 November 2026 and remains open until the owner issues closing instructions. Results to be declared on 12 January 2027.</li>
+                <li>School registration opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026. Results to be declared on 12 January 2027.</li>
                 <li>The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120.</li>
                 <li>The registration form collects the registration fee only. Printed books and the ₹49 e-book are separate payments.</li>
               </ul>

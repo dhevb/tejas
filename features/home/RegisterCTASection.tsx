@@ -6,31 +6,47 @@ import { Button } from "@/components/ui/button";
 import { BackgroundPattern } from "@/components/shared/BackgroundPattern";
 import { currentCycle } from "@/content/current-cycle";
 import { AnalyticsEvents } from "@/lib/analytics/events";
+import { useRegistrationOpen } from "@/components/registration/useRegistrationOpen";
 
 export function RegisterCTASection() {
+  const registration = useRegistrationOpen();
   return (
     <section id="register" className="relative scroll-mt-24 overflow-hidden py-20 md:py-28">
       <BackgroundPattern variant="mandala" className="opacity-20" />
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-widest text-tejas-saffron">
-          Ready to Participate?
+          {registration.open ? "Ready to Participate?" : "Registration update"}
         </p>
         <h2 className="mt-4 text-3xl font-bold text-tejas-ink md:text-4xl">
-          Join the {currentCycle.editionName.en}
+          {registration.open ? `Join the ${currentCycle.editionName.en}` : registration.message}
         </h2>
         <p className="mt-4 text-lg text-tejas-muted leading-relaxed">
-          Schools register on this website. TEJAS English and TEJAS Mathematics are for Classes 3–10. TEJAS Future Tech is for Classes 6–10.
-          {currentCycle.registrationStatus.en} {currentCycle.fee.en}
+          {registration.open
+            ? `Schools register on this website. TEJAS English and TEJAS Mathematics are for Classes 3–10. TEJAS Future Tech is for Classes 6–10. ${currentCycle.registrationStatus.en} ${currentCycle.fee.en}`
+            : "New school and individual Olympiad registrations are no longer accepted. Existing registrations, e-book access, and the student portal remain available."}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Button asChild size="lg">
-            <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("homepage_cta")}>
-              Register Now
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <Link href="/schools/register">School registration</Link>
-          </Button>
+          {registration.open ? (
+            <>
+              <Button asChild size="lg">
+                <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("homepage_cta")}>
+                  Register Now
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/schools/register">School registration</Link>
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button asChild size="lg">
+                <Link href="/learn">Open student portal</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/prepare/ebook">E-book and mock tests</Link>
+              </Button>
+            </>
+          )}
         </div>
         <a
           href={`mailto:${currentCycle.olympiadEmail}`}

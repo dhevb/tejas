@@ -3,6 +3,7 @@ import { clientKey, noStore, rateLimit, sameOrigin } from "@/lib/registration/ht
 import { calculateIndividualRegistration } from "@/lib/registration/fee";
 import { individualCharge, individualSchool, individualStudent, readIndividualForm } from "@/lib/registration/individual";
 import { newReference } from "@/lib/registration/reference";
+import { isOlympiadRegistrationOpen, REGISTRATION_CLOSED_MESSAGE } from "@/lib/registration/registration-window";
 import { publicSaveFailureLog } from "@/lib/registration/save-diagnostics";
 import { saveRegistration } from "@/lib/registration/store";
 
@@ -23,6 +24,9 @@ function idemKey(form: FormData): string {
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return noStore({ ok: false, formErrors: ["Open this form on the TEJAS website."] }, 403);
+  if (!isOlympiadRegistrationOpen()) {
+    return noStore({ ok: false, formErrors: [REGISTRATION_CLOSED_MESSAGE], fieldErrors: {} }, 403);
+  }
   if (!rateLimit(`individual:${clientKey(request)}`, 10, 60 * 60 * 1000)) {
     return noStore({ ok: false, formErrors: ["Too many attempts. Wait and try again."] }, 429);
   }

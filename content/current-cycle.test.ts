@@ -23,8 +23,8 @@ test("current registration and result dates use the approved values", () => {
   assert.equal(REGISTRATION_CLOSES_SHORT, "30 Nov");
   assert.equal(REGISTRATION_CLOSES_LABEL, "30 November 2026");
   assert.equal(RESULT_ANNOUNCEMENT_ON, "2027-01-12");
-  assert.match(currentCycle.registrationStatus.en, /remains open/i);
-  assert.match(currentCycle.registrationStatus.hi, /खुला है/);
+  assert.match(currentCycle.registrationStatus.en, /1:00 PM IST on 1 December 2026/);
+  assert.match(currentCycle.registrationStatus.hi, /1 दिसंबर 2026/);
   assert.equal(currentCycle.felicitation.en, "Results to be declared on 12 January 2027");
   assert.equal(RESULT_PAGE_SENTENCE, "Results to be declared on 12 January 2027");
   assert.match(currentCycle.felicitation.hi, /12 जनवरी 2027/);

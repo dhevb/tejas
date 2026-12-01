@@ -4,6 +4,9 @@ import { OlympiadCard } from "@/components/shared/OlympiadCard";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { olympiads, getActiveOlympiads } from "@/data/olympiads";
+import { registrationRemainsOpen, REGISTRATION_CLOSED_STATUS_MESSAGE } from "@/content/current-cycle";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = createMetadata({
   title: "Olympiads",
@@ -14,14 +17,23 @@ export const metadata = createMetadata({
 export default function OlympiadsPage() {
   const active = getActiveOlympiads();
   const comingSoon = olympiads.filter((o) => o.status === "coming-soon");
+  const open = registrationRemainsOpen();
 
   return (
     <>
       <PageHero
         eyebrow="Olympiads"
         title="National Olympiad Series"
-        subtitle="TEJAS Mathematics and English for Classes 3–10. TEJAS Future Tech for Classes 6–10. Registration remains open. Results to be declared on 12 January 2027."
-        primaryCta={{ label: "School registration", href: "/schools/register" }}
+        subtitle={
+          open
+            ? "TEJAS Mathematics and English for Classes 3–10. TEJAS Future Tech for Classes 6–10. Registration remains open until 1:00 PM IST on 1 December 2026. Results to be declared on 12 January 2027."
+            : `TEJAS Mathematics and English for Classes 3–10. TEJAS Future Tech for Classes 6–10. ${REGISTRATION_CLOSED_STATUS_MESSAGE} Results to be declared on 12 January 2027.`
+        }
+        primaryCta={
+          open
+            ? { label: "School registration", href: "/schools/register" }
+            : { label: "Student portal", href: "/learn" }
+        }
         secondaryCta={{ label: "Prepare Hub", href: "/prepare" }}
       />
       <section className="py-16 md:py-24">

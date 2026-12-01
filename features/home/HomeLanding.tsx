@@ -16,8 +16,9 @@ import { FAQSection } from "@/components/shared/FAQSection";
 import {
   currentCycle,
   pastEnglishOlympiad2025,
-  REGISTRATION_OPEN_STATUS_DETAIL,
-  REGISTRATION_OPEN_STATUS_LABEL,
+  registrationOpenStatusDetail,
+  registrationOpenStatusLabel,
+  registrationRemainsOpen,
   REGISTRATION_OPENS_LABEL,
 } from "@/content/current-cycle";
 import { hallOfFameRegistry } from "@/content/hall-of-fame";
@@ -63,7 +64,7 @@ const reasons = [
 ] as const;
 
 const steps = [
-  { n: "1", title: "School registration", text: "A school submits the form on this website. Registration remains open until the owner issues closing instructions." },
+  { n: "1", title: "School registration", text: "A school submits the form on this website. New registrations close at 1:00 PM IST on 1 December 2026." },
   { n: "2", title: "Student sheet", text: "The school uploads the student sheet and chooses a stream for each student." },
   { n: "3", title: "Preparation", text: "Subject pages and published guides are available. They do not start an online test." },
   { n: "4", title: "Examination", text: "Mathematics, English, and Future Tech are held on 9, 10, and 11 December 2026." },
@@ -88,6 +89,9 @@ const recognised = ["eng-b-1", "eng-c-1", "eng-e-1"]
   .filter((entry) => entry !== undefined);
 
 export function HomeLanding() {
+  const registrationOpen = registrationRemainsOpen();
+  const statusLabel = registrationOpenStatusLabel();
+  const statusDetail = registrationOpenStatusDetail();
   return (
     <>
       <section className="relative overflow-hidden bg-tejas-ivory">
@@ -109,7 +113,9 @@ export function HomeLanding() {
                 <Link href="/olympiads">Explore Olympiads</Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-                <Link href="/schools/register">Register Your School</Link>
+                <Link href={registrationOpen ? "/schools/register" : "/learn"}>
+                  {registrationOpen ? "Register Your School" : "Open student portal"}
+                </Link>
               </Button>
             </div>
           </div>
@@ -144,7 +150,7 @@ export function HomeLanding() {
               ["3", "Olympiad streams", "Mathematics, English, Future Tech"],
               ["3–10", "Mathematics and English", "Future Tech is Classes 6–10"],
               ["₹150", "Registration fee", "School retains ₹30; ₹120 to TEJAS"],
-              ["Open", "Registration status", REGISTRATION_OPEN_STATUS_LABEL],
+              [registrationOpen ? "Open" : "Closed", "Registration status", statusLabel],
             ].map(([value, label, note]) => (
               <div key={label} className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
                 <dt className="text-sm font-medium text-tejas-muted">{label}</dt>
@@ -223,7 +229,7 @@ export function HomeLanding() {
             <article className="rounded-2xl bg-tejas-blue p-5 text-white lg:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-widest text-tejas-gold">Registration</p>
               <p className="mt-3 text-2xl font-bold">Opened {REGISTRATION_OPENS_LABEL}</p>
-              <p className="mt-2 text-sm text-white/75">{REGISTRATION_OPEN_STATUS_DETAIL}</p>
+              <p className="mt-2 text-sm text-white/75">{statusDetail}</p>
             </article>
             {[
               ["Mathematics", "9 December 2026"],
@@ -250,7 +256,9 @@ export function HomeLanding() {
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Button asChild size="lg" className="w-full sm:w-auto">
-              <Link href="/schools/register">Register Your School</Link>
+              <Link href={registrationOpen ? "/schools/register" : "/learn"}>
+                {registrationOpen ? "Register Your School" : "Open student portal"}
+              </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="w-full border-white/40 text-white hover:bg-white/10 sm:w-auto">
               <Link href="/faq">Registration Guidelines</Link>
@@ -300,12 +308,25 @@ export function HomeLanding() {
             </p>
             <p className="mt-3 text-sm text-tejas-muted">{currentCycle.administeredBy.en}.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <Link href="/schools/register">Open the registration form</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-                <Link href="/schools/register">School registration</Link>
-              </Button>
+              {registrationOpen ? (
+                <>
+                  <Button asChild size="lg" className="w-full sm:w-auto">
+                    <Link href="/schools/register">Open the registration form</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+                    <Link href="/schools/register">School registration</Link>
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button asChild size="lg" className="w-full sm:w-auto">
+                    <Link href="/learn">Open student portal</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+                    <Link href="/prepare/ebook">E-book and mock tests</Link>
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         </div>

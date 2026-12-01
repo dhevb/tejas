@@ -1,8 +1,14 @@
 # Class 3 Q12 apply — Preview QA report
 
-**Branch:** `content/class3-q12-proposal`  
+**Branch:** `content/class3-q12-proposal` · commit `35c03d2`  
 **Owner approval:** 1 Dec 2026 — D `4/0` → `3/10`; correct remains C `4/10`  
 **Mode:** Preview only · no publication · no merge to main · no Production changes
+
+### Preview URL
+
+https://tejas-git-content-class3-q12-proposal-dhe-projects.vercel.app/preview/class3-maths-q12-distractor  
+
+Preview evidence: Applied status; live catalog D=`3/10`; C=`4/10` (correct); answer key remains C; `awaiting_approval` noted.
 
 ---
 

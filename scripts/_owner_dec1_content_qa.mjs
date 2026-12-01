@@ -142,11 +142,20 @@ check("class4.correctC", q14?.correct === "C", q14?.correct);
 check("class4.optionD", q14?.options?.find((o) => o.key === "D")?.text === "4/11", q14?.options?.find((o) => o.key === "D")?.text);
 check("class4.optionC", q14?.options?.find((o) => o.key === "C")?.text === "5/11", q14?.options?.find((o) => o.key === "C")?.text);
 
-const pubBooks = catalog.books.filter((b) => b.publicationStatus !== "awaiting_approval");
-const pubTests = catalog.tests.filter((t) => t.publicationStatus !== "awaiting_approval");
-check("publication.awaitingApprovalOnly", pubBooks.length === 0 && pubTests.length === 0, {
-  bookDrift: pubBooks.map((b) => b.id).slice(0, 10),
-  testDrift: pubTests.map((t) => t.id).slice(0, 10),
+const unpublishedBooks = catalog.books.filter((b) => b.publicationStatus !== "published");
+const unpublishedTests = catalog.tests.filter((t) => t.publicationStatus !== "published");
+const publishedBooks = catalog.books.filter((b) => b.publicationStatus === "published");
+const publishedTests = catalog.tests.filter((t) => t.publicationStatus === "published");
+check("publication.booksPublished18", publishedBooks.length === 18 && unpublishedBooks.length === 0, {
+  published: publishedBooks.length,
+  unpublishedSample: unpublishedBooks.map((b) => b.id).slice(0, 10),
+});
+check("publication.testsPublished90", publishedTests.length === 90 && unpublishedTests.length === 0, {
+  published: publishedTests.length,
+  unpublishedSample: unpublishedTests.map((t) => t.id).slice(0, 10),
+});
+check("publication.noUnexpectedStatuses", [...catalog.books, ...catalog.tests].every((item) => item.publicationStatus === "published"), {
+  statuses: [...new Set([...catalog.books, ...catalog.tests].map((item) => item.publicationStatus))],
 });
 
 const pdfSizes = catalog.books.map((b) => {

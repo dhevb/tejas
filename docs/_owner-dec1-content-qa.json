@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T06:12:25.528Z",
+  "generatedAt": "2026-12-01T06:29:45.030Z",
   "summary": {
-    "totalChecks": 28,
-    "passed": 28,
+    "totalChecks": 30,
+    "passed": 30,
     "failed": 0
   },
   "publicationGate": "PASS",
@@ -147,11 +147,28 @@
       "detail": "5/11"
     },
     {
-      "id": "publication.awaitingApprovalOnly",
+      "id": "publication.booksPublished18",
       "pass": true,
       "detail": {
-        "bookDrift": [],
-        "testDrift": []
+        "published": 18,
+        "unpublishedSample": []
+      }
+    },
+    {
+      "id": "publication.testsPublished90",
+      "pass": true,
+      "detail": {
+        "published": 90,
+        "unpublishedSample": []
+      }
+    },
+    {
+      "id": "publication.noUnexpectedStatuses",
+      "pass": true,
+      "detail": {
+        "statuses": [
+          "published"
+        ]
       }
     },
     {

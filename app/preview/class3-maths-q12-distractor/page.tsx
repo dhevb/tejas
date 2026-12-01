@@ -31,7 +31,7 @@ export default function Class3MathsQ12DistractorPreviewPage() {
         <p className="rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-tejas-ink">
           <strong>Status:</strong> Applied. Question id <code>TEJAS-MATH-03-MT03-Q012</code> · test{" "}
           <code>mat-c03-mt03</code> Q12. Previous live distractor <code>4/0</code> replaced with{" "}
-          <code>3/10</code> per owner approval. Publication statuses remain <code>awaiting_approval</code>.
+          <code>3/10</code> per owner approval.
         </p>
 
         <article className="rounded-3xl border border-tejas-border bg-white p-5 shadow-tejas">

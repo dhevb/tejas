@@ -12,12 +12,17 @@ import { TejasEmblem } from "@/components/brand/TejasEmblem";
 import { MegaMenu } from "./MegaMenu";
 import { SearchBox } from "@/components/shared/SearchBox";
 import { AnalyticsEvents } from "@/lib/analytics/events";
+import { useRegistrationOpen } from "@/components/registration/useRegistrationOpen";
 
 export function TejasNavbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeMega, setActiveMega] = useState<string | null>(null);
+  const registration = useRegistrationOpen();
+  const registerHref = registration.open ? "/schools/register" : "/learn";
+  const registerLabel = registration.open ? "Register Now" : "Student portal";
+  const registerMobileLabel = registration.open ? "Register" : "Portal";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -107,8 +112,13 @@ export function TejasNavbar() {
             <User className="h-4 w-4" aria-hidden />
           </Link>
           <Button asChild size="sm" className="whitespace-nowrap">
-            <Link href="/schools/register" onClick={() => AnalyticsEvents.registerClick("navbar")}>
-              Register Now
+            <Link
+              href={registerHref}
+              onClick={() => {
+                if (registration.open) AnalyticsEvents.registerClick("navbar");
+              }}
+            >
+              {registerLabel}
             </Link>
           </Button>
         </div>
@@ -161,13 +171,13 @@ export function TejasNavbar() {
             </Button>
             <Button asChild size="sm" className="w-full">
               <Link
-                href="/schools/register"
+                href={registerHref}
                 onClick={() => {
                   setOpen(false);
-                  AnalyticsEvents.registerClick("navbar");
+                  if (registration.open) AnalyticsEvents.registerClick("navbar");
                 }}
               >
-                Register
+                {registerMobileLabel}
               </Link>
             </Button>
           </div>

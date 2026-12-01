@@ -1,20 +1,62 @@
 import type { LocalizedString } from "./types";
+import {
+  isOlympiadRegistrationOpen,
+  REGISTRATION_CLOSED_MESSAGE,
+  REGISTRATION_CUTOFF_AT_ISO,
+} from "@/lib/registration/registration-window";
 
-/** Registration opened on this date. Public UI: remains open until owner issues closing instructions. */
+/** Registration opened on this date. */
 export const REGISTRATION_OPENS_ON = "2026-11-03";
 export const REGISTRATION_OPENS_LABEL = "3 November 2026";
 /**
  * Brochure originally printed a 30 November window end.
- * Kept as a historical brochure date only — do NOT use for public “registration closes” claims.
- * Forms/APIs stay open; the owner will issue separate closing instructions.
+ * Kept as a historical brochure date only — live acceptance uses REGISTRATION_CUTOFF_AT_ISO (1 Dec 2026, 1:00 PM IST).
  */
 export const REGISTRATION_CLOSES_ON = "2026-11-30";
 export const REGISTRATION_CLOSES_SHORT = "30 Nov";
 export const REGISTRATION_CLOSES_LABEL = "30 November 2026";
-export const REGISTRATION_REMAINS_OPEN = true;
-export const REGISTRATION_OPEN_STATUS_LABEL = "Registration remains open";
-export const REGISTRATION_OPEN_STATUS_DETAIL =
-  "Opened on 3 November 2026 and remains open. Closing instructions will be issued separately by the owner.";
+
+/** Absolute IST cutoff for new school + individual Olympiad registrations. */
+export const REGISTRATION_CUTOFF_AT = REGISTRATION_CUTOFF_AT_ISO;
+export const REGISTRATION_CLOSED_STATUS_MESSAGE = REGISTRATION_CLOSED_MESSAGE;
+
+/** Live check — always prefer this over a frozen boolean in request handlers. */
+export function registrationRemainsOpen(now: Date | number = new Date()): boolean {
+  return isOlympiadRegistrationOpen(now);
+}
+
+/**
+ * @deprecated Build/module evaluation can freeze this. Use registrationRemainsOpen() in APIs/UI.
+ * Kept as a live getter alias for older imports.
+ */
+export const REGISTRATION_REMAINS_OPEN = registrationRemainsOpen();
+
+export function registrationOpenStatusLabel(now: Date | number = new Date()): string {
+  return registrationRemainsOpen(now) ? "Registration remains open" : REGISTRATION_CLOSED_MESSAGE;
+}
+
+export function registrationOpenStatusDetail(now: Date | number = new Date()): string {
+  return registrationRemainsOpen(now)
+    ? "Opened on 3 November 2026 and remains open until 1:00 PM IST on 1 December 2026."
+    : "Registration opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026.";
+}
+
+export function registrationStatusCopy(now: Date | number = new Date()): LocalizedString {
+  if (registrationRemainsOpen(now)) {
+    return {
+      en: "Registration opened on 3 November 2026 and remains open until 1:00 PM IST on 1 December 2026.",
+      hi: "पंजीकरण 3 नवंबर 2026 को खुला और 1 दिसंबर 2026 दोपहर 1:00 IST तक खुला रहेगा।",
+    };
+  }
+  return {
+    en: REGISTRATION_CLOSED_MESSAGE,
+    hi: "पंजीकरण अब बंद है।",
+  };
+}
+
+/** Convenience aliases evaluated at import (prefer the functions above for request-time UI). */
+export const REGISTRATION_OPEN_STATUS_LABEL = registrationOpenStatusLabel();
+export const REGISTRATION_OPEN_STATUS_DETAIL = registrationOpenStatusDetail();
 
 /** Owner-approved result declaration date for TEJAS Olympiad 2026–27. */
 export const RESULT_ANNOUNCEMENT_ON = "2027-01-12";
@@ -37,9 +79,10 @@ export const currentCycle = {
     en: "Classes 3–10",
     hi: "कक्षा 3–10",
   } satisfies LocalizedString,
+  /** Prefer registrationStatusCopy() for request-time acceptance messaging. */
   registrationStatus: {
-    en: "Registration opened on 3 November 2026 and remains open. Closing instructions will be issued separately by the owner.",
-    hi: "पंजीकरण 3 नवंबर 2026 को खुला और अभी खुला है। बंद करने का निर्देश स्वामी अलग से देंगे।",
+    en: "Registration opened on 3 November 2026. New school and individual registrations close at 1:00 PM IST on 1 December 2026.",
+    hi: "पंजीकरण 3 नवंबर 2026 को खुला। नए विद्यालय और व्यक्तिगत पंजीकरण 1 दिसंबर 2026 दोपहर 1:00 IST पर बंद होते हैं।",
   } satisfies LocalizedString,
   examDates: {
     en: "Mathematics 9 December 2026, English 10 December 2026, Future Tech 11 December 2026.",

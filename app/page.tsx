@@ -3,6 +3,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { faqItems } from "@/data/faq";
 import { organizationJsonLd, websiteJsonLd, faqJsonLd } from "@/lib/seo/json-ld";
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   return (
     <>

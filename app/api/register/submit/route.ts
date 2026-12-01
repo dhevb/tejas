@@ -3,6 +3,7 @@ import { clientKey, noStore, rateLimit, sameOrigin } from "@/lib/registration/ht
 import { readPaymentConfig } from "@/lib/registration/payment";
 import { detectReceipt } from "@/lib/registration/receipt";
 import { newReference } from "@/lib/registration/reference";
+import { isOlympiadRegistrationOpen, REGISTRATION_CLOSED_MESSAGE } from "@/lib/registration/registration-window";
 import { readPaymentSubmission, readSchoolForm } from "@/lib/registration/school";
 import { MAX_RECEIPT_BYTES, MAX_UPLOAD_BYTES } from "@/lib/registration/schema";
 import { detectSheetKind, parseStudentSheet } from "@/lib/registration/sheet";
@@ -12,6 +13,9 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return noStore({ ok: false, formErrors: ["Open this form on the TEJAS website and try again."] }, 403);
+  if (!isOlympiadRegistrationOpen()) {
+    return noStore({ ok: false, formErrors: [REGISTRATION_CLOSED_MESSAGE], fieldErrors: {} }, 403);
+  }
   if (!rateLimit(`submit:${clientKey(request)}`, 10, 60 * 60 * 1000)) {
     return noStore({ ok: false, formErrors: ["Too many submissions. Wait a while and try again."] }, 429);
   }

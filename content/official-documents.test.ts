@@ -18,10 +18,10 @@ test("approved official document PDFs are published", () => {
 test("documents page uses schools/register and approved facts", () => {
   const page = readFileSync("app/documents/page.tsx", "utf8");
   assert.match(page, /\/schools\/register/);
-  assert.match(page, /REGISTRATION_OPEN_STATUS_DETAIL/);
+  assert.match(page, /registrationOpenStatusDetail/);
   assert.match(page, /RESULT_PAGE_SENTENCE/);
   assert.match(page, /cash prizes, medals and e-certificates/i);
-  assert.match(page, /remains open/i);
+  assert.match(page, /1:00 PM IST on 1 December 2026/);
   assert.equal(page.includes("forms.gle"), false);
   assert.equal(page.includes("20 November 2026"), false);
   assert.equal(/closes on \{?REGISTRATION_CLOSES_LABEL\}?/.test(page), false);

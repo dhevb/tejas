@@ -5,7 +5,7 @@ export const newsItems: NewsItem[] = [
     id: "n1",
     title: "TEJAS Olympiad 2026–27 registration dates published",
     date: "2026-10-26",
-    excerpt: "Schools can register on this website. Registration opened on 3 November 2026 and remains open until the owner issues closing instructions. Examinations are on 9, 10, and 11 December 2026. Results to be declared on 12 January 2027.",
+    excerpt: "School and individual registration opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026. Examinations are on 9, 10, and 11 December 2026. Results to be declared on 12 January 2027.",
     category: "Registration",
   },
   {

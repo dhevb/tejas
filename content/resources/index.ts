@@ -29,7 +29,7 @@ export const resourceRegistry: ResourceItem[] = [
   {
     id: "sch-reg-guide",
     title: ls("School registration — TEJAS Olympiad 2026–27", "विद्यालय पंजीकरण"),
-    description: ls("Register the school and upload the student sheet. Registration remains open until the owner issues closing instructions.", "विद्यालय पंजीकरण और छात्र सूची। पंजीकरण खुला है; बंद करने का निर्देश स्वामी देंगे।"),
+    description: ls("School registration closed at 1:00 PM IST on 1 December 2026. Existing registrations remain valid.", "विद्यालय पंजीकरण 1 दिसंबर 2026 दोपहर 1:00 IST पर बंद हो गया। मौजूदा पंजीकरण वैध हैं।"),
     category: "school",
     type: "article",
     href: "/schools/register",

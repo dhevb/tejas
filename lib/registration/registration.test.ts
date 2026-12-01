@@ -31,6 +31,7 @@ import { listStoredRegistrations, readRegistration, staffSnapshot, toPublicSumma
 
 const dataDir = mkdtempSync(path.join(tmpdir(), "tejas-reg-"));
 process.env.TEJAS_DATA_DIR = dataDir;
+process.env.TEJAS_REGISTRATION_WINDOW = "open";
 delete process.env.TEJAS_DATA_KEY;
 delete process.env.TEJAS_ADMIN_TOKEN;
 delete process.env.TEJAS_ACCEPT_PAYMENT_PROOF;
@@ -101,6 +102,36 @@ test("new registrations remit the school share split from the invitation", () =>
   assert.equal(mixed.schoolShare, 60);
   assert.equal(mixed.amountDue, 240);
   assert.equal(presentFee(mixed).amountDue, mixed.amountDue);
+});
+
+test("closed registration window rejects school submit and preview", async () => {
+  const previous = process.env.TEJAS_REGISTRATION_WINDOW;
+  process.env.TEJAS_REGISTRATION_WINDOW = "closed";
+  try {
+    const form = new FormData();
+    schoolFields(form, "ZZZCB2468H");
+    form.set("file", new File([new Uint8Array(sheet([student()]))], "students.xlsx"));
+    const preview = await previewPost(new Request("http://localhost/api/register/preview", { method: "POST", body: form, headers: { "x-forwarded-for": "closed-window" } }));
+    const previewBody = await preview.json() as { ok: boolean; formErrors: string[] };
+    assert.equal(preview.status, 403);
+    assert.equal(previewBody.ok, false);
+    assert.match(previewBody.formErrors.join(" "), /Registration is now closed/);
+
+    const submitForm = new FormData();
+    schoolFields(submitForm, "YYYCB2468H");
+    submitForm.set("file", new File([new Uint8Array(sheet([student()]))], "students.xlsx"));
+    const submit = await submitPost(new Request("http://localhost/api/register/submit", {
+      method: "POST",
+      body: submitForm,
+      headers: { "x-idempotency-key": "closed-window-key-123456", "x-forwarded-for": "closed-window" },
+    }));
+    const submitBody = await submit.json() as { ok: boolean; formErrors: string[] };
+    assert.equal(submit.status, 403);
+    assert.equal(submitBody.ok, false);
+    assert.match(submitBody.formErrors.join(" "), /Registration is now closed/);
+  } finally {
+    process.env.TEJAS_REGISTRATION_WINDOW = previous ?? "open";
+  }
 });
 
 test("each student-stream is ₹150 total, ₹30 for the school, and ₹120 to TEJAS", async () => {

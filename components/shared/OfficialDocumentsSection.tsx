@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/shared/FadeIn";
 import {
-  REGISTRATION_OPEN_STATUS_DETAIL,
+  registrationOpenStatusDetail,
   RESULT_PAGE_SENTENCE,
   currentCycle,
 } from "@/content/current-cycle";
@@ -15,14 +15,14 @@ const documents = [
   {
     title: "TEJAS Olympiad 2026–27 brochure",
     description:
-      "The official brochure covering streams, awards, the 2025 legacy and programme details. Its printed registration window is historical; live website registration remains open pending owner closing instructions.",
+      "The official brochure covering streams, awards, the 2025 legacy and programme details. Its printed registration window is historical; live website registration closed at 1:00 PM IST on 1 December 2026.",
     href: "/documents/tejas-olympiad-2026-27-brochure.pdf",
     file: "tejas-olympiad-2026-27-brochure.pdf",
   },
   {
     title: "Invitation dated 31 October 2026",
     description:
-      "Official invitation letter DHE/TEJAS/26-27/03 with examination dates, fees, books and awards. Its printed registration window is historical; live website registration remains open.",
+      "Official invitation letter DHE/TEJAS/26-27/03 with examination dates, fees, books and awards. Its printed registration window is historical; live website registration closed at 1:00 PM IST on 1 December 2026.",
     href: "/documents/tejas-olympiad-2026-27-invitation.pdf",
     file: "tejas-olympiad-2026-27-invitation.pdf",
   },
@@ -82,7 +82,7 @@ export function OfficialDocumentsSection() {
             <h3 className="text-lg font-bold">Confirmed programme facts</h3>
             <ul className="mt-3 list-disc space-y-2 pl-5">
               <li>
-                {REGISTRATION_OPEN_STATUS_DETAIL} Register at{" "}
+                {registrationOpenStatusDetail()} Register at{" "}
                 <Link className="font-semibold text-tejas-blue underline" href={currentCycle.registrationHref}>
                   /schools/register
                 </Link>

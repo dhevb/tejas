@@ -1,0 +1,149 @@
+{
+  "generatedAt": "2026-12-01T05:49:24.915Z",
+  "summary": {
+    "totalChecks": 24,
+    "passed": 23,
+    "failed": 1
+  },
+  "publicationGate": "FAIL",
+  "checks": [
+    {
+      "id": "inventory.books",
+      "pass": true,
+      "detail": "books=18"
+    },
+    {
+      "id": "inventory.tests",
+      "pass": true,
+      "detail": "tests=90"
+    },
+    {
+      "id": "inventory.english",
+      "pass": true,
+      "detail": 8
+    },
+    {
+      "id": "inventory.mathematics",
+      "pass": true,
+      "detail": 8
+    },
+    {
+      "id": "inventory.technology",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "id": "inventory.english.mocks",
+      "pass": true,
+      "detail": 40
+    },
+    {
+      "id": "inventory.mathematics.mocks",
+      "pass": true,
+      "detail": 40
+    },
+    {
+      "id": "inventory.technology.mocks",
+      "pass": true,
+      "detail": 10
+    },
+    {
+      "id": "unique.bookIds",
+      "pass": true,
+      "detail": 18
+    },
+    {
+      "id": "unique.testIds",
+      "pass": true,
+      "detail": 90
+    },
+    {
+      "id": "sources.present",
+      "pass": true,
+      "detail": {
+        "missingCount": 0,
+        "sample": []
+      }
+    },
+    {
+      "id": "sources.bookShaMatchWhenPresent",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "mapping.bookToMocks",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "mapping.noOrphanTests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "eligibility.assignedClasses",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "qa.answerKeyFourOptionsCorrect",
+      "pass": true,
+      "detail": {
+        "failCount": 0,
+        "sample": []
+      }
+    },
+    {
+      "id": "qa.explanationsPresentForContentChecked",
+      "pass": true,
+      "detail": {
+        "failCount": 0,
+        "sample": []
+      }
+    },
+    {
+      "id": "qa.noZeroDenominatorOptions",
+      "pass": false,
+      "detail": [
+        "mat-c04-mt04:14:D:5/0"
+      ]
+    },
+    {
+      "id": "class3.prompt",
+      "pass": true,
+      "detail": "What is 7/10 − 3/10?"
+    },
+    {
+      "id": "class3.correctC",
+      "pass": true,
+      "detail": "C"
+    },
+    {
+      "id": "class3.optionD",
+      "pass": true,
+      "detail": "3/10"
+    },
+    {
+      "id": "class3.optionC",
+      "pass": true,
+      "detail": "4/10"
+    },
+    {
+      "id": "publication.awaitingApprovalOnly",
+      "pass": true,
+      "detail": {
+        "bookDrift": [],
+        "testDrift": []
+      }
+    },
+    {
+      "id": "sources.pdfNonEmpty",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "compression": {
+    "claimedComplete": false,
+    "note": "Compression not verified end-to-end in this QA run."
+  }
+}

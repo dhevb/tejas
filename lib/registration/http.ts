@@ -17,6 +17,11 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   return true;
 }
 
+/** Test-only helper. Do not call from production handlers. */
+export function resetRateLimitBucketsForTests(): void {
+  buckets.clear();
+}
+
 export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin) return true;

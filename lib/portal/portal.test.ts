@@ -250,7 +250,8 @@ test("an unsigned publication request is refused and a local publication records
   const consoleSource = readFileSync(path.join(process.cwd(), "app/learn/staff/staff-console.tsx"), "utf8");
   assert.equal(page.includes("does not deploy the site or write production data"), false);
   assert.equal(consoleSource.includes("does not change production data"), false);
-  assert.equal(page.includes("writes that status to the production database"), true);
+  assert.equal(page.includes("Saving a publication status writes that status"), true);
+  assert.equal(consoleSource.includes("Sign out"), true);
   const refused = await publicationPost(new Request("http://localhost/api/learn/staff/publication", {
     method: "POST",
     headers: { "content-type": "application/json", origin: "http://localhost", host: "localhost" },

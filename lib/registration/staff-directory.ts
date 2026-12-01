@@ -83,6 +83,36 @@ export async function staffEmail(subject: string): Promise<string | null> {
   }
 }
 
+/**
+ * Authoritative Learn staff account lookup for RBAC.
+ * Returns null when missing/inactive; "unavailable" when the portal DB cannot be reached.
+ * Never returns password hashes or salts.
+ */
+export async function activeStaffAccount(subject: string): Promise<StaffAccount | null | "unavailable"> {
+  if (!supabaseConfigured()) return "unavailable";
+  if (!/^[0-9a-f-]{36}$/i.test(subject)) return null;
+  try {
+    const result = await supabaseRest(
+      `/rest/v1/tejas_learn_staff?id=eq.${encodeURIComponent(subject)}&select=id,email,role_name,active`,
+      { method: "GET" },
+    );
+    if (schemaMissing(result.status, result.json) || result.status === 404) return "unavailable";
+    if (result.status !== 200) return "unavailable";
+    const row = rows(result.json)[0];
+    if (!row || typeof row.id !== "string" || typeof row.email !== "string") return null;
+    if (row.active !== true) return null;
+    return {
+      id: row.id,
+      email: row.email,
+      roleName: typeof row.role_name === "string" ? row.role_name : "reviewer",
+      active: true,
+    };
+  } catch (error) {
+    if (error instanceof PortalUnavailable) return "unavailable";
+    return "unavailable";
+  }
+}
+
 export async function createStaffAccount(input: { email: string; password: string }): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   if (!supabaseConfigured()) return { ok: false, error: "Staff accounts need the portal database. The recovery token still opens this page." };
   const password = hashPassword(input.password);

@@ -306,6 +306,10 @@ test("the e-book reader renders pages in the app and the file route checks the r
   assert.equal(reader.includes("docs.google"), false);
   assert.equal(page.includes("/content/portal"), false);
   assert.equal(reader.includes("pdf.worker.min.mjs"), true);
+  // Hi-DPI: canvas backing store uses devicePixelRatio with a matching pdf.js transform.
+  assert.match(reader, /devicePixelRatio/);
+  assert.match(reader, /transform\s*=\s*pixelRatio\s*!==\s*1\s*\?\s*\[pixelRatio,\s*0,\s*0,\s*pixelRatio,\s*0,\s*0\]/);
+  assert.match(reader, /transform,/);
 
   const created = await registerStudent({ ...baseStudent, fullName: "Reader One", email: "reader-one@example.test", streamId: "technology", classLevel: 6 });
   assert.equal(created.ok, true);

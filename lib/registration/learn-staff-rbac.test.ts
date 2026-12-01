@@ -204,7 +204,7 @@ test("staff DTO strips forbidden student PII and omits students for reviewers", 
   assert.deepEqual(reviewerView.students, []);
   assert.equal(reviewerView.audit.length, 1);
   assert.equal(reviewerView.audit[0]?.action, "set-publication");
-  assert.equal(reviewerView.audit[0]?.studentId, null);
+  assert.deepEqual(Object.keys(reviewerView.audit[0] as object).sort(), ["action", "at", "id"]);
   assert.equal(reviewerView.paymentSummary.verified, 1);
 });
 
@@ -217,6 +217,7 @@ test("Learn staff RBAC API matrix enforces 401/403 and preserves owner recovery"
     TEJAS_LEARN_STAFF_REVIEWER_LOGIN: "1",
     TEJAS_PORTAL_STORE: "file",
     VERCEL_ENV: "preview",
+    VERCEL: undefined,
   });
   const state: FetchMock = {
     sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 3], [REVIEWER_ID, 5]]),
@@ -316,7 +317,11 @@ test("Learn staff RBAC API matrix enforces 401/403 and preserves owner recovery"
     assert.equal(reviewerBody.ok, true);
     assert.equal(reviewerBody.role, "reviewer");
     assert.deepEqual(reviewerBody.students, []);
-    assert.ok(reviewerBody.audit.every((item) => item.action === "set-publication" || item.studentId === null));
+    assert.ok(
+      reviewerBody.audit.every(
+        (item) => item.action === "set-publication" && Object.keys(item).sort().join(",") === "action,at,id",
+      ),
+    );
 
     for (const [name, handler, body] of [
       [

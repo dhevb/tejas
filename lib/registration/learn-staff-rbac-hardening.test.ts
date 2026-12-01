@@ -1,0 +1,471 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createSessionValue, STAFF_RECOVERY_SUBJECT } from "@/lib/registration/auth";
+import { resetRateLimitBucketsForTests } from "@/lib/registration/http";
+import {
+  enforceLearnStaffRateLimit,
+  learnStaffDistributedRateLimitAvailable,
+} from "@/lib/registration/learn-staff-rate-limit";
+import {
+  presentStaffAudit,
+  presentStaffOverview,
+  reviewerAuditLeaksSensitive,
+} from "@/lib/portal/staff-dto";
+import type { AuditEvent } from "@/lib/portal/store";
+import {
+  correctRegistration,
+  registerStudent,
+  reportPayment,
+  reviewPayment,
+  setPublication,
+  staffOverview,
+} from "@/lib/portal/store";
+
+const REVIEWER_ID = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const ADMIN_TOKEN = "learn-staff-harden-token16";
+
+type FetchMock = {
+  sessionVersions: Map<string, number>;
+  bumpFails?: boolean;
+  versionDown?: boolean;
+  accounts: Map<string, { id: string; email: string; role_name: string; active: boolean }>;
+};
+
+function installFetchMock(state: FetchMock): () => void {
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    const method = (init?.method ?? "GET").toUpperCase();
+    if (url.includes("/rest/v1/rpc/tejas_staff_bump_session")) {
+      if (state.bumpFails) return new Response(JSON.stringify({ error: "down" }), { status: 500 });
+      const body = JSON.parse(String(init?.body ?? "{}")) as { p_subject?: string };
+      const subject = body.p_subject ?? "";
+      const next = (state.sessionVersions.get(subject) ?? 0) + 1;
+      state.sessionVersions.set(subject, next);
+      return new Response(JSON.stringify(next), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    if (url.includes("/rest/v1/tejas_staff_sessions")) {
+      if (state.versionDown) return new Response(JSON.stringify({ error: "down" }), { status: 500 });
+      const match = url.match(/subject=eq\.([^&]+)/);
+      const subject = match ? decodeURIComponent(match[1]) : "";
+      const version = state.sessionVersions.get(subject);
+      if (typeof version !== "number") {
+        return new Response(JSON.stringify([]), { status: 200, headers: { "content-type": "application/json" } });
+      }
+      return new Response(JSON.stringify([{ session_version: version }]), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    if (url.includes("/rest/v1/tejas_learn_staff") && method === "GET" && url.includes("id=eq.")) {
+      const match = url.match(/id=eq\.([^&]+)/);
+      const id = match ? decodeURIComponent(match[1]) : "";
+      const account = state.accounts.get(id);
+      return new Response(JSON.stringify(account ? [account] : []), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    if (url.includes("/rest/v1/tejas_learn_audit") && method === "POST") {
+      return new Response(null, { status: 201 });
+    }
+    if (
+      url.includes("/rest/v1/tejas_learn_students") ||
+      url.includes("/rest/v1/tejas_learn_entitlements") ||
+      url.includes("/rest/v1/tejas_learn_audit") ||
+      url.includes("/rest/v1/tejas_learn_publication")
+    ) {
+      return new Response(JSON.stringify([]), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    return new Response(JSON.stringify({ code: "PGRST205" }), { status: 404, headers: { "content-type": "application/json" } });
+  }) as typeof fetch;
+  return () => {
+    globalThis.fetch = original;
+  };
+}
+
+function withEnv(values: Record<string, string | undefined>): () => void {
+  const previous: Record<string, string | undefined> = {};
+  for (const [key, value] of Object.entries(values)) {
+    previous[key] = process.env[key];
+    if (value === undefined) delete process.env[key];
+    else process.env[key] = value;
+  }
+  return () => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  };
+}
+
+function cookieHeader(subject: string, version: number): string {
+  return `tejas_staff=${createSessionValue(subject, version)}`;
+}
+
+function originHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  return {
+    host: "localhost",
+    origin: "http://localhost",
+    "content-type": "application/json",
+    ...extra,
+  };
+}
+
+test("Reviewer audit allowlist strips free-text reason and sensitive probes", () => {
+  const secretReason = "Student mobile 9876543210 parent Meera PAN ABCDE1234F token=secret-value";
+  const events: AuditEvent[] = [
+    {
+      id: "a1",
+      at: "2026-01-01T00:00:00.000Z",
+      actor: "recovery",
+      action: "set-publication",
+      studentId: null,
+      reason: secretReason,
+      before: { email: "leak@example.test" },
+      after: { status: "published" },
+    },
+    {
+      id: "a2",
+      at: "2026-01-01T00:00:00.000Z",
+      actor: "recovery",
+      action: "review-payment",
+      studentId: "student-secret-id",
+      reason: secretReason,
+      before: null,
+      after: { decision: "verified" },
+    },
+  ];
+  const reviewer = presentStaffAudit(events, "reviewer");
+  assert.equal(reviewer.length, 1);
+  assert.deepEqual(Object.keys(reviewer[0] as object).sort(), ["action", "at", "id"]);
+  assert.equal(
+    reviewerAuditLeaksSensitive(reviewer, ["9876543210", "Meera", "ABCDE1234F", "secret-value", "leak@example.test", "student-secret-id"]),
+    false,
+  );
+  const overview = presentStaffOverview({ rows: [], flags: [], students: [], audit: events }, "reviewer");
+  assert.equal(reviewerAuditLeaksSensitive(overview.audit, ["9876543210", "secret-value"]), false);
+});
+
+test("distributed rate limit fails closed on Vercel and allows memory off-Vercel", () => {
+  resetRateLimitBucketsForTests();
+  const restoreVercel = withEnv({ VERCEL: "1" });
+  try {
+    assert.equal(learnStaffDistributedRateLimitAvailable(), false);
+    const denied = enforceLearnStaffRateLimit(
+      new Request("http://localhost/api/learn/staff/session", { headers: originHeaders() }),
+      "login",
+    );
+    assert.equal(denied.ok, false);
+    if (!denied.ok) assert.equal(denied.status, 503);
+  } finally {
+    restoreVercel();
+  }
+  const restoreLocal = withEnv({ VERCEL: undefined });
+  try {
+    assert.equal(learnStaffDistributedRateLimitAvailable(), true);
+    const allowed = enforceLearnStaffRateLimit(
+      new Request("http://localhost/api/learn/staff/session", {
+        headers: originHeaders({ "x-forwarded-for": "203.0.113.50" }),
+      }),
+      "login",
+    );
+    assert.equal(allowed.ok, true);
+  } finally {
+    restoreLocal();
+    resetRateLimitBucketsForTests();
+  }
+});
+
+test("Learn staff fail-closed when session version DB is unavailable", async () => {
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    TEJAS_PORTAL_STORE: "file",
+    VERCEL: undefined,
+    TEJAS_LEARN_STAFF_REVIEWER_LOGIN: "1",
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 4], [REVIEWER_ID, 2]]),
+    versionDown: true,
+    accounts: new Map([
+      [REVIEWER_ID, { id: REVIEWER_ID, email: "reviewer@example.test", role_name: "reviewer", active: true }],
+    ]),
+  };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { GET: overviewGet } = await import("@/app/api/learn/staff/overview/route");
+    const ownerDenied = await overviewGet(
+      new Request("http://localhost/api/learn/staff/overview", {
+        headers: { cookie: cookieHeader(STAFF_RECOVERY_SUBJECT, 4) },
+      }),
+    );
+    assert.equal(ownerDenied.status, 401);
+
+    const reviewerDenied = await overviewGet(
+      new Request("http://localhost/api/learn/staff/overview", {
+        headers: { cookie: cookieHeader(REVIEWER_ID, 2) },
+      }),
+    );
+    assert.equal(reviewerDenied.status, 401);
+
+    // Version 0 recovery cookie is rejected for Learn staff.
+    state.versionDown = false;
+    state.sessionVersions.delete(STAFF_RECOVERY_SUBJECT);
+    const versionZero = await overviewGet(
+      new Request("http://localhost/api/learn/staff/overview", {
+        headers: { cookie: cookieHeader(STAFF_RECOVERY_SUBJECT, 0) },
+      }),
+    );
+    assert.equal(versionZero.status, 401);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+  }
+});
+
+test("logout fails closed when session bump is unavailable; old session remains valid after DB recovery", async () => {
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    TEJAS_PORTAL_STORE: "file",
+    VERCEL: undefined,
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 7]]),
+    bumpFails: true,
+    accounts: new Map(),
+  };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { POST: logoutPost } = await import("@/app/api/learn/staff/logout/route");
+    const { GET: overviewGet } = await import("@/app/api/learn/staff/overview/route");
+    const cookie = cookieHeader(STAFF_RECOVERY_SUBJECT, 7);
+    const logout = await logoutPost(
+      new Request("http://localhost/api/learn/staff/logout", {
+        method: "POST",
+        headers: originHeaders({ cookie }),
+        body: "{}",
+      }),
+    );
+    assert.equal(logout.status, 503);
+    const body = (await logout.json()) as { ok?: boolean };
+    assert.equal(body.ok, false);
+
+    // DB recovers without a successful bump → old version is still authoritative → replay would still match.
+    state.bumpFails = false;
+    const replay = await overviewGet(
+      new Request("http://localhost/api/learn/staff/overview", { headers: { cookie } }),
+    );
+    assert.equal(replay.status, 200);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+  }
+});
+
+test("Owner successful mutation paths create audits and restore publication", async () => {
+  process.env.TEJAS_PORTAL_STORE = "file";
+  delete process.env.VERCEL;
+  const created = await registerStudent({
+    fullName: "Rbac Fixture Student",
+    parentName: "Fixture Parent",
+    mobile: "9876500099",
+    email: `rbac-fixture-${Date.now()}@example.test`,
+    schoolName: "Fixture School",
+    password: "Password1!",
+    streamId: "technology",
+    classLevel: 7,
+  });
+  assert.equal(created.ok, true);
+  if (!created.ok) return;
+  const studentId = created.student.id;
+
+  assert.equal((await reportPayment(studentId, `UTR49RBAC${Date.now().toString().slice(-4)}`)).ok, true);
+
+  const beforePub = await setPublication({
+    actor: "recovery",
+    kind: "book",
+    id: "ft-book-1",
+    status: "awaiting_approval",
+    reason: "RBAC fixture hold before owner success path.",
+  });
+  assert.equal(beforePub.ok, true);
+
+  const published = await setPublication({
+    actor: "recovery",
+    kind: "book",
+    id: "ft-book-1",
+    status: "published",
+    reason: "RBAC fixture temporary publish for owner success test.",
+  });
+  assert.equal(published.ok, true);
+
+  const paid = await reviewPayment({
+    actor: "recovery",
+    studentId,
+    bookId: "ft-book-1",
+    decision: "verified",
+    note: "RBAC fixture verify",
+  });
+  assert.equal(paid.ok, true);
+
+  const corrected = await correctRegistration({
+    actor: "recovery",
+    studentId,
+    streamId: "technology",
+    classLevel: 8,
+    reason: "RBAC fixture class correction only.",
+  });
+  assert.equal(corrected.ok, true);
+
+  const overview = await staffOverview();
+  assert.ok(overview.audit.some((item) => item.action === "set-publication" && item.actor === "recovery"));
+  assert.ok(overview.audit.some((item) => item.action === "review-payment" && item.studentId === studentId));
+  assert.ok(overview.audit.some((item) => item.action === "correct-registration" && item.studentId === studentId));
+
+  // Restore publication so catalog default remains awaiting for this fixture book in local file store.
+  const restored = await setPublication({
+    actor: "recovery",
+    kind: "book",
+    id: "ft-book-1",
+    status: "awaiting_approval",
+    reason: "RBAC fixture restore awaiting approval after owner success test.",
+  });
+  assert.equal(restored.ok, true);
+});
+
+test("Owner recovery login route still rejects email/password and accepts token", async () => {
+  resetRateLimitBucketsForTests();
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    VERCEL: undefined,
+  });
+  const state: FetchMock = { sessionVersions: new Map(), accounts: new Map() };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { POST: ownerSessionPost } = await import("@/app/api/register/admin/session/route");
+    const rejected = await ownerSessionPost(
+      new Request("http://localhost/api/register/admin/session", {
+        method: "POST",
+        headers: originHeaders({ "x-forwarded-for": "203.0.113.21" }),
+        body: JSON.stringify({ email: "x@example.test", password: "Password1!" }),
+      }),
+    );
+    assert.equal(rejected.status, 401);
+
+    const ok = await ownerSessionPost(
+      new Request("http://localhost/api/register/admin/session", {
+        method: "POST",
+        headers: originHeaders({ "x-forwarded-for": "203.0.113.22" }),
+        body: JSON.stringify({ token: ADMIN_TOKEN }),
+      }),
+    );
+    assert.equal(ok.status, 200);
+    const body = (await ok.json()) as { ok: boolean; role: string };
+    assert.equal(body.ok, true);
+    assert.equal(body.role, "owner");
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    resetRateLimitBucketsForTests();
+  }
+});
+
+test("Reviewer direct API mutations remain 403 under fail-closed session auth", async () => {
+  resetRateLimitBucketsForTests();
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    TEJAS_PORTAL_STORE: "file",
+    VERCEL: undefined,
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map([[REVIEWER_ID, 9]]),
+    accounts: new Map([
+      [REVIEWER_ID, { id: REVIEWER_ID, email: "reviewer@example.test", role_name: "reviewer", active: true }],
+    ]),
+  };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { POST: publicationPost } = await import("@/app/api/learn/staff/publication/route");
+    const { POST: accountsPost } = await import("@/app/api/learn/staff/accounts/route");
+    const cookie = cookieHeader(REVIEWER_ID, 9);
+    const pub = await publicationPost(
+      new Request("http://localhost/api/learn/staff/publication", {
+        method: "POST",
+        headers: originHeaders({ cookie }),
+        body: JSON.stringify({
+          kind: "book",
+          id: "ft-book-1",
+          status: "published",
+          reason: "Reviewer must stay denied.",
+          role: "owner",
+        }),
+      }),
+    );
+    assert.equal(pub.status, 403);
+    const accounts = await accountsPost(
+      new Request("http://localhost/api/learn/staff/accounts", {
+        method: "POST",
+        headers: originHeaders({ cookie }),
+        body: JSON.stringify({ email: "escalate@example.test", password: "Password1!", role: "owner" }),
+      }),
+    );
+    assert.equal(accounts.status, 403);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    resetRateLimitBucketsForTests();
+  }
+});
+
+test("Vercel Learn staff mutation and reviewer login return 503 for rate-limit fail-closed", async () => {
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    TEJAS_LEARN_STAFF_REVIEWER_LOGIN: "1",
+    TEJAS_PORTAL_STORE: "file",
+    VERCEL: "1",
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 3]]),
+    accounts: new Map(),
+  };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { POST: publicationPost } = await import("@/app/api/learn/staff/publication/route");
+    const { POST: sessionPost } = await import("@/app/api/learn/staff/session/route");
+    const pub = await publicationPost(
+      new Request("http://localhost/api/learn/staff/publication", {
+        method: "POST",
+        headers: originHeaders({ cookie: cookieHeader(STAFF_RECOVERY_SUBJECT, 3) }),
+        body: JSON.stringify({
+          kind: "book",
+          id: "ft-book-1",
+          status: "published",
+          reason: "Should fail closed on Vercel rate limit.",
+        }),
+      }),
+    );
+    assert.equal(pub.status, 503);
+
+    const login = await sessionPost(
+      new Request("http://localhost/api/learn/staff/session", {
+        method: "POST",
+        headers: originHeaders({ "x-forwarded-for": "203.0.113.90" }),
+        body: JSON.stringify({ email: "reviewer@example.test", password: "Password1!" }),
+      }),
+    );
+    assert.equal(login.status, 503);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+  }
+});

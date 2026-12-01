@@ -27,7 +27,14 @@ type Student = {
 };
 
 type Flag = { severity: string; code: string; detail: string };
-type Audit = { id: string; at: string; actor: string; action: string; studentId: string | null; reason: string };
+type Audit = {
+  id: string;
+  at: string;
+  action: string;
+  actor?: string;
+  studentId?: string | null;
+  reason?: string;
+};
 
 type Capabilities = {
   canMutatePublication: boolean;
@@ -976,8 +983,13 @@ export function StaffConsole({
           <ul className="space-y-2 text-sm">
             {overview.audit.map((item) => (
               <li key={item.id} className="rounded-xl border border-tejas-border bg-white px-3 py-2">
-                <span className="font-semibold">{item.action}</span> · {item.actor}
-                {role === "owner" ? ` · ${item.studentId ?? "content"}` : ""} · {item.reason}
+                <span className="font-semibold">{item.action}</span>
+                {role === "owner" ? (
+                  <>
+                    {" "}
+                    · {item.actor ?? "staff"} · {item.studentId ?? "content"} · {item.reason ?? ""}
+                  </>
+                ) : null}
                 {item.at ? <span className="mt-0.5 block text-xs text-tejas-muted">{item.at}</span> : null}
               </li>
             ))}

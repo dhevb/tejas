@@ -1,20 +1,13 @@
-import { requireLearnStaffRequest } from "@/lib/registration/learn-staff-auth";
-import { clientKey, noStore, rateLimit, sameOrigin } from "@/lib/registration/http";
+import { noStore } from "@/lib/registration/http";
+import { authorizeLearnStaffMutation } from "@/lib/registration/learn-staff-mutate";
 import { setPublication } from "@/lib/portal/store";
 import type { PublicationStatus } from "@/lib/portal/model";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return noStore({ ok: false, error: "Open this form on the TEJAS website." }, 403);
-  const auth = await requireLearnStaffRequest(request, "owner");
-  if (!auth.ok) return noStore({ ok: false, error: auth.error }, auth.status);
-  if (!rateLimit(`learn-staff-mut:${auth.auth.subject}`, 30, 15 * 60 * 1000)) {
-    return noStore({ ok: false, error: "Too many attempts. Wait and try again." }, 429);
-  }
-  if (!rateLimit(`learn-staff-mut-ip:${clientKey(request)}`, 60, 15 * 60 * 1000)) {
-    return noStore({ ok: false, error: "Too many attempts. Wait and try again." }, 429);
-  }
+  const gate = await authorizeLearnStaffMutation(request);
+  if (!gate.ok) return gate.response;
   const body = (await request.json().catch(() => null)) as {
     kind?: "book" | "test";
     id?: string;
@@ -26,7 +19,7 @@ export async function POST(request: Request) {
     return noStore({ ok: false, error: "The publication request could not be read." }, 400);
   }
   const result = await setPublication({
-    actor: auth.auth.actorLabel,
+    actor: gate.auth.actorLabel,
     kind: body.kind,
     id: body.id,
     status: body.status,

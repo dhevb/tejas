@@ -54,15 +54,17 @@ async function openedCookieSession(): Promise<StaffSession | null> {
   }
 }
 
-async function sessionAllowed(session: StaffSession | null): Promise<boolean> {
+/**
+ * Learn staff session gate — fail closed when session-version verification is unavailable.
+ * Unlike registration `staff.ts`, recovery is NOT authorized when the session table is down/missing.
+ */
+export async function learnStaffSessionAllowed(session: StaffSession | null): Promise<boolean> {
   if (!session) return false;
-  if (session.version === 0) {
-    if (session.subject !== STAFF_RECOVERY_SUBJECT) return false;
-    const current = await staffSessionVersion(session.subject);
-    return typeof current !== "number";
-  }
   const current = await staffSessionVersion(session.subject);
-  if (current === "missing" || current === "down") return session.subject === STAFF_RECOVERY_SUBJECT;
+  if (current === "missing" || current === "down") return false;
+  if (typeof current !== "number") return false;
+  // Version 0 cookies are not accepted for Learn staff (requires a durable bumped session).
+  if (session.version === 0) return false;
   return current === session.version;
 }
 
@@ -71,7 +73,7 @@ async function sessionAllowed(session: StaffSession | null): Promise<boolean> {
  * Never trusts browser-supplied role, headers, or body fields.
  */
 export async function resolveLearnStaff(session: StaffSession | null): Promise<LearnStaffAuthResult> {
-  if (!(await sessionAllowed(session)) || !session) {
+  if (!(await learnStaffSessionAllowed(session)) || !session) {
     return { ok: false, status: 401, error: "Staff sign-in is required." };
   }
   if (session.subject === STAFF_RECOVERY_SUBJECT) {

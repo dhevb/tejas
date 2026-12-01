@@ -3,11 +3,12 @@ import {
   createSessionValue,
   staffCookieHeader,
 } from "@/lib/registration/auth";
-import { clientKey, noStore, rateLimit, sameOrigin } from "@/lib/registration/http";
+import { noStore, sameOrigin } from "@/lib/registration/http";
 import {
   requireLearnStaffRequest,
   reviewerLoginEnabled,
 } from "@/lib/registration/learn-staff-auth";
+import { enforceLearnStaffRateLimit } from "@/lib/registration/learn-staff-rate-limit";
 import { authenticateStaff, bumpStaffSession } from "@/lib/registration/staff-directory";
 
 export const runtime = "nodejs";
@@ -27,9 +28,8 @@ const GENERIC_AUTH_ERROR = "The email or password was not accepted.";
  */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return noStore({ ok: false, error: "Open the staff page on this website." }, 403);
-  if (!rateLimit(`learn-staff-login:${clientKey(request)}`, 8, 15 * 60 * 1000)) {
-    return noStore({ ok: false, error: "Too many attempts." }, 429);
-  }
+  const limited = enforceLearnStaffRateLimit(request, "login");
+  if (!limited.ok) return noStore({ ok: false, error: limited.error }, limited.status);
   if (!reviewerLoginEnabled()) {
     return noStore({ ok: false, error: "Reviewer sign-in is not enabled." }, 503);
   }
@@ -67,10 +67,18 @@ export async function POST(request: Request) {
 /** Logout with server-side session revocation for Learn staff (Owner or Reviewer). */
 export async function DELETE(request: Request) {
   const auth = await requireLearnStaffRequest(request, "reviewer");
-  if (auth.ok) {
-    const version = await bumpStaffSession(auth.auth.subject);
-    if (typeof version !== "number") console.error("learn staff session revocation could not reach the database");
-    console.info("learn staff logout");
+  if (!auth.ok) {
+    return withCookie({ ok: true }, 200, clearStaffCookieHeader());
   }
+  const version = await bumpStaffSession(auth.auth.subject);
+  if (typeof version !== "number") {
+    console.error("learn staff session revocation could not reach the database");
+    return withCookie(
+      { ok: false, error: "Sign-out could not revoke the server session. Try again." },
+      503,
+      clearStaffCookieHeader(),
+    );
+  }
+  console.info("learn staff logout");
   return withCookie({ ok: true }, 200, clearStaffCookieHeader());
 }

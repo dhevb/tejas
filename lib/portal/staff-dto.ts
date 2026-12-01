@@ -21,6 +21,13 @@ export type StaffAuditEvent = {
   reason: string;
 };
 
+/** Reviewer-safe audit fields only — no free-text reason, student ids, or before/after state. */
+export type ReviewerStaffAuditEvent = {
+  id: string;
+  at: string;
+  action: string;
+};
+
 export type StaffPaymentSummary = {
   verified: number;
   reported: number;
@@ -90,7 +97,10 @@ function stripStatePii(value: unknown): unknown {
   return out;
 }
 
-export function presentStaffAudit(events: AuditEvent[], role: LearnStaffRole): StaffAuditEvent[] {
+export function presentStaffAudit(
+  events: AuditEvent[],
+  role: LearnStaffRole,
+): StaffAuditEvent[] | ReviewerStaffAuditEvent[] {
   if (role === "owner") {
     return events.map((item) => ({
       id: item.id,
@@ -101,16 +111,33 @@ export function presentStaffAudit(events: AuditEvent[], role: LearnStaffRole): S
       reason: item.reason,
     }));
   }
+  // Strict allowlist: id, at, action only. Never return reason, actor, studentId, or state blobs.
   return events
     .filter((item) => REVIEWER_AUDIT_ACTIONS.has(item.action))
     .map((item) => ({
       id: item.id,
       at: item.at,
-      actor: item.actor,
       action: item.action,
-      studentId: null,
-      reason: item.reason,
     }));
+}
+
+/** True if a Reviewer audit payload leaks disallowed keys or sensitive substrings. */
+export function reviewerAuditLeaksSensitive(
+  events: unknown,
+  probes: string[] = [],
+): boolean {
+  if (!Array.isArray(events)) return true;
+  const allowed = new Set(["id", "at", "action"]);
+  for (const item of events) {
+    if (!item || typeof item !== "object") return true;
+    const keys = Object.keys(item as object);
+    if (keys.some((key) => !allowed.has(key))) return true;
+    const blob = JSON.stringify(item);
+    for (const probe of probes) {
+      if (probe && blob.includes(probe)) return true;
+    }
+  }
+  return false;
 }
 
 /** Assert Owner/Reviewer student payloads never include removed PII keys. */

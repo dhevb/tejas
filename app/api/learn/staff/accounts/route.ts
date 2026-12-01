@@ -1,21 +1,14 @@
 import { passwordIsAcceptable } from "@/lib/portal/session";
 import { supabaseRest } from "@/lib/portal/supabase-rest";
-import { clientKey, noStore, rateLimit, sameOrigin } from "@/lib/registration/http";
+import { noStore } from "@/lib/registration/http";
 import { createStaffAccount } from "@/lib/registration/staff-directory";
-import { requireLearnStaffRequest } from "@/lib/registration/learn-staff-auth";
+import { authorizeLearnStaffMutation } from "@/lib/registration/learn-staff-mutate";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return noStore({ ok: false, error: "Open this form on the TEJAS website." }, 403);
-  const auth = await requireLearnStaffRequest(request, "owner");
-  if (!auth.ok) return noStore({ ok: false, error: auth.error }, auth.status);
-  if (!rateLimit(`learn-staff-mut:${auth.auth.subject}`, 30, 15 * 60 * 1000)) {
-    return noStore({ ok: false, error: "Too many attempts. Wait and try again." }, 429);
-  }
-  if (!rateLimit(`learn-staff-mut-ip:${clientKey(request)}`, 60, 15 * 60 * 1000)) {
-    return noStore({ ok: false, error: "Too many attempts. Wait and try again." }, 429);
-  }
+  const gate = await authorizeLearnStaffMutation(request);
+  if (!gate.ok) return gate.response;
   const body = (await request.json().catch(() => null)) as {
     email?: unknown;
     password?: unknown;
@@ -37,7 +30,7 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { "content-type": "application/json", prefer: "return=minimal" },
       body: JSON.stringify({
-        actor: auth.auth.actorLabel,
+        actor: gate.auth.actorLabel,
         action_name: "create-staff",
         reason: "An authorised owner created a learn content reviewer account.",
         after_state: { email },

@@ -1015,7 +1015,7 @@ export async function publicBookPublication(): Promise<
     if (mode === "unavailable") return { ok: false };
     const catalog = loadCatalog();
     // Authoritative overlay: tejas_learn_publication (remote) or local publication map.
-    // Catalog JSON stays awaiting_approval; live status is override ?? catalog base (publicationOf).
+    // Live status is override ?? catalog base (publicationOf). Owner-authorized catalog may be published.
     const publication = mode === "remote"
       ? await (await import("@/lib/portal/remote-store")).remotePublicationMap()
       : (await readDb()).publication;

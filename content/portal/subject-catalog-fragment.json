@@ -17,7 +17,7 @@
       ],
       "coverClassStatement": "Class 3",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -37,7 +37,7 @@
       ],
       "coverClassStatement": "Class 4",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -57,7 +57,7 @@
       ],
       "coverClassStatement": "Class 5",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -77,7 +77,7 @@
       ],
       "coverClassStatement": "Class 6",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -97,7 +97,7 @@
       ],
       "coverClassStatement": "Class 7",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -117,7 +117,7 @@
       ],
       "coverClassStatement": "Class 8",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -137,7 +137,7 @@
       ],
       "coverClassStatement": "Class 9",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -157,7 +157,7 @@
       ],
       "coverClassStatement": "Class 10",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -177,7 +177,7 @@
       ],
       "coverClassStatement": "Class 3",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -197,7 +197,7 @@
       ],
       "coverClassStatement": "Class 4",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -217,7 +217,7 @@
       ],
       "coverClassStatement": "Class 5",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -237,7 +237,7 @@
       ],
       "coverClassStatement": "Class 6",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -257,7 +257,7 @@
       ],
       "coverClassStatement": "Class 7",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -277,7 +277,7 @@
       ],
       "coverClassStatement": "Class 8",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -297,7 +297,7 @@
       ],
       "coverClassStatement": "Class 9",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -317,7 +317,7 @@
       ],
       "coverClassStatement": "Class 10",
       "mappingStatus": "extracted",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "feeInr": 49,
       "includedMockTests": 5,
       "mockTestFeeInr": 0
@@ -344,7 +344,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -1172,7 +1172,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -2000,7 +2000,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -2828,7 +2828,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -3656,7 +3656,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -4484,7 +4484,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -5312,7 +5312,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -6140,7 +6140,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -6968,7 +6968,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -7796,7 +7796,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -8624,7 +8624,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -9452,7 +9452,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -10280,7 +10280,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -11108,7 +11108,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -11936,7 +11936,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -12764,7 +12764,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -13592,7 +13592,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -14420,7 +14420,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -15248,7 +15248,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -16076,7 +16076,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -16904,7 +16904,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -17732,7 +17732,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -18560,7 +18560,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -19388,7 +19388,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -20216,7 +20216,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -21044,7 +21044,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -21872,7 +21872,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -22700,7 +22700,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -23528,7 +23528,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -24356,7 +24356,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -25184,7 +25184,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -26012,7 +26012,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -26840,7 +26840,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -27668,7 +27668,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -28496,7 +28496,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -29324,7 +29324,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -30152,7 +30152,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -30980,7 +30980,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -31808,7 +31808,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -32636,7 +32636,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -33458,13 +33458,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-03-mocks.docx",
-      "sourceSha256": "f544e6a3c9036ac757195ce3f9a570e9269ed1efee08400c23122c38b7c17f0a",
+      "sourceSha256": "3b32ebd8adcde18ada1889dd547c70cb5f45f331d415d8ba9c63968bfb4a9dde",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -34286,13 +34286,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-03-mocks.docx",
-      "sourceSha256": "f544e6a3c9036ac757195ce3f9a570e9269ed1efee08400c23122c38b7c17f0a",
+      "sourceSha256": "3b32ebd8adcde18ada1889dd547c70cb5f45f331d415d8ba9c63968bfb4a9dde",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -35114,13 +35114,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-03-mocks.docx",
-      "sourceSha256": "f544e6a3c9036ac757195ce3f9a570e9269ed1efee08400c23122c38b7c17f0a",
+      "sourceSha256": "3b32ebd8adcde18ada1889dd547c70cb5f45f331d415d8ba9c63968bfb4a9dde",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -35497,7 +35497,7 @@
             },
             {
               "key": "D",
-              "text": "4/0"
+              "text": "3/10"
             }
           ],
           "correct": "C",
@@ -35942,13 +35942,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-03-mocks.docx",
-      "sourceSha256": "f544e6a3c9036ac757195ce3f9a570e9269ed1efee08400c23122c38b7c17f0a",
+      "sourceSha256": "3b32ebd8adcde18ada1889dd547c70cb5f45f331d415d8ba9c63968bfb4a9dde",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -36770,13 +36770,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-03-mocks.docx",
-      "sourceSha256": "f544e6a3c9036ac757195ce3f9a570e9269ed1efee08400c23122c38b7c17f0a",
+      "sourceSha256": "3b32ebd8adcde18ada1889dd547c70cb5f45f331d415d8ba9c63968bfb4a9dde",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         3
@@ -37598,13 +37598,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-04-mocks.docx",
-      "sourceSha256": "d914fc84da637fcad91051e19d41717bab7603fa470f543c7f3b63cea2820d51",
+      "sourceSha256": "283c56894a7f2abdbd9ded2559250bdb014888756d1ed49376886b4be33672f0",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -38426,13 +38426,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-04-mocks.docx",
-      "sourceSha256": "d914fc84da637fcad91051e19d41717bab7603fa470f543c7f3b63cea2820d51",
+      "sourceSha256": "283c56894a7f2abdbd9ded2559250bdb014888756d1ed49376886b4be33672f0",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -39254,13 +39254,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-04-mocks.docx",
-      "sourceSha256": "d914fc84da637fcad91051e19d41717bab7603fa470f543c7f3b63cea2820d51",
+      "sourceSha256": "283c56894a7f2abdbd9ded2559250bdb014888756d1ed49376886b4be33672f0",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -40082,13 +40082,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-04-mocks.docx",
-      "sourceSha256": "d914fc84da637fcad91051e19d41717bab7603fa470f543c7f3b63cea2820d51",
+      "sourceSha256": "283c56894a7f2abdbd9ded2559250bdb014888756d1ed49376886b4be33672f0",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -40529,7 +40529,7 @@
             },
             {
               "key": "D",
-              "text": "5/0"
+              "text": "4/11"
             }
           ],
           "correct": "C",
@@ -40910,13 +40910,13 @@
       "maximumMarks": 25,
       "negativeMarking": "None",
       "sourceFilename": "math-class-04-mocks.docx",
-      "sourceSha256": "d914fc84da637fcad91051e19d41717bab7603fa470f543c7f3b63cea2820d51",
+      "sourceSha256": "283c56894a7f2abdbd9ded2559250bdb014888756d1ed49376886b4be33672f0",
       "questionCount": 25,
       "answerKeyAvailable": true,
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         4
@@ -41744,7 +41744,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -42572,7 +42572,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -43400,7 +43400,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -44228,7 +44228,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -45056,7 +45056,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         5
@@ -45884,7 +45884,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -46712,7 +46712,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -47540,7 +47540,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -48368,7 +48368,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -49196,7 +49196,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         6
@@ -50024,7 +50024,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -50852,7 +50852,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -51680,7 +51680,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -52508,7 +52508,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -53336,7 +53336,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         7
@@ -54164,7 +54164,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -54992,7 +54992,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -55820,7 +55820,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -56648,7 +56648,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -57476,7 +57476,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         8
@@ -58304,7 +58304,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -59132,7 +59132,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -59960,7 +59960,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -60788,7 +60788,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -61616,7 +61616,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         9
@@ -62444,7 +62444,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -63272,7 +63272,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -64100,7 +64100,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -64928,7 +64928,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10
@@ -65756,7 +65756,7 @@
       "explanationAvailable": true,
       "uploadStatus": "extracted",
       "reviewStatus": "checked_awaiting_organisational_approval",
-      "publicationStatus": "awaiting_approval",
+      "publicationStatus": "published",
       "sourceCheck": "Extracted from the owner-supplied mock booklet.",
       "assignedClasses": [
         10

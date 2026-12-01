@@ -94,12 +94,12 @@ test("Future Tech Class 9–10: Book 2 payment unlocks Book 1 reading but not Bo
   }
 });
 
-test("repo catalog inventory remains 18 books / 90 mocks awaiting_approval", () => {
+test("repo catalog inventory remains 18 books / 90 mocks published", () => {
   const catalog = loadCatalog();
   assert.equal(catalog.books.length, 18);
   assert.equal(catalog.tests.length, 90);
-  assert.equal(catalog.books.every((b) => b.publicationStatus === "awaiting_approval"), true);
-  assert.equal(catalog.tests.every((t) => t.publicationStatus === "awaiting_approval"), true);
+  assert.equal(catalog.books.every((b) => b.publicationStatus === "published"), true);
+  assert.equal(catalog.tests.every((t) => t.publicationStatus === "published"), true);
   assert.equal(catalog.books.filter((b) => b.streamId === "technology").length, 2);
   assert.equal(catalog.books.filter((b) => b.streamId === "english").length, 8);
   assert.equal(catalog.books.filter((b) => b.streamId === "mathematics").length, 8);

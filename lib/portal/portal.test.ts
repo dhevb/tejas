@@ -159,7 +159,8 @@ test("a student keeps the registered stream and class, and content stays closed 
   if (!otherBook.ok) assert.equal(otherBook.reason, "wrong_class");
   const beforePay = await accessFor(stored, "ft-book-1", "ft-b1-mt01");
   assert.equal(beforePay.ok, false);
-  if (!beforePay.ok) assert.equal(beforePay.reason, "unpublished");
+  // Catalog base is owner-published; unpaid learners still cannot open content.
+  if (!beforePay.ok) assert.equal(beforePay.reason, "unpaid");
 
   assert.equal((await setPublication({ actor: "staff", kind: "book", id: "ft-book-1", status: "published", reason: "Approved for this review environment." })).ok, true);
   assert.equal((await setPublication({ actor: "staff", kind: "test", id: "ft-b1-mt01", status: "published", reason: "Questions checked against the booklet." })).ok, true);
@@ -204,8 +205,9 @@ test("a student keeps the registered stream and class, and content stays closed 
   assert.deepEqual(class9View.books.map((book) => book.id), ["ft-book-1", "ft-book-2"]);
   assert.equal(class9View.books.every((book) => book.canRead === false), true);
 
-  const catalogStillClosed = JSON.parse(readFileSync(path.join(process.cwd(), "content/portal/catalog.json"), "utf8")) as { tests: { publicationStatus: string }[] };
-  assert.equal(catalogStillClosed.tests.every((item) => item.publicationStatus === "awaiting_approval"), true);
+  const catalogAfterLocalPublish = JSON.parse(readFileSync(path.join(process.cwd(), "content/portal/catalog.json"), "utf8")) as { tests: { publicationStatus: string }[] };
+  // setPublication writes the overlay only; owner-authorized catalog remains published.
+  assert.equal(catalogAfterLocalPublish.tests.every((item) => item.publicationStatus === "published"), true);
 
   const corrected = await correctRegistration({
     actor: "staff",
@@ -261,6 +263,8 @@ test("an unsigned publication request is refused and a local publication records
   const student = await readStudent(created.student.id);
   assert.ok(student);
   if (!student) return;
+  assert.equal((await setPublication({ actor: "staff", kind: "book", id: "ft-book-1", status: "awaiting_approval", reason: "Hold book closed for unsigned-publication check." })).ok, true);
+  assert.equal((await setPublication({ actor: "staff", kind: "test", id: "ft-b1-mt02", status: "awaiting_approval", reason: "Hold test closed for unsigned-publication check." })).ok, true);
   const closed = await accessFor(student, "ft-book-1", "ft-b1-mt02");
   assert.equal(closed.ok, false);
   if (!closed.ok) assert.equal(closed.reason, "unpublished");
@@ -391,7 +395,14 @@ test("payment status cannot be set by the student and a second report does not a
   const stillUnpaid = await accessFor(student, "ft-book-1");
   assert.equal(stillUnpaid.ok, false);
   if (!stillUnpaid.ok) assert.equal(stillUnpaid.reason, "unpaid");
-  const book2 = (await staffOverview()).rows.filter((item) => item.book.startsWith("Book 2"));
+  assert.equal((await setPublication({ actor: "staff", kind: "book", id: "ft-book-2", status: "awaiting_approval", reason: "Keep Future Tech Book 2 closed while reviewing Book 1 only." })).ok, true);
+  for (const testId of ["ft-b2-mt01", "ft-b2-mt02", "ft-b2-mt03", "ft-b2-mt04", "ft-b2-mt05"]) {
+    assert.equal((await setPublication({ actor: "staff", kind: "test", id: testId, status: "awaiting_approval", reason: "Keep Future Tech Book 2 mocks closed while reviewing Book 1 only." })).ok, true);
+  }
+  const book2 = (await staffOverview()).rows.filter(
+    (item) => item.stream === "TEJAS Future Tech" && (item.book.startsWith("Book 2:") || item.book === "Book 2"),
+  );
+  assert.ok(book2.length > 0);
   assert.equal(book2.every((item) => item.publicationStatus === "awaiting_approval"), true);
 });
 

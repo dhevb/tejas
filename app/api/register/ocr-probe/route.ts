@@ -46,7 +46,9 @@ export async function GET() {
 export async function POST(request: Request) {
   if (!probeAllowed()) return noStore({ ok: false, error: "Not found." }, 404);
   if (!sameOrigin(request)) return noStore({ ok: false, error: "Open this probe on the Preview host." }, 403);
-  if (!rateLimit(`ocr-probe:${clientKey(request)}`, 20, 60 * 60 * 1000)) {
+  const client = clientKey(request);
+  if (!client) return noStore({ ok: false, error: "Request could not be rate-limited safely." }, 503);
+  if (!rateLimit(`ocr-probe:${client}`, 20, 60 * 60 * 1000)) {
     return noStore({ ok: false, error: "Too many probe attempts." }, 429);
   }
 

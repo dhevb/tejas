@@ -7,7 +7,9 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return noStore({ ok: false, error: "Open this form on the TEJAS website." }, 403);
-  if (!rateLimit(`learn-register:${clientKey(request)}`, 8, 60 * 60 * 1000)) return noStore({ ok: false, error: "Too many attempts. Wait and try again." }, 429);
+  const client = clientKey(request);
+  if (!client) return noStore({ ok: false, error: "Request could not be rate-limited safely." }, 503);
+  if (!rateLimit(`learn-register:${client}`, 8, 60 * 60 * 1000)) return noStore({ ok: false, error: "Too many attempts. Wait and try again." }, 429);
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return noStore({ ok: false, error: "The form could not be read." }, 400);
   const result = await registerStudent(body);

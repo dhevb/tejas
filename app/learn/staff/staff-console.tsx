@@ -27,9 +27,33 @@ type Student = {
 };
 
 type Flag = { severity: string; code: string; detail: string };
-type Audit = { id: string; at: string; actor: string; action: string; studentId: string | null; reason: string };
+type Audit = {
+  id: string;
+  at: string;
+  action: string;
+  actor?: string;
+  studentId?: string | null;
+  reason?: string;
+};
 
-type Overview = { rows: Row[]; flags: Flag[]; students: Student[]; audit: Audit[] };
+type Capabilities = {
+  canMutatePublication: boolean;
+  canMutatePayments: boolean;
+  canMutateCorrections: boolean;
+  canCreateReviewers: boolean;
+  reviewerLoginEnabled: boolean;
+};
+
+type Overview = {
+  rows: Row[];
+  flags: Flag[];
+  students: Student[];
+  audit: Audit[];
+  role?: "owner" | "reviewer";
+  environment?: "preview" | "production" | "development";
+  paymentSummary?: { verified: number; reported: number; unpaid: number };
+  capabilities?: Capabilities;
+};
 
 type SectionId =
   | "overview"
@@ -44,16 +68,25 @@ type SectionId =
 const fieldClass =
   "mt-1 w-full rounded-xl border border-tejas-border bg-white px-3 py-2 text-sm text-tejas-ink shadow-sm focus:border-[#C6530A] focus:outline-none focus:ring-2 focus:ring-[#C6530A]/30";
 
-const SECTIONS: { id: SectionId; label: string }[] = [
-  { id: "overview", label: "Overview" },
-  { id: "inventory", label: "Inventory" },
-  { id: "quality", label: "Quality" },
-  { id: "publication", label: "Publication" },
-  { id: "students", label: "Corrections" },
-  { id: "payments", label: "Payments" },
-  { id: "reviewers", label: "Reviewers" },
-  { id: "audit", label: "Audit" },
-];
+function sectionsFor(role: "owner" | "reviewer" | undefined): { id: SectionId; label: string }[] {
+  const common: { id: SectionId; label: string }[] = [
+    { id: "overview", label: "Overview" },
+    { id: "inventory", label: "Inventory" },
+    { id: "quality", label: "Quality" },
+    { id: "audit", label: "Audit" },
+  ];
+  if (role === "owner") {
+    return [
+      ...common.slice(0, 3),
+      { id: "publication", label: "Publication" },
+      { id: "students", label: "Corrections" },
+      { id: "payments", label: "Payments" },
+      { id: "reviewers", label: "Reviewers" },
+      { id: "audit", label: "Audit" },
+    ];
+  }
+  return common;
+}
 
 function isBookRow(row: Row): boolean {
   return row.mockTest === "E-book file";
@@ -100,64 +133,143 @@ function streamLabel(key: string): string {
   return key;
 }
 
-export function StaffConsole() {
+function mapHttpError(status: number, fallback: string, bodyError?: string): string {
+  if (status === 401) return "Sign in again.";
+  if (status === 403) return "You do not have permission for this action.";
+  if (status === 429) return "Too many attempts. Wait and try again.";
+  return bodyError || fallback;
+}
+
+function publicationConfirmCopy(environment: Overview["environment"]): string {
+  if (environment === "preview") {
+    return "This writes to this Preview environment’s publication overlay / database. It does not deploy the website.";
+  }
+  if (environment === "production") {
+    return "This writes to the Production publication table. It does not deploy the website.";
+  }
+  return "This writes to this environment’s portal store. It does not deploy the website.";
+}
+
+export function StaffConsole({
+  reviewerLoginEnabled = false,
+  environment = "development",
+}: {
+  reviewerLoginEnabled?: boolean;
+  environment?: "preview" | "production" | "development";
+}) {
   const [token, setToken] = useState("");
+  const [reviewerEmail, setReviewerEmail] = useState("");
+  const [reviewerPassword, setReviewerPassword] = useState("");
   const [overview, setOverview] = useState<Overview | null>(null);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const [section, setSection] = useState<SectionId>("overview");
   const [streamFilter, setStreamFilter] = useState<string>("all");
   const [inventoryQuery, setInventoryQuery] = useState("");
   const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
   const [studentQuery, setStudentQuery] = useState("");
+  const [pubForm, setPubForm] = useState({ kind: "book", id: "", status: "awaiting_approval", reason: "" });
+  const [accountForm, setAccountForm] = useState({ email: "", password: "" });
 
   async function load() {
     const response = await fetch("/api/learn/staff/overview", { cache: "no-store" });
     if (response.status === 401) {
       setOverview(null);
-      return;
+      return false;
     }
     const body = (await response.json()) as Overview & { ok?: boolean; error?: string };
     if (!response.ok || !body.ok) {
-      setError(body.error || "The inventory could not be loaded.");
-      return;
+      setError(mapHttpError(response.status, "The inventory could not be loaded.", body.error));
+      return false;
     }
     setOverview(body);
+    setError("");
+    return true;
   }
 
   useEffect(() => {
     void load();
   }, []);
 
-  async function signIn(event: React.FormEvent) {
+  async function signInOwner(event: React.FormEvent) {
     event.preventDefault();
     setError("");
-    const response = await fetch("/api/register/admin/session", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token }),
-    });
-    const body = (await response.json()) as { ok?: boolean; error?: string };
-    if (!response.ok || !body.ok) {
-      setError(body.error || "Staff sign-in failed.");
-      return;
+    setBusy(true);
+    try {
+      const response = await fetch("/api/register/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+      const body = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !body.ok) {
+        setError(mapHttpError(response.status, "Staff sign-in failed.", body.error));
+        return;
+      }
+      await load();
+    } finally {
+      setBusy(false);
     }
-    await load();
   }
 
-  async function post(url: string, payload: unknown) {
+  async function signInReviewer(event: React.FormEvent) {
+    event.preventDefault();
     setError("");
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const body = (await response.json()) as { ok?: boolean; error?: string };
-    if (!response.ok || !body.ok) {
-      setError(body.error || "The change was not saved.");
-      return;
+    setBusy(true);
+    try {
+      const response = await fetch("/api/learn/staff/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: reviewerEmail, password: reviewerPassword }),
+      });
+      const body = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !body.ok) {
+        setError(mapHttpError(response.status, "Staff sign-in failed.", body.error));
+        return;
+      }
+      setReviewerPassword("");
+      await load();
+    } finally {
+      setBusy(false);
     }
-    await load();
   }
+
+  async function signOut() {
+    setError("");
+    setBusy(true);
+    try {
+      await fetch("/api/learn/staff/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      setOverview(null);
+      setSection("overview");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function post(url: string, payload: unknown): Promise<boolean> {
+    setError("");
+    setBusy(true);
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !body.ok) {
+        setError(mapHttpError(response.status, "The change was not saved.", body.error));
+        return false;
+      }
+      await load();
+      return true;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const role = overview?.role;
+  const nav = sectionsFor(role);
+  const env = overview?.environment ?? environment;
 
   const stats = useMemo(() => {
     if (!overview) return null;
@@ -186,6 +298,11 @@ export function StaffConsole() {
       const s = `${flag.severity} ${flag.code}`.toLowerCase();
       return s.includes("conflict") || s.includes("error") || s.includes("warn") || flag.severity.toLowerCase() !== "info";
     });
+    const summary = overview.paymentSummary ?? {
+      verified: overview.students.reduce((n, student) => n + student.payment.filter((p) => p.status === "verified").length, 0),
+      reported: overview.students.reduce((n, student) => n + student.payment.filter((p) => p.status === "reported").length, 0),
+      unpaid: overview.students.reduce((n, student) => n + student.payment.filter((p) => p.status === "unpaid").length, 0),
+    };
     return {
       publishedBooks,
       awaitingBooks,
@@ -195,18 +312,9 @@ export function StaffConsole() {
       testTotal: testRows.length,
       byStream,
       conflictFlags,
-      paymentVerified: overview.students.reduce(
-        (n, student) => n + student.payment.filter((p) => p.status === "verified").length,
-        0,
-      ),
-      paymentReported: overview.students.reduce(
-        (n, student) => n + student.payment.filter((p) => p.status === "reported").length,
-        0,
-      ),
-      paymentUnpaid: overview.students.reduce(
-        (n, student) => n + student.payment.filter((p) => p.status === "unpaid").length,
-        0,
-      ),
+      paymentVerified: summary.verified,
+      paymentReported: summary.reported,
+      paymentUnpaid: summary.unpaid,
     };
   }, [overview]);
 
@@ -258,37 +366,89 @@ export function StaffConsole() {
 
   if (!overview) {
     return (
-      <form
-        onSubmit={signIn}
-        className="mx-auto max-w-md space-y-4 rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas"
-      >
-        <p className="text-sm font-semibold text-tejas-blue">Owner-only access</p>
-        <p className="text-sm text-tejas-muted">
-          School staff do not receive inventory accounts. Use the owner access token configured on the
-          server.
-        </p>
-        <label className="block text-sm font-semibold text-tejas-ink">
-          Owner access token
-          <input
-            className={fieldClass}
-            type="password"
-            value={token}
-            onChange={(event) => setToken(event.target.value)}
-            autoComplete="off"
-          />
-        </label>
-        {error ? (
-          <p className="text-sm text-tejas-error" role="alert">
-            {error}
+      <div className="mx-auto max-w-md space-y-6">
+        <form
+          onSubmit={signInOwner}
+          className="space-y-4 rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas"
+        >
+          <p className="text-sm font-semibold text-tejas-blue">Owner recovery access</p>
+          <p className="text-sm text-tejas-muted">
+            Use the owner access token configured on the server. School staff do not receive inventory accounts.
           </p>
+          <label className="block text-sm font-semibold text-tejas-ink">
+            Owner access token
+            <input
+              className={fieldClass}
+              type="password"
+              value={token}
+              onChange={(event) => setToken(event.target.value)}
+              autoComplete="off"
+              disabled={busy}
+            />
+          </label>
+          {error ? (
+            <p className="text-sm text-tejas-error" role="alert">
+              {error}
+            </p>
+          ) : null}
+          <Button type="submit" disabled={busy}>
+            Open as owner
+          </Button>
+        </form>
+        {reviewerLoginEnabled ? (
+          <form
+            onSubmit={signInReviewer}
+            className="space-y-4 rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas"
+          >
+            <p className="text-sm font-semibold text-tejas-blue">Reviewer sign-in</p>
+            <p className="text-sm text-tejas-muted">Read-only Learn inventory access for authorised content reviewers.</p>
+            <label className="block text-sm font-semibold text-tejas-ink">
+              Email
+              <input
+                className={fieldClass}
+                type="email"
+                value={reviewerEmail}
+                onChange={(event) => setReviewerEmail(event.target.value)}
+                autoComplete="username"
+                disabled={busy}
+              />
+            </label>
+            <label className="block text-sm font-semibold text-tejas-ink">
+              Password
+              <input
+                className={fieldClass}
+                type="password"
+                value={reviewerPassword}
+                onChange={(event) => setReviewerPassword(event.target.value)}
+                autoComplete="current-password"
+                disabled={busy}
+              />
+            </label>
+            <Button type="submit" disabled={busy} variant="outline">
+              Sign in as reviewer
+            </Button>
+          </form>
         ) : null}
-        <Button type="submit">Open the inventory</Button>
-      </form>
+      </div>
     );
   }
 
   return (
     <div className="space-y-6" style={{ ["--staff-accent" as string]: "#C6530A" }}>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-tejas-border bg-white px-4 py-3">
+        <div className="text-sm text-tejas-muted">
+          Signed in as <span className="font-semibold text-tejas-ink">{role === "owner" ? "Owner" : "Reviewer"}</span>
+          {" · "}
+          Environment:{" "}
+          <span className="font-semibold text-tejas-ink">
+            {env === "production" ? "Production" : env === "preview" ? "Preview" : "Development"}
+          </span>
+        </div>
+        <Button type="button" variant="outline" onClick={() => void signOut()} disabled={busy}>
+          Sign out
+        </Button>
+      </div>
+
       {error ? (
         <p className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-tejas-error" role="alert">
           {error}
@@ -300,7 +460,7 @@ export function StaffConsole() {
         aria-label="Staff dashboard sections"
       >
         <ul className="flex min-w-max gap-1">
-          {SECTIONS.map((item) => (
+          {nav.map((item) => (
             <li key={item.id}>
               <button
                 type="button"
@@ -366,8 +526,8 @@ export function StaffConsole() {
             <div className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
               <p className="font-semibold text-tejas-blue">Publication states</p>
               <p className="mt-2 text-tejas-muted">
-                Published opens only after verified ₹49 payment and matching stream/class. Awaiting
-                approval stays closed to students.
+                Published opens only after verified ₹49 payment and matching stream/class. Awaiting approval stays closed
+                to students.
               </p>
             </div>
             <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 text-sm">
@@ -391,8 +551,7 @@ export function StaffConsole() {
               Content inventory
             </h2>
             <p className="mt-1 text-sm text-tejas-muted">
-              Stream filters and searchable book groups. Expand a book for mock tests, source files, and
-              status detail.
+              Stream filters and searchable book groups. Expand a book for mock tests, source files, and status detail.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -465,8 +624,8 @@ export function StaffConsole() {
                           >
                             <p className="font-semibold text-tejas-ink">{mock.mockTest}</p>
                             <p className="mt-1 text-tejas-muted">
-                              Classes {mock.classes} · Questions {mock.questionCount ?? "—"} · Answer key{" "}
-                              {mock.answerKey} · Explanations {mock.explanations}
+                              Classes {mock.classes} · Questions {mock.questionCount ?? "—"} · Answer key {mock.answerKey}{" "}
+                              · Explanations {mock.explanations}
                             </p>
                             <p className="mt-1 text-tejas-muted">Source: {mock.sourceFilename}</p>
                             <div className="mt-2 flex flex-wrap gap-2">
@@ -498,16 +657,16 @@ export function StaffConsole() {
               Quality review
             </h2>
             <p className="mt-1 text-sm text-tejas-muted">
-              Upload status, content review status, and publication status are separate. Catalog flags and
-              source-file issues stay visible here.
+              Upload status, content review status, and publication status are separate. Catalog flags and source-file
+              issues stay visible here.
             </p>
           </div>
           <div className="rounded-2xl border border-tejas-border bg-white p-4 text-sm text-tejas-muted">
             <p>
               <strong className="text-tejas-ink">Upload</strong> — whether the source file is stored.{" "}
               <strong className="text-tejas-ink">Review</strong> — mapping / content review outcome.{" "}
-              <strong className="text-tejas-ink">Publication</strong> — whether students can open the item
-              after verified payment.
+              <strong className="text-tejas-ink">Publication</strong> — whether students can open the item after verified
+              payment.
             </p>
           </div>
           <ul className="space-y-3">
@@ -573,60 +732,89 @@ export function StaffConsole() {
         </section>
       ) : null}
 
-      {section === "publication" ? (
+      {section === "publication" && role === "owner" ? (
         <section className="space-y-4 rounded-3xl border border-tejas-border bg-white p-6" aria-labelledby="staff-pub-heading">
           <div>
             <h2 id="staff-pub-heading" className="text-2xl font-bold text-tejas-blue">
               Publication management
             </h2>
             <p className="mt-2 text-sm text-tejas-muted">
-              Saving a publication status writes it to the production database and records the staff
-              identity and reason in the audit trail. The catalog seed stays awaiting approval; the
-              publication table is the status students see. Save only when that status should change. Do
-              not save again for an item that is already published. A published item opens only for a
-              student with the matching stream, class and a verified payment. An item left awaiting
-              approval stays closed.
+              {env === "preview"
+                ? "Saving a publication status writes it to this Preview environment’s publication overlay / database"
+                : env === "production"
+                  ? "Saving a publication status writes it to the Production publication table"
+                  : "Saving a publication status writes it to this environment’s portal store"}{" "}
+              and records the staff identity and reason in the audit trail. The catalog seed stays awaiting approval; the
+              publication table is the status students see. Save only when that status should change. Do not save again
+              for an item that is already published.
             </p>
           </div>
           <form
             className="grid gap-3 sm:grid-cols-2"
             onSubmit={(event) => {
               event.preventDefault();
-              const form = new FormData(event.currentTarget);
-              const kind = String(form.get("kind") || "");
-              const id = String(form.get("id") || "");
-              const status = String(form.get("status") || "");
-              const reason = String(form.get("reason") || "");
               const confirmed = window.confirm(
-                `Confirm publication change?\n\nKind: ${kind}\nId: ${id}\nNew status: ${status}\n\nThis writes to the Production publication table. It does not deploy the website.`,
+                `Confirm publication change?\n\nKind: ${pubForm.kind}\nId: ${pubForm.id}\nNew status: ${pubForm.status}\n\n${publicationConfirmCopy(env)}`,
               );
               if (!confirmed) return;
-              void post("/api/learn/staff/publication", { kind, id, status, reason });
+              void post("/api/learn/staff/publication", pubForm).then((ok) => {
+                if (ok) setPubForm({ kind: "book", id: "", status: "awaiting_approval", reason: "" });
+              });
             }}
           >
             <label className="text-sm font-semibold">
               Kind
-              <select className={fieldClass} name="kind">
+              <select
+                className={fieldClass}
+                name="kind"
+                value={pubForm.kind}
+                disabled={busy}
+                onChange={(event) => setPubForm((prev) => ({ ...prev, kind: event.target.value }))}
+              >
                 <option value="book">Book</option>
                 <option value="test">Mock test</option>
               </select>
             </label>
             <label className="text-sm font-semibold">
               Id
-              <input className={fieldClass} name="id" required placeholder="ft-book-1 or ft-b1-mt01" />
+              <input
+                className={fieldClass}
+                name="id"
+                required
+                disabled={busy}
+                value={pubForm.id}
+                onChange={(event) => setPubForm((prev) => ({ ...prev, id: event.target.value }))}
+                placeholder="ft-book-1 or ft-b1-mt01"
+              />
             </label>
             <label className="text-sm font-semibold">
               Status
-              <select className={fieldClass} name="status">
+              <select
+                className={fieldClass}
+                name="status"
+                value={pubForm.status}
+                disabled={busy}
+                onChange={(event) => setPubForm((prev) => ({ ...prev, status: event.target.value }))}
+              >
                 <option value="awaiting_approval">Awaiting approval</option>
                 <option value="published">Published</option>
               </select>
             </label>
             <label className="text-sm font-semibold sm:col-span-2">
               Reason
-              <input className={fieldClass} name="reason" required minLength={10} />
+              <input
+                className={fieldClass}
+                name="reason"
+                required
+                minLength={10}
+                disabled={busy}
+                value={pubForm.reason}
+                onChange={(event) => setPubForm((prev) => ({ ...prev, reason: event.target.value }))}
+              />
             </label>
-            <Button type="submit">Save publication status</Button>
+            <Button type="submit" disabled={busy}>
+              Save publication status
+            </Button>
           </form>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
             Confirmation is required before every save. Publication state is never changed silently.
@@ -634,15 +822,14 @@ export function StaffConsole() {
         </section>
       ) : null}
 
-      {section === "students" ? (
+      {section === "students" && role === "owner" ? (
         <section className="space-y-4" aria-labelledby="staff-students-heading">
           <div>
             <h2 id="staff-students-heading" className="text-2xl font-bold text-tejas-blue">
               Student access corrections
             </h2>
             <p className="mt-1 text-sm text-tejas-muted">
-              Correct stream or class with a recorded reason. Existing authorization and audit rules are
-              unchanged. Only fields needed for correction are shown.
+              Correct stream or class with a recorded reason. Only fields needed for correction are shown.
             </p>
           </div>
           <label className="block max-w-xl text-sm font-semibold">
@@ -675,59 +862,33 @@ export function StaffConsole() {
                     )}
                   </div>
                 </div>
-                <form
-                  className="mt-3 grid gap-2 sm:grid-cols-2"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    const form = new FormData(event.currentTarget);
-                    const streamId = String(form.get("streamId") || "");
-                    const classLevel = String(form.get("classLevel") || "");
-                    void post("/api/learn/staff/correction", {
-                      studentId: student.id,
-                      streamId: streamId || undefined,
-                      classLevel: classLevel ? Number(classLevel) : undefined,
-                      reason: form.get("reason"),
-                    });
-                  }}
-                >
-                  <select className={fieldClass} name="streamId">
-                    <option value="">Keep stream</option>
-                    <option value="english">TEJAS English</option>
-                    <option value="mathematics">TEJAS Mathematics</option>
-                    <option value="technology">TEJAS Future Tech</option>
-                  </select>
-                  <input className={fieldClass} name="classLevel" inputMode="numeric" placeholder="Corrected class" />
-                  <input
-                    className={`${fieldClass} sm:col-span-2`}
-                    name="reason"
-                    required
-                    minLength={10}
-                    placeholder="Reason for the correction"
-                  />
-                  <Button type="submit" variant="outline">
-                    Record correction
-                  </Button>
-                </form>
+                <CorrectionForm
+                  studentId={student.id}
+                  busy={busy}
+                  onSubmit={async (payload) => post("/api/learn/staff/correction", payload)}
+                />
               </li>
             ))}
           </ul>
         </section>
       ) : null}
 
-      {section === "payments" ? (
+      {section === "payments" && role === "owner" ? (
         <section className="space-y-4" aria-labelledby="staff-payments-heading">
           <div>
             <h2 id="staff-payments-heading" className="text-2xl font-bold text-tejas-blue">
               Payment verification
             </h2>
             <p className="mt-1 text-sm text-tejas-muted">
-              Proof submitted by a student is not bank verification. Only reported entitlements can be
-              verified or rejected here. Existing payment verification logic is unchanged.
+              Proof submitted by a student is not bank verification. Only reported entitlements can be verified or
+              rejected here.
             </p>
           </div>
           <ul className="space-y-4">
             {overview.students
-              .filter((student) => student.payment.some((item) => item.status === "reported" || item.status === "verified" || item.status === "unpaid"))
+              .filter((student) =>
+                student.payment.some((item) => item.status === "reported" || item.status === "verified" || item.status === "unpaid"),
+              )
               .map((student) => (
                 <li key={`pay-${student.id}`} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
                   <p className="font-semibold text-tejas-ink">
@@ -742,34 +903,12 @@ export function StaffConsole() {
                           <span className="text-tejas-muted">₹{item.amountInr}</span>
                         </div>
                         {item.status === "reported" ? (
-                          <form
-                            className="mt-3 flex flex-wrap gap-2"
-                            onSubmit={(event) => {
-                              event.preventDefault();
-                              const form = new FormData(event.currentTarget);
-                              void post("/api/learn/staff/payment", {
-                                studentId: student.id,
-                                bookId: item.bookId,
-                                decision: form.get("decision"),
-                                note: form.get("note"),
-                              });
-                            }}
-                          >
-                            <input
-                              className={fieldClass}
-                              name="note"
-                              required
-                              minLength={5}
-                              placeholder={`Note for ${item.bookId}`}
-                            />
-                            <select className={fieldClass} name="decision">
-                              <option value="verified">Verify</option>
-                              <option value="rejected">Reject</option>
-                            </select>
-                            <Button type="submit" variant="secondary">
-                              Save payment
-                            </Button>
-                          </form>
+                          <PaymentForm
+                            studentId={student.id}
+                            bookId={item.bookId}
+                            busy={busy}
+                            onSubmit={async (payload) => post("/api/learn/staff/payment", payload)}
+                          />
                         ) : null}
                       </li>
                     ))}
@@ -780,27 +919,35 @@ export function StaffConsole() {
         </section>
       ) : null}
 
-      {section === "reviewers" ? (
+      {section === "reviewers" && role === "owner" ? (
         <section className="max-w-xl space-y-3 rounded-2xl border border-tejas-border bg-white p-4" aria-labelledby="staff-reviewers-heading">
           <h2 id="staff-reviewers-heading" className="text-lg font-bold text-tejas-blue">
             Create a learn content reviewer
           </h2>
           <p className="text-sm text-tejas-muted">
             Owner-only. Creates a learn-portal content reviewer — not a school registration staff account.
-            School staff do not receive dashboard access.
           </p>
           <form
             className="space-y-3"
             onSubmit={(event) => {
               event.preventDefault();
-              const form = new FormData(event.currentTarget);
-              void post("/api/learn/staff/accounts", { email: form.get("email"), password: form.get("password") });
-              event.currentTarget.reset();
+              void post("/api/learn/staff/accounts", accountForm).then((ok) => {
+                if (ok) setAccountForm({ email: "", password: "" });
+              });
             }}
           >
             <label className="block text-sm font-semibold">
               Email
-              <input className={fieldClass} name="email" type="email" required autoComplete="off" />
+              <input
+                className={fieldClass}
+                name="email"
+                type="email"
+                required
+                autoComplete="off"
+                disabled={busy}
+                value={accountForm.email}
+                onChange={(event) => setAccountForm((prev) => ({ ...prev, email: event.target.value }))}
+              />
             </label>
             <label className="block text-sm font-semibold">
               Password
@@ -811,9 +958,14 @@ export function StaffConsole() {
                 required
                 minLength={8}
                 autoComplete="new-password"
+                disabled={busy}
+                value={accountForm.password}
+                onChange={(event) => setAccountForm((prev) => ({ ...prev, password: event.target.value }))}
               />
             </label>
-            <Button type="submit">Create account</Button>
+            <Button type="submit" disabled={busy}>
+              Create account
+            </Button>
           </form>
         </section>
       ) : null}
@@ -823,12 +975,21 @@ export function StaffConsole() {
           <h2 id="staff-audit-heading" className="text-2xl font-bold text-tejas-blue">
             Audit trail
           </h2>
-          <p className="text-sm text-tejas-muted">Recent staff actions returned by the overview API.</p>
+          <p className="text-sm text-tejas-muted">
+            {role === "reviewer"
+              ? "Restricted content-publication events only. Student identifiers are omitted."
+              : "Recent staff actions returned by the overview API."}
+          </p>
           <ul className="space-y-2 text-sm">
             {overview.audit.map((item) => (
               <li key={item.id} className="rounded-xl border border-tejas-border bg-white px-3 py-2">
-                <span className="font-semibold">{item.action}</span> · {item.actor} · {item.studentId ?? "content"} ·{" "}
-                {item.reason}
+                <span className="font-semibold">{item.action}</span>
+                {role === "owner" ? (
+                  <>
+                    {" "}
+                    · {item.actor ?? "staff"} · {item.studentId ?? "content"} · {item.reason ?? ""}
+                  </>
+                ) : null}
                 {item.at ? <span className="mt-0.5 block text-xs text-tejas-muted">{item.at}</span> : null}
               </li>
             ))}
@@ -836,5 +997,115 @@ export function StaffConsole() {
         </section>
       ) : null}
     </div>
+  );
+}
+
+function CorrectionForm({
+  studentId,
+  busy,
+  onSubmit,
+}: {
+  studentId: string;
+  busy: boolean;
+  onSubmit: (payload: Record<string, unknown>) => Promise<boolean>;
+}) {
+  const [streamId, setStreamId] = useState("");
+  const [classLevel, setClassLevel] = useState("");
+  const [reason, setReason] = useState("");
+  return (
+    <form
+      className="mt-3 grid gap-2 sm:grid-cols-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void onSubmit({
+          studentId,
+          streamId: streamId || undefined,
+          classLevel: classLevel ? Number(classLevel) : undefined,
+          reason,
+        }).then((ok) => {
+          if (ok) {
+            setStreamId("");
+            setClassLevel("");
+            setReason("");
+          }
+        });
+      }}
+    >
+      <select className={fieldClass} name="streamId" value={streamId} disabled={busy} onChange={(e) => setStreamId(e.target.value)}>
+        <option value="">Keep stream</option>
+        <option value="english">TEJAS English</option>
+        <option value="mathematics">TEJAS Mathematics</option>
+        <option value="technology">TEJAS Future Tech</option>
+      </select>
+      <input
+        className={fieldClass}
+        name="classLevel"
+        inputMode="numeric"
+        placeholder="Corrected class"
+        disabled={busy}
+        value={classLevel}
+        onChange={(e) => setClassLevel(e.target.value)}
+      />
+      <input
+        className={`${fieldClass} sm:col-span-2`}
+        name="reason"
+        required
+        minLength={10}
+        placeholder="Reason for the correction"
+        disabled={busy}
+        value={reason}
+        onChange={(e) => setReason(e.target.value)}
+      />
+      <Button type="submit" variant="outline" disabled={busy}>
+        Record correction
+      </Button>
+    </form>
+  );
+}
+
+function PaymentForm({
+  studentId,
+  bookId,
+  busy,
+  onSubmit,
+}: {
+  studentId: string;
+  bookId: string;
+  busy: boolean;
+  onSubmit: (payload: Record<string, unknown>) => Promise<boolean>;
+}) {
+  const [note, setNote] = useState("");
+  const [decision, setDecision] = useState("verified");
+  return (
+    <form
+      className="mt-3 flex flex-wrap gap-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void onSubmit({ studentId, bookId, decision, note }).then((ok) => {
+          if (ok) {
+            setNote("");
+            setDecision("verified");
+          }
+        });
+      }}
+    >
+      <input
+        className={fieldClass}
+        name="note"
+        required
+        minLength={5}
+        placeholder={`Note for ${bookId}`}
+        disabled={busy}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+      />
+      <select className={fieldClass} name="decision" disabled={busy} value={decision} onChange={(e) => setDecision(e.target.value)}>
+        <option value="verified">Verify</option>
+        <option value="rejected">Reject</option>
+      </select>
+      <Button type="submit" variant="secondary" disabled={busy}>
+        Save payment
+      </Button>
+    </form>
   );
 }

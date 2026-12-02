@@ -24,7 +24,9 @@ function blockAutoApproval(decision: PaymentDecision, reason: string): PaymentDe
 
 export async function POST(request: Request, context: { params: Promise<{ reference: string }> }) {
   if (!sameOrigin(request)) return noStore({ ok: false, formErrors: ["Open this page on the TEJAS website and try again."] }, 403);
-  if (!rateLimit(`receipt:${clientKey(request)}`, 8, 60 * 60 * 1000)) return noStore({ ok: false, formErrors: ["Too many attempts. Wait and try again."] }, 429);
+  const client = clientKey(request);
+  if (!client) return noStore({ ok: false, formErrors: ["Request could not be rate-limited safely."] }, 503);
+  if (!rateLimit(`receipt:${client}`, 8, 60 * 60 * 1000)) return noStore({ ok: false, formErrors: ["Too many attempts. Wait and try again."] }, 429);
   const { reference } = await context.params;
   if (!referenceIsValid(reference)) return noStore({ ok: false, formErrors: ["Registration not found."] }, 404);
   const payment = await readPaymentConfig();

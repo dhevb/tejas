@@ -1,0 +1,193 @@
+{
+  "generatedAt": "2026-12-02T03:10:55.822Z",
+  "base": "https://tejas-mzlv0u9zc-dhe-projects.vercel.app",
+  "tests": [
+    {
+      "name": "preview_session_endpoint_reachable",
+      "pass": true,
+      "status": 405,
+      "instanceHints": {
+        "xVercelId": "bom1::iad1::4nx5k-1796181059984-2f58306135e8",
+        "xVercelCache": "MISS",
+        "server": "Vercel"
+      }
+    },
+    {
+      "name": "owner_recovery_login",
+      "pass": true,
+      "status": 200,
+      "instanceHints": {
+        "xVercelId": "bom1::iad1::fjn8k-1796181064910-cae5d4fef632",
+        "xVercelCache": "MISS",
+        "server": "Vercel"
+      }
+    },
+    {
+      "name": "owner_overview_after_login",
+      "pass": true,
+      "status": 200,
+      "instanceHints": {
+        "xVercelId": "bom1::iad1::7nvhs-1796181070444-1dcdffbdd4a1",
+        "xVercelCache": "MISS",
+        "server": "Vercel"
+      }
+    },
+    {
+      "name": "owner_logout",
+      "pass": true,
+      "status": 200,
+      "revokedVia": "postgres_bump_or_clear",
+      "instanceHints": {
+        "xVercelId": "bom1::iad1::mt2fg-1796181078585-e716b8a8825b",
+        "xVercelCache": "MISS",
+        "server": "Vercel"
+      }
+    },
+    {
+      "name": "old_session_rejected_after_logout",
+      "pass": true,
+      "statuses": [
+        401,
+        401
+      ],
+      "vercelIds": [
+        "bom1::iad1::c8hzt-1796181083763-7825106d87a4",
+        "bom1::iad1::7nvhs-1796181088682-9f5ec01f387f"
+      ]
+    },
+    {
+      "name": "reviewer_login",
+      "pass": false,
+      "status": 429
+    },
+    {
+      "name": "r3_login_rate_limit_redis_path",
+      "pass": true,
+      "detail": {
+        "sameStatuses": [
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ],
+        "denyCount": 12,
+        "failClosed503": 0,
+        "aliasStatuses": [
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ],
+        "mixedIpSample": [
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ]
+      }
+    },
+    {
+      "name": "r3_cross_instance_shared_counter_evidence",
+      "pass": true,
+      "distinctVercelIds": 12
+    },
+    {
+      "name": "redis_live_atomics",
+      "pass": false,
+      "blocked": true,
+      "reason": "UPSTASH_REDIS_REST_* not in process env for local probe"
+    }
+  ],
+  "crossInstance": {
+    "claimed": true,
+    "evidence": [
+      {
+        "check": "post_logout_rejection_two_requests",
+        "statuses": [
+          401,
+          401
+        ],
+        "vercelIds": [
+          "bom1::iad1::c8hzt-1796181083763-7825106d87a4",
+          "bom1::iad1::7nvhs-1796181088682-9f5ec01f387f"
+        ],
+        "distinctIdStrings": 2
+      },
+      {
+        "check": "r3_alias_wave_same_ip",
+        "statuses": [
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ],
+        "vercelIds": [
+          "bom1::iad1::wjxf2-1796181217631-e13b45d18c38",
+          "bom1::iad1::pzmxz-1796181222094-8c11e7c63b3a",
+          "bom1::iad1::wjxf2-1796181226805-e56a57b38bd9",
+          "bom1::iad1::6fxsm-1796181231273-4375b1cd2532",
+          "bom1::iad1::xcc9s-1796181235713-f0c59a5cfcdb",
+          "bom1::iad1::g4wjh-1796181240830-4e8c82876e80"
+        ]
+      },
+      {
+        "check": "r3_same_ip_login_burst",
+        "statuses": [
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ],
+        "denyCount": 12,
+        "failClosed503": 0,
+        "distinctVercelIds": 12,
+        "vercelIdsSample": [
+          "bom1::iad1::f24v2-1796181158826-d8915902d431",
+          "bom1::iad1::rj74s-1796181164678-5168677d4347",
+          "bom1::iad1::8c8pd-1796181169368-8771477d76d3",
+          "bom1::iad1::hgr9m-1796181174027-73375ef8ee2c",
+          "bom1::iad1::7nvhs-1796181180404-88968fb67ceb"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Live Redis atomics require a scoped Preview env pull into process env for this script."
+  ],
+  "summary": {
+    "total": 9,
+    "pass": 7,
+    "fail": 1,
+    "blocked": 1,
+    "skipped": 0,
+    "crossInstanceClaimed": true
+  }
+}

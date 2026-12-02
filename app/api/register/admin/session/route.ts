@@ -18,7 +18,9 @@ function withCookie(body: unknown, status: number, cookie: string | null) {
  */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return noStore({ ok: false, error: "Open the staff page on this website." }, 403);
-  if (!rateLimit(`staff:${clientKey(request)}`, 8, 15 * 60 * 1000)) return noStore({ ok: false, error: "Too many attempts." }, 429);
+  const client = clientKey(request);
+  if (!client) return noStore({ ok: false, error: "Request could not be rate-limited safely." }, 503);
+  if (!rateLimit(`staff:${client}`, 8, 15 * 60 * 1000)) return noStore({ ok: false, error: "Too many attempts." }, 429);
   const body = (await request.json().catch(() => null)) as { token?: unknown; email?: unknown; password?: unknown } | null;
   const email = typeof body?.email === "string" ? body.email.trim() : "";
   const password = typeof body?.password === "string" ? body.password : "";

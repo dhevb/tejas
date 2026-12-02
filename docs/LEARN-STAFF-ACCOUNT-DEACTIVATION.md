@@ -31,6 +31,20 @@ Protection stack is the existing one: same-origin check → `requireLearnStaffRe
 - **Audit:** an actual change writes a `deactivate-staff` event to `tejas_learn_audit`
   (actor = Owner label, `after_state: { id, active: false }`), following the existing
   `create-staff` convention.
+- **Audit reliability:** the audit write is status-checked, and a failed audit is never
+  reported as success. If the audit cannot be recorded after a change, the route undoes
+  its own just-applied change within the same request (compensating rollback) and returns
+  `503 { ok: false, auditRecorded: false, deactivated: false }` — the account is left
+  unchanged and the Owner can simply retry. If the rollback itself cannot complete, the
+  route returns `503` with `deactivated: true, partialFailure: true`, explicitly flagging
+  that manual reconciliation is required; it never returns `200` in that state.
+- **Atomicity note:** the mutation and the audit insert are two REST calls, so the
+  compensation above is saga-style consistency, not a database transaction. A truly
+  atomic variant (single Postgres RPC performing the `UPDATE` and audit `INSERT` in one
+  transaction, or a trigger-written audit) would require a SQL migration and is **not**
+  implemented here — it needs separate Owner approval. The current design was chosen
+  because it needs no schema change and its only unrecoverable state is explicitly
+  reported rather than hidden.
 - **Effect:** the existing read paths already enforce the flag — `authenticateStaff`
   rejects inactive accounts (login fails) and `activeStaffAccount` returns null, so any
   session issued before deactivation stops resolving on its next request.
@@ -41,10 +55,12 @@ Protection stack is the existing one: same-origin check → `requireLearnStaffRe
 
 ## Tests
 
-`lib/registration/learn-staff-deactivation.test.ts` (8 tests): Owner 200 + field integrity +
+`lib/registration/learn-staff-deactivation.test.ts` (11 tests): Owner 200 + field integrity +
 single-column PATCH + audit; Reviewer 403; unauthenticated 401 / cross-origin 403;
 idempotent repeat; login and pre-existing session rejected after deactivation;
-missing/malformed/unknown ID; directory failure fail-closed 503; mutation rate-limit 429.
+missing/malformed/unknown ID; directory failure fail-closed 503; mutation rate-limit 429;
+audit write failure → rollback + 503 (never success); clean recovery on retry after a
+transient audit failure; audit failure + failed rollback → explicit partial-failure 503.
 
 ## Phase B (not part of implementation)
 

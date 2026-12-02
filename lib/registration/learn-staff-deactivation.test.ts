@@ -25,7 +25,11 @@ type MockState = {
   sessionVersions: Map<string, number>;
   patches: { id: string; body: Record<string, unknown> }[];
   audits: Record<string, unknown>[];
+  auditAttempts: number;
   staffGetFails?: boolean;
+  auditStatus?: number;
+  auditThrows?: boolean;
+  failReactivationPatch?: boolean;
 };
 
 function seedState(): MockState {
@@ -43,6 +47,7 @@ function seedState(): MockState {
     ]),
     patches: [],
     audits: [],
+    auditAttempts: 0,
   };
 }
 
@@ -85,6 +90,9 @@ function installFetchMock(state: MockState): () => void {
         const id = match ? decodeURIComponent(match[1]) : "";
         const body = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
         state.patches.push({ id, body });
+        if (state.failReactivationPatch && body.active === true) {
+          return json({ error: "down" }, 500);
+        }
         const account = state.accounts.get(id);
         if (!account) return json([]);
         if (typeof body.active === "boolean") account.active = body.active;
@@ -92,8 +100,13 @@ function installFetchMock(state: MockState): () => void {
       }
     }
     if (url.includes("/rest/v1/tejas_learn_audit") && method === "POST") {
-      state.audits.push(JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>);
-      return new Response(null, { status: 201 });
+      state.auditAttempts++;
+      if (state.auditThrows) throw new Error("audit store unreachable");
+      const status = state.auditStatus ?? 201;
+      if (status >= 200 && status < 300) {
+        state.audits.push(JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>);
+      }
+      return new Response(null, { status });
     }
     return json({ code: "PGRST205" }, 404);
   }) as typeof fetch;
@@ -364,6 +377,87 @@ test("Mutation rate limit stops repeat deactivation calls with 429", async () =>
     const limited = await post(deactivateRequest(owner));
     assert.equal(limited.status, 429);
     assert.equal(state.accounts.get(TARGET_ID)!.active, false);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    resetRateLimitBucketsForTests();
+  }
+});
+
+test("Audit write failure rolls back the deactivation and is never reported as success", async () => {
+  resetRateLimitBucketsForTests();
+  const restoreEnv = baseEnv();
+  const state = seedState();
+  state.auditStatus = 500;
+  const restoreFetch = installFetchMock(state);
+  try {
+    const post = await deactivateRoute();
+    const res = await post(deactivateRequest(cookieHeader(STAFF_RECOVERY_SUBJECT, 3)));
+    assert.equal(res.status, 503);
+    const body = (await res.json()) as Record<string, unknown>;
+    assert.equal(body.ok, false);
+    assert.equal(body.auditRecorded, false);
+    assert.equal(body.deactivated, false);
+    // The just-applied change was undone in the same request: deactivate, then restore.
+    assert.deepEqual(state.patches.map((patch) => patch.body), [{ active: false }, { active: true }]);
+    assert.equal(state.accounts.get(TARGET_ID)!.active, true);
+    assert.equal(state.audits.length, 0);
+    assert.equal(state.auditAttempts, 1);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    resetRateLimitBucketsForTests();
+  }
+});
+
+test("Deactivation recovers cleanly on retry after a transient audit failure", async () => {
+  resetRateLimitBucketsForTests();
+  const restoreEnv = baseEnv();
+  const state = seedState();
+  state.auditThrows = true;
+  const restoreFetch = installFetchMock(state);
+  try {
+    const post = await deactivateRoute();
+    const owner = cookieHeader(STAFF_RECOVERY_SUBJECT, 3);
+    const first = await post(deactivateRequest(owner));
+    assert.equal(first.status, 503);
+    assert.equal(state.accounts.get(TARGET_ID)!.active, true);
+
+    state.auditThrows = false;
+    const second = await post(deactivateRequest(owner));
+    assert.equal(second.status, 200);
+    const body = (await second.json()) as Record<string, unknown>;
+    assert.equal(body.ok, true);
+    assert.equal(body.changed, true);
+    assert.equal(state.accounts.get(TARGET_ID)!.active, false);
+    assert.equal(state.audits.length, 1);
+    assert.equal(state.audits[0].action_name, "deactivate-staff");
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    resetRateLimitBucketsForTests();
+  }
+});
+
+test("Audit failure plus failed rollback reports an explicit partial failure", async () => {
+  resetRateLimitBucketsForTests();
+  const restoreEnv = baseEnv();
+  const state = seedState();
+  state.auditStatus = 500;
+  state.failReactivationPatch = true;
+  const restoreFetch = installFetchMock(state);
+  try {
+    const post = await deactivateRoute();
+    const res = await post(deactivateRequest(cookieHeader(STAFF_RECOVERY_SUBJECT, 3)));
+    assert.equal(res.status, 503);
+    const body = (await res.json()) as Record<string, unknown>;
+    assert.equal(body.ok, false);
+    assert.equal(body.auditRecorded, false);
+    assert.equal(body.deactivated, true);
+    assert.equal(body.partialFailure, true);
+    // State is exactly what the response reports: change applied, audit missing.
+    assert.equal(state.accounts.get(TARGET_ID)!.active, false);
+    assert.equal(state.audits.length, 0);
   } finally {
     restoreFetch();
     restoreEnv();

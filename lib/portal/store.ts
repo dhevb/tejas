@@ -49,6 +49,15 @@ import {
   retakeAllowedByGrants,
   type RetakeGrant,
 } from "@/lib/portal/staff-students";
+import {
+  analyticsCsv,
+  classReports,
+  questionErrors,
+  studentReports,
+  testReports,
+  type AnalyticsAttemptInput,
+  type AnalyticsTestInfo,
+} from "@/lib/portal/staff-analytics";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
@@ -1625,6 +1634,65 @@ export async function staffStudentDetail(studentId: string): Promise<StaffStuden
       .reverse()
       .map((item) => ({ id: item.id, at: item.at, actor: item.actor, action: item.action, reason: item.reason })),
   };
+}
+
+export type StaffAnalyticsData = {
+  attempts: AnalyticsAttemptInput[];
+  tests: AnalyticsTestInfo[];
+};
+
+/** Normalised attempt inputs for Phase D analytics (read-only, both stores). */
+export async function staffAnalyticsData(): Promise<StaffAnalyticsData> {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  const catalog = loadCatalog();
+  const tests: AnalyticsTestInfo[] = catalog.tests.map((test) => ({
+    testId: test.id,
+    title: test.title,
+    bookId: test.bookId,
+    questions: test.questions.map((question) => ({ number: question.number, correct: question.correct ?? "" })),
+  }));
+  if (mode === "remote") {
+    const { remoteStaffAnalyticsAttempts } = await import("@/lib/portal/remote-store");
+    return { attempts: await remoteStaffAnalyticsAttempts(), tests };
+  }
+  const db = await readDb();
+  const byId = new Map(db.students.map((student) => [student.id, student]));
+  const attempts: AnalyticsAttemptInput[] = db.attempts.map((attempt) => {
+    const student = byId.get(attempt.studentId);
+    return {
+      studentId: attempt.studentId,
+      studentName: student?.fullName ?? "Unknown student",
+      classLevel: student?.classLevel ?? 0,
+      qa: student ? isContentQaStudent(student) : false,
+      testId: attempt.testId,
+      bookId: attempt.bookId,
+      status: attempt.status,
+      score: attempt.score,
+      maxScore: attempt.maxScore,
+      answers: attempt.answers ?? {},
+      startedAt: attempt.startedAt,
+      submittedAt: attempt.submittedAt,
+    };
+  });
+  return { attempts, tests };
+}
+
+/** Owner CSV export for Phase D analytics. */
+export async function staffAnalyticsCsv(report: "tests" | "questions" | "classes" | "students", testId: string | null): Promise<string> {
+  const { attempts, tests } = await staffAnalyticsData();
+  const titleOf = new Map(tests.map((test) => [test.testId, test.title]));
+  if (report === "tests") {
+    return analyticsCsv("tests", { tests: testReports(attempts).map((row) => ({ ...row, title: titleOf.get(row.testId) ?? row.testId })) });
+  }
+  if (report === "questions") {
+    const selected = testId ? tests.filter((test) => test.testId === testId) : tests;
+    return analyticsCsv("questions", {
+      questions: selected.flatMap((test) => questionErrors(attempts, test).map((row) => ({ ...row, testId: test.testId }))),
+    });
+  }
+  if (report === "classes") return analyticsCsv("classes", { classes: classReports(attempts) });
+  return analyticsCsv("students", { students: studentReports(attempts) });
 }
 
 /** Review-only duplicate student candidates (Phase C). Never merges or deletes. */

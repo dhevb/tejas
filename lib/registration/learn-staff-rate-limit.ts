@@ -74,9 +74,18 @@ export async function enforceLearnStaffRateLimit(
   kind: "login" | "mutation",
   subject?: string,
 ): Promise<LearnStaffRateLimitResult> {
+  const ipKey = clientKey(request);
+  if (!ipKey) {
+    return {
+      ok: false,
+      status: 503,
+      error: "Rate limiting is unavailable for this deployment.",
+    };
+  }
+
   if (learnStaffRedisConfigured()) {
     if (kind === "login") {
-      const outcome = await redisFixedWindow(`login:${clientKey(request)}`, LOGIN_LIMIT, LOGIN_WINDOW_MS);
+      const outcome = await redisFixedWindow(`login:${ipKey}`, LOGIN_LIMIT, LOGIN_WINDOW_MS);
       if (outcome === "down") {
         return { ok: false, status: 503, error: "Rate limiting is unavailable for this deployment." };
       }
@@ -91,7 +100,7 @@ export async function enforceLearnStaffRateLimit(
     if (subjectOutcome === "deny") {
       return { ok: false, status: 429, error: "Too many attempts. Wait and try again." };
     }
-    const ipOutcome = await redisFixedWindow(`mut-ip:${clientKey(request)}`, MUTATION_IP_LIMIT, MUTATION_WINDOW_MS);
+    const ipOutcome = await redisFixedWindow(`mut-ip:${ipKey}`, MUTATION_IP_LIMIT, MUTATION_WINDOW_MS);
     if (ipOutcome === "down") {
       return { ok: false, status: 503, error: "Rate limiting is unavailable for this deployment." };
     }
@@ -110,10 +119,10 @@ export async function enforceLearnStaffRateLimit(
   }
 
   if (kind === "login") {
-    return memoryLimit(`learn-staff-login:${clientKey(request)}`, LOGIN_LIMIT, LOGIN_WINDOW_MS);
+    return memoryLimit(`learn-staff-login:${ipKey}`, LOGIN_LIMIT, LOGIN_WINDOW_MS);
   }
   const who = subject && subject.length > 0 ? subject : "unknown";
   const subjectLimit = memoryLimit(`learn-staff-mut:${who}`, MUTATION_SUBJECT_LIMIT, MUTATION_WINDOW_MS);
   if (!subjectLimit.ok) return subjectLimit;
-  return memoryLimit(`learn-staff-mut-ip:${clientKey(request)}`, MUTATION_IP_LIMIT, MUTATION_WINDOW_MS);
+  return memoryLimit(`learn-staff-mut-ip:${ipKey}`, MUTATION_IP_LIMIT, MUTATION_WINDOW_MS);
 }

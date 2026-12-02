@@ -464,7 +464,7 @@ test("R3: Redis rate limit shared counters deny over-limit and fail closed when 
     for (let i = 0; i < 8; i += 1) {
       const allowed = await enforceLearnStaffRateLimit(
         new Request("http://localhost/api/learn/staff/session", {
-          headers: originHeaders({ "x-forwarded-for": "198.51.100.10" }),
+          headers: originHeaders({ "x-vercel-forwarded-for": "198.51.100.10" }),
         }),
         "login",
       );
@@ -473,7 +473,7 @@ test("R3: Redis rate limit shared counters deny over-limit and fail closed when 
     }
     const denied = await enforceLearnStaffRateLimit(
       new Request("http://localhost/api/learn/staff/session", {
-        headers: originHeaders({ "x-forwarded-for": "198.51.100.10" }),
+        headers: originHeaders({ "x-vercel-forwarded-for": "198.51.100.10" }),
       }),
       "login",
     );
@@ -484,7 +484,7 @@ test("R3: Redis rate limit shared counters deny over-limit and fail closed when 
     setLearnStaffRedisForTests(downRedis);
     const unavailable = await enforceLearnStaffRateLimit(
       new Request("http://localhost/api/learn/staff/session", {
-        headers: originHeaders({ "x-forwarded-for": "198.51.100.11" }),
+        headers: originHeaders({ "x-vercel-forwarded-for": "198.51.100.11" }),
       }),
       "login",
     );
@@ -702,5 +702,143 @@ test("Vercel Learn staff mutation and reviewer login return 503 for rate-limit f
     restoreFetch();
     restoreEnv();
     setLearnStaffRedisForTests(undefined);
+  }
+});
+
+test("parseLearnStaffRoleName rejects missing/invalid roles and never defaults to reviewer", async () => {
+  const { parseLearnStaffRoleName } = await import("@/lib/registration/staff-directory");
+  assert.equal(parseLearnStaffRoleName("reviewer"), "reviewer");
+  assert.equal(parseLearnStaffRoleName(" Reviewer "), "reviewer");
+  assert.equal(parseLearnStaffRoleName(null), null);
+  assert.equal(parseLearnStaffRoleName(undefined), null);
+  assert.equal(parseLearnStaffRoleName(""), null);
+  assert.equal(parseLearnStaffRoleName("owner"), null);
+  assert.equal(parseLearnStaffRoleName("admin"), null);
+  assert.equal(parseLearnStaffRoleName("superuser"), null);
+  assert.equal(parseLearnStaffRoleName(123), null);
+});
+
+test("authenticateStaff and activeStaffAccount reject invalid role_name values", async () => {
+  const { hashPassword } = await import("@/lib/portal/session");
+  const hashed = hashPassword("Password1!");
+  const BAD_ROLE_ID = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+  const NULLISH_ROLE_ID = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+  const restoreEnv = withEnv({
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map(),
+    accounts: new Map([
+      [
+        BAD_ROLE_ID,
+        {
+          id: BAD_ROLE_ID,
+          email: "bad-role@example.test",
+          role_name: "owner",
+          active: true,
+        },
+      ],
+      [
+        NULLISH_ROLE_ID,
+        {
+          id: NULLISH_ROLE_ID,
+          email: "null-role@example.test",
+          role_name: "",
+          active: true,
+        },
+      ],
+    ]),
+  };
+  // Extend mock accounts with password material for authenticateStaff email lookup.
+  (state.accounts.get(BAD_ROLE_ID) as { password_hash?: string; password_salt?: string }).password_hash = hashed.hash;
+  (state.accounts.get(BAD_ROLE_ID) as { password_hash?: string; password_salt?: string }).password_salt = hashed.salt;
+  (state.accounts.get(NULLISH_ROLE_ID) as { password_hash?: string; password_salt?: string }).password_hash =
+    hashed.hash;
+  (state.accounts.get(NULLISH_ROLE_ID) as { password_hash?: string; password_salt?: string }).password_salt =
+    hashed.salt;
+
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    const method = (init?.method ?? "GET").toUpperCase();
+    if (url.includes("/rest/v1/tejas_learn_staff") && method === "GET") {
+      if (url.includes("email=eq.")) {
+        const match = url.match(/email=eq\.([^&]+)/);
+        const email = match ? decodeURIComponent(match[1]) : "";
+        const account = [...state.accounts.values()].find((item) => item.email === email);
+        return new Response(JSON.stringify(account ? [account] : []), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      if (url.includes("id=eq.")) {
+        const match = url.match(/id=eq\.([^&]+)/);
+        const id = match ? decodeURIComponent(match[1]) : "";
+        const account = state.accounts.get(id);
+        return new Response(JSON.stringify(account ? [account] : []), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+    }
+    return new Response(JSON.stringify({ code: "PGRST205" }), { status: 404, headers: { "content-type": "application/json" } });
+  }) as typeof fetch;
+
+  try {
+    const { authenticateStaff, activeStaffAccount } = await import("@/lib/registration/staff-directory");
+    assert.equal(await authenticateStaff("bad-role@example.test", "Password1!"), null);
+    assert.equal(await authenticateStaff("null-role@example.test", "Password1!"), null);
+    assert.equal(await activeStaffAccount(BAD_ROLE_ID), null);
+    assert.equal(await activeStaffAccount(NULLISH_ROLE_ID), null);
+
+    // Owner recovery subject path remains outside activeStaffAccount UUID gate.
+    assert.equal(await activeStaffAccount(STAFF_RECOVERY_SUBJECT), null);
+  } finally {
+    globalThis.fetch = original;
+    restoreEnv();
+  }
+});
+
+test("DELETE /api/learn/staff/session rejects cross-origin and still revokes same-origin", async () => {
+  resetRateLimitBucketsForTests();
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    VERCEL: undefined,
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 12]]),
+    accounts: new Map(),
+  };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { DELETE: sessionDelete } = await import("@/app/api/learn/staff/session/route");
+    const cross = await sessionDelete(
+      new Request("http://localhost/api/learn/staff/session", {
+        method: "DELETE",
+        headers: {
+          origin: "https://evil.example",
+          host: "localhost",
+          cookie: cookieHeader(STAFF_RECOVERY_SUBJECT, 12),
+        },
+      }),
+    );
+    assert.equal(cross.status, 403);
+    assert.equal(state.sessionVersions.get(STAFF_RECOVERY_SUBJECT), 12);
+
+    const ok = await sessionDelete(
+      new Request("http://localhost/api/learn/staff/session", {
+        method: "DELETE",
+        headers: originHeaders({ cookie: cookieHeader(STAFF_RECOVERY_SUBJECT, 12) }),
+      }),
+    );
+    assert.equal(ok.status, 200);
+    assert.equal(state.sessionVersions.get(STAFF_RECOVERY_SUBJECT), 13);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    resetRateLimitBucketsForTests();
   }
 });

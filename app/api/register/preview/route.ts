@@ -11,7 +11,9 @@ export async function POST(request: Request) {
   if (!isOlympiadRegistrationOpen()) {
     return noStore({ ok: false, formErrors: [REGISTRATION_CLOSED_MESSAGE], fieldErrors: {} }, 403);
   }
-  if (!rateLimit(`preview:${clientKey(request)}`, 30, 60 * 60 * 1000)) {
+  const client = clientKey(request);
+  if (!client) return noStore({ ok: false, formErrors: ["Request could not be rate-limited safely."] }, 503);
+  if (!rateLimit(`preview:${client}`, 30, 60 * 60 * 1000)) {
     return noStore({ ok: false, formErrors: ["Too many sheet checks. Wait a while and try again."] }, 429);
   }
   const form = await request.formData();

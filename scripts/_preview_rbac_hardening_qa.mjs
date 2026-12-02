@@ -59,8 +59,11 @@ function vercelCurl(method, urlPath, { body, cookie, extraHeaders = {} } = {}) {
     args.push("--header", `${k}: ${v}`);
   }
   if (cookie) args.push("--header", `cookie: ${cookie}`);
+  let input;
   if (body !== undefined) {
-    args.push("--header", "content-type: application/json", "--data-binary", JSON.stringify(body));
+    // Stdin body avoids putting TEJAS_ADMIN_TOKEN (or other secrets) into argv.
+    args.push("--header", "content-type: application/json", "--data-binary", "@-");
+    input = JSON.stringify(body);
   }
   const vcJs = path.join(
     process.env.APPDATA || "",
@@ -74,6 +77,7 @@ function vercelCurl(method, urlPath, { body, cookie, extraHeaders = {} } = {}) {
     encoding: "utf8",
     maxBuffer: 4 * 1024 * 1024,
     shell: false,
+    input,
   });
   if (run.error) throw run.error;
   const text = `${run.stdout || ""}${run.stderr || ""}`;

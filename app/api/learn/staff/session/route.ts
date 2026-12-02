@@ -75,6 +75,8 @@ function cookieValue(request: Request, name: string): string | undefined {
 
 /** Logout with server-side session revocation for Learn staff (Owner or Reviewer). */
 export async function DELETE(request: Request) {
+  // Same-origin gate matches POST /api/learn/staff/logout (CSRF defense for cookie auth).
+  if (!sameOrigin(request)) return noStore({ ok: false, error: "Open the staff page on this website." }, 403);
   const session = openStaffSession(cookieValue(request, STAFF_COOKIE));
   if (!session || session.version === 0) {
     return withCookie({ ok: true }, 200, clearStaffCookieHeader());

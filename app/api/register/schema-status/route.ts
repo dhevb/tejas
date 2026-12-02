@@ -11,7 +11,9 @@ export async function GET(request: Request) {
   if (!(await registrationOwnerRequestAuthorised(request))) {
     return noStore({ ok: false, error: "Owner sign-in is required." }, 401);
   }
-  if (!rateLimit(`schema-status:${clientKey(request)}`, 8, 10 * 60 * 1000)) {
+  const client = clientKey(request);
+  if (!client) return noStore({ ok: false, reason: "unavailable" }, 503);
+  if (!rateLimit(`schema-status:${client}`, 8, 10 * 60 * 1000)) {
     return noStore({ ok: false, reason: "busy" }, 429);
   }
   return noStore(await inspectSupabase());

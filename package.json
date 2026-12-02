@@ -13,6 +13,7 @@
     "launch-audit": "node scripts/launch-audit.mjs"
   },
   "dependencies": {
+    "@upstash/redis": "^1.41.1",
     "clsx": "^2.1.1",
     "framer-motion": "^11.18.2",
     "lucide-react": "^0.469.0",

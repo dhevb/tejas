@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { Button } from "@/components/ui/button";
+import { canvasBackingSize, fitScaleFor } from "@/lib/learn/reader-render";
 
 const MIN_SCALE = 0.5;
 const MAX_SCALE = 2.5;
@@ -12,8 +13,28 @@ type LoadedBook = {
   annotationMode: number;
 };
 
+type FitMode = "width" | "page" | null;
+
 function positionKey(bookId: string) {
   return `tejas-ebook-page:${bookId}`;
+}
+
+/** Track the live device pixel ratio (changes with browser zoom / moving across monitors). */
+function useDevicePixelRatio(): number {
+  const [ratio, setRatio] = useState(1);
+  useEffect(() => {
+    let media: MediaQueryList | null = null;
+    const update = () => {
+      const next = Math.max(1, window.devicePixelRatio || 1);
+      setRatio(next);
+      media?.removeEventListener("change", update);
+      media = window.matchMedia(`(resolution: ${next}dppx)`);
+      media.addEventListener("change", update);
+    };
+    update();
+    return () => media?.removeEventListener("change", update);
+  }, []);
+  return ratio;
 }
 
 export function BookReader({ bookId, title, streamName }: { bookId: string; title: string; streamName?: string }) {
@@ -24,6 +45,9 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
   const [scale, setScale] = useState(1);
   const [page, setPage] = useState(1);
   const [reloadToken, setReloadToken] = useState(0);
+  const [fitMode, setFitMode] = useState<FitMode>(null);
+  const [pageSize, setPageSize] = useState<{ width: number; height: number } | null>(null);
+  const pixelRatio = useDevicePixelRatio();
   const pageCount = book?.pdf.numPages ?? 0;
 
   useEffect(() => {
@@ -33,6 +57,8 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
     setBook(null);
     setError("");
     setLoading(true);
+    setFitMode(null);
+    setPageSize(null);
     const saved = Number(typeof window !== "undefined" ? window.sessionStorage.getItem(positionKey(bookId)) : 0);
     setPage(Number.isInteger(saved) && saved > 0 ? saved : 1);
     (async () => {
@@ -79,7 +105,15 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
           return;
         }
         pdf = opened;
-        setBook({ pdf: opened, annotationMode: pdfjs.AnnotationMode.DISABLE });
+        try {
+          const first = await opened.getPage(1);
+          const viewport = first.getViewport({ scale: 1 });
+          if (!cancelled) setPageSize({ width: viewport.width, height: viewport.height });
+          first.cleanup();
+        } catch {
+          // Page-size hint is best-effort; rendering still works without it.
+        }
+        if (!cancelled) setBook({ pdf: opened, annotationMode: pdfjs.AnnotationMode.DISABLE });
       } catch (reason) {
         if (!cancelled) setError(reason instanceof Error ? reason.message : "The e-book could not be opened.");
       } finally {
@@ -93,32 +127,65 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
     };
   }, [bookId, reloadToken]);
 
-  const fitWidth = useCallback(async (opened: PDFDocumentProxy) => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const first = await opened.getPage(1);
-    const viewport = first.getViewport({ scale: 1 });
-    const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, (scroller.clientWidth - 24) / viewport.width));
-    first.cleanup();
-    setScale(next);
-  }, []);
+  const applyFit = useCallback(
+    async (opened: PDFDocumentProxy, mode: Exclude<FitMode, null>) => {
+      const scroller = scrollerRef.current;
+      if (!scroller) return;
+      const first = await opened.getPage(1);
+      const viewport = first.getViewport({ scale: 1 });
+      const next = fitScaleFor(
+        viewport.width,
+        viewport.height,
+        scroller.clientWidth,
+        scroller.clientHeight,
+        mode,
+        MIN_SCALE,
+        MAX_SCALE,
+      );
+      first.cleanup();
+      setScale(next);
+    },
+    [],
+  );
 
-  const fitPage = useCallback(async (opened: PDFDocumentProxy) => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const first = await opened.getPage(1);
-    const viewport = first.getViewport({ scale: 1 });
-    const widthScale = (scroller.clientWidth - 24) / viewport.width;
-    const heightScale = (scroller.clientHeight - 24) / viewport.height;
-    const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.min(widthScale, heightScale)));
-    first.cleanup();
-    setScale(next);
-  }, []);
+  const fitWidth = useCallback(
+    (opened: PDFDocumentProxy) => {
+      setFitMode("width");
+      void applyFit(opened, "width");
+    },
+    [applyFit],
+  );
+
+  const fitPage = useCallback(
+    (opened: PDFDocumentProxy) => {
+      setFitMode("page");
+      void applyFit(opened, "page");
+    },
+    [applyFit],
+  );
 
   useEffect(() => {
     if (!book) return;
-    void fitWidth(book.pdf);
+    fitWidth(book.pdf);
   }, [book, fitWidth]);
+
+  // Keep an active fit mode fitted when the viewport changes (rotate, resize,
+  // browser zoom). Manual zoom clears the fit mode, so user zoom is never
+  // overridden by a resize.
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller || !book || !fitMode) return;
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => void applyFit(book.pdf, fitMode));
+    });
+    observer.observe(scroller);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [book, fitMode, applyFit]);
 
   useEffect(() => {
     if (!book || pageCount < 1) return;
@@ -140,6 +207,11 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
     setPage((current) => (current === next ? current : next));
   }
 
+  function manualZoom(direction: 1 | -1) {
+    setFitMode(null);
+    setScale((value) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number((value + direction * 0.2).toFixed(2)))));
+  }
+
   return (
     <div data-testid="ebook-reader" className="overflow-hidden rounded-2xl border border-tejas-border bg-stone-100">
       <style>{`
@@ -159,11 +231,11 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
           {book ? `Page ${page} of ${pageCount}` : loading ? "Opening" : "Unavailable"}
         </p>
         <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => goTo(page + 1)} disabled={!book || page >= pageCount} data-testid="ebook-next">Next</Button>
-        <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => setScale((value) => Math.max(MIN_SCALE, Number((value - 0.2).toFixed(2))))} disabled={!book} data-testid="ebook-zoom-out">Zoom out</Button>
+        <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => manualZoom(-1)} disabled={!book} data-testid="ebook-zoom-out">Zoom out</Button>
         <p className="min-w-14 text-center text-sm text-tejas-ink" data-testid="ebook-zoom-label">{Math.round(scale * 100)}%</p>
-        <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => setScale((value) => Math.min(MAX_SCALE, Number((value + 0.2).toFixed(2))))} disabled={!book} data-testid="ebook-zoom-in">Zoom in</Button>
-        <Button type="button" variant="ghost" size="sm" className="h-11 px-3" onClick={() => book && void fitWidth(book.pdf)} disabled={!book}>Fit width</Button>
-        <Button type="button" variant="ghost" size="sm" className="h-11 px-3" onClick={() => book && void fitPage(book.pdf)} disabled={!book}>Fit page</Button>
+        <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => manualZoom(1)} disabled={!book} data-testid="ebook-zoom-in">Zoom in</Button>
+        <Button type="button" variant="ghost" size="sm" className="h-11 px-3" onClick={() => book && fitWidth(book.pdf)} disabled={!book}>Fit width</Button>
+        <Button type="button" variant="ghost" size="sm" className="h-11 px-3" onClick={() => book && fitPage(book.pdf)} disabled={!book}>Fit page</Button>
       </div>
       {error ? (
         <div className="space-y-3 px-4 py-6" role="alert">
@@ -185,6 +257,8 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
                 book={book}
                 pageNumber={index + 1}
                 scale={scale}
+                devicePixelRatio={pixelRatio}
+                pageSize={pageSize}
                 title={title}
                 onVisible={showPage}
               />
@@ -200,18 +274,25 @@ function BookPage({
   book,
   pageNumber,
   scale,
+  devicePixelRatio,
+  pageSize,
   title,
   onVisible,
 }: {
   book: LoadedBook;
   pageNumber: number;
   scale: number;
+  devicePixelRatio: number;
+  pageSize: { width: number; height: number } | null;
   title: string;
   onVisible: (pageNumber: number) => void;
 }) {
   const holderRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [seen, setSeen] = useState(pageNumber <= 2);
+  // Paint only near the viewport; release the bitmap again once the page is
+  // far away so a long reading session cannot accumulate full-resolution
+  // canvases on memory-constrained phones.
+  const [near, setNear] = useState(pageNumber <= 2);
   const visibleRef = useRef(onVisible);
   visibleRef.current = onVisible;
 
@@ -219,20 +300,31 @@ function BookPage({
     const node = holderRef.current;
     const root = node?.parentElement?.parentElement ?? null;
     if (!node || !root) return;
-    const observer = new IntersectionObserver((entries) => {
+    const labelObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) setSeen(true);
         if (entry.intersectionRatio >= 0.6) visibleRef.current(pageNumber);
       }
-    }, { root, threshold: [0, 0.6] });
-    observer.observe(node);
-    return () => observer.disconnect();
+    }, { root, threshold: [0.6] });
+    const paintObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) setNear(entry.isIntersecting);
+    }, { root, rootMargin: "150% 0px 150% 0px", threshold: [0] });
+    labelObserver.observe(node);
+    paintObserver.observe(node);
+    return () => {
+      labelObserver.disconnect();
+      paintObserver.disconnect();
+    };
   }, [pageNumber]);
 
   useEffect(() => {
-    if (!seen) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (!near) {
+      // Far off-screen: drop the bitmap so its memory can be reclaimed.
+      canvas.width = 1;
+      canvas.height = 1;
+      return;
+    }
     let cancelled = false;
     let task: { cancel: () => void } | null = null;
     (async () => {
@@ -243,13 +335,18 @@ function BookPage({
       }
       // Match canvas backing-store pixels to device pixels. Without `transform`,
       // PDF.js paints at CSS scale into a larger bitmap and the browser upscales
-      // a sparse paint — soft/blurry on DPR>1 (Retina, most phones).
+      // a sparse paint — soft/blurry on DPR>1 (Retina, most phones). The backing
+      // size is capped (canvasBackingSize) so high zoom on high-DPR phones can
+      // never exceed canvas limits and paint a blank page. Because this effect
+      // re-runs on every scale/pixelRatio change, zooming always repaints at the
+      // new resolution instead of enlarging the previous bitmap.
       const viewport = pdfPage.getViewport({ scale });
-      const pixelRatio = Math.max(1, window.devicePixelRatio || 1);
       const cssWidth = Math.floor(viewport.width);
       const cssHeight = Math.floor(viewport.height);
-      canvas.width = Math.floor(cssWidth * pixelRatio);
-      canvas.height = Math.floor(cssHeight * pixelRatio);
+      const backing = canvasBackingSize(cssWidth, cssHeight, devicePixelRatio);
+      const pixelRatio = backing.ratio;
+      canvas.width = backing.width;
+      canvas.height = backing.height;
       canvas.style.width = `${cssWidth}px`;
       canvas.style.height = `${cssHeight}px`;
       const transform = pixelRatio !== 1 ? [pixelRatio, 0, 0, pixelRatio, 0, 0] : undefined;
@@ -273,10 +370,16 @@ function BookPage({
       cancelled = true;
       task?.cancel();
     };
-  }, [book, pageNumber, scale, seen]);
+  }, [book, pageNumber, scale, devicePixelRatio, near]);
 
   return (
-    <div ref={holderRef} data-ebook-page={pageNumber} data-testid="ebook-page" className="flex min-h-24 w-full max-w-full justify-center overflow-x-auto">
+    <div
+      ref={holderRef}
+      data-ebook-page={pageNumber}
+      data-testid="ebook-page"
+      className="flex min-h-24 w-full max-w-full justify-center overflow-x-auto"
+      style={pageSize ? { minHeight: Math.floor(pageSize.height * scale) } : undefined}
+    >
       <canvas ref={canvasRef} aria-label={`${title}, page ${pageNumber}`} className="max-w-none select-none bg-white shadow-sm" />
     </div>
   );

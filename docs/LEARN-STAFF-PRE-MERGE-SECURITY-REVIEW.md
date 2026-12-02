@@ -15,7 +15,7 @@
 
 Cookie-argv remediation commit **`8dce51b39fea1717b1060a6b0109b452d5e675b8`** was pushed to `security/learn-staff-rbac` and hosted-QA'd on the exact Preview deployment built from that commit (see §7). Full `npm test` **217/217 PASS**. `tsc --noEmit` PASS. `npm run build` PASS. Owner recovery-token behavior preserved. Reviewer mutations remain **403×4**. No student PII leaks into Reviewer DTO/audit.
 
-This documentation commit is docs-only on top of `8dce51b`; application/runtime code is identical to the hosted-QA commit.
+Documentation commits on top of `8dce51b` (including this evidence closure) are **docs-only**; application/runtime code is identical to the hosted-QA commit. Sanitized hosted evidence is committed at **`docs/LEARN-STAFF-FINAL-QA-EVIDENCE.json`** (see §8).
 
 ---
 
@@ -128,7 +128,7 @@ Local verification: **217/217** tests including spoofed-IP, invalid-role, S1 led
 
 ## 7) Hosted QA on exact remediation commit `8dce51b` — **PASS**
 
-Deployment: **`https://tejas-90pzcik3p-dhe-projects.vercel.app`** / **`dpl_DDowhJvYXVDFefxZsge6MaQ1wjiD`** (verified via `--meta githubCommitSha=8dce51b…`). Earlier `6cbb5b8` results were **not** reused. Evidence: `docs/_final-remediation-qa-result.json` (`generatedAt 2026-12-02T05:18:42Z`), `docs/_redis-failclosed-qa-result.json`, Upstash Console CLI.
+Deployment: **`https://tejas-90pzcik3p-dhe-projects.vercel.app`** / **`dpl_DDowhJvYXVDFefxZsge6MaQ1wjiD`** (verified via `--meta githubCommitSha=8dce51b…`). Earlier `6cbb5b8` results were **not** reused. **Committed evidence:** `docs/LEARN-STAFF-FINAL-QA-EVIDENCE.json` (sanitized allowlist artifact, §8; `generatedAt 2026-12-02T05:18:42Z`). Raw local QA outputs (`docs/_final-remediation-qa-result.json`, `docs/_redis-failclosed-qa-result.json`) are **not** committed — see §8. TTL was observed via Upstash Console CLI and is recorded in the sanitized artifact.
 
 | Check | Result | Exact evidence |
 |-------|--------|----------------|
@@ -145,6 +145,20 @@ Deployment: **`https://tejas-90pzcik3p-dhe-projects.vercel.app`** / **`dpl_DDowh
 | No memory fallback on Vercel | **PASS** | outage summary `noInMemorySuccess: true` — no **200** under invalid Redis |
 
 **Remaining blockers:** none from this list. Residual: docs-only commit on top of `8dce51b` records this evidence; runtime code unchanged.
+
+---
+
+## 8) Evidence closure (auditability) — **CLOSED**
+
+**Why the raw JSON was not on GitHub:** `docs/_final-remediation-qa-result.json` is written by `scripts/_preview_final_remediation_qa.mjs` (line: `OUT = docs/_final-remediation-qa-result.json`). It is **not** matched by `.gitignore` (`git check-ignore` exits 1; `.gitignore` only covers `.env*`, `.local-qa/`, build/data paths). It stayed untracked because the `8dce51b` and `cb83ce9` commits used explicit `git add` file lists that never included the QA output files.
+
+**Why the raw JSON was not committed as-is:** the raw hosted output contains full `x-vercel-id` values, and the sibling raw outage output (`docs/_redis-failclosed-qa-result.json`) contains response `bodyText`. Neither is needed for audit once statuses/counts are retained.
+
+**Committed artifact:** `docs/LEARN-STAFF-FINAL-QA-EVIDENCE.json` (`tejas.learnStaff.finalQaEvidence/v1`), produced by an allowlist transform of the local raw outputs (no QA rerun, no new deployment, no env changes). It contains only: generated timestamps, Preview URL + deployment ID, expected commit SHA, test names/pass, HTTP statuses, role names, student count + forbidden-key result, audit key names/count, distinct Vercel instance counts, Redis TTL sequence (`f2`), and outage fail-closed statuses/`noInMemorySuccess`. It excludes cookies, tokens, passwords, emails, student/parent data, request/response bodies, env values, secret headers, and raw instance IDs.
+
+**Automated secret/PII scan (on the committed artifact):** JSON valid; regex pattern hits all **0** (email, `tejas_staff=`, Bearer, authorization/set-cookie keys, token/password/secret keys, body fields, raw `x-vercel-id` values, env-var names, private keys); no `.env.preview` value (length ≥ 6) appears in the artifact. **Scan: PASS.**
+
+**Vercel check (read-only):** `vercel inspect tejas-90pzcik3p…` → `dpl_DDowhJvYXVDFefxZsge6MaQ1wjiD`, target **preview**, status **Ready**; `vercel ls --meta githubCommitSha=8dce51b…` returns only that deployment. No new deployment was created for this closure.
 
 ---
 

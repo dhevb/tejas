@@ -1,0 +1,146 @@
+{
+    "schema":  "tejas.learnStaff.finalQaEvidence/v1",
+    "generatedAt":  "2026-12-02T05:18:42.480Z",
+    "preview":  {
+                    "url":  "https://tejas-90pzcik3p-dhe-projects.vercel.app",
+                    "deploymentId":  "dpl_DDowhJvYXVDFefxZsge6MaQ1wjiD",
+                    "expectedCommit":  "8dce51b39fea1717b1060a6b0109b452d5e675b8"
+                },
+    "tests":  [
+                  {
+                      "name":  "reviewer_login",
+                      "pass":  true,
+                      "status":  200,
+                      "role":  "reviewer"
+                  },
+                  {
+                      "name":  "reviewer_overview",
+                      "pass":  true,
+                      "status":  200,
+                      "role":  "reviewer"
+                  },
+                  {
+                      "name":  "reviewer_no_student_pii",
+                      "pass":  true,
+                      "studentCount":  0,
+                      "forbiddenKeyHits":  [
+
+                                           ],
+                      "auditKeys":  [
+                                        "action",
+                                        "at",
+                                        "id"
+                                    ],
+                      "auditCount":  58
+                  },
+                  {
+                      "name":  "reviewer_mutations_denied",
+                      "pass":  true,
+                      "statuses":  {
+                                       "publication":  403,
+                                       "payment":  403,
+                                       "correction":  403,
+                                       "accounts":  403
+                                   }
+                  },
+                  {
+                      "name":  "owner_recovery_login",
+                      "pass":  true,
+                      "status":  200,
+                      "role":  "owner"
+                  },
+                  {
+                      "name":  "owner_overview_before_ledger",
+                      "pass":  true,
+                      "status":  200
+                  },
+                  {
+                      "name":  "s1_ledger_logout",
+                      "pass":  true,
+                      "status":  200,
+                      "revokedVia":  "ledger"
+                  },
+                  {
+                      "name":  "s1_old_session_401_two_instances",
+                      "pass":  true,
+                      "statuses":  [
+                                       401,
+                                       401
+                                   ],
+                      "distinctVercelInstances":  2
+                  },
+                  {
+                      "name":  "owner_relogin_after_ledger",
+                      "pass":  true,
+                      "statuses":  {
+                                       "login":  200,
+                                       "overview":  200
+                                   }
+                  },
+                  {
+                      "name":  "r3_shared_rate_limit_cross_instance",
+                      "pass":  true,
+                      "statuses":  [
+                                       401,
+                                       401,
+                                       401,
+                                       401,
+                                       401,
+                                       401,
+                                       429,
+                                       429,
+                                       429,
+                                       429,
+                                       429,
+                                       429,
+                                       429,
+                                       429
+                                   ],
+                      "denyCount":  8,
+                      "status503Count":  0,
+                      "distinctVercelInstances":  14,
+                      "distinct429VercelInstances":  8
+                  }
+              ],
+    "summary":  {
+                    "total":  10,
+                    "pass":  10,
+                    "fail":  0,
+                    "blocked":  0
+                },
+    "redisTtl":  {
+                     "key":  "tejas:learn-staff:qa:ttl:f2",
+                     "setResult":  "OK",
+                     "incrResult":  1,
+                     "expireSeconds":  45,
+                     "expireResult":  1,
+                     "ttlImmediate":  32,
+                     "ttlAfterExpiry":  -2,
+                     "pass":  true
+                 },
+    "outage":  {
+                   "generatedAt":  "2026-12-02T05:28:44.996Z",
+                   "previewUrl":  "https://tejas-ol1u58mpp-dhe-projects.vercel.app",
+                   "deploymentId":  "dpl_5JaSZZupHCiBiZXedj8yknEMFJ5y",
+                   "sourceCommit":  "8dce51b39fea1717b1060a6b0109b452d5e675b8",
+                   "tests":  [
+                                 {
+                                     "name":  "reviewer_login_fail_closed",
+                                     "pass":  true,
+                                     "status":  503
+                                 },
+                                 {
+                                     "name":  "bogus_login_fail_closed",
+                                     "pass":  true,
+                                     "status":  503
+                                 },
+                                 {
+                                     "name":  "unauth_mutation_not_success",
+                                     "pass":  true,
+                                     "status":  401
+                                 }
+                             ],
+                   "noInMemorySuccess":  true,
+                   "pass":  true
+               }
+}

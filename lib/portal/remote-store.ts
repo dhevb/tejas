@@ -981,6 +981,37 @@ export async function remoteStaffPaidExportRows(): Promise<import("@/lib/portal/
   });
 }
 
+/** Reconciliation source rows (Master Audit Req D): active entitlements + student stream/class. */
+export async function remoteStaffReconciliationRows(): Promise<import("@/lib/portal/staff-reconciliation").ReconEntitlement[]> {
+  const [entitlements, students] = await Promise.all([
+    supabaseRest("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,verified_by,note&status=neq.superseded&limit=10000", { method: "GET" }),
+    supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,stream_id,class_level&limit=10000", { method: "GET" }),
+  ]);
+  if (entitlements.status !== 200 || students.status !== 200) throw new PortalUnavailable();
+  const studentById = new Map(rows(students.json).map((row) => [String(row.id), row]));
+  return rows(entitlements.json).flatMap((item) => {
+    const student = studentById.get(String(item.student_id));
+    if (!student) return [];
+    return [{
+      studentId: String(item.student_id),
+      studentName: asText(student.full_name) ?? "",
+      email: asText(student.email) ?? "",
+      classLevel: typeof student.class_level === "number" ? student.class_level : 0,
+      studentStreamId: asText(student.stream_id) ?? "",
+      bookId: String(item.book_id),
+      status: String(item.status),
+      amountInr: typeof item.amount_inr === "number" ? item.amount_inr : 0,
+      transactionReference: asText(item.transaction_reference),
+      verifiedBy: asText(item.verified_by),
+      note: asText(item.note),
+    }];
+  });
+}
+
+    }];
+  });
+}
+
 /** Owner-approved retake grants recorded as immutable audit events (Phase C). */
 export async function remoteRetakeGrants(studentId: string): Promise<import("@/lib/portal/staff-students").RetakeGrant[]> {
   const result = await supabaseRest(

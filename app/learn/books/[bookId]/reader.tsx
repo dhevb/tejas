@@ -19,6 +19,39 @@ function positionKey(bookId: string) {
   return `tejas-ebook-page:${bookId}`;
 }
 
+/**
+ * A failed document open can poison PDF.js for the rest of the page session
+ * (its worker falls back to a fake worker that never recovers), so the only
+ * reliable recovery is a full page reload. Allow at most two automatic ones
+ * per book within five minutes; manual retries are never blocked.
+ */
+function claimAutoReload(bookId: string): boolean {
+  try {
+    const key = `tejas-ebook-autoreload:${bookId}`;
+    const now = Date.now();
+    const recent = (JSON.parse(window.sessionStorage.getItem(key) ?? "[]") as number[]).filter(
+      (at) => now - at < 5 * 60_000,
+    );
+    if (recent.length >= 2) return false;
+    recent.push(now);
+    window.sessionStorage.setItem(key, JSON.stringify(recent));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Map a PDF.js load failure to the reader's usual student-facing messages. */
+function loadErrorMessage(reason: unknown): string {
+  const status = (reason as { status?: number } | null)?.status;
+  if (status === 401) return "Your session expired. Sign in again to continue reading.";
+  if (status === 403) return "This e-book is not available for this account.";
+  if (reason instanceof Error && reason.name === "InvalidPDFException") {
+    return "The e-book file looks damaged. Ask TEJAS support to replace this PDF.";
+  }
+  return "The e-book could not be opened.";
+}
+
 /** Track the live device pixel ratio (changes with browser zoom / moving across monitors). */
 function useDevicePixelRatio(): number {
   const [ratio, setRatio] = useState(1);
@@ -60,7 +93,11 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
     setFitMode(null);
     setPageSize(null);
     const saved = Number(typeof window !== "undefined" ? window.sessionStorage.getItem(positionKey(bookId)) : 0);
-    setPage(Number.isInteger(saved) && saved > 0 ? saved : 1);
+    const initial = Number.isInteger(saved) && saved > 0 ? saved : 1;
+    setPage(initial);
+    // Resume where the student left off once the book is open (also used to
+    // land back on the same page after an automatic recovery reload).
+    if (initial > 1) resumeRef.current = initial;
     (async () => {
       try {
         // Load from /public (not the webpack-bundled package) so Next.js eval
@@ -69,31 +106,23 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
         // @ts-expect-error /pdfjs/pdf.min.mjs is copied to public/ by copy-pdfjs-assets.mjs
         const pdfjs = (await import(/* webpackIgnore: true */ "/pdfjs/pdf.min.mjs")) as typeof import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
-        const response = await fetch(`/api/learn/books/${encodeURIComponent(bookId)}/file`, {
-          cache: "no-store",
-          credentials: "same-origin",
-          headers: { Accept: "application/pdf" },
-        });
-        if (!response.ok) {
-          const body = (await response.json().catch(() => null)) as { error?: string; reason?: string } | null;
-          if (response.status === 401) throw new Error("Your session expired. Sign in again to continue reading.");
-          if (response.status === 403) throw new Error(body?.error || "This e-book is not available for this account.");
-          throw new Error(body?.error || "The e-book could not be opened.");
-        }
-        const contentType = response.headers.get("content-type") ?? "";
-        if (!contentType.includes("application/pdf") && !contentType.includes("octet-stream")) {
-          throw new Error("The file response was not a PDF. Try again or contact TEJAS support.");
-        }
-        const data = new Uint8Array(await response.arrayBuffer());
-        if (data.length < 5 || String.fromCharCode(data[0], data[1], data[2], data[3]) !== "%PDF") {
-          throw new Error("The e-book file looks damaged. Ask TEJAS support to replace this PDF.");
-        }
         if (cancelled) return;
+        // Load the book through the private file API with HTTP ranges only:
+        // PDF.js fetches just the byte ranges needed for the pages being
+        // painted (1 MiB chunks, no background auto-fetch, streaming off so
+        // no progressive whole-file download runs underneath), letting a
+        // 50-95 MB book open on its first pages. The session cookie rides
+        // along (same-origin); every range request still passes the
+        // server-side session and entitlement checks.
+        const fileUrl = new URL(`/api/learn/books/${encodeURIComponent(bookId)}/file`, window.location.origin).href;
         const task = pdfjs.getDocument({
-          data,
-          isEvalSupported: false,
-          disableRange: true,
+          url: fileUrl,
+          withCredentials: true,
+          rangeChunkSize: 1024 * 1024,
+          disableAutoFetch: true,
+          disableRange: false,
           disableStream: true,
+          isEvalSupported: false,
           enableXfa: false,
           wasmUrl: "/pdfjs/wasm/",
           standardFontDataUrl: "/pdfjs/standard_fonts/",
@@ -115,7 +144,7 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
         }
         if (!cancelled) setBook({ pdf: opened, annotationMode: pdfjs.AnnotationMode.DISABLE });
       } catch (reason) {
-        if (!cancelled) setError(reason instanceof Error ? reason.message : "The e-book could not be opened.");
+        if (!cancelled) setError(loadErrorMessage(reason));
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -193,15 +222,93 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
     window.sessionStorage.setItem(positionKey(bookId), String(safe));
   }, [book, bookId, page, pageCount]);
 
-  function goTo(next: number) {
-    const target = Math.min(pageCount, Math.max(1, next));
-    setPage(target);
+  function jumpTo(target: number, behavior: ScrollBehavior) {
     const scroller = scrollerRef.current;
     const node = scroller?.querySelector<HTMLElement>(`[data-ebook-page="${target}"]`);
     if (!scroller || !node) return;
     const top = node.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-    scroller.scrollTo({ top, behavior: "smooth" });
+    scroller.scrollTo({ top, behavior });
   }
+
+  function goTo(next: number) {
+    const target = Math.min(pageCount, Math.max(1, next));
+    setPage(target);
+    jumpTo(target, "smooth");
+  }
+
+  // A page whose chunks cannot be fetched (dropped connection, stalled
+  // range request) never recovers inside PDF.js: the failed page promise
+  // stays cached. Re-open the document instead, which re-runs the range
+  // flow from scratch, and scroll back to where the student was reading.
+  // Bounded (30 s apart, 3 per open book) so a dead network cannot loop.
+  const pageRef = useRef(page);
+  pageRef.current = page;
+  const resumeRef = useRef(1);
+  const recoveryRef = useRef({ count: 0, last: 0 });
+  const handleHardFailure = useCallback((_failedPage: number) => {
+    const now = Date.now();
+    const recovery = recoveryRef.current;
+    if (now - recovery.last < 30_000 || recovery.count >= 3) return;
+    recovery.last = now;
+    recovery.count += 1;
+    resumeRef.current = pageRef.current;
+    setReloadToken((value) => value + 1);
+  }, []);
+
+  useEffect(() => {
+    recoveryRef.current = { count: 0, last: 0 };
+  }, [bookId]);
+
+  // If opening failed while the connection was down, retry automatically:
+  // instantly when the browser reports it is back online, otherwise on a
+  // bounded backoff while the error is shown. In-page retries come first;
+  // the last resort is a guarded full page reload, because a failed open
+  // can leave PDF.js unable to start its worker again in this session.
+  const errorRef = useRef(error);
+  errorRef.current = error;
+  useEffect(() => {
+    const onOnline = () => {
+      if (!errorRef.current) return;
+      if (claimAutoReload(bookId)) window.location.reload();
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [bookId]);
+
+  const [autoRetryCount, setAutoRetryCount] = useState(0);
+  useEffect(() => {
+    setAutoRetryCount(0);
+  }, [bookId]);
+  useEffect(() => {
+    if (book) setAutoRetryCount(0);
+  }, [book]);
+  useEffect(() => {
+    if (!error || autoRetryCount >= 3) return;
+    const delays = [5_000, 10_000, 20_000];
+    const timer = window.setTimeout(() => {
+      setAutoRetryCount((value) => value + 1);
+      // Never reload the page itself while offline: the browser would land
+      // on its own error page. Stay with in-page retries until the browser
+      // reports connectivity again (the `online` listener reloads then).
+      if (autoRetryCount >= 2 && navigator.onLine && claimAutoReload(bookId)) {
+        window.location.reload();
+      } else {
+        setReloadToken((value) => value + 1);
+      }
+    }, delays[autoRetryCount]);
+    return () => window.clearTimeout(timer);
+  }, [error, autoRetryCount, bookId]);
+
+  useEffect(() => {
+    if (!book) return;
+    const target = resumeRef.current;
+    resumeRef.current = 1;
+    if (target <= 1) return;
+    const timer = window.setTimeout(() => jumpTo(target, "auto"), 60);
+    return () => window.clearTimeout(timer);
+    // jumpTo reads live refs; re-running it for the same book is harmless.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [book]);
 
   function showPage(next: number) {
     setPage((current) => (current === next ? current : next));
@@ -240,7 +347,7 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
       {error ? (
         <div className="space-y-3 px-4 py-6" role="alert">
           <p className="text-sm text-tejas-error">{error}</p>
-          <Button type="button" variant="outline" onClick={() => setReloadToken((value) => value + 1)}>Try again</Button>
+          <Button type="button" variant="outline" onClick={() => window.location.reload()}>Try again</Button>
         </div>
       ) : null}
       {loading ? <p className="px-4 py-6 text-sm text-tejas-muted">Opening {title}…</p> : null}
@@ -261,6 +368,7 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
                 pageSize={pageSize}
                 title={title}
                 onVisible={showPage}
+                onHardFailure={handleHardFailure}
               />
             ))}
           </div>
@@ -278,6 +386,7 @@ function BookPage({
   pageSize,
   title,
   onVisible,
+  onHardFailure,
 }: {
   book: LoadedBook;
   pageNumber: number;
@@ -286,6 +395,7 @@ function BookPage({
   pageSize: { width: number; height: number } | null;
   title: string;
   onVisible: (pageNumber: number) => void;
+  onHardFailure: (pageNumber: number) => void;
 }) {
   const holderRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -295,6 +405,8 @@ function BookPage({
   const [near, setNear] = useState(pageNumber <= 2);
   const visibleRef = useRef(onVisible);
   visibleRef.current = onVisible;
+  const hardFailureRef = useRef(onHardFailure);
+  hardFailureRef.current = onHardFailure;
 
   useEffect(() => {
     const node = holderRef.current;
@@ -327,47 +439,62 @@ function BookPage({
     }
     let cancelled = false;
     let task: { cancel: () => void } | null = null;
-    (async () => {
-      const pdfPage = await book.pdf.getPage(pageNumber);
-      if (cancelled) {
-        pdfPage.cleanup();
-        return;
-      }
-      // Match canvas backing-store pixels to device pixels. Without `transform`,
-      // PDF.js paints at CSS scale into a larger bitmap and the browser upscales
-      // a sparse paint — soft/blurry on DPR>1 (Retina, most phones). The backing
-      // size is capped (canvasBackingSize) so high zoom on high-DPR phones can
-      // never exceed canvas limits and paint a blank page. Because this effect
-      // re-runs on every scale/pixelRatio change, zooming always repaints at the
-      // new resolution instead of enlarging the previous bitmap.
-      const viewport = pdfPage.getViewport({ scale });
-      const cssWidth = Math.floor(viewport.width);
-      const cssHeight = Math.floor(viewport.height);
-      const backing = canvasBackingSize(cssWidth, cssHeight, devicePixelRatio);
-      const pixelRatio = backing.ratio;
-      canvas.width = backing.width;
-      canvas.height = backing.height;
-      canvas.style.width = `${cssWidth}px`;
-      canvas.style.height = `${cssHeight}px`;
-      const transform = pixelRatio !== 1 ? [pixelRatio, 0, 0, pixelRatio, 0, 0] : undefined;
-      const renderTask = pdfPage.render({
-        canvas,
-        viewport,
-        transform,
-        intent: "display",
-        annotationMode: book.annotationMode,
-      });
-      task = renderTask;
+    let retryTimer: number | undefined;
+    // Paint with bounded retries: a dropped range request (network blip)
+    // must not leave a permanent blank page. Retrying re-fetches the chunk;
+    // if the page still cannot paint, PDF.js has cached the failure, so
+    // escalate to the reader-level document recovery instead.
+    const paint = async (attempt: number): Promise<void> => {
       try {
-        await renderTask.promise;
+        const pdfPage = await book.pdf.getPage(pageNumber);
+        if (cancelled) {
+          pdfPage.cleanup();
+          return;
+        }
+        // Match canvas backing-store pixels to device pixels. Without `transform`,
+        // PDF.js paints at CSS scale into a larger bitmap and the browser upscales
+        // a sparse paint — soft/blurry on DPR>1 (Retina, most phones). The backing
+        // size is capped (canvasBackingSize) so high zoom on high-DPR phones can
+        // never exceed canvas limits and paint a blank page. Because this effect
+        // re-runs on every scale/pixelRatio change, zooming always repaints at the
+        // new resolution instead of enlarging the previous bitmap.
+        const viewport = pdfPage.getViewport({ scale });
+        const cssWidth = Math.floor(viewport.width);
+        const cssHeight = Math.floor(viewport.height);
+        const backing = canvasBackingSize(cssWidth, cssHeight, devicePixelRatio);
+        const pixelRatio = backing.ratio;
+        canvas.width = backing.width;
+        canvas.height = backing.height;
+        canvas.style.width = `${cssWidth}px`;
+        canvas.style.height = `${cssHeight}px`;
+        const transform = pixelRatio !== 1 ? [pixelRatio, 0, 0, pixelRatio, 0, 0] : undefined;
+        const renderTask = pdfPage.render({
+          canvas,
+          viewport,
+          transform,
+          intent: "display",
+          annotationMode: book.annotationMode,
+        });
+        task = renderTask;
+        try {
+          await renderTask.promise;
+        } finally {
+          pdfPage.cleanup();
+        }
       } catch (error) {
+        if (cancelled) return;
         if (error instanceof Error && error.name === "RenderingCancelledException") return;
-      } finally {
-        pdfPage.cleanup();
+        if (attempt < 2) {
+          retryTimer = window.setTimeout(() => void paint(attempt + 1), 1200 * (attempt + 1));
+        } else {
+          hardFailureRef.current(pageNumber);
+        }
       }
-    })();
+    };
+    void paint(0);
     return () => {
       cancelled = true;
+      window.clearTimeout(retryTimer);
       task?.cancel();
     };
   }, [book, pageNumber, scale, devicePixelRatio, near]);

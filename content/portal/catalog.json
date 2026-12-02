@@ -13,7 +13,7 @@
       "title": "Understanding IoT and IoT with Arduino",
       "coverTitle": "IoT using Arduino",
       "sourceFilename": "ft-book-1-ebook.pdf",
-      "sourceSha256": "e473822327b151d141e5da3a7c413b4eaffa66159666ca1ad84de800c3ea2e6e",
+      "sourceSha256": "4326e306f18f535e996badfc2343333c50fbd6420f3398160a620ca495c885b3",
       "pageCount": 60,
       "assignedClasses": [
         6,
@@ -35,7 +35,7 @@
       "title": "IoT with ESP32 and IoT with Raspberry Pi",
       "coverTitle": "IoT using ESP32 & Raspberry Pi",
       "sourceFilename": "ft-book-2-ebook.pdf",
-      "sourceSha256": "b1ddb15acda75c315720f22b191038927e49b94196fc425619183b0748fc538f",
+      "sourceSha256": "e1af7a8422a89fcde8450cc3a0f060f975c5a6f1f303d9398ec2fa21561b68e9",
       "pageCount": 67,
       "assignedClasses": [
         9,
@@ -216,7 +216,7 @@
       "title": "TEJAS Mathematics Class 3",
       "coverTitle": "Class 3",
       "sourceFilename": "math-class-03-ebook.pdf",
-      "sourceSha256": "8ac5eb93dd11885c7805407c8c4330b7bfe32ace781bab241bdbfa36dff3b981",
+      "sourceSha256": "04ff430c2452ae442298edc342c01e31823769d0f3b6910f315b72bac9307b56",
       "pageCount": 89,
       "assignedClasses": [
         3
@@ -236,7 +236,7 @@
       "title": "TEJAS Mathematics Class 4",
       "coverTitle": "Class 4",
       "sourceFilename": "math-class-04-ebook.pdf",
-      "sourceSha256": "7c1a96c73862fc3949dde18313514b3aaee3dd9d91ac30ea188f6ae82a1a60ac",
+      "sourceSha256": "a7ec2f5b4570760a8f5961318237d53bf034b924eee0027e1356ce65046ecf2c",
       "pageCount": 87,
       "assignedClasses": [
         4
@@ -276,7 +276,7 @@
       "title": "TEJAS Mathematics Class 6",
       "coverTitle": "Class 6",
       "sourceFilename": "math-class-06-ebook.pdf",
-      "sourceSha256": "831f9ce833a833ebce529dbc2fb33e9a789235bbf4d6dacb4f941c3a052b3ad2",
+      "sourceSha256": "14313cef625d70ff73f1f544d160e02273e2023658eeb5c0fd833979b1ef52e7",
       "pageCount": 100,
       "assignedClasses": [
         6
@@ -296,7 +296,7 @@
       "title": "TEJAS Mathematics Class 7",
       "coverTitle": "Class 7",
       "sourceFilename": "math-class-07-ebook.pdf",
-      "sourceSha256": "3c60d1ebb3517dac3b1db438c407d453607d785b4069799d1272846b88866ee5",
+      "sourceSha256": "deb0e6c784867bbba68465385ca382bfe12def4a64377b20630f8808f8f31a84",
       "pageCount": 168,
       "assignedClasses": [
         7
@@ -316,7 +316,7 @@
       "title": "TEJAS Mathematics Class 8",
       "coverTitle": "Class 8",
       "sourceFilename": "math-class-08-ebook.pdf",
-      "sourceSha256": "ecc5c35d056367bdd1868d54870dd1f115611edf0457eb4ef28dedba0f2b3fb0",
+      "sourceSha256": "b09146b74fa0ead1d63a380d4dad688ad85e4b2f4165696b36a1c4c73863ced4",
       "pageCount": 139,
       "assignedClasses": [
         8
@@ -336,7 +336,7 @@
       "title": "TEJAS Mathematics Class 9",
       "coverTitle": "Class 9",
       "sourceFilename": "math-class-09-ebook.pdf",
-      "sourceSha256": "1375543506d305bbd0bb437821a3c31a53681f32c8d44336f076b44ba133f4d9",
+      "sourceSha256": "e834b796b66949fd7f576823a54b36584343e005bc4cbe89599ea7217b265503",
       "pageCount": 147,
       "assignedClasses": [
         9

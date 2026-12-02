@@ -59,6 +59,7 @@ import {
   type AnalyticsTestInfo,
 } from "@/lib/portal/staff-analytics";
 import { deriveQualityFlags } from "@/lib/portal/staff-quality";
+import { reconcilePayments } from "@/lib/portal/staff-reconciliation";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
@@ -1505,6 +1506,44 @@ async function staffPaymentRows(): Promise<{ rows: StaffPaymentRow[]; claims: im
 export async function staffPaymentsQueue(query: StaffPaymentsQuery) {
   const { rows, claims } = await staffPaymentRows();
   return queryStaffPayments(rows, claims, query);
+}
+
+/** Owner payment↔entitlement reconciliation (Master Audit Req D). Read-only. */
+export async function staffReconciliation() {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  const catalog = loadCatalog();
+  const books = catalog.books.map((book) => ({
+    bookId: book.id,
+    streamId: book.streamId as string,
+    assignedClasses: book.assignedClasses,
+  }));
+  if (mode === "remote") {
+    const { remoteStaffReconciliationRows } = await import("@/lib/portal/remote-store");
+    return reconcilePayments(await remoteStaffReconciliationRows(), books);
+  }
+  const db = await readDb();
+  const byId = new Map(db.students.map((student) => [student.id, student]));
+  return reconcilePayments(
+    db.entitlements.flatMap((item) => {
+      const student = byId.get(item.studentId);
+      if (!student) return [];
+      return [{
+        studentId: item.studentId,
+        studentName: student.fullName,
+        email: student.email,
+        classLevel: student.classLevel,
+        studentStreamId: student.streamId as string,
+        bookId: item.bookId,
+        status: item.status,
+        amountInr: item.amountInr,
+        transactionReference: item.transactionReference,
+        verifiedBy: item.verifiedBy,
+        note: item.note,
+      }];
+    }),
+    books,
+  );
 }
 
 /** Owner-only unpaid e-book fee export (Phase B). Read-only. */

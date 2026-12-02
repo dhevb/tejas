@@ -324,6 +324,87 @@ test("S1: logout ledger write keeps old session rejected after DB recovery", asy
   }
 });
 
+test("S1: Preview QA bump-fail header forces ledger logout; inactive outside preview", async () => {
+  const redis = createMemoryLearnStaffRedis();
+  setLearnStaffRedisForTests(redis);
+  const { LEARN_STAFF_QA_BUMP_FAIL_HEADER } = await import("@/lib/registration/learn-staff-logout");
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    TEJAS_PORTAL_STORE: "file",
+    VERCEL: "1",
+    VERCEL_ENV: "preview",
+    TEJAS_LEARN_STAFF_QA_BUMP_FAIL_TOKEN: "qa-bump-fail-token",
+    UPSTASH_REDIS_REST_URL: "https://example.upstash.io",
+    UPSTASH_REDIS_REST_TOKEN: "test-token",
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 9]]),
+    bumpFails: false,
+    accounts: new Map(),
+  };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { POST: logoutPost } = await import("@/app/api/learn/staff/logout/route");
+    const { GET: overviewGet } = await import("@/app/api/learn/staff/overview/route");
+    const { learnStaffQaForceBumpFail } = await import("@/lib/registration/learn-staff-logout");
+    const cookie = cookieHeader(STAFF_RECOVERY_SUBJECT, 9);
+
+    assert.equal(
+      learnStaffQaForceBumpFail(
+        new Request("http://localhost/api/learn/staff/logout", {
+          headers: { [LEARN_STAFF_QA_BUMP_FAIL_HEADER]: "qa-bump-fail-token" },
+        }),
+      ),
+      true,
+    );
+
+    const logout = await logoutPost(
+      new Request("http://localhost/api/learn/staff/logout", {
+        method: "POST",
+        headers: originHeaders({ cookie, [LEARN_STAFF_QA_BUMP_FAIL_HEADER]: "qa-bump-fail-token" }),
+        body: "{}",
+      }),
+    );
+    assert.equal(logout.status, 200);
+    const body = (await logout.json()) as { ok?: boolean; revokedVia?: string };
+    assert.equal(body.ok, true);
+    assert.equal(body.revokedVia, "ledger");
+    // Postgres bump was skipped — version stays 9 — ledger must still reject.
+    assert.equal(state.sessionVersions.get(STAFF_RECOVERY_SUBJECT), 9);
+
+    const replay = await overviewGet(
+      new Request("http://localhost/api/learn/staff/overview", { headers: { cookie } }),
+    );
+    assert.equal(replay.status, 401);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    setLearnStaffRedisForTests(undefined);
+  }
+
+  const restoreProd = withEnv({
+    VERCEL_ENV: "production",
+    TEJAS_LEARN_STAFF_QA_BUMP_FAIL_TOKEN: "qa-bump-fail-token",
+  });
+  try {
+    const { learnStaffQaForceBumpFail, LEARN_STAFF_QA_BUMP_FAIL_HEADER: hdr } = await import(
+      "@/lib/registration/learn-staff-logout"
+    );
+    assert.equal(
+      learnStaffQaForceBumpFail(
+        new Request("http://localhost/api/learn/staff/logout", {
+          headers: { [hdr]: "qa-bump-fail-token" },
+        }),
+      ),
+      false,
+    );
+  } finally {
+    restoreProd();
+  }
+});
+
 test("S1: Redis down during auth fails closed; ledger write failure does not claim logout success", async () => {
   const redis = createMemoryLearnStaffRedis({ failReads: true, failWrites: true });
   setLearnStaffRedisForTests(redis);

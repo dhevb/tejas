@@ -29,6 +29,16 @@ import {
   paidStreamIds,
 } from "@/lib/portal/entitlement-access";
 import { hashPassword, passwordMatches } from "@/lib/portal/session";
+import {
+  findRedeemableReset,
+  hashResetToken,
+  maskMobile,
+  newResetToken,
+  RESET_TOKEN_TTL_MINUTES,
+} from "@/lib/portal/staff-password-reset";
+
+const DUMMY_PASSWORD_SALT = "0".repeat(32);
+const DUMMY_PASSWORD_HASH = hashPassword("tejas-timing-equalisation", DUMMY_PASSWORD_SALT).hash;
 import { PortalUnavailable, schemaMissing, supabaseRest } from "@/lib/portal/supabase-rest";
 import { streamById, type StreamId } from "@/lib/registration/schema";
 import type { Attempt, AuditEvent, DashboardPurchaseOption, PaymentState, PortalStudent, PublicStudent } from "@/lib/portal/store";
@@ -147,7 +157,12 @@ export async function remoteAuthenticate(email: string, password: string): Promi
     if (schemaMissing(result.status, result.json)) return { ok: false, error: "The student portal tables are not ready.", unavailable: true };
     if (result.status !== 200) return { ok: false, error: "The student portal database is not available.", unavailable: true };
     const student = studentFrom(rows(result.json)[0] ?? {});
-    if (!student || !passwordMatches(password, student.passwordSalt, student.passwordHash)) return { ok: false, error: "The email or password was not accepted." };
+    if (!student) {
+      // Timing equalisation: unknown emails pay the same scrypt cost.
+      passwordMatches(password, DUMMY_PASSWORD_SALT, DUMMY_PASSWORD_HASH);
+      return { ok: false, error: "The email or password was not accepted." };
+    }
+    if (!passwordMatches(password, student.passwordSalt, student.passwordHash)) return { ok: false, error: "The email or password was not accepted." };
     return { ok: true, student: publicStudent(student) };
   } catch (error) {
     if (error instanceof PortalUnavailable) return { ok: false, error: error.message, unavailable: true };
@@ -878,10 +893,102 @@ export async function remoteApproveRetake(input: {
   return { ok: true };
 }
 
+/** Append a staff audit event (remote). */
+export async function remoteAppendStaffAuditEvent(input: {
+  actor: string;
+  action: string;
+  studentId: string | null;
+  reason: string;
+  after: unknown;
+}): Promise<void> {
+  const inserted = await supabaseRest("/rest/v1/tejas_learn_audit", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      actor: input.actor,
+      action_name: input.action,
+      student_id: input.studentId,
+      reason: input.reason,
+      after_state: input.after ?? null,
+    }),
+  });
+  if (inserted.status !== 201 && inserted.status !== 200) throw new PortalUnavailable();
+}
+
+/** Owner-issued password reset (Master Audit Req B): token hash lives in the audit trail; plaintext returned once. */
+export async function remoteIssuePasswordReset(input: {
+  actor: string;
+  studentId: string;
+  reason: string;
+}): Promise<{ ok: true; token: string; expiresAt: string } | { ok: false; error: string }> {
+  const student = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(input.studentId)}&select=id`, { method: "GET" });
+  if (student.status !== 200) return { ok: false, error: "The reset could not be recorded." };
+  if (!rows(student.json).length) return { ok: false, error: "Account not found." };
+  const token = newResetToken();
+  const expiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MINUTES * 60 * 1000).toISOString();
+  const inserted = await supabaseRest("/rest/v1/tejas_learn_audit", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      actor: input.actor,
+      action_name: "password-reset-issued",
+      student_id: input.studentId,
+      reason: input.reason,
+      after_state: { tokenHash: hashResetToken(token), expiresAt },
+    }),
+  });
+  if (inserted.status !== 201 && inserted.status !== 200) return { ok: false, error: "The reset could not be recorded." };
+  return { ok: true, token, expiresAt };
+}
+
+/** Redeem a staff-issued reset token (remote). Rotates the session version so every existing session is signed out. */
+export async function remoteRedeemPasswordReset(input: {
+  tokenHash: string;
+  newPassword: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  const audit = await supabaseRest(
+    "/rest/v1/tejas_learn_audit?select=created_at,action_name,student_id,after_state&action_name=in.(password-reset-issued,password-reset-completed)&order=created_at.asc&limit=1000",
+    { method: "GET" },
+  );
+  if (audit.status !== 200) return { ok: false, error: "This reset link is invalid or has expired." };
+  const verdict = findRedeemableReset(
+    rows(audit.json).map((row) => ({
+      at: asText(row.created_at) ?? "",
+      action: asText(row.action_name) ?? "",
+      studentId: asText(row.student_id),
+      after: row.after_state ?? null,
+    })),
+    input.tokenHash,
+    new Date(),
+  );
+  if (!verdict.ok) return { ok: false, error: verdict.error };
+  const student = await remoteReadStudent(verdict.studentId);
+  if (!student) return { ok: false, error: "This reset link is invalid or has expired." };
+  const next = hashPassword(input.newPassword);
+  const patched = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(verdict.studentId)}`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      password_hash: next.hash,
+      password_salt: next.salt,
+      session_version: student.sessionVersion + 1,
+    }),
+  });
+  if (patched.status !== 200 && patched.status !== 204) return { ok: false, error: "The password could not be updated." };
+  await remoteAppendStaffAuditEvent({
+    actor: "student",
+    action: "password-reset-completed",
+    studentId: verdict.studentId,
+    reason: "Password reset completed with a staff-issued link.",
+    after: { tokenHash: input.tokenHash },
+  });
+  return { ok: true };
+}
+
 /** Owner student detail (Phase C). Read-only. */
 export async function remoteStaffStudentDetail(studentId: string) {
   const [studentRes, entitlements, attempts, audit] = await Promise.all([
-    supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(studentId)}&select=id,full_name,email,stream_id,class_level,created_at`, { method: "GET" }),
+    supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(studentId)}&select=id,full_name,email,mobile,stream_id,class_level,created_at`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&select=book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by,note`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_attempts?student_id=eq.${encodeURIComponent(studentId)}&select=id,test_id,book_id,status,score,max_score,started_at,submitted_at&order=started_at.desc&limit=200`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_audit?student_id=eq.${encodeURIComponent(studentId)}&select=id,created_at,actor,action_name,reason&order=created_at.desc&limit=100`, { method: "GET" }),
@@ -905,6 +1012,7 @@ export async function remoteStaffStudentDetail(studentId: string) {
       classLevel: typeof studentRow.class_level === "number" ? studentRow.class_level : 0,
       createdAt: asText(studentRow.created_at) ?? "",
       contentQa: isContentQaStudent({ id: String(studentRow.id), email: asText(studentRow.email) ?? "" }),
+      maskedMobile: maskMobile(asText(studentRow.mobile)),
     },
     entitlements: rows(entitlements.json).map((item) => ({
       studentId,

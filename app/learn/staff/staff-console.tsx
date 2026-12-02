@@ -1727,7 +1727,7 @@ function CorrectionForm({
 }
 
 type StudentDetailData = {
-  student: { id: string; fullName: string; email: string; streamName: string; classLevel: number; createdAt: string; contentQa: boolean };
+  student: { id: string; fullName: string; email: string; streamName: string; classLevel: number; createdAt: string; contentQa: boolean; maskedMobile?: string };
   entitlements: { bookId: string; status: string; amountInr: number; transactionReference: string | null; reportedAt: string | null; verifiedBy: string | null; note: string | null }[];
   attempts: { id: string; testId: string; testTitle: string; bookId: string; status: string; score: number | null; maxScore: number; startedAt: string; submittedAt: string | null }[];
   retakeGrants: { testId: string; at: string; actor: string; reason: string }[];
@@ -1747,6 +1747,42 @@ function StudentDetail({
   const [failed, setFailed] = useState(false);
   const [testId, setTestId] = useState("");
   const [reason, setReason] = useState("");
+  const [resetReason, setResetReason] = useState("");
+  const [resetLink, setResetLink] = useState<{ url: string; expiresAt: string } | null>(null);
+  const [resetBusy, setResetBusy] = useState(false);
+  const [resetError, setResetError] = useState("");
+
+  async function issueResetLink() {
+    if (!detail || resetReason.trim().length < 10) return;
+    if (
+      !window.confirm(
+        `Create a one-time password reset link for ${detail.student.fullName}?\n\nShare it only with the parent after verifying their identity (registered mobile ${detail.student.maskedMobile ?? "on file"}). The link expires in 30 minutes and signs the student out everywhere.`,
+      )
+    ) {
+      return;
+    }
+    setResetBusy(true);
+    setResetError("");
+    try {
+      const response = await fetch("/api/learn/staff/password-reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId: detail.student.id, reason: resetReason.trim() }),
+      });
+      const body = (await response.json()) as { ok?: boolean; resetPath?: string; expiresAt?: string; error?: string };
+      if (!response.ok || !body.ok || !body.resetPath) {
+        setResetError(body.error ?? "The reset link could not be created.");
+        return;
+      }
+      setResetLink({ url: `${window.location.origin}${body.resetPath}`, expiresAt: body.expiresAt ?? "" });
+      setResetReason("");
+      await loadDetail();
+    } catch {
+      setResetError("The reset link could not be created.");
+    } finally {
+      setResetBusy(false);
+    }
+  }
 
   async function loadDetail() {
     const response = await fetch(`/api/learn/staff/students/${encodeURIComponent(studentId)}`, { cache: "no-store" });
@@ -1778,6 +1814,59 @@ function StudentDetail({
           {istDateTime(detail.student.createdAt)}
           {detail.student.contentQa ? " · Content-QA test account" : ""}
         </p>
+      </div>
+
+      <div className="rounded-xl border border-tejas-border bg-white p-3">
+        <h4 className="text-xs font-bold uppercase tracking-wide text-tejas-muted">Login & password support</h4>
+        <p className="mt-1 text-sm text-tejas-ink">
+          Registered login ID: <span className="font-semibold">{detail.student.email}</span>
+          <button
+            type="button"
+            className="ml-2 rounded-full border border-tejas-border px-2 py-0.5 text-xs font-semibold"
+            onClick={() => void navigator.clipboard?.writeText(detail.student.email)}
+          >
+            Copy
+          </button>
+        </p>
+        <p className="mt-1 text-xs text-tejas-muted">
+          Registered mobile on file: {detail.student.maskedMobile ?? "—"} — confirm these digits with the parent
+          before sharing the login ID or a reset link. Passwords can never be viewed or recovered, only reset.
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <input
+            className={fieldClass}
+            placeholder="Why is the reset issued? (min 10 characters)"
+            value={resetReason}
+            disabled={resetBusy}
+            onChange={(event) => setResetReason(event.target.value)}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            disabled={resetBusy || resetReason.trim().length < 10}
+            onClick={() => void issueResetLink()}
+          >
+            Create one-time reset link (30 min)
+          </Button>
+        </div>
+        {resetError ? <p className="mt-2 text-sm text-red-700">{resetError}</p> : null}
+        {resetLink ? (
+          <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm">
+            <p className="font-semibold text-amber-900">Share this link once, only with the verified parent:</p>
+            <p className="mt-1 break-all font-mono text-xs text-tejas-ink">{resetLink.url}</p>
+            <p className="mt-1 text-xs text-amber-800">
+              Expires {istDateTime(resetLink.expiresAt)}. It is shown only here — it cannot be viewed again. Using it
+              signs the student out on every device.
+            </p>
+            <button
+              type="button"
+              className="mt-2 rounded-full border border-amber-300 bg-white px-2 py-0.5 text-xs font-semibold"
+              onClick={() => void navigator.clipboard?.writeText(resetLink.url)}
+            >
+              Copy reset link
+            </button>
+          </div>
+        ) : null}
       </div>
 
       <div>

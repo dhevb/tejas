@@ -8,3 +8,9 @@ export async function GET(request: Request, context: { params: Promise<{ bookId:
   const { bookId } = await context.params;
   return bookFileResponse(request, student, bookId);
 }
+
+export async function HEAD(request: Request, context: { params: Promise<{ bookId: string }> }) {
+  const student = await currentStudent();
+  const { bookId } = await context.params;
+  return bookFileResponse(request, student, bookId);
+}

@@ -131,6 +131,65 @@ export async function activeStaffAccount(subject: string): Promise<StaffAccount 
   }
 }
 
+export type SetStaffAccountActiveResult =
+  | { ok: true; id: string; active: boolean; changed: boolean }
+  | { ok: false; error: string; notFound?: boolean; unavailable?: boolean };
+
+const STAFF_ACCOUNT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Set exactly one staff account's `active` flag (Owner-only callers; gated by the route).
+ * Touches no other column: password, role, and email are never read for update or written.
+ * Idempotent — an account already in the target state succeeds with `changed: false`
+ * and no write is issued. Fails closed: an unverifiable outcome is never reported as success.
+ */
+export async function setStaffAccountActive(idInput: unknown, active: boolean): Promise<SetStaffAccountActiveResult> {
+  if (!supabaseConfigured()) {
+    return { ok: false, error: "Staff accounts need the portal database. The recovery token still opens this page.", unavailable: true };
+  }
+  const id = typeof idInput === "string" ? idInput.trim() : "";
+  if (!STAFF_ACCOUNT_ID.test(id)) {
+    return { ok: false, error: "Enter a valid staff account ID." };
+  }
+  try {
+    const current = await supabaseRest(
+      `/rest/v1/tejas_learn_staff?id=eq.${encodeURIComponent(id)}&select=id,active`,
+      { method: "GET" },
+    );
+    if (schemaMissing(current.status, current.json)) {
+      return { ok: false, error: "Staff accounts are not ready until the portal migration is applied.", unavailable: true };
+    }
+    if (current.status !== 200) {
+      return { ok: false, error: "The staff account could not be read.", unavailable: true };
+    }
+    const row = rows(current.json)[0];
+    if (!row || typeof row.id !== "string") {
+      return { ok: false, error: "No staff account exists with that ID.", notFound: true };
+    }
+    if (row.active === active) {
+      return { ok: true, id: row.id, active, changed: false };
+    }
+    const updated = await supabaseRest(`/rest/v1/tejas_learn_staff?id=eq.${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json", prefer: "return=representation" },
+      body: JSON.stringify({ active }),
+    });
+    if (updated.status !== 200) {
+      return { ok: false, error: "The staff account status could not be changed.", unavailable: true };
+    }
+    const updatedRow = rows(updated.json)[0];
+    if (!updatedRow || updatedRow.active !== active) {
+      return { ok: false, error: "The staff account status could not be verified.", unavailable: true };
+    }
+    return { ok: true, id: row.id, active, changed: true };
+  } catch (error) {
+    if (error instanceof PortalUnavailable) {
+      return { ok: false, error: "The student portal database is not available.", unavailable: true };
+    }
+    return { ok: false, error: "The staff account status could not be changed.", unavailable: true };
+  }
+}
+
 export async function createStaffAccount(input: { email: string; password: string }): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   if (!supabaseConfigured()) return { ok: false, error: "Staff accounts need the portal database. The recovery token still opens this page." };
   const password = hashPassword(input.password);

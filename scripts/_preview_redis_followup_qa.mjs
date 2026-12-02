@@ -5,6 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { buildVercelCurlInvocation } from "./_vercel-curl-transport.mjs";
 
 const BASE =
   process.env.TEJAS_PREVIEW_BASE ||
@@ -33,32 +34,15 @@ function vcJs() {
 }
 
 function vercelCurl(method, urlPath, { body, cookie, extraHeaders = {}, deployment = BASE } = {}) {
-  const args = [
-    "curl",
-    urlPath,
-    "--deployment",
+  // Headers (incl. cookie) + body travel via curl config on stdin, never argv.
+  const { args, input } = buildVercelCurlInvocation({
     deployment,
-    "--",
-    "--silent",
-    "--show-error",
-    "--include",
-    "--max-redirs",
-    "0",
-    "--request",
+    urlPath,
     method,
-    "--header",
-    `origin: ${deployment}`,
-  ];
-  for (const [k, v] of Object.entries(extraHeaders)) {
-    args.push("--header", `${k}: ${v}`);
-  }
-  if (cookie) args.push("--header", `cookie: ${cookie}`);
-  let input;
-  if (body !== undefined) {
-    // Pass JSON body via stdin (@-) so secrets (e.g. recovery token) are never in argv.
-    args.push("--header", "content-type: application/json", "--data-binary", "@-");
-    input = JSON.stringify(body);
-  }
+    body,
+    cookie,
+    extraHeaders,
+  });
   const run = spawnSync(process.execPath, [vcJs(), ...args], {
     encoding: "utf8",
     maxBuffer: 4 * 1024 * 1024,
@@ -216,7 +200,7 @@ function main() {
       name: "reviewer_login",
       pass: rLogin.status === 200 && Boolean(rCookie),
       status: rLogin.status,
-      bodyText: rLogin.bodyText,
+      role: rLogin.json?.role ?? null,
     });
     if (rCookie) {
       const overview = vercelCurl("GET", "/api/learn/staff/overview", { cookie: rCookie });

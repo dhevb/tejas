@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import path from "node:path";
+import { buildVercelCurlInvocation } from "./_vercel-curl-transport.mjs";
 
 const BASE = process.env.TEJAS_PREVIEW_BASE || "https://tejas-git-security-learn-staff-rbac-dhe-projects.vercel.app";
 const OUT = path.join("docs", "_rbac-hosted-qa-result.json");
@@ -29,33 +30,15 @@ function loadEnvPreview() {
 }
 
 function vercelCurl(method, urlPath, { body, cookie, extraHeaders = {} } = {}) {
-  // vercel curl <path> -- <curl flags...>
-  const args = [
-    "curl",
+  // Headers (incl. cookie) + body travel via curl config on stdin, never argv.
+  const { args, input } = buildVercelCurlInvocation({
+    deployment: BASE,
     urlPath,
-    "--deployment",
-    BASE,
-    "--",
-    "--silent",
-    "--show-error",
-    "--include",
-    "--max-redirs",
-    "0",
-    "--request",
     method,
-    "--header",
-    `origin: ${BASE}`,
-  ];
-  for (const [k, v] of Object.entries(extraHeaders)) {
-    args.push("--header", `${k}: ${v}`);
-  }
-  if (cookie) args.push("--header", `cookie: ${cookie}`);
-  let input;
-  if (body !== undefined) {
-    // Stdin body avoids putting TEJAS_ADMIN_TOKEN (or other secrets) into argv.
-    args.push("--header", "content-type: application/json", "--data-binary", "@-");
-    input = JSON.stringify(body);
-  }
+    body,
+    cookie,
+    extraHeaders,
+  });
   // Important on Windows: invoke vc.js via node (shell:true corrupts JSON --data-binary).
   const vcJs = path.join(
     process.env.APPDATA || "",
@@ -215,7 +198,7 @@ async function main() {
   if (!(ownerLogin.status === 200 && ownerLogin.json?.ok === true && ownerCookie)) {
     result.blockers.push("Owner login did not return an accepted Preview staff session.");
     writeFileSync(OUT, JSON.stringify(result, null, 2));
-    console.log(JSON.stringify({ wrote: OUT, pass: false, blocker: result.blockers[0], ownerLogin: { status: ownerLogin.status, bodyOk: ownerLogin.json?.ok, cookiePresent: Boolean(ownerCookie), bodySnippet: ownerLogin.bodyText } }));
+    console.log(JSON.stringify({ wrote: OUT, pass: false, blocker: result.blockers[0], ownerLogin: { status: ownerLogin.status, bodyOk: ownerLogin.json?.ok, cookiePresent: Boolean(ownerCookie) } }));
     process.exit(2);
   }
 

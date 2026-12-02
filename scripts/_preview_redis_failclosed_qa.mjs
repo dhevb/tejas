@@ -5,6 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { buildVercelCurlInvocation } from "./_vercel-curl-transport.mjs";
 
 const BASE =
   process.env.TEJAS_PREVIEW_BASE ||
@@ -35,31 +36,15 @@ function vcJs() {
   return path.join(process.env.APPDATA || "", "npm", "node_modules", "vercel", "dist", "vc.js");
 }
 
-function vercelCurl(method, urlPath, { body, extraHeaders = {} } = {}) {
-  const args = [
-    "curl",
+function vercelCurl(method, urlPath, { body, cookie, extraHeaders = {} } = {}) {
+  const { args, input } = buildVercelCurlInvocation({
+    deployment: BASE,
     urlPath,
-    "--deployment",
-    BASE,
-    "--",
-    "--silent",
-    "--show-error",
-    "--include",
-    "--max-redirs",
-    "0",
-    "--request",
     method,
-    "--header",
-    `origin: ${BASE}`,
-  ];
-  for (const [k, v] of Object.entries(extraHeaders)) {
-    args.push("--header", `${k}: ${v}`);
-  }
-  let input;
-  if (body !== undefined) {
-    args.push("--header", "content-type: application/json", "--data-binary", "@-");
-    input = JSON.stringify(body);
-  }
+    body,
+    cookie,
+    extraHeaders,
+  });
   const run = spawnSync(process.execPath, [vcJs(), ...args], {
     encoding: "utf8",
     maxBuffer: 4 * 1024 * 1024,

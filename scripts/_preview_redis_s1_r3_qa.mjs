@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
+import { buildVercelCurlInvocation } from "./_vercel-curl-transport.mjs";
 
 const BASE =
   process.env.TEJAS_PREVIEW_BASE ||
@@ -19,32 +20,15 @@ function vcJs() {
 }
 
 function vercelCurl(method, urlPath, { body, cookie, extraHeaders = {}, deployment = BASE } = {}) {
-  const args = [
-    "curl",
-    urlPath,
-    "--deployment",
+  // Headers (incl. cookie) + body travel via curl config on stdin, never argv.
+  const { args, input } = buildVercelCurlInvocation({
     deployment,
-    "--",
-    "--silent",
-    "--show-error",
-    "--include",
-    "--max-redirs",
-    "0",
-    "--request",
+    urlPath,
     method,
-    "--header",
-    `origin: ${deployment}`,
-  ];
-  for (const [k, v] of Object.entries(extraHeaders)) {
-    args.push("--header", `${k}: ${v}`);
-  }
-  if (cookie) args.push("--header", `cookie: ${cookie}`);
-  let input;
-  if (body !== undefined) {
-    // Pass JSON via stdin so recovery tokens are never present in child-process argv.
-    args.push("--header", "content-type: application/json", "--data-binary", "@-");
-    input = JSON.stringify(body);
-  }
+    body,
+    cookie,
+    extraHeaders,
+  });
   const run = spawnSync(process.execPath, [vcJs(), ...args], {
     encoding: "utf8",
     maxBuffer: 4 * 1024 * 1024,

@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { buildVercelCurlInvocation } from "./_vercel-curl-transport.mjs";
 
 const BASE =
   process.env.TEJAS_PREVIEW_BASE ||
@@ -39,32 +40,15 @@ function loadEnvPreview() {
 }
 
 function vercelCurl(method, urlPath, { body, cookie, extraHeaders = {} } = {}) {
-  const args = [
-    "curl",
+  // Headers (incl. cookie) + body travel via curl config on stdin, never argv.
+  const { args, input } = buildVercelCurlInvocation({
+    deployment: BASE,
     urlPath,
-    "--deployment",
-    BASE,
-    "--",
-    "--silent",
-    "--show-error",
-    "--include",
-    "--max-redirs",
-    "0",
-    "--request",
     method,
-    "--header",
-    `origin: ${BASE}`,
-  ];
-  for (const [k, v] of Object.entries(extraHeaders)) {
-    args.push("--header", `${k}: ${v}`);
-  }
-  if (cookie) args.push("--header", `cookie: ${cookie}`);
-  let input;
-  if (body !== undefined) {
-    // Stdin body avoids putting TEJAS_ADMIN_TOKEN (or other secrets) into argv.
-    args.push("--header", "content-type: application/json", "--data-binary", "@-");
-    input = JSON.stringify(body);
-  }
+    body,
+    cookie,
+    extraHeaders,
+  });
   const vcJs = path.join(
     process.env.APPDATA || "",
     "npm",
@@ -186,7 +170,7 @@ async function main() {
   if (!(ownerLogin.status === 200 && ownerCookie)) {
     result.blockers.push("Owner recovery login failed on Preview.");
     writeFileSync(OUT, JSON.stringify(result, null, 2));
-    console.log(JSON.stringify({ wrote: OUT, pass: false, blockers: result.blockers, ownerLogin: { status: ownerLogin.status, snippet: ownerLogin.bodyText } }));
+    console.log(JSON.stringify({ wrote: OUT, pass: false, blockers: result.blockers, ownerLogin: { status: ownerLogin.status } }));
     process.exit(2);
   }
 

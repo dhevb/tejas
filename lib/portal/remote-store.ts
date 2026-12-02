@@ -587,8 +587,16 @@ export async function remoteStartAttempt(student: PortalStudent, testId: string)
       timeMinutes: test.timeMinutes,
     };
   }
-  if (!retakesAllowedFor(student) && attempts.some((item) => item.status === "submitted" || item.status === "expired" || item.status === "open")) {
-    return { ok: false as const, error: "Another attempt is not open. A retake has not been approved." };
+  if (!retakesAllowedFor(student)) {
+    // Owner-approved retakes (Phase C): each audit grant permits one more
+    // attempt. Stale opens below are expired first, so they count as closed.
+    const staleOpens = attempts.filter((item) => item.status === "open" && !validOpen.some((open) => open.id === item.id)).length;
+    const closedAttempts = attempts.filter((item) => item.status === "submitted" || item.status === "expired").length + staleOpens;
+    const grants = await remoteRetakeGrants(student.id);
+    const { retakeAllowedByGrants } = await import("@/lib/portal/staff-students");
+    if (!retakeAllowedByGrants({ closedAttempts, grants, testId: test.id })) {
+      return { ok: false as const, error: "Another attempt is not open. A retake has not been approved." };
+    }
   }
   // Close stale (timer-elapsed) open rows before inserting a new attempt.
   for (const stale of attempts.filter((item) => item.status === "open")) {
@@ -801,4 +809,129 @@ export async function remoteStaffPaymentsData(): Promise<{
         })).filter((claim) => claim.utrKey.length > 0)
       : [],
   };
+}
+
+/** Owner-approved retake grants recorded as immutable audit events (Phase C). */
+export async function remoteRetakeGrants(studentId: string): Promise<import("@/lib/portal/staff-students").RetakeGrant[]> {
+  const result = await supabaseRest(
+    `/rest/v1/tejas_learn_audit?student_id=eq.${encodeURIComponent(studentId)}&action_name=eq.approve-retake&select=id,created_at,actor,reason,after_state&order=created_at.asc&limit=200`,
+    { method: "GET" },
+  );
+  if (result.status !== 200) throw new PortalUnavailable();
+  return rows(result.json).flatMap((row) => {
+    const after = (row.after_state ?? {}) as { testId?: unknown };
+    if (typeof after.testId !== "string" || !after.testId) return [];
+    return [{
+      testId: after.testId,
+      at: asText(row.created_at) ?? "",
+      actor: asText(row.actor) ?? "",
+      reason: asText(row.reason) ?? "",
+    }];
+  });
+}
+
+export async function remoteApproveRetake(input: {
+  actor: string;
+  studentId: string;
+  testId: string;
+  reason: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  const reason = input.reason.trim();
+  if (reason.length < 10) return { ok: false, error: "Record why this retake is approved (at least 10 characters)." };
+  const student = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(input.studentId)}&select=id`, { method: "GET" });
+  if (student.status !== 200) return { ok: false, error: "The retake could not be recorded." };
+  if (!rows(student.json).length) return { ok: false, error: "Unknown student." };
+  const inserted = await supabaseRest("/rest/v1/tejas_learn_audit", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      actor: input.actor,
+      action_name: "approve-retake",
+      student_id: input.studentId,
+      reason,
+      after_state: { testId: input.testId },
+    }),
+  });
+  if (inserted.status !== 201 && inserted.status !== 200) {
+    return { ok: false, error: "The retake could not be recorded." };
+  }
+  return { ok: true };
+}
+
+/** Owner student detail (Phase C). Read-only. */
+export async function remoteStaffStudentDetail(studentId: string) {
+  const [studentRes, entitlements, attempts, audit] = await Promise.all([
+    supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(studentId)}&select=id,full_name,email,stream_id,class_level,created_at`, { method: "GET" }),
+    supabaseRest(`/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&select=book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by,note`, { method: "GET" }),
+    supabaseRest(`/rest/v1/tejas_learn_attempts?student_id=eq.${encodeURIComponent(studentId)}&select=id,test_id,book_id,status,score,max_score,started_at,submitted_at&order=started_at.desc&limit=200`, { method: "GET" }),
+    supabaseRest(`/rest/v1/tejas_learn_audit?student_id=eq.${encodeURIComponent(studentId)}&select=id,created_at,actor,action_name,reason&order=created_at.desc&limit=100`, { method: "GET" }),
+  ]);
+  if (studentRes.status !== 200 || entitlements.status !== 200 || attempts.status !== 200 || audit.status !== 200) {
+    throw new PortalUnavailable();
+  }
+  const studentRow = rows(studentRes.json)[0];
+  if (!studentRow) return null;
+  const catalog = loadCatalog();
+  const titleOf = (testId: string) => catalog.tests.find((test) => test.id === testId)?.title ?? testId;
+  const streamId = asText(studentRow.stream_id) ?? "mathematics";
+  const grants = await remoteRetakeGrants(studentId);
+  return {
+    student: {
+      id: String(studentRow.id),
+      fullName: asText(studentRow.full_name) ?? "",
+      email: asText(studentRow.email) ?? "",
+      streamId: streamId as import("@/lib/registration/schema").StreamId,
+      streamName: streamById(streamId as import("@/lib/registration/schema").StreamId).name,
+      classLevel: typeof studentRow.class_level === "number" ? studentRow.class_level : 0,
+      createdAt: asText(studentRow.created_at) ?? "",
+      contentQa: isContentQaStudent({ id: String(studentRow.id), email: asText(studentRow.email) ?? "" }),
+    },
+    entitlements: rows(entitlements.json).map((item) => ({
+      studentId,
+      studentName: asText(studentRow.full_name) ?? "",
+      email: asText(studentRow.email) ?? "",
+      streamId,
+      classLevel: typeof studentRow.class_level === "number" ? studentRow.class_level : 0,
+      bookId: String(item.book_id),
+      status: String(item.status) as "unpaid" | "reported" | "verified" | "rejected",
+      amountInr: typeof item.amount_inr === "number" ? item.amount_inr : 0,
+      transactionReference: asText(item.transaction_reference),
+      reportedAt: asText(item.reported_at),
+      verifiedAt: asText(item.verified_at),
+      verifiedBy: asText(item.verified_by),
+      note: asText(item.note),
+    })),
+    attempts: rows(attempts.json).map((item) => ({
+      id: String(item.id),
+      testId: String(item.test_id),
+      testTitle: titleOf(String(item.test_id)),
+      bookId: asText(item.book_id) ?? "",
+      status: String(item.status),
+      score: typeof item.score === "number" ? item.score : null,
+      maxScore: typeof item.max_score === "number" ? item.max_score : 0,
+      startedAt: asText(item.started_at) ?? "",
+      submittedAt: asText(item.submitted_at),
+    })),
+    retakeGrants: grants,
+    audit: rows(audit.json).map((item) => ({
+      id: String(item.id),
+      at: asText(item.created_at) ?? "",
+      actor: asText(item.actor) ?? "",
+      action: asText(item.action_name) ?? "",
+      reason: asText(item.reason) ?? "",
+    })),
+  };
+}
+
+/** Minimal student list for server-side duplicate matching (Phase C). */
+export async function remoteDuplicateCandidateStudents() {
+  const result = await supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,mobile,class_level&limit=5000", { method: "GET" });
+  if (result.status !== 200) throw new PortalUnavailable();
+  return rows(result.json).map((row) => ({
+    id: String(row.id),
+    fullName: asText(row.full_name) ?? "",
+    email: asText(row.email) ?? "",
+    mobile: asText(row.mobile) ?? "",
+    classLevel: typeof row.class_level === "number" ? row.class_level : 0,
+  }));
 }

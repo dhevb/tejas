@@ -211,6 +211,8 @@ export function StaffConsole({
   const [payPage, setPayPage] = useState(1);
   const [payData, setPayData] = useState<PaymentsData | null>(null);
   const [payLoading, setPayLoading] = useState(false);
+  const [detailStudentId, setDetailStudentId] = useState<string | null>(null);
+  const [dupGroups, setDupGroups] = useState<{ reason: string; key: string; students: { id: string; fullName: string; email: string; classLevel: number }[] }[] | null>(null);
 
   async function load() {
     const response = await fetch("/api/learn/staff/overview", { cache: "no-store" });
@@ -333,6 +335,15 @@ export function StaffConsole({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section, overview?.role, payStatus, payEvidenceOnly]);
+
+  useEffect(() => {
+    if (section !== "students" || overview?.role !== "owner" || dupGroups !== null) return;
+    void (async () => {
+      const response = await fetch("/api/learn/staff/duplicates", { cache: "no-store" });
+      const body = (await response.json()) as { ok?: boolean; groups?: typeof dupGroups };
+      if (response.ok && body.ok && body.groups) setDupGroups(body.groups);
+    })();
+  }, [section, overview?.role, dupGroups]);
 
   const role = overview?.role;
   const nav = sectionsFor(role);
@@ -897,8 +908,27 @@ export function StaffConsole({
             </h2>
             <p className="mt-1 text-sm text-tejas-muted">
               Correct stream or class with a recorded reason. Only fields needed for correction are shown.
+              Open a student for entitlements, payments, attempts and retake approvals.
             </p>
           </div>
+          {dupGroups && dupGroups.length > 0 ? (
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
+              <p className="font-semibold text-amber-900">Possible duplicate students — review only</p>
+              <p className="mt-1 text-xs text-amber-800">
+                Candidates are never merged or deleted automatically. Verify identity manually before any correction.
+              </p>
+              <ul className="mt-2 space-y-1">
+                {dupGroups.map((group, index) => (
+                  <li key={`${group.reason}-${index}`}>
+                    <span className="font-medium">{group.reason.replaceAll("_", " ")}</span>
+                    {group.reason !== "same_mobile" ? <span className="text-tejas-muted"> ({group.key})</span> : <span className="text-tejas-muted"> ({group.key})</span>}
+                    {": "}
+                    {group.students.map((s) => `${s.fullName} · Class ${s.classLevel}`).join(" | ")}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <label className="block max-w-xl text-sm font-semibold">
             Search students
             <input
@@ -929,6 +959,23 @@ export function StaffConsole({
                     )}
                   </div>
                 </div>
+                <div className="mt-3">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={busy}
+                    onClick={() => setDetailStudentId(detailStudentId === student.id ? null : student.id)}
+                  >
+                    {detailStudentId === student.id ? "Hide details" : "View details"}
+                  </Button>
+                </div>
+                {detailStudentId === student.id ? (
+                  <StudentDetail
+                    studentId={student.id}
+                    busy={busy}
+                    onRetake={async (payload) => post("/api/learn/staff/retake", payload)}
+                  />
+                ) : null}
                 <CorrectionForm
                   studentId={student.id}
                   busy={busy}
@@ -1255,6 +1302,164 @@ function CorrectionForm({
         Record correction
       </Button>
     </form>
+  );
+}
+
+type StudentDetailData = {
+  student: { id: string; fullName: string; email: string; streamName: string; classLevel: number; createdAt: string; contentQa: boolean };
+  entitlements: { bookId: string; status: string; amountInr: number; transactionReference: string | null; reportedAt: string | null; verifiedBy: string | null; note: string | null }[];
+  attempts: { id: string; testId: string; testTitle: string; bookId: string; status: string; score: number | null; maxScore: number; startedAt: string; submittedAt: string | null }[];
+  retakeGrants: { testId: string; at: string; actor: string; reason: string }[];
+  audit: { id: string; at: string; actor: string; action: string; reason: string }[];
+};
+
+function StudentDetail({
+  studentId,
+  busy,
+  onRetake,
+}: {
+  studentId: string;
+  busy: boolean;
+  onRetake: (payload: Record<string, unknown>) => Promise<boolean>;
+}) {
+  const [detail, setDetail] = useState<StudentDetailData | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [testId, setTestId] = useState("");
+  const [reason, setReason] = useState("");
+
+  async function loadDetail() {
+    const response = await fetch(`/api/learn/staff/students/${encodeURIComponent(studentId)}`, { cache: "no-store" });
+    const body = (await response.json()) as StudentDetailData & { ok?: boolean };
+    if (!response.ok || !body.ok) {
+      setFailed(true);
+      return;
+    }
+    setDetail(body);
+  }
+
+  useEffect(() => {
+    void loadDetail();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [studentId]);
+
+  if (failed) return <p className="mt-3 text-sm text-red-700">The student detail could not be loaded.</p>;
+  if (!detail) return <p className="mt-3 text-sm text-tejas-muted">Loading student detail…</p>;
+
+  const attemptedTests = [...new Map(detail.attempts.map((a) => [a.testId, a.testTitle])).entries()];
+  const ready = testId !== "" && reason.trim().length >= 10;
+
+  return (
+    <div className="mt-4 space-y-4 rounded-2xl border border-tejas-border bg-tejas-ivory/40 p-4">
+      <div>
+        <h3 className="font-semibold text-tejas-ink">Student detail</h3>
+        <p className="text-xs text-tejas-muted">
+          {detail.student.email} · {detail.student.streamName} · Class {detail.student.classLevel} · Joined{" "}
+          {istDateTime(detail.student.createdAt)}
+          {detail.student.contentQa ? " · Content-QA test account" : ""}
+        </p>
+      </div>
+
+      <div>
+        <h4 className="text-xs font-bold uppercase tracking-wide text-tejas-muted">Entitlements & payments</h4>
+        {detail.entitlements.length === 0 ? (
+          <p className="mt-1 text-sm text-tejas-muted">No entitlements.</p>
+        ) : (
+          <ul className="mt-1 space-y-1 text-sm">
+            {detail.entitlements.map((item) => (
+              <li key={item.bookId} className="flex flex-wrap items-center gap-2">
+                <span className="font-medium">{item.bookId}</span>
+                <StatusPill value={item.status} />
+                <span className="text-tejas-muted">
+                  ₹{item.amountInr}
+                  {item.transactionReference ? ` · UTR ${item.transactionReference}` : ""}
+                  {item.reportedAt ? ` · reported ${istDateTime(item.reportedAt)}` : ""}
+                  {item.verifiedBy ? ` · by ${item.verifiedBy}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div>
+        <h4 className="text-xs font-bold uppercase tracking-wide text-tejas-muted">Mock test attempts</h4>
+        {detail.attempts.length === 0 ? (
+          <p className="mt-1 text-sm text-tejas-muted">No attempts yet.</p>
+        ) : (
+          <ul className="mt-1 space-y-1 text-sm">
+            {detail.attempts.map((attempt) => (
+              <li key={attempt.id} className="flex flex-wrap items-center gap-2">
+                <span className="font-medium">{attempt.testTitle}</span>
+                <StatusPill value={attempt.status} />
+                <span className="text-tejas-muted">
+                  {attempt.score != null ? `Score ${attempt.score}/${attempt.maxScore} · ` : ""}
+                  {istDateTime(attempt.submittedAt ?? attempt.startedAt)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {detail.retakeGrants.length > 0 ? (
+          <p className="mt-2 text-xs text-tejas-muted">
+            Retake grants:{" "}
+            {detail.retakeGrants.map((grant) => `${grant.testId} (${grant.actor}, ${istDateTime(grant.at)})`).join("; ")}
+          </p>
+        ) : null}
+        {attemptedTests.length > 0 ? (
+          <form
+            className="mt-3 grid gap-2 sm:grid-cols-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!ready) return;
+              const title = attemptedTests.find(([id]) => id === testId)?.[1] ?? testId;
+              if (!window.confirm(`Approve one retake of "${title}" for ${detail.student.fullName}?\n\nThe previous attempts stay unchanged and this approval is recorded in the audit trail.`)) return;
+              void onRetake({ studentId, testId, reason }).then(async (ok) => {
+                if (ok) {
+                  setReason("");
+                  setTestId("");
+                  await loadDetail();
+                }
+              });
+            }}
+          >
+            <select className={fieldClass} value={testId} disabled={busy} onChange={(e) => setTestId(e.target.value)} aria-label="Mock test for retake">
+              <option value="">Choose attempted test…</option>
+              {attemptedTests.map(([id, title]) => (
+                <option key={id} value={id}>
+                  {title}
+                </option>
+              ))}
+            </select>
+            <input
+              className={fieldClass}
+              placeholder="Reason for the retake (min 10 characters)"
+              value={reason}
+              disabled={busy}
+              onChange={(e) => setReason(e.target.value)}
+            />
+            <Button type="submit" variant="outline" disabled={busy || !ready} className="sm:col-span-2">
+              Approve retake
+            </Button>
+          </form>
+        ) : null}
+      </div>
+
+      <div>
+        <h4 className="text-xs font-bold uppercase tracking-wide text-tejas-muted">Audit history</h4>
+        {detail.audit.length === 0 ? (
+          <p className="mt-1 text-sm text-tejas-muted">No audit events for this student.</p>
+        ) : (
+          <ul className="mt-1 space-y-1 text-xs text-tejas-muted">
+            {detail.audit.slice(0, 20).map((item) => (
+              <li key={item.id}>
+                <span className="font-semibold text-tejas-ink">{item.action}</span> · {item.actor} · {istDateTime(item.at)}
+                {item.reason ? ` — ${item.reason}` : ""}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
   );
 }
 

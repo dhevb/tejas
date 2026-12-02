@@ -44,6 +44,11 @@ import {
   type StaffPaymentRow,
   type StaffPaymentsQuery,
 } from "@/lib/portal/staff-payments";
+import {
+  duplicateCandidates,
+  retakeAllowedByGrants,
+  type RetakeGrant,
+} from "@/lib/portal/staff-students";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
@@ -1284,9 +1289,16 @@ export async function startAttempt(student: PortalStudent, testId: string): Prom
     for (const stale of mine.filter((attempt) => attempt.status === "open")) {
       stale.status = "expired";
     }
-    if (!retakesAllowedFor(student) && mine.length > 0) {
-      await writeDb(db);
-      return { ok: false as const, error: "Another attempt is not open. A retake has not been approved." };
+    if (!retakesAllowedFor(student)) {
+      // Owner-approved retakes (Phase C): each "approve-retake" audit grant for
+      // this student+test permits one additional attempt. Attempts and audit
+      // history are never edited by a grant.
+      const closedAttempts = mine.filter((attempt) => attempt.status === "submitted" || attempt.status === "expired").length;
+      const grants = retakeGrantsFromEvents(db.audit, student.id);
+      if (!retakeAllowedByGrants({ closedAttempts, grants, testId: test.id })) {
+        await writeDb(db);
+        return { ok: false as const, error: "Another attempt is not open. A retake has not been approved." };
+      }
     }
     const attempt: Attempt = {
       id: randomUUID(),
@@ -1477,4 +1489,172 @@ export async function staffPaymentsQueue(query: StaffPaymentsQuery) {
 export async function staffUnpaidPaymentsCsv(): Promise<string> {
   const { rows } = await staffPaymentRows();
   return staffUnpaidCsv(rows);
+}
+
+export function retakeGrantsFromEvents(events: AuditEvent[], studentId: string): RetakeGrant[] {
+  return events
+    .filter((item) => item.action === "approve-retake" && item.studentId === studentId)
+    .map((item) => {
+      const after = (item.after ?? {}) as { testId?: unknown };
+      return {
+        testId: typeof after.testId === "string" ? after.testId : "",
+        at: item.at,
+        actor: item.actor,
+        reason: item.reason,
+      };
+    })
+    .filter((grant) => grant.testId.length > 0);
+}
+
+/**
+ * Owner-approved retake (Phase C): appends one immutable audit grant. The
+ * student may then open one additional attempt for that test. No attempt or
+ * payment record is created, edited, or deleted here.
+ */
+export async function approveRetake(input: {
+  actor: string;
+  studentId: string;
+  testId: string;
+  reason: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  const reason = input.reason.trim();
+  if (reason.length < 10) return { ok: false, error: "Record why this retake is approved (at least 10 characters)." };
+  const catalog = loadCatalog();
+  if (!catalog.tests.some((test) => test.id === input.testId)) return { ok: false, error: "Unknown mock test." };
+  const mode = portalPersistence();
+  if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  if (mode === "remote") {
+    const { remoteApproveRetake } = await import("@/lib/portal/remote-store");
+    return remoteApproveRetake(input);
+  }
+  return withLock(async () => {
+    const db = await readDb();
+    if (!db.students.some((student) => student.id === input.studentId)) return { ok: false, error: "Unknown student." };
+    db.audit.push(event(input.actor, "approve-retake", input.studentId, reason, null, { testId: input.testId }));
+    await writeDb(db);
+    return { ok: true as const };
+  });
+}
+
+export type StaffStudentDetail = {
+  student: {
+    id: string;
+    fullName: string;
+    email: string;
+    streamId: StreamId;
+    streamName: string;
+    classLevel: number;
+    createdAt: string;
+    contentQa: boolean;
+  };
+  entitlements: StaffPaymentRow[];
+  attempts: {
+    id: string;
+    testId: string;
+    testTitle: string;
+    bookId: string;
+    status: string;
+    score: number | null;
+    maxScore: number;
+    startedAt: string;
+    submittedAt: string | null;
+  }[];
+  retakeGrants: RetakeGrant[];
+  audit: { id: string; at: string; actor: string; action: string; reason: string }[];
+};
+
+/** Owner student detail (Phase C). Read-only. */
+export async function staffStudentDetail(studentId: string): Promise<StaffStudentDetail | null> {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  if (mode === "remote") {
+    const { remoteStaffStudentDetail } = await import("@/lib/portal/remote-store");
+    return remoteStaffStudentDetail(studentId);
+  }
+  const db = await readDb();
+  const student = db.students.find((item) => item.id === studentId);
+  if (!student) return null;
+  const catalog = loadCatalog();
+  const titleOf = (testId: string) => catalog.tests.find((test) => test.id === testId)?.title ?? testId;
+  return {
+    student: {
+      id: student.id,
+      fullName: student.fullName,
+      email: student.email,
+      streamId: student.streamId,
+      streamName: streamById(student.streamId).name,
+      classLevel: student.classLevel,
+      createdAt: student.createdAt,
+      contentQa: isContentQaStudent(student),
+    },
+    entitlements: db.entitlements
+      .filter((item) => item.studentId === studentId && item.status !== "superseded")
+      .map((item) => ({
+        studentId,
+        studentName: student.fullName,
+        email: student.email,
+        streamId: student.streamId,
+        classLevel: student.classLevel,
+        bookId: item.bookId,
+        // Filtered above: "superseded" rows are historical and excluded.
+        status: item.status as StaffPaymentRow["status"],
+        amountInr: item.amountInr,
+        transactionReference: item.transactionReference,
+        reportedAt: item.reportedAt,
+        verifiedAt: item.verifiedAt,
+        verifiedBy: item.verifiedBy,
+        note: item.note,
+      })),
+    attempts: db.attempts
+      .filter((item) => item.studentId === studentId)
+      .map((item) => ({
+        id: item.id,
+        testId: item.testId,
+        testTitle: titleOf(item.testId),
+        bookId: item.bookId,
+        status: item.status,
+        score: item.score,
+        maxScore: item.maxScore,
+        startedAt: item.startedAt,
+        submittedAt: item.submittedAt,
+      })),
+    retakeGrants: retakeGrantsFromEvents(db.audit, studentId),
+    audit: db.audit
+      .filter((item) => item.studentId === studentId)
+      .slice(-100)
+      .reverse()
+      .map((item) => ({ id: item.id, at: item.at, actor: item.actor, action: item.action, reason: item.reason })),
+  };
+}
+
+/** Review-only duplicate student candidates (Phase C). Never merges or deletes. */
+export async function staffDuplicateCandidates() {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  if (mode === "remote") {
+    const { remoteDuplicateCandidateStudents } = await import("@/lib/portal/remote-store");
+    const students = await remoteDuplicateCandidateStudents();
+    return maskDuplicateGroups(students);
+  }
+  const db = await readDb();
+  return maskDuplicateGroups(db.students.map((student) => ({
+    id: student.id,
+    fullName: student.fullName,
+    email: student.email,
+    mobile: student.mobile,
+    classLevel: student.classLevel,
+  })));
+}
+
+function maskDuplicateGroups(students: { id: string; fullName: string; email: string; mobile: string; classLevel: number }[]) {
+  const byId = new Map(students.map((student) => [student.id, student]));
+  return duplicateCandidates(students).map((group) => ({
+    reason: group.reason,
+    // Mobile numbers stay server-side: only a masked hint leaves the API.
+    key: group.reason === "same_mobile" ? `mobile ••••${group.key.slice(-4)}` : group.key,
+    students: group.studentIds.map((id) => {
+      const student = byId.get(id);
+      return student ? { id: student.id, fullName: student.fullName, email: student.email, classLevel: student.classLevel } : { id, fullName: "", email: "", classLevel: 0 };
+    }),
+  }));
 }

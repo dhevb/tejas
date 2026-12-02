@@ -6,6 +6,8 @@ import {
   enforceLearnStaffRateLimit,
   learnStaffDistributedRateLimitAvailable,
 } from "@/lib/registration/learn-staff-rate-limit";
+import { setLearnStaffRedisForTests } from "@/lib/registration/learn-staff-redis";
+import { createMemoryLearnStaffRedis } from "@/lib/registration/learn-staff-redis-memory";
 import {
   presentStaffAudit,
   presentStaffOverview,
@@ -147,12 +149,17 @@ test("Reviewer audit allowlist strips free-text reason and sensitive probes", ()
   assert.equal(reviewerAuditLeaksSensitive(overview.audit, ["9876543210", "secret-value"]), false);
 });
 
-test("distributed rate limit fails closed on Vercel and allows memory off-Vercel", () => {
+test("distributed rate limit fails closed on Vercel without Redis and allows memory off-Vercel", async () => {
   resetRateLimitBucketsForTests();
-  const restoreVercel = withEnv({ VERCEL: "1" });
+  setLearnStaffRedisForTests(null);
+  const restoreVercel = withEnv({
+    VERCEL: "1",
+    UPSTASH_REDIS_REST_URL: undefined,
+    UPSTASH_REDIS_REST_TOKEN: undefined,
+  });
   try {
     assert.equal(learnStaffDistributedRateLimitAvailable(), false);
-    const denied = enforceLearnStaffRateLimit(
+    const denied = await enforceLearnStaffRateLimit(
       new Request("http://localhost/api/learn/staff/session", { headers: originHeaders() }),
       "login",
     );
@@ -164,7 +171,7 @@ test("distributed rate limit fails closed on Vercel and allows memory off-Vercel
   const restoreLocal = withEnv({ VERCEL: undefined });
   try {
     assert.equal(learnStaffDistributedRateLimitAvailable(), true);
-    const allowed = enforceLearnStaffRateLimit(
+    const allowed = await enforceLearnStaffRateLimit(
       new Request("http://localhost/api/learn/staff/session", {
         headers: originHeaders({ "x-forwarded-for": "203.0.113.50" }),
       }),
@@ -173,6 +180,7 @@ test("distributed rate limit fails closed on Vercel and allows memory off-Vercel
     assert.equal(allowed.ok, true);
   } finally {
     restoreLocal();
+    setLearnStaffRedisForTests(undefined);
     resetRateLimitBucketsForTests();
   }
 });
@@ -225,13 +233,16 @@ test("Learn staff fail-closed when session version DB is unavailable", async () 
   }
 });
 
-test("logout fails closed when session bump is unavailable; old session remains valid after DB recovery", async () => {
+test("logout without Redis fails closed when bump unavailable; old session valid after DB recovery (S0)", async () => {
+  setLearnStaffRedisForTests(null);
   const restoreEnv = withEnv({
     TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
     SUPABASE_URL: "https://exampleproject.supabase.co",
     SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
     TEJAS_PORTAL_STORE: "file",
     VERCEL: undefined,
+    UPSTASH_REDIS_REST_URL: undefined,
+    UPSTASH_REDIS_REST_TOKEN: undefined,
   });
   const state: FetchMock = {
     sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 7]]),
@@ -263,6 +274,145 @@ test("logout fails closed when session bump is unavailable; old session remains 
   } finally {
     restoreFetch();
     restoreEnv();
+    setLearnStaffRedisForTests(undefined);
+  }
+});
+
+test("S1: logout ledger write keeps old session rejected after DB recovery", async () => {
+  const redis = createMemoryLearnStaffRedis();
+  setLearnStaffRedisForTests(redis);
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    TEJAS_PORTAL_STORE: "file",
+    VERCEL: "1",
+    UPSTASH_REDIS_REST_URL: "https://example.upstash.io",
+    UPSTASH_REDIS_REST_TOKEN: "test-token",
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 7]]),
+    bumpFails: true,
+    accounts: new Map(),
+  };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { POST: logoutPost } = await import("@/app/api/learn/staff/logout/route");
+    const { GET: overviewGet } = await import("@/app/api/learn/staff/overview/route");
+    const cookie = cookieHeader(STAFF_RECOVERY_SUBJECT, 7);
+    const logout = await logoutPost(
+      new Request("http://localhost/api/learn/staff/logout", {
+        method: "POST",
+        headers: originHeaders({ cookie }),
+        body: "{}",
+      }),
+    );
+    assert.equal(logout.status, 200);
+    const body = (await logout.json()) as { ok?: boolean; revokedVia?: string };
+    assert.equal(body.ok, true);
+    assert.equal(body.revokedVia, "ledger");
+
+    state.bumpFails = false;
+    const replay = await overviewGet(
+      new Request("http://localhost/api/learn/staff/overview", { headers: { cookie } }),
+    );
+    assert.equal(replay.status, 401);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    setLearnStaffRedisForTests(undefined);
+  }
+});
+
+test("S1: Redis down during auth fails closed; ledger write failure does not claim logout success", async () => {
+  const redis = createMemoryLearnStaffRedis({ failReads: true, failWrites: true });
+  setLearnStaffRedisForTests(redis);
+  const restoreEnv = withEnv({
+    TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
+    SUPABASE_URL: "https://exampleproject.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "s".repeat(24),
+    TEJAS_PORTAL_STORE: "file",
+    VERCEL: "1",
+    UPSTASH_REDIS_REST_URL: "https://example.upstash.io",
+    UPSTASH_REDIS_REST_TOKEN: "test-token",
+  });
+  const state: FetchMock = {
+    sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 11]]),
+    bumpFails: true,
+    accounts: new Map(),
+  };
+  const restoreFetch = installFetchMock(state);
+  try {
+    const { POST: logoutPost } = await import("@/app/api/learn/staff/logout/route");
+    const { GET: overviewGet } = await import("@/app/api/learn/staff/overview/route");
+    const cookie = cookieHeader(STAFF_RECOVERY_SUBJECT, 11);
+
+    const logout = await logoutPost(
+      new Request("http://localhost/api/learn/staff/logout", {
+        method: "POST",
+        headers: originHeaders({ cookie }),
+        body: "{}",
+      }),
+    );
+    assert.equal(logout.status, 503);
+
+    // Auth fail-closed while ledger is down even if Postgres version matches.
+    state.bumpFails = false;
+    const denied = await overviewGet(
+      new Request("http://localhost/api/learn/staff/overview", { headers: { cookie } }),
+    );
+    assert.equal(denied.status, 401);
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    setLearnStaffRedisForTests(undefined);
+  }
+});
+
+test("R3: Redis rate limit shared counters deny over-limit and fail closed when Redis errors", async () => {
+  resetRateLimitBucketsForTests();
+  const redis = createMemoryLearnStaffRedis();
+  setLearnStaffRedisForTests(redis);
+  const restoreEnv = withEnv({
+    VERCEL: "1",
+    UPSTASH_REDIS_REST_URL: "https://example.upstash.io",
+    UPSTASH_REDIS_REST_TOKEN: "test-token",
+  });
+  try {
+    assert.equal(learnStaffDistributedRateLimitAvailable(), true);
+    for (let i = 0; i < 8; i += 1) {
+      const allowed = await enforceLearnStaffRateLimit(
+        new Request("http://localhost/api/learn/staff/session", {
+          headers: originHeaders({ "x-forwarded-for": "198.51.100.10" }),
+        }),
+        "login",
+      );
+      assert.equal(allowed.ok, true);
+      if (allowed.ok) assert.equal(allowed.backend, "redis");
+    }
+    const denied = await enforceLearnStaffRateLimit(
+      new Request("http://localhost/api/learn/staff/session", {
+        headers: originHeaders({ "x-forwarded-for": "198.51.100.10" }),
+      }),
+      "login",
+    );
+    assert.equal(denied.ok, false);
+    if (!denied.ok) assert.equal(denied.status, 429);
+
+    const downRedis = createMemoryLearnStaffRedis({ failWrites: true });
+    setLearnStaffRedisForTests(downRedis);
+    const unavailable = await enforceLearnStaffRateLimit(
+      new Request("http://localhost/api/learn/staff/session", {
+        headers: originHeaders({ "x-forwarded-for": "198.51.100.11" }),
+      }),
+      "login",
+    );
+    assert.equal(unavailable.ok, false);
+    if (!unavailable.ok) assert.equal(unavailable.status, 503);
+  } finally {
+    restoreEnv();
+    setLearnStaffRedisForTests(undefined);
+    resetRateLimitBucketsForTests();
   }
 });
 
@@ -425,7 +575,8 @@ test("Reviewer direct API mutations remain 403 under fail-closed session auth", 
   }
 });
 
-test("Vercel Learn staff mutation and reviewer login return 503 for rate-limit fail-closed", async () => {
+test("Vercel Learn staff mutation and reviewer login return 503 for rate-limit fail-closed without Redis", async () => {
+  setLearnStaffRedisForTests(null);
   const restoreEnv = withEnv({
     TEJAS_ADMIN_TOKEN: ADMIN_TOKEN,
     SUPABASE_URL: "https://exampleproject.supabase.co",
@@ -433,6 +584,8 @@ test("Vercel Learn staff mutation and reviewer login return 503 for rate-limit f
     TEJAS_LEARN_STAFF_REVIEWER_LOGIN: "1",
     TEJAS_PORTAL_STORE: "file",
     VERCEL: "1",
+    UPSTASH_REDIS_REST_URL: undefined,
+    UPSTASH_REDIS_REST_TOKEN: undefined,
   });
   const state: FetchMock = {
     sessionVersions: new Map([[STAFF_RECOVERY_SUBJECT, 3]]),
@@ -467,5 +620,6 @@ test("Vercel Learn staff mutation and reviewer login return 503 for rate-limit f
   } finally {
     restoreFetch();
     restoreEnv();
+    setLearnStaffRedisForTests(undefined);
   }
 });

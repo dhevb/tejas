@@ -5,6 +5,7 @@ import {
   openStaffSession,
   type StaffSession,
 } from "@/lib/registration/auth";
+import { learnStaffRevokeStatus } from "@/lib/registration/learn-staff-revoke-ledger";
 import { activeStaffAccount, staffEmail, staffSessionVersion } from "@/lib/registration/staff-directory";
 
 export type LearnStaffRole = "owner" | "reviewer";
@@ -57,14 +58,19 @@ async function openedCookieSession(): Promise<StaffSession | null> {
 /**
  * Learn staff session gate — fail closed when session-version verification is unavailable.
  * Unlike registration `staff.ts`, recovery is NOT authorized when the session table is down/missing.
+ * When Redis revoke ledger is configured, ledger unreadability also fails closed (S1).
  */
 export async function learnStaffSessionAllowed(session: StaffSession | null): Promise<boolean> {
   if (!session) return false;
+  // Version 0 cookies are not accepted for Learn staff (requires a durable bumped session).
+  if (session.version === 0) return false;
+
+  const revoke = await learnStaffRevokeStatus(session.subject, session.version);
+  if (revoke === "down" || revoke === "revoked") return false;
+
   const current = await staffSessionVersion(session.subject);
   if (current === "missing" || current === "down") return false;
   if (typeof current !== "number") return false;
-  // Version 0 cookies are not accepted for Learn staff (requires a durable bumped session).
-  if (session.version === 0) return false;
   return current === session.version;
 }
 

@@ -15,7 +15,7 @@ export async function authorizeLearnStaffMutation(
   if (!auth.ok) {
     return { ok: false, response: noStore({ ok: false, error: auth.error }, auth.status) };
   }
-  const limited = enforceLearnStaffRateLimit(request, "mutation", auth.auth.subject);
+  const limited = await enforceLearnStaffRateLimit(request, "mutation", auth.auth.subject);
   if (!limited.ok) {
     return { ok: false, response: noStore({ ok: false, error: limited.error }, limited.status) };
   }

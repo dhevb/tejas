@@ -1,7 +1,6 @@
-import { clearStaffCookieHeader } from "@/lib/registration/auth";
+import { clearStaffCookieHeader, openStaffSession, STAFF_COOKIE } from "@/lib/registration/auth";
 import { noStore, sameOrigin } from "@/lib/registration/http";
-import { requireLearnStaffRequest } from "@/lib/registration/learn-staff-auth";
-import { bumpStaffSession } from "@/lib/registration/staff-directory";
+import { revokeLearnStaffSessionResponse } from "@/lib/registration/learn-staff-logout";
 
 export const runtime = "nodejs";
 
@@ -11,29 +10,25 @@ function withCookie(body: unknown, status: number, cookie: string | null) {
   return new Response(JSON.stringify(body), { status, headers });
 }
 
+function cookieValue(request: Request, name: string): string | undefined {
+  const header = request.headers.get("cookie") ?? "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return decodeURIComponent(rest.join("="));
+  }
+  return undefined;
+}
+
 /**
  * Learn staff logout with server-side session revocation.
- * Clears the browser cookie always. Claims success only when the session version bump succeeds
- * (or when there was no authenticated Learn staff session to revoke).
+ * Uses the signed cookie subject (not Redis-gated auth) so Postgres bump can still run when the
+ * revoke ledger is temporarily unreachable. Success requires bump or ledger write.
  */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return noStore({ ok: false, error: "Open the staff page on this website." }, 403);
-  const auth = await requireLearnStaffRequest(request, "reviewer");
-  if (!auth.ok) {
-    // Unauthenticated logout: clear cookie only; nothing to revoke server-side.
+  const session = openStaffSession(cookieValue(request, STAFF_COOKIE));
+  if (!session || session.version === 0) {
     return withCookie({ ok: true }, 200, clearStaffCookieHeader());
   }
-  const version = await bumpStaffSession(auth.auth.subject);
-  if (typeof version !== "number") {
-    console.error("learn staff session revocation could not reach the database");
-    // Clear cookie so the browser drops the credential, but do not claim server revocation succeeded.
-    // With fail-closed Learn auth, a recovered DB will still accept the old version until bump succeeds.
-    return withCookie(
-      { ok: false, error: "Sign-out could not revoke the server session. Try again." },
-      503,
-      clearStaffCookieHeader(),
-    );
-  }
-  console.info("learn staff logout");
-  return withCookie({ ok: true }, 200, clearStaffCookieHeader());
+  return revokeLearnStaffSessionResponse(request, session.subject);
 }

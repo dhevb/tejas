@@ -1,13 +1,13 @@
 import {
   clearStaffCookieHeader,
   createSessionValue,
+  openStaffSession,
+  STAFF_COOKIE,
   staffCookieHeader,
 } from "@/lib/registration/auth";
 import { noStore, sameOrigin } from "@/lib/registration/http";
-import {
-  requireLearnStaffRequest,
-  reviewerLoginEnabled,
-} from "@/lib/registration/learn-staff-auth";
+import { reviewerLoginEnabled } from "@/lib/registration/learn-staff-auth";
+import { revokeLearnStaffSessionResponse } from "@/lib/registration/learn-staff-logout";
 import { enforceLearnStaffRateLimit } from "@/lib/registration/learn-staff-rate-limit";
 import { authenticateStaff, bumpStaffSession } from "@/lib/registration/staff-directory";
 
@@ -28,7 +28,7 @@ const GENERIC_AUTH_ERROR = "The email or password was not accepted.";
  */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return noStore({ ok: false, error: "Open the staff page on this website." }, 403);
-  const limited = enforceLearnStaffRateLimit(request, "login");
+  const limited = await enforceLearnStaffRateLimit(request, "login");
   if (!limited.ok) return noStore({ ok: false, error: limited.error }, limited.status);
   if (!reviewerLoginEnabled()) {
     return noStore({ ok: false, error: "Reviewer sign-in is not enabled." }, 503);
@@ -64,21 +64,20 @@ export async function POST(request: Request) {
   );
 }
 
+function cookieValue(request: Request, name: string): string | undefined {
+  const header = request.headers.get("cookie") ?? "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return decodeURIComponent(rest.join("="));
+  }
+  return undefined;
+}
+
 /** Logout with server-side session revocation for Learn staff (Owner or Reviewer). */
 export async function DELETE(request: Request) {
-  const auth = await requireLearnStaffRequest(request, "reviewer");
-  if (!auth.ok) {
+  const session = openStaffSession(cookieValue(request, STAFF_COOKIE));
+  if (!session || session.version === 0) {
     return withCookie({ ok: true }, 200, clearStaffCookieHeader());
   }
-  const version = await bumpStaffSession(auth.auth.subject);
-  if (typeof version !== "number") {
-    console.error("learn staff session revocation could not reach the database");
-    return withCookie(
-      { ok: false, error: "Sign-out could not revoke the server session. Try again." },
-      503,
-      clearStaffCookieHeader(),
-    );
-  }
-  console.info("learn staff logout");
-  return withCookie({ ok: true }, 200, clearStaffCookieHeader());
+  return revokeLearnStaffSessionResponse(request, session.subject);
 }

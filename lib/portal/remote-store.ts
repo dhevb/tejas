@@ -7,6 +7,7 @@ import {
   timeValidOpenAttempts,
 } from "@/lib/portal/attempt-open-integrity";
 import { isContentQaStudent, retakesAllowedFor } from "@/lib/portal/content-qa";
+import { planStreamCorrection } from "@/lib/portal/staff-stream-correction";
 import { deriveQualityFlags } from "@/lib/portal/staff-quality";
 import {
   booksForContentQa,
@@ -292,6 +293,109 @@ export async function remoteEntitlementDetail(
     transactionReference:
       typeof row.transaction_reference === "string" ? row.transaction_reference : null,
   };
+}
+
+/** True when the student holds any verified entitlement (drives the paid-account correction guard). */
+export async function remoteHasVerifiedEntitlement(studentId: string): Promise<boolean> {
+  const result = await supabaseRest(
+    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=eq.verified&select=id&limit=1`,
+    { method: "GET" },
+  );
+  if (result.status !== 200) throw new PortalUnavailable();
+  return rows(result.json).length > 0;
+}
+
+/**
+ * Payment-safe stream correction (Master Audit Req C), remote store.
+ * Same rules as the file store via the shared planner; the source payment
+ * row keeps its UTR and amount — only its status may move to superseded
+ * when the Owner explicitly chose not to retain the original stream.
+ */
+export async function remoteApplyStreamCorrection(input: {
+  actor: string;
+  studentId: string;
+  fromStream: string;
+  fromClass: number;
+  toStream: string;
+  toClass: number;
+  targetBookId: string | null;
+  includedMockTests: number;
+  keepOriginal: boolean;
+  reason: string;
+}): Promise<{ ok: true; grantedBookId: string; sourceBookId: string } | { ok: false; error: string }> {
+  const entitlements = await supabaseRest(
+    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(input.studentId)}&status=neq.superseded&select=id,book_id,status,amount_inr,transaction_reference,note&order=created_at.asc`,
+    { method: "GET" },
+  );
+  if (entitlements.status !== 200) return { ok: false, error: "The correction could not be prepared." };
+  const activeRows = rows(entitlements.json);
+  const plan = planStreamCorrection({
+    targetBookId: input.targetBookId,
+    entitlements: activeRows.map((row) => ({
+      bookId: String(row.book_id),
+      status: String(row.status),
+      amountInr: typeof row.amount_inr === "number" ? row.amount_inr : 0,
+      transactionReference: asText(row.transaction_reference),
+    })),
+  });
+  if (!plan.ok) return { ok: false, error: plan.error };
+  const sourceRow = activeRows.find((row) => String(row.book_id) === plan.source.bookId && String(row.status) === "verified");
+  const inserted = await supabaseRest("/rest/v1/tejas_learn_entitlements", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      student_id: input.studentId,
+      book_id: plan.targetBookId,
+      amount_inr: 49,
+      included_mock_tests: input.includedMockTests,
+      mock_test_amount_inr: 0,
+      status: "verified",
+      transaction_reference: null,
+      verified_by: input.actor,
+      verified_at: new Date().toISOString(),
+      note: `Owner stream correction: covered by the verified payment on ${plan.source.bookId}${plan.sourceIsCombined ? " (combined payment above ₹49)" : ""}. Not a new payment.`,
+    }),
+  });
+  if (inserted.status !== 201 && inserted.status !== 200) return { ok: false, error: "The correction could not be saved." };
+  if (!input.keepOriginal && sourceRow) {
+    const previousNote = asText(sourceRow.note) ?? "";
+    const superseded = await supabaseRest(`/rest/v1/tejas_learn_entitlements?id=eq.${encodeURIComponent(String(sourceRow.id))}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json", prefer: "return=minimal" },
+      body: JSON.stringify({
+        status: "superseded",
+        note: `${previousNote ? `${previousNote} ` : ""}Re-allocated by Owner stream correction to ${plan.targetBookId}; payment history preserved.`,
+      }),
+    });
+    if (superseded.status !== 200 && superseded.status !== 204) return { ok: false, error: "The correction could not be saved." };
+  }
+  const studentPatch = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(input.studentId)}`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({ stream_id: input.toStream, class_level: input.toClass }),
+  });
+  if (studentPatch.status !== 200 && studentPatch.status !== 204) return { ok: false, error: "The correction could not be saved." };
+  const audit = await supabaseRest("/rest/v1/tejas_learn_audit", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      actor: input.actor,
+      action_name: "correct-stream",
+      student_id: input.studentId,
+      reason: input.reason,
+      before_state: { streamId: input.fromStream, classLevel: input.fromClass },
+      after_state: {
+        streamId: input.toStream,
+        classLevel: input.toClass,
+        grantedBookId: plan.targetBookId,
+        sourceBookId: plan.source.bookId,
+        sourceIsCombined: plan.sourceIsCombined,
+        keepOriginal: input.keepOriginal,
+      },
+    }),
+  });
+  if (audit.status !== 201 && audit.status !== 200) return { ok: false, error: "The correction could not be recorded." };
+  return { ok: true, grantedBookId: plan.targetBookId, sourceBookId: plan.source.bookId };
 }
 
 /** Create unpaid entitlement rows for additional streams (service-role). No-op when a non-superseded row already exists. */

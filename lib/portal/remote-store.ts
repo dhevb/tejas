@@ -846,6 +846,59 @@ export async function remoteStaffPaymentsData(): Promise<{
   };
 }
 
+/** Source rows (incl. school) for the Owner paid-students export (Master Audit Req A). */
+export async function remoteStaffPaidExportRows(): Promise<import("@/lib/portal/staff-paid-export").PaidExportSourceRow[]> {
+  const [entitlements, students] = await Promise.all([
+    supabaseRest("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by&status=neq.superseded&limit=10000", { method: "GET" }),
+    supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,school_name,stream_id,class_level&limit=10000", { method: "GET" }),
+  ]);
+  if (entitlements.status !== 200 || students.status !== 200) throw new PortalUnavailable();
+  const studentById = new Map(rows(students.json).map((row) => [String(row.id), row]));
+  return rows(entitlements.json).flatMap((item) => {
+    const student = studentById.get(String(item.student_id));
+    if (!student) return [];
+    const status = String(item.status);
+    if (status !== "unpaid" && status !== "reported" && status !== "verified" && status !== "rejected") return [];
+    return [{
+      studentId: String(item.student_id),
+      studentName: asText(student.full_name) ?? "",
+      email: asText(student.email) ?? "",
+      schoolName: asText(student.school_name) ?? "",
+      streamId: asText(student.stream_id) ?? "",
+      classLevel: typeof student.class_level === "number" ? student.class_level : 0,
+      bookId: String(item.book_id),
+      status: status as "unpaid" | "reported" | "verified" | "rejected",
+      amountInr: typeof item.amount_inr === "number" ? item.amount_inr : 0,
+      transactionReference: asText(item.transaction_reference),
+      reportedAt: asText(item.reported_at),
+      verifiedAt: asText(item.verified_at),
+      verifiedBy: asText(item.verified_by),
+    }];
+  });
+}
+
+/** Append a staff audit event (remote). Used by audited exports. */
+export async function remoteAppendStaffAuditEvent(input: {
+  actor: string;
+  action: string;
+  studentId: string | null;
+  reason: string;
+  after: unknown;
+}): Promise<void> {
+  const inserted = await supabaseRest("/rest/v1/tejas_learn_audit", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      actor: input.actor,
+      action_name: input.action,
+      student_id: input.studentId,
+      reason: input.reason,
+      after_state: input.after ?? null,
+    }),
+  });
+  if (inserted.status !== 201 && inserted.status !== 200) throw new PortalUnavailable();
+}
+
 /** Owner-approved retake grants recorded as immutable audit events (Phase C). */
 export async function remoteRetakeGrants(studentId: string): Promise<import("@/lib/portal/staff-students").RetakeGrant[]> {
   const result = await supabaseRest(

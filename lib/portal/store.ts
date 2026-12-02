@@ -66,6 +66,7 @@ import {
   newResetToken,
   RESET_TOKEN_TTL_MINUTES,
 } from "@/lib/portal/staff-password-reset";
+import type { PaidExportSourceRow } from "@/lib/portal/staff-paid-export";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
@@ -1587,6 +1588,57 @@ export async function staffPaymentsQueue(query: StaffPaymentsQuery) {
 export async function staffUnpaidPaymentsCsv(): Promise<string> {
   const { rows } = await staffPaymentRows();
   return staffUnpaidCsv(rows);
+}
+
+/** Source rows (incl. school) for the Owner paid-students export (Master Audit Req A). */
+export async function staffPaidExportSourceRows(): Promise<PaidExportSourceRow[]> {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  if (mode === "remote") {
+    const { remoteStaffPaidExportRows } = await import("@/lib/portal/remote-store");
+    return remoteStaffPaidExportRows();
+  }
+  const db = await readDb();
+  const studentById = new Map(db.students.map((student) => [student.id, student]));
+  const out: PaidExportSourceRow[] = [];
+  for (const item of db.entitlements) {
+    if (item.status === "superseded") continue;
+    const student = studentById.get(item.studentId);
+    if (!student) continue;
+    out.push({
+      studentId: item.studentId,
+      studentName: student.fullName,
+      email: student.email,
+      schoolName: student.schoolName,
+      streamId: student.streamId,
+      classLevel: student.classLevel,
+      bookId: item.bookId,
+      status: item.status,
+      amountInr: item.amountInr,
+      transactionReference: item.transactionReference,
+      reportedAt: item.reportedAt,
+      verifiedAt: item.verifiedAt,
+      verifiedBy: item.verifiedBy,
+    });
+  }
+  return out;
+}
+
+/** Audit-log every paid-student export (who, scope, row count — never row contents). */
+export async function recordStaffExportAudit(input: { actor: string; scope: string; rowCount: number }): Promise<void> {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  const reason = `Paid students export (${input.scope}); ${input.rowCount} entitlement row(s).`;
+  if (mode === "remote") {
+    const { remoteAppendStaffAuditEvent } = await import("@/lib/portal/remote-store");
+    await remoteAppendStaffAuditEvent({ actor: input.actor, action: "export-paid-students", studentId: null, reason, after: { scope: input.scope, rowCount: input.rowCount } });
+    return;
+  }
+  await withLock(async () => {
+    const db = await readDb();
+    db.audit.push(event(input.actor, "export-paid-students", null, reason, null, { scope: input.scope, rowCount: input.rowCount }));
+    await writeDb(db);
+  });
 }
 
 export function retakeGrantsFromEvents(events: AuditEvent[], studentId: string): RetakeGrant[] {

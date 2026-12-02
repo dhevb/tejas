@@ -55,6 +55,41 @@ type Overview = {
   capabilities?: Capabilities;
 };
 
+type PaymentItem = {
+  studentId: string;
+  studentName: string;
+  email: string;
+  streamId: string;
+  classLevel: number;
+  bookId: string;
+  status: string;
+  amountInr: number;
+  transactionReference: string | null;
+  reportedAt: string | null;
+  verifiedAt: string | null;
+  verifiedBy: string | null;
+  note: string | null;
+  duplicateUtr: { others: { studentId: string; bookId: string; status: string }[] } | null;
+  registryCrossClaim: { category: string } | null;
+  legacyAutoApproved: boolean;
+  evidenceMissing: boolean;
+};
+
+type PaymentsData = {
+  items: PaymentItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+  counts: Record<string, number>;
+};
+
+function istDateTime(value: string | null): string {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return `${new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(date)} IST`;
+}
+
 type SectionId =
   | "overview"
   | "inventory"
@@ -170,6 +205,12 @@ export function StaffConsole({
   const [studentQuery, setStudentQuery] = useState("");
   const [pubForm, setPubForm] = useState({ kind: "book", id: "", status: "awaiting_approval", reason: "" });
   const [accountForm, setAccountForm] = useState({ email: "", password: "" });
+  const [payStatus, setPayStatus] = useState("reported");
+  const [payQuery, setPayQuery] = useState("");
+  const [payEvidenceOnly, setPayEvidenceOnly] = useState(false);
+  const [payPage, setPayPage] = useState(1);
+  const [payData, setPayData] = useState<PaymentsData | null>(null);
+  const [payLoading, setPayLoading] = useState(false);
 
   async function load() {
     const response = await fetch("/api/learn/staff/overview", { cache: "no-store" });
@@ -266,6 +307,32 @@ export function StaffConsole({
       setBusy(false);
     }
   }
+
+  async function loadPayments(page: number) {
+    setPayLoading(true);
+    try {
+      const params = new URLSearchParams({ status: payStatus, page: String(page), pageSize: "20" });
+      if (payQuery.trim()) params.set("q", payQuery.trim());
+      if (payEvidenceOnly) params.set("evidence", "missing");
+      const response = await fetch(`/api/learn/staff/payments?${params.toString()}`, { cache: "no-store" });
+      const body = (await response.json()) as PaymentsData & { ok?: boolean; error?: string };
+      if (!response.ok || !body.ok) {
+        setError(mapHttpError(response.status, "The payment queue could not be loaded.", body.error));
+        return;
+      }
+      setPayData(body);
+      setPayPage(body.page);
+    } finally {
+      setPayLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (section === "payments" && overview?.role === "owner") {
+      void loadPayments(1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section, overview?.role, payStatus, payEvidenceOnly]);
 
   const role = overview?.role;
   const nav = sectionsFor(role);
@@ -875,47 +942,175 @@ export function StaffConsole({
 
       {section === "payments" && role === "owner" ? (
         <section className="space-y-4" aria-labelledby="staff-payments-heading">
-          <div>
-            <h2 id="staff-payments-heading" className="text-2xl font-bold text-tejas-blue">
-              Payment verification
-            </h2>
-            <p className="mt-1 text-sm text-tejas-muted">
-              Proof submitted by a student is not bank verification. Only reported entitlements can be verified or
-              rejected here.
-            </p>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 id="staff-payments-heading" className="text-2xl font-bold text-tejas-blue">
+                Payment verification
+              </h2>
+              <p className="mt-1 text-sm text-tejas-muted">
+                Reported payments are queued oldest first. A screenshot OCR match is advisory only — it never
+                verifies a payment. Only a staff decision here verifies or rejects.
+              </p>
+            </div>
+            <a
+              className="rounded-xl border border-tejas-border bg-white px-3 py-2 text-sm font-semibold text-tejas-ink shadow-sm"
+              href="/api/learn/staff/payments/export"
+            >
+              Download unpaid CSV
+            </a>
           </div>
-          <ul className="space-y-4">
-            {overview.students
-              .filter((student) =>
-                student.payment.some((item) => item.status === "reported" || item.status === "verified" || item.status === "unpaid"),
-              )
-              .map((student) => (
-                <li key={`pay-${student.id}`} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
-                  <p className="font-semibold text-tejas-ink">
-                    {student.fullName} · {student.streamName} · Class {student.classLevel}
-                  </p>
-                  <ul className="mt-3 space-y-3">
-                    {student.payment.map((item) => (
-                      <li key={item.bookId} className="rounded-xl border border-tejas-border bg-tejas-ivory/40 p-3">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium">{item.bookId}</span>
-                          <StatusPill value={item.status} />
-                          <span className="text-tejas-muted">₹{item.amountInr}</span>
-                        </div>
-                        {item.status === "reported" ? (
-                          <PaymentForm
-                            studentId={student.id}
-                            bookId={item.bookId}
-                            busy={busy}
-                            onSubmit={async (payload) => post("/api/learn/staff/payment", payload)}
-                          />
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
+
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Payment status filter">
+            {[
+              { id: "reported", label: "Reported" },
+              { id: "verified", label: "Verified" },
+              { id: "unpaid", label: "Unpaid" },
+              { id: "rejected", label: "Rejected" },
+              { id: "all", label: "All" },
+            ].map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                onClick={() => setPayStatus(chip.id)}
+                className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+                  payStatus === chip.id ? "border-tejas-blue bg-tejas-blue text-white" : "border-tejas-border bg-white text-tejas-ink"
+                }`}
+              >
+                {chip.label}
+                {payData?.counts?.[chip.id] != null ? ` (${payData.counts[chip.id]})` : ""}
+              </button>
+            ))}
+            <label className="ml-1 inline-flex items-center gap-1.5 text-xs font-semibold text-tejas-ink">
+              <input
+                type="checkbox"
+                checked={payEvidenceOnly}
+                onChange={(event) => setPayEvidenceOnly(event.target.checked)}
+              />
+              Verified without evidence{payData?.counts?.evidenceMissing != null ? ` (${payData.counts.evidenceMissing})` : ""}
+            </label>
+          </div>
+
+          <form
+            className="flex flex-wrap gap-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void loadPayments(1);
+            }}
+          >
+            <input
+              className={`${fieldClass} max-w-sm`}
+              placeholder="Search name, email, book or UTR"
+              value={payQuery}
+              onChange={(event) => setPayQuery(event.target.value)}
+              aria-label="Search payments"
+            />
+            <Button type="submit" variant="outline" disabled={payLoading}>
+              Search
+            </Button>
+          </form>
+
+          {payLoading && !payData ? <p className="text-sm text-tejas-muted">Loading payments…</p> : null}
+          {payData && payData.items.length === 0 ? (
+            <p className="rounded-2xl border border-tejas-border bg-white p-4 text-sm text-tejas-muted">
+              No payments match this view.
+            </p>
+          ) : null}
+
+          <ul className="space-y-3">
+            {(payData?.items ?? []).map((item) => (
+              <li key={`${item.studentId}-${item.bookId}`} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold text-tejas-ink">{item.studentName}</span>
+                  <span className="text-tejas-muted">
+                    {streamLabel(item.streamId)} · Class {item.classLevel} · {item.email}
+                  </span>
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <span className="font-medium">{item.bookId}</span>
+                  <StatusPill value={item.status} />
+                  <span className="text-tejas-muted">₹{item.amountInr}</span>
+                  {item.duplicateUtr ? (
+                    <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-800">
+                      Duplicate UTR on {item.duplicateUtr.others.map((o) => o.bookId).join(", ")}
+                    </span>
+                  ) : null}
+                  {item.registryCrossClaim ? (
+                    <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
+                      UTR also claimed for {item.registryCrossClaim.category === "ebook" ? "another e-book" : "school/registration fees"}
+                    </span>
+                  ) : null}
+                  {item.legacyAutoApproved ? (
+                    <span className="rounded-full border border-stone-300 bg-stone-50 px-2.5 py-0.5 text-xs font-semibold text-stone-700">
+                      Legacy OCR auto-approved
+                    </span>
+                  ) : null}
+                  {item.evidenceMissing ? (
+                    <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-800">
+                      Evidence missing
+                    </span>
+                  ) : null}
+                </div>
+                <dl className="mt-2 grid gap-1 text-xs text-tejas-muted sm:grid-cols-2">
+                  <div>
+                    <dt className="inline font-semibold text-tejas-ink">UTR: </dt>
+                    <dd className="inline font-mono">{item.transactionReference ?? "—"}</dd>
+                  </div>
+                  <div>
+                    <dt className="inline font-semibold text-tejas-ink">Reported: </dt>
+                    <dd className="inline">{istDateTime(item.reportedAt)}</dd>
+                  </div>
+                  {item.status === "verified" || item.status === "rejected" ? (
+                    <div>
+                      <dt className="inline font-semibold text-tejas-ink">Reviewed: </dt>
+                      <dd className="inline">
+                        {item.verifiedBy ?? "—"} · {istDateTime(item.verifiedAt)}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {item.note ? (
+                    <div className="sm:col-span-2">
+                      <dt className="inline font-semibold text-tejas-ink">Note: </dt>
+                      <dd className="inline">{item.note}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+                {item.status === "reported" ? (
+                  <PaymentForm
+                    studentId={item.studentId}
+                    studentName={item.studentName}
+                    bookId={item.bookId}
+                    amountInr={item.amountInr}
+                    utr={item.transactionReference}
+                    busy={busy}
+                    onSubmit={async (payload) => {
+                      const ok = await post("/api/learn/staff/payment", payload);
+                      if (ok) await loadPayments(payPage);
+                      return ok;
+                    }}
+                  />
+                ) : null}
+              </li>
+            ))}
           </ul>
+
+          {payData && payData.total > payData.pageSize ? (
+            <div className="flex items-center gap-3 text-sm">
+              <Button type="button" variant="outline" disabled={payPage <= 1 || payLoading} onClick={() => void loadPayments(payPage - 1)}>
+                Previous
+              </Button>
+              <span className="text-tejas-muted">
+                Page {payData.page} of {Math.max(1, Math.ceil(payData.total / payData.pageSize))} · {payData.total} payments
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={payPage * payData.pageSize >= payData.total || payLoading}
+                onClick={() => void loadPayments(payPage + 1)}
+              >
+                Next
+              </Button>
+            </div>
+          ) : null}
         </section>
       ) : null}
 
@@ -1065,26 +1260,40 @@ function CorrectionForm({
 
 function PaymentForm({
   studentId,
+  studentName,
   bookId,
+  amountInr,
+  utr,
   busy,
   onSubmit,
 }: {
   studentId: string;
+  studentName: string;
   bookId: string;
+  amountInr: number;
+  utr: string | null;
   busy: boolean;
   onSubmit: (payload: Record<string, unknown>) => Promise<boolean>;
 }) {
   const [note, setNote] = useState("");
-  const [decision, setDecision] = useState("verified");
+  // No default decision: staff must choose Verify or Reject explicitly.
+  const [decision, setDecision] = useState("");
+  const ready = decision !== "" && note.trim().length >= 5;
   return (
     <form
       className="mt-3 flex flex-wrap gap-2"
       onSubmit={(event) => {
         event.preventDefault();
+        if (!ready) return;
+        const verb = decision === "verified" ? "Verify" : "Reject";
+        const confirmed = window.confirm(
+          `${verb} the ₹${amountInr} payment for ${studentName} (${bookId})?\nUTR: ${utr ?? "—"}\n\nThis takes effect immediately and is recorded in the audit trail.`,
+        );
+        if (!confirmed) return;
         void onSubmit({ studentId, bookId, decision, note }).then((ok) => {
           if (ok) {
             setNote("");
-            setDecision("verified");
+            setDecision("");
           }
         });
       }}
@@ -1094,16 +1303,25 @@ function PaymentForm({
         name="note"
         required
         minLength={5}
-        placeholder={`Note for ${bookId}`}
+        placeholder={`Verification note for ${bookId}`}
         disabled={busy}
         value={note}
         onChange={(e) => setNote(e.target.value)}
       />
-      <select className={fieldClass} name="decision" disabled={busy} value={decision} onChange={(e) => setDecision(e.target.value)}>
+      <select
+        className={fieldClass}
+        name="decision"
+        required
+        disabled={busy}
+        value={decision}
+        onChange={(e) => setDecision(e.target.value)}
+        aria-label="Payment decision"
+      >
+        <option value="">Choose decision…</option>
         <option value="verified">Verify</option>
         <option value="rejected">Reject</option>
       </select>
-      <Button type="submit" variant="secondary" disabled={busy}>
+      <Button type="submit" variant="secondary" disabled={busy || !ready}>
         Save payment
       </Button>
     </form>

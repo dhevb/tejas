@@ -11,9 +11,11 @@
 
 ## FINAL STATUS
 
-**PRE-MERGE REMEDIATION COMPLETE ON PREVIEW/BRANCH — AWAITING OWNER REVIEW**
+**FINAL PRE-MERGE REMEDIATION COMPLETE ON PREVIEW/BRANCH — AWAITING OWNER REVIEW**
 
-Five security-review findings were remediated on `security/learn-staff-rbac` only. Full `npm test` **215/215 PASS**. `tsc --noEmit` PASS. `npm run build` PASS. Owner recovery-token behavior preserved. Reviewer mutations remain **403**. No PII leaks into Reviewer DTO/audit (existing allowlist tests still PASS).
+Cookie-argv remediation commit **`8dce51b39fea1717b1060a6b0109b452d5e675b8`** was pushed to `security/learn-staff-rbac` and hosted-QA'd on the exact Preview deployment built from that commit (see §7). Full `npm test` **217/217 PASS**. `tsc --noEmit` PASS. `npm run build` PASS. Owner recovery-token behavior preserved. Reviewer mutations remain **403×4**. No student PII leaks into Reviewer DTO/audit.
+
+This documentation commit is docs-only on top of `8dce51b`; application/runtime code is identical to the hosted-QA commit.
 
 ---
 
@@ -80,7 +82,7 @@ This pre-merge report does **not** claim historical failed/blocked probes passed
 
 | Check | Result |
 |-------|--------|
-| Full `npm test` | **215/215 PASS**, 0 fail |
+| Full `npm test` | **217/217 PASS**, 0 fail (incl. argv regression) |
 | `npx tsc --noEmit` | **PASS** |
 | `npm run build` | **PASS** |
 | RBAC matrix (401/403, Owner recovery) | **PASS** |
@@ -98,11 +100,51 @@ This pre-merge report does **not** claim historical failed/blocked probes passed
 | Field | Value |
 |-------|--------|
 | Branch | `security/learn-staff-rbac` |
-| Prior healthy Redis Preview (pre-remediation follow-up QA) | `https://tejas-fm5vw4cy5-dhe-projects.vercel.app` @ `6cbb5b8` |
-| Remediation Preview (this work) | `https://tejas-azbh6946g-dhe-projects.vercel.app` (`dpl_8ueXU8UTzLepWELEpiJvBR6JqEX8`, `Ready`) |
-| Inspector | `https://vercel.com/dhe-projects/tejas/8ueXU8UTzLepWELEpiJvBR6JqEX8` |
+| Historical Preview @ `6cbb5b8` (not used as evidence for this remediation) | `https://tejas-fm5vw4cy5-dhe-projects.vercel.app` |
+| Intermediate remediation Preview @ `2a95164` (superseded) | `https://tejas-azbh6946g-dhe-projects.vercel.app` (`dpl_8ueXU8UTzLepWELEpiJvBR6JqEX8`) |
+| **Authoritative Preview @ `8dce51b`** | **`https://tejas-90pzcik3p-dhe-projects.vercel.app` (`dpl_DDowhJvYXVDFefxZsge6MaQ1wjiD`, `Ready`)** |
+| Authoritative inspector | `https://vercel.com/dhe-projects/tejas/DDowhJvYXVDFefxZsge6MaQ1wjiD` |
+| Exact-commit proof | `vercel ls --meta githubCommitSha=8dce51b39fea1717b1060a6b0109b452d5e675b8` → only `tejas-90pzcik3p` |
+| Outage one-off (same source commit, invalid Redis `-e` only) | `https://tejas-ol1u58mpp-dhe-projects.vercel.app` (`dpl_5JaSZZupHCiBiZXedj8yknEMFJ5y`) |
 
-Local verification (authoritative for this remediation): **215/215** unit/integration tests including spoofed-IP, invalid-role, S1 ledger, R3 rate-limit, Reviewer 403, and audit PII strip. Hosted Redis follow-up evidence remains in `docs/LEARN-STAFF-REDIS-PREVIEW-INTEGRATION-QA-REPORT.md` §B (historical §A clearly labelled). Production env/deploy untouched.
+Local verification: **217/217** tests including spoofed-IP, invalid-role, S1 ledger, R3 rate-limit, Reviewer 403, audit PII strip, and cookie-argv regression. Production env/deploy untouched.
+
+---
+
+## 6) Session cookies removed from child-process argv — **FIXED**
+
+**Problem:** QA helpers passed `cookie: tejas_staff=…` (and other auth headers) as `--header` argv to the `vercel curl` child process, visible in process listings.
+
+**Change:**
+
+- New shared transport `scripts/_vercel-curl-transport.mjs`: `buildVercelCurlInvocation()` puts **all** headers and the JSON body into a curl config document fed via **stdin** (`--config -`); argv contains only route, deployment URL, and non-secret flags. It asserts no cookie/token/password/body value appears in argv.
+- Refactored to use it: `_preview_redis_followup_qa.mjs`, `_preview_redis_s1_r3_qa.mjs`, `_preview_redis_failclosed_qa.mjs`, `_preview_rbac_hosted_qa.mjs`, `_preview_rbac_hardening_qa.mjs`, `_retry_reviewer_accounts_403.mjs`.
+- Request-body/response-snippet logging that could carry identity was removed from QA output paths.
+- Live stdin-transport smoke (against the prior Preview): no-cookie overview **401**, bogus-login POST **401**, sentinel-cookie GET **401** (config stdin reaches curl correctly).
+
+**Regression check:** `scripts/_vercel-curl-argv-regression.test.mjs` (wired into `npm test`) — sentinel cookie/token/password absent from argv; static scan forbids cookie/body argv construction in all six helpers.
+
+---
+
+## 7) Hosted QA on exact remediation commit `8dce51b` — **PASS**
+
+Deployment: **`https://tejas-90pzcik3p-dhe-projects.vercel.app`** / **`dpl_DDowhJvYXVDFefxZsge6MaQ1wjiD`** (verified via `--meta githubCommitSha=8dce51b…`). Earlier `6cbb5b8` results were **not** reused. Evidence: `docs/_final-remediation-qa-result.json` (`generatedAt 2026-12-02T05:18:42Z`), `docs/_redis-failclosed-qa-result.json`, Upstash Console CLI.
+
+| Check | Result | Exact evidence |
+|-------|--------|----------------|
+| Reviewer login | **PASS** | **200**, role `reviewer` |
+| Reviewer Overview | **PASS** | **200**, role `reviewer` |
+| No student PII (Reviewer) | **PASS** | `studentCount 0`; forbidden-key hits `[]`; audit keys exactly `[action, at, id]` (58 audit rows) |
+| Reviewer mutations | **PASS** | publication/payment/correction/accounts = **403×4** |
+| Owner recovery | **PASS** | login **200** role `owner`; overview **200**; relogin after ledger **200/200** |
+| S1 ledger logout | **PASS** | **200**, `revokedVia:"ledger"` |
+| S1 old session, 2 instances | **PASS** | **401, 401**; distinct `x-vercel-id` `xjfsk-…`, `nnc4r-…` |
+| R3 shared rate limit | **PASS** | burst statuses `401×6, 429×8`; **14** distinct `x-vercel-id`, **8** distinct among 429s; **0× 503** |
+| Redis TTL | **PASS** | isolated key `tejas:learn-staff:qa:ttl:f2`: `SET → OK`, `INCR → 1`, `EXPIRE 45 → 1`, `TTL → 32` (positive), later `TTL → -2` |
+| Redis outage fail-closed | **PASS** | one-off `dpl_5JaSZZupHCiBiZXedj8yknEMFJ5y` (invalid Redis `-e`, Preview secrets untouched): Reviewer + bogus login **503** `Rate limiting is unavailable…`; unauth mutation **401** |
+| No memory fallback on Vercel | **PASS** | outage summary `noInMemorySuccess: true` — no **200** under invalid Redis |
+
+**Remaining blockers:** none from this list. Residual: docs-only commit on top of `8dce51b` records this evidence; runtime code unchanged.
 
 ---
 

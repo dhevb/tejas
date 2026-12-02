@@ -38,6 +38,12 @@ import {
 } from "@/lib/portal/utr-payment-recovery";
 import { pickCanonicalOpenAttempt, timeValidOpenAttempts } from "@/lib/portal/attempt-open-integrity";
 import { isContentQaStudent, retakesAllowedFor } from "@/lib/portal/content-qa";
+import {
+  queryStaffPayments,
+  staffUnpaidCsv,
+  type StaffPaymentRow,
+  type StaffPaymentsQuery,
+} from "@/lib/portal/staff-payments";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
@@ -718,8 +724,9 @@ export async function reportPayment(
 
 export type ScreenshotPaymentReport = {
   ok: true;
-  outcome: "automatic" | "exception";
-  approvalMethod: "screenshot_ocr_automatic" | "pending_exception";
+  /** OCR matches never auto-verify e-book payments; submissions queue for staff review. */
+  outcome: "exception";
+  approvalMethod: "pending_exception";
   reason: string;
   verificationLabel: "screenshot_ocr_match" | "screenshot_ocr_exception";
   amountDue: number;
@@ -727,7 +734,8 @@ export type ScreenshotPaymentReport = {
 
 /**
  * E-book payment with mandatory screenshot + entered UTR.
- * Auto-verifies only when screenshot OCR checks all pass. Never labelled bank-verified.
+ * Screenshot OCR checks are advisory for staff only: a submission is always
+ * queued as "reported" and is never auto-verified from an OCR match.
  *
  * One exact bank UTR → one stream entitlement (₹49). Fabricated secondary references are forbidden.
  * Multi-stream single-UTR groups require an Owner-approved schema (see Phase 2 report).
@@ -801,10 +809,20 @@ export async function reportPaymentWithScreenshot(
         checks: decision.checks,
       };
     }
-    const approved = uniquenessOk && decision.outcome === "automatic";
-
+    // Policy (Learning Staff remediation, Phase B): a screenshot OCR match is
+    // advisory for staff review only — it never verifies an e-book payment.
+    // Every submission is queued as "reported" until a staff member verifies
+    // or rejects it. The OCR checks stay visible to staff via the note/audit.
+    if (decision.outcome === "automatic") {
+      decision = {
+        ...decision,
+        outcome: "exception",
+        approvalMethod: "pending_exception",
+        reason: `${decision.reason} Held for staff verification — automatic approval is disabled, so this payment is queued as reported.`,
+      };
+    }
     if (mode === "remote") {
-      const { remoteReportPayment, remoteReviewPayment, remoteEnsureUnpaidEntitlements } = await import("@/lib/portal/remote-store");
+      const { remoteReportPayment, remoteEnsureUnpaidEntitlements } = await import("@/lib/portal/remote-store");
       const ensured = await remoteEnsureUnpaidEntitlements(studentId, [{
         bookId: unresolved.bookId,
         amountInr: unresolved.amountInr,
@@ -820,20 +838,6 @@ export async function reportPaymentWithScreenshot(
         return uniquenessOk
           ? heldFailure("after_claim", reported.error)
           : reported;
-      }
-      if (approved) {
-        const verified = await remoteReviewPayment({
-          actor: "screenshot-ocr",
-          studentId,
-          bookId: unresolved.bookId,
-          decision: "verified",
-          note: decision.reason,
-        });
-        if (!verified.ok) {
-          return uniquenessOk
-            ? heldFailure("after_report", verified.error)
-            : verified;
-        }
       }
     } else {
       const locked = await withLock(async () => {
@@ -859,18 +863,11 @@ export async function reportPaymentWithScreenshot(
         if (duplicateRef) return { ok: false as const, error: "This UTR is already used for another payment." };
         entitlement.transactionReference = reference;
         entitlement.reportedAt = new Date().toISOString();
-        if (approved) {
-          entitlement.status = "verified";
-          entitlement.verifiedAt = new Date().toISOString();
-          entitlement.verifiedBy = "screenshot-ocr";
-          entitlement.note = decision.reason;
-        } else {
-          entitlement.status = "reported";
-          entitlement.note = decision.reason;
-        }
+        entitlement.status = "reported";
+        entitlement.note = decision.reason;
         db.audit.push(event(
           "student",
-          approved ? "screenshot-ocr-auto-approve" : "report-payment",
+          "report-payment",
           studentId,
           decision.reason,
           null,
@@ -899,15 +896,16 @@ export async function reportPaymentWithScreenshot(
         reviewReason: decision.reason,
         proofExt: receiptExt,
         amountDue: unresolved.amountInr,
-        paymentStatus: approved ? "verified" : "reported",
+        paymentStatus: "reported",
         approvalMethod: decision.approvalMethod,
       });
     }
 
     return {
       ok: true,
-      outcome: decision.outcome,
-      approvalMethod: decision.approvalMethod,
+      // Automatic approval is disabled (Phase B policy): always queued for staff.
+      outcome: "exception",
+      approvalMethod: "pending_exception",
       reason: decision.reason,
       verificationLabel: decision.verificationLabel,
       amountDue: unresolved.amountInr,
@@ -1433,4 +1431,50 @@ export async function staffOverview(): Promise<{
 export async function listAuditFor(studentId: string): Promise<AuditEvent[]> {
   const db = await readDb();
   return db.audit.filter((item) => item.studentId === studentId);
+}
+
+async function staffPaymentRows(): Promise<{ rows: StaffPaymentRow[]; claims: import("@/lib/portal/staff-payments").UtrRegistryClaim[] }> {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  if (mode === "remote") {
+    const { remoteStaffPaymentsData } = await import("@/lib/portal/remote-store");
+    return remoteStaffPaymentsData();
+  }
+  const db = await readDb();
+  const studentById = new Map(db.students.map((student) => [student.id, student]));
+  const rows: StaffPaymentRow[] = [];
+  for (const item of db.entitlements) {
+    if (item.status === "superseded") continue;
+    const student = studentById.get(item.studentId);
+    if (!student) continue;
+    rows.push({
+      studentId: item.studentId,
+      studentName: student.fullName,
+      email: student.email,
+      streamId: student.streamId,
+      classLevel: student.classLevel,
+      bookId: item.bookId,
+      status: item.status,
+      amountInr: item.amountInr,
+      transactionReference: item.transactionReference,
+      reportedAt: item.reportedAt,
+      verifiedAt: item.verifiedAt,
+      verifiedBy: item.verifiedBy,
+      note: item.note,
+    });
+  }
+  // The shared UTR registry is remote-only; file mode flags duplicates within entitlements.
+  return { rows, claims: [] };
+}
+
+/** Owner payment-operations queue (Phase B). Read-only. */
+export async function staffPaymentsQueue(query: StaffPaymentsQuery) {
+  const { rows, claims } = await staffPaymentRows();
+  return queryStaffPayments(rows, claims, query);
+}
+
+/** Owner-only unpaid e-book fee export (Phase B). Read-only. */
+export async function staffUnpaidPaymentsCsv(): Promise<string> {
+  const { rows } = await staffPaymentRows();
+  return staffUnpaidCsv(rows);
 }

@@ -751,3 +751,54 @@ export async function remoteStaffOverview() {
     })) satisfies AuditEvent[],
   };
 }
+
+/**
+ * Owner payment-operations data (Phase B): every active entitlement with its
+ * UTR/review fields, the owning student's minimal identity, and the shared
+ * UTR registry (school fees + e-book) for cross-claim detection. Read-only.
+ */
+export async function remoteStaffPaymentsData(): Promise<{
+  rows: import("@/lib/portal/staff-payments").StaffPaymentRow[];
+  claims: import("@/lib/portal/staff-payments").UtrRegistryClaim[];
+}> {
+  const [entitlements, students, claims] = await Promise.all([
+    supabaseRest("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by,note&status=neq.superseded&limit=5000", { method: "GET" }),
+    supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,stream_id,class_level&limit=5000", { method: "GET" }),
+    supabaseRest("/rest/v1/tejas_payment_utrs?select=utr_key,category,owner_reference&limit=5000", { method: "GET" }),
+  ]);
+  if (entitlements.status !== 200 || students.status !== 200) throw new PortalUnavailable();
+  const studentById = new Map(
+    rows(students.json).map((row) => [String(row.id), row]),
+  );
+  const paymentRows = rows(entitlements.json).flatMap((item) => {
+    const student = studentById.get(String(item.student_id));
+    if (!student) return [];
+    const status = String(item.status);
+    if (status !== "unpaid" && status !== "reported" && status !== "verified" && status !== "rejected") return [];
+    return [{
+      studentId: String(item.student_id),
+      studentName: asText(student.full_name) ?? "",
+      email: asText(student.email) ?? "",
+      streamId: asText(student.stream_id) ?? "",
+      classLevel: typeof student.class_level === "number" ? student.class_level : 0,
+      bookId: String(item.book_id),
+      status: status as "unpaid" | "reported" | "verified" | "rejected",
+      amountInr: typeof item.amount_inr === "number" ? item.amount_inr : 0,
+      transactionReference: asText(item.transaction_reference),
+      reportedAt: asText(item.reported_at),
+      verifiedAt: asText(item.verified_at),
+      verifiedBy: asText(item.verified_by),
+      note: asText(item.note),
+    }];
+  });
+  return {
+    rows: paymentRows,
+    claims: claims.status === 200
+      ? rows(claims.json).map((row) => ({
+          utrKey: String(row.utr_key ?? ""),
+          category: asText(row.category) ?? "",
+          ownerReference: asText(row.owner_reference) ?? "",
+        })).filter((claim) => claim.utrKey.length > 0)
+      : [],
+  };
+}

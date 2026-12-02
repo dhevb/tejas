@@ -7,6 +7,7 @@ import {
   timeValidOpenAttempts,
 } from "@/lib/portal/attempt-open-integrity";
 import { isContentQaStudent, retakesAllowedFor } from "@/lib/portal/content-qa";
+import { deriveQualityFlags } from "@/lib/portal/staff-quality";
 import {
   booksForContentQa,
   contentChecked,
@@ -738,7 +739,7 @@ export async function remoteStaffOverview() {
   const entitlementRows = rows(entitlements.json);
   return {
     rows: rowsOut,
-    flags: catalog.flags,
+    flags: [...catalog.flags, ...deriveQualityFlags(catalog)],
     students: rows(students.json).map((row) => studentFrom(row)).filter((item): item is PortalStudent => item !== null).map((student) => ({
       ...publicStudent(student),
       payment: entitlementRows.filter((item) => item.student_id === student.id).map((item) => ({
@@ -758,6 +759,25 @@ export async function remoteStaffOverview() {
       after: item.after_state ?? null,
     })) satisfies AuditEvent[],
   };
+}
+
+/** Newest-first audit events for the Phase E audit log (capped server-side). */
+export async function remoteStaffAuditEvents(): Promise<AuditEvent[]> {
+  const result = await supabaseRest(
+    "/rest/v1/tejas_learn_audit?select=id,created_at,actor,action_name,student_id,reason,before_state,after_state&order=created_at.desc&limit=1000",
+    { method: "GET" },
+  );
+  if (result.status !== 200) throw new PortalUnavailable();
+  return rows(result.json).map((item) => ({
+    id: String(item.id),
+    at: asText(item.created_at) ?? "",
+    actor: asText(item.actor) ?? "",
+    action: asText(item.action_name) ?? "",
+    studentId: asText(item.student_id),
+    reason: asText(item.reason) ?? "",
+    before: item.before_state ?? null,
+    after: item.after_state ?? null,
+  })) satisfies AuditEvent[];
 }
 
 /**

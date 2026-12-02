@@ -828,12 +828,12 @@ export async function reportPaymentWithScreenshot(
     // advisory for staff review only — it never verifies an e-book payment.
     // Every submission is queued as "reported" until a staff member verifies
     // or rejects it. The OCR checks stay visible to staff via the note/audit.
-    if (decision.outcome === "automatic") {
+    if (decision.outcome === "match") {
       decision = {
         ...decision,
         outcome: "exception",
         approvalMethod: "pending_exception",
-        reason: `${decision.reason} Held for staff verification — automatic approval is disabled, so this payment is queued as reported.`,
+        reason: `${decision.reason} Held for staff verification — OCR matches never confirm a payment, so this submission is queued as reported.`,
       };
     }
     if (mode === "remote") {

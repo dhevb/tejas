@@ -228,8 +228,8 @@ test("successful screenshot with all conditions is auto-approved without bank-ve
     utrAlreadyUsed: false,
     ocrSource: "tesseractjs",
   });
-  assert.equal(decision.outcome, "automatic");
-  assert.equal(decision.approvalMethod, "screenshot_ocr_automatic");
+  assert.equal(decision.outcome, "match");
+  assert.equal(decision.approvalMethod, "screenshot_ocr_match");
   assert.equal(decision.verificationLabel, "screenshot_ocr_match");
   assert.match(decision.reason, /not bank-statement confirmation/i);
 });

@@ -923,6 +923,47 @@ export async function remoteStaffStudentDetail(studentId: string) {
   };
 }
 
+/** Normalised attempt inputs for Phase D analytics (answers included; QA flagged). */
+export async function remoteStaffAnalyticsAttempts(): Promise<import("@/lib/portal/staff-analytics").AnalyticsAttemptInput[]> {
+  const [students, attempts] = await Promise.all([
+    supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,class_level&limit=5000", { method: "GET" }),
+    supabaseRest("/rest/v1/tejas_learn_attempts?select=id,student_id,test_id,book_id,status,score,max_score,answers,started_at,submitted_at&order=started_at.asc&limit=20000", { method: "GET" }),
+  ]);
+  if (students.status !== 200 || attempts.status !== 200) throw new PortalUnavailable();
+  const byId = new Map(
+    rows(students.json).map((row) => [
+      String(row.id),
+      {
+        fullName: asText(row.full_name) ?? "",
+        classLevel: typeof row.class_level === "number" ? row.class_level : 0,
+        qa: isContentQaStudent({ id: String(row.id), email: asText(row.email) ?? "" }),
+      },
+    ]),
+  );
+  return rows(attempts.json).map((row) => {
+    const student = byId.get(String(row.student_id));
+    const status = asText(row.status);
+    const answers =
+      row.answers && typeof row.answers === "object" && !Array.isArray(row.answers)
+        ? (row.answers as Record<string, string>)
+        : {};
+    return {
+      studentId: String(row.student_id),
+      studentName: student?.fullName ?? "Unknown student",
+      classLevel: student?.classLevel ?? 0,
+      qa: student?.qa ?? false,
+      testId: asText(row.test_id) ?? "",
+      bookId: asText(row.book_id) ?? "",
+      status: status === "submitted" || status === "expired" ? status : "open",
+      score: typeof row.score === "number" ? row.score : null,
+      maxScore: typeof row.max_score === "number" ? row.max_score : 0,
+      answers,
+      startedAt: asText(row.started_at) ?? "",
+      submittedAt: asText(row.submitted_at),
+    };
+  });
+}
+
 /** Minimal student list for server-side duplicate matching (Phase C). */
 export async function remoteDuplicateCandidateStudents() {
   const result = await supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,mobile,class_level&limit=5000", { method: "GET" });

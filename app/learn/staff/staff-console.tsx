@@ -83,6 +83,24 @@ type PaymentsData = {
   counts: Record<string, number>;
 };
 
+type AnalyticsData = {
+  summary: {
+    totalAttempts: number;
+    submitted: number;
+    expired: number;
+    uniqueStudents: number;
+    learnerSubmitted: number;
+    learnerAveragePct: number | null;
+    qaAttempts: number;
+    qaSubmitted: number;
+  };
+  tests: { testId: string; title: string; attempts: number; submitted: number; uniqueStudents: number; averageScorePct: number | null; qaSubmitted: number }[];
+  classes: { classLevel: number; students: number; attempts: number; submitted: number; averageScorePct: number | null }[];
+  students: { studentId: string; studentName: string; classLevel: number; qa: boolean; attempts: number; submitted: number; averageScorePct: number | null; lastActivity: string | null }[];
+  questions: { testId: string; title: string; rows: { number: number; attempted: number; correct: number; wrong: number; blank: number; errorRatePct: number }[] } | null;
+  generatedAt: string;
+};
+
 function istDateTime(value: string | null): string {
   if (!value) return "—";
   const date = new Date(value);
@@ -97,6 +115,7 @@ type SectionId =
   | "publication"
   | "students"
   | "payments"
+  | "analytics"
   | "reviewers"
   | "audit";
 
@@ -116,6 +135,7 @@ function sectionsFor(role: "owner" | "reviewer" | undefined): { id: SectionId; l
       { id: "publication", label: "Publication" },
       { id: "students", label: "Corrections" },
       { id: "payments", label: "Payments" },
+      { id: "analytics", label: "Analytics" },
       { id: "reviewers", label: "Reviewers" },
       { id: "audit", label: "Audit" },
     ];
@@ -212,6 +232,8 @@ export function StaffConsole({
   const [payData, setPayData] = useState<PaymentsData | null>(null);
   const [payLoading, setPayLoading] = useState(false);
   const [detailStudentId, setDetailStudentId] = useState<string | null>(null);
+  const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
+  const [analyticsTestId, setAnalyticsTestId] = useState("");
   const [dupGroups, setDupGroups] = useState<{ reason: string; key: string; students: { id: string; fullName: string; email: string; classLevel: number }[] }[] | null>(null);
 
   async function load() {
@@ -335,6 +357,25 @@ export function StaffConsole({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section, overview?.role, payStatus, payEvidenceOnly]);
+
+  async function loadAnalytics(testId: string) {
+    const params = new URLSearchParams();
+    if (testId) params.set("testId", testId);
+    const response = await fetch(`/api/learn/staff/analytics${params.toString() ? `?${params.toString()}` : ""}`, { cache: "no-store" });
+    const body = (await response.json()) as AnalyticsData & { ok?: boolean; error?: string };
+    if (!response.ok || !body.ok) {
+      setError(mapHttpError(response.status, "Analytics could not be loaded.", body.error));
+      return;
+    }
+    setAnalytics(body);
+  }
+
+  useEffect(() => {
+    if (section === "analytics" && overview?.role === "owner" && analytics === null) {
+      void loadAnalytics("");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section, overview?.role]);
 
   useEffect(() => {
     if (section !== "students" || overview?.role !== "owner" || dupGroups !== null) return;
@@ -1158,6 +1199,192 @@ export function StaffConsole({
               </Button>
             </div>
           ) : null}
+        </section>
+      ) : null}
+
+      {section === "analytics" && role === "owner" ? (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-xl font-bold text-tejas-ink">Academic analytics</h2>
+            <p className="mt-1 text-sm text-tejas-muted">
+              Test-wise attempts, average scores and question-level errors. QA/test-account attempts are
+              counted separately and never included in learner averages.
+            </p>
+          </div>
+          {!analytics ? (
+            <p className="text-sm text-tejas-muted">Loading analytics…</p>
+          ) : (
+            <>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { label: "Submitted (learners)", value: String(analytics.summary.learnerSubmitted) },
+                  { label: "Learner average score", value: analytics.summary.learnerAveragePct != null ? `${analytics.summary.learnerAveragePct}%` : "—" },
+                  { label: "Students who attempted", value: String(analytics.summary.uniqueStudents) },
+                  { label: "QA attempts (separate)", value: `${analytics.summary.qaSubmitted}/${analytics.summary.qaAttempts}` },
+                ].map((card) => (
+                  <div key={card.label} className="rounded-2xl border border-tejas-border bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-tejas-muted">{card.label}</p>
+                    <p className="mt-1 text-2xl font-bold text-tejas-ink">{card.value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <a className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-xs font-semibold" href="/api/learn/staff/analytics/export?report=tests">
+                  Tests CSV
+                </a>
+                <a className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-xs font-semibold" href="/api/learn/staff/analytics/export?report=classes">
+                  Classes CSV
+                </a>
+                <a className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-xs font-semibold" href="/api/learn/staff/analytics/export?report=students">
+                  Students CSV
+                </a>
+                {analyticsTestId ? (
+                  <a className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-xs font-semibold" href={`/api/learn/staff/analytics/export?report=questions&testId=${encodeURIComponent(analyticsTestId)}`}>
+                    Questions CSV (selected test)
+                  </a>
+                ) : null}
+              </div>
+
+              <div className="overflow-x-auto rounded-2xl border border-tejas-border bg-white">
+                <table className="w-full min-w-[640px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-tejas-border text-xs uppercase tracking-wide text-tejas-muted">
+                      <th className="px-4 py-3">Mock test</th>
+                      <th className="px-4 py-3">Attempts</th>
+                      <th className="px-4 py-3">Submitted</th>
+                      <th className="px-4 py-3">Students</th>
+                      <th className="px-4 py-3">Average score</th>
+                      <th className="px-4 py-3">QA submitted</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {analytics.tests.length === 0 ? (
+                      <tr>
+                        <td className="px-4 py-4 text-tejas-muted" colSpan={6}>
+                          No attempts recorded yet.
+                        </td>
+                      </tr>
+                    ) : (
+                      analytics.tests.map((row) => (
+                        <tr key={row.testId} className="border-b border-tejas-border/60 last:border-0">
+                          <td className="px-4 py-3 font-medium">{row.title}</td>
+                          <td className="px-4 py-3">{row.attempts}</td>
+                          <td className="px-4 py-3">{row.submitted}</td>
+                          <td className="px-4 py-3">{row.uniqueStudents}</td>
+                          <td className="px-4 py-3">{row.averageScorePct != null ? `${row.averageScorePct}%` : "—"}</td>
+                          <td className="px-4 py-3">{row.qaSubmitted}</td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-2xl border border-tejas-border bg-white p-4">
+                <h3 className="font-semibold text-tejas-ink">Question-level error analysis</h3>
+                <p className="mt-1 text-xs text-tejas-muted">
+                  Highest error rate first. Blank answers count as errors. Learner attempts only.
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <select
+                    className="rounded-xl border border-tejas-border bg-white px-3 py-2 text-sm"
+                    value={analyticsTestId}
+                    onChange={(event) => {
+                      setAnalyticsTestId(event.target.value);
+                      void loadAnalytics(event.target.value);
+                    }}
+                    aria-label="Choose a mock test for question analysis"
+                  >
+                    <option value="">Choose a mock test…</option>
+                    {analytics.tests.map((row) => (
+                      <option key={row.testId} value={row.testId}>
+                        {row.title} ({row.submitted} submitted)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {analytics.questions ? (
+                  <div className="mt-3 overflow-x-auto">
+                    <table className="w-full min-w-[520px] text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-tejas-border text-xs uppercase tracking-wide text-tejas-muted">
+                          <th className="px-3 py-2">Question</th>
+                          <th className="px-3 py-2">Correct</th>
+                          <th className="px-3 py-2">Wrong</th>
+                          <th className="px-3 py-2">Blank</th>
+                          <th className="px-3 py-2">Error rate</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {analytics.questions.rows.map((row) => (
+                          <tr key={row.number} className="border-b border-tejas-border/60 last:border-0">
+                            <td className="px-3 py-2 font-medium">Q{row.number}</td>
+                            <td className="px-3 py-2">{row.correct}</td>
+                            <td className="px-3 py-2">{row.wrong}</td>
+                            <td className="px-3 py-2">{row.blank}</td>
+                            <td className="px-3 py-2">{row.errorRatePct}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="grid gap-4 lg:grid-cols-2">
+                <div className="overflow-x-auto rounded-2xl border border-tejas-border bg-white">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-tejas-border text-xs uppercase tracking-wide text-tejas-muted">
+                        <th className="px-4 py-3">Class</th>
+                        <th className="px-4 py-3">Students</th>
+                        <th className="px-4 py-3">Submitted</th>
+                        <th className="px-4 py-3">Average</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {analytics.classes.map((row) => (
+                        <tr key={row.classLevel} className="border-b border-tejas-border/60 last:border-0">
+                          <td className="px-4 py-3 font-medium">Class {row.classLevel}</td>
+                          <td className="px-4 py-3">{row.students}</td>
+                          <td className="px-4 py-3">{row.submitted}</td>
+                          <td className="px-4 py-3">{row.averageScorePct != null ? `${row.averageScorePct}%` : "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="overflow-x-auto rounded-2xl border border-tejas-border bg-white">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-tejas-border text-xs uppercase tracking-wide text-tejas-muted">
+                        <th className="px-4 py-3">Student</th>
+                        <th className="px-4 py-3">Submitted</th>
+                        <th className="px-4 py-3">Average</th>
+                        <th className="px-4 py-3">Last activity</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {analytics.students.map((row) => (
+                        <tr key={row.studentId} className="border-b border-tejas-border/60 last:border-0">
+                          <td className="px-4 py-3 font-medium">
+                            {row.studentName}
+                            {row.qa ? <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">QA</span> : null}
+                            <span className="block text-xs font-normal text-tejas-muted">Class {row.classLevel}</span>
+                          </td>
+                          <td className="px-4 py-3">{row.submitted}</td>
+                          <td className="px-4 py-3">{row.averageScorePct != null ? `${row.averageScorePct}%` : "—"}</td>
+                          <td className="px-4 py-3 text-xs">{row.lastActivity ? istDateTime(row.lastActivity) : "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p className="text-xs text-tejas-muted">Generated {istDateTime(analytics.generatedAt)}. Student table shows the 200 most active students; the CSV export always contains everyone.</p>
+            </>
+          )}
         </section>
       ) : null}
 

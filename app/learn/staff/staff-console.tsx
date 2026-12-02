@@ -1798,6 +1798,56 @@ function StudentDetail({
     }
   }
 
+  const [corrStream, setCorrStream] = useState("");
+  const [corrClass, setCorrClass] = useState("");
+  const [corrKeep, setCorrKeep] = useState(true);
+  const [corrReason, setCorrReason] = useState("");
+  const [corrBusy, setCorrBusy] = useState(false);
+  const [corrError, setCorrError] = useState("");
+  const [corrDone, setCorrDone] = useState("");
+
+  async function applyCorrection() {
+    if (!detail || corrReason.trim().length < 10 || (!corrStream && !corrClass)) return;
+    const confirmed = window.confirm(
+      `Apply payment-safe correction for ${detail.student.fullName}?\n\n` +
+        `Current: ${detail.student.streamName}, Class ${detail.student.classLevel}\n` +
+        `New stream: ${corrStream || "(unchanged)"}${corrClass ? ` · New class: ${corrClass}` : ""}\n` +
+        `Original stream access: ${corrKeep ? "RETAINED (student keeps the old book too)" : "MOVED (the source payment's book is superseded; its history stays visible)"}\n\n` +
+        `The verified payment, mock-test attempts and audit history are preserved. No new payment is created and no amount changes.`,
+    );
+    if (!confirmed) return;
+    setCorrBusy(true);
+    setCorrError("");
+    setCorrDone("");
+    try {
+      const response = await fetch("/api/learn/staff/stream-correction", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          studentId: detail.student.id,
+          newStreamId: corrStream || undefined,
+          newClassLevel: corrClass ? Number(corrClass) : undefined,
+          keepOriginal: corrKeep,
+          reason: corrReason.trim(),
+        }),
+      });
+      const body = (await response.json()) as { ok?: boolean; grantedBookId?: string; error?: string };
+      if (!response.ok || !body.ok) {
+        setCorrError(body.error ?? "The correction could not be applied.");
+        return;
+      }
+      setCorrDone(`Access granted to ${body.grantedBookId}. The original payment and attempts are unchanged.`);
+      setCorrReason("");
+      setCorrStream("");
+      setCorrClass("");
+      await loadDetail();
+    } catch {
+      setCorrError("The correction could not be applied.");
+    } finally {
+      setCorrBusy(false);
+    }
+  }
+
   async function loadDetail() {
     const response = await fetch(`/api/learn/staff/students/${encodeURIComponent(studentId)}`, { cache: "no-store" });
     const body = (await response.json()) as StudentDetailData & { ok?: boolean };
@@ -1968,6 +2018,63 @@ function StudentDetail({
             </Button>
           </form>
         ) : null}
+      </div>
+
+      <div className="rounded-xl border border-tejas-border bg-white p-3">
+        <h4 className="text-xs font-bold uppercase tracking-wide text-tejas-muted">Payment-safe stream correction</h4>
+        <p className="mt-1 text-xs text-tejas-muted">
+          For a student who picked the wrong stream after paying: allocates the existing verified payment to the
+          correct book. The payment record, attempts and audit history never change, and no new payment is created.
+        </p>
+        <p className="mt-2 text-xs text-tejas-muted">
+          Verified payments on this account:{" "}
+          {detail.entitlements.filter((item) => item.status === "verified").length === 0
+            ? "none — a correction grant needs a verified payment first."
+            : detail.entitlements
+                .filter((item) => item.status === "verified")
+                .map((item) => `${item.bookId} (₹${item.amountInr}${item.transactionReference ? `, UTR ${item.transactionReference.slice(0, 4)}••••` : ", staff grant"})`)
+                .join("; ")}
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <select className={fieldClass} value={corrStream} disabled={corrBusy} onChange={(e) => setCorrStream(e.target.value)} aria-label="Correct stream">
+            <option value="">Correct stream…</option>
+            <option value="english">TEJAS English</option>
+            <option value="mathematics">TEJAS Mathematics</option>
+            <option value="technology">TEJAS Future Tech</option>
+          </select>
+          <input
+            className={fieldClass}
+            inputMode="numeric"
+            placeholder="Correct class (only if also wrong)"
+            value={corrClass}
+            disabled={corrBusy}
+            onChange={(e) => setCorrClass(e.target.value)}
+          />
+          <label className="flex items-start gap-2 text-sm text-tejas-ink sm:col-span-2">
+            <input type="checkbox" className="mt-1" checked={corrKeep} disabled={corrBusy} onChange={(e) => setCorrKeep(e.target.checked)} />
+            <span>
+              Keep the original stream as well. Uncheck only when the Owner has confirmed the payment should move —
+              then only the source payment&apos;s book is superseded; its history stays visible.
+            </span>
+          </label>
+          <input
+            className={fieldClass}
+            placeholder="Correction reason (min 10 characters)"
+            value={corrReason}
+            disabled={corrBusy}
+            onChange={(e) => setCorrReason(e.target.value)}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            disabled={corrBusy || corrReason.trim().length < 10 || (!corrStream && !corrClass)}
+            onClick={() => void applyCorrection()}
+          >
+            Apply correction
+          </Button>
+        </div>
+        {corrError ? <p className="mt-2 text-sm text-red-700">{corrError}</p> : null}
+        {corrDone ? <p className="mt-2 text-sm text-emerald-700">{corrDone}</p> : null}
       </div>
 
       <div>

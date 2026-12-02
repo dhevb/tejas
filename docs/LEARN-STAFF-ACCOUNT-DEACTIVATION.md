@@ -45,6 +45,14 @@ Protection stack is the existing one: same-origin check → `requireLearnStaffRe
   implemented here — it needs separate Owner approval. The current design was chosen
   because it needs no schema change and its only unrecoverable state is explicitly
   reported rather than hidden.
+- **Ambiguous network outcome:** if the `active` PATCH is applied server-side but its
+  response is lost (e.g. a network timeout), the directory call reports failure and the
+  route returns `503` — never success. The account may already be inactive in that
+  case, without an audit event; this is the one residual gap of the two-call design.
+  Retrying is always safe: the retry observes the target state and confirms it
+  idempotently (`200, changed: false`) without a second write. If an audit trail for
+  such an account is required, reconcile it deliberately rather than assuming the
+  first call failed. The atomic-RPC variant above eliminates this ambiguity.
 - **Effect:** the existing read paths already enforce the flag — `authenticateStaff`
   rejects inactive accounts (login fails) and `activeStaffAccount` returns null, so any
   session issued before deactivation stops resolving on its next request.
@@ -55,12 +63,13 @@ Protection stack is the existing one: same-origin check → `requireLearnStaffRe
 
 ## Tests
 
-`lib/registration/learn-staff-deactivation.test.ts` (11 tests): Owner 200 + field integrity +
+`lib/registration/learn-staff-deactivation.test.ts` (12 tests): Owner 200 + field integrity +
 single-column PATCH + audit; Reviewer 403; unauthenticated 401 / cross-origin 403;
 idempotent repeat; login and pre-existing session rejected after deactivation;
 missing/malformed/unknown ID; directory failure fail-closed 503; mutation rate-limit 429;
 audit write failure → rollback + 503 (never success); clean recovery on retry after a
-transient audit failure; audit failure + failed rollback → explicit partial-failure 503.
+transient audit failure; ambiguous PATCH outcome (applied, response lost) → 503, retry
+idempotent; audit failure + failed rollback → explicit partial-failure 503.
 
 ## Phase B (not part of implementation)
 

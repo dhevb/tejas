@@ -30,6 +30,7 @@ type MockState = {
   auditStatus?: number;
   auditThrows?: boolean;
   failReactivationPatch?: boolean;
+  patchAppliesThenFails?: boolean;
 };
 
 function seedState(): MockState {
@@ -96,6 +97,7 @@ function installFetchMock(state: MockState): () => void {
         const account = state.accounts.get(id);
         if (!account) return json([]);
         if (typeof body.active === "boolean") account.active = body.active;
+        if (state.patchAppliesThenFails) return json({ error: "response lost" }, 500);
         return json([account]);
       }
     }
@@ -432,6 +434,37 @@ test("Deactivation recovers cleanly on retry after a transient audit failure", a
     assert.equal(state.accounts.get(TARGET_ID)!.active, false);
     assert.equal(state.audits.length, 1);
     assert.equal(state.audits[0].action_name, "deactivate-staff");
+  } finally {
+    restoreFetch();
+    restoreEnv();
+    resetRateLimitBucketsForTests();
+  }
+});
+
+test("Ambiguous PATCH outcome never claims success and a retry resolves idempotently", async () => {
+  resetRateLimitBucketsForTests();
+  const restoreEnv = baseEnv();
+  const state = seedState();
+  state.patchAppliesThenFails = true;
+  const restoreFetch = installFetchMock(state);
+  try {
+    const post = await deactivateRoute();
+    const owner = cookieHeader(STAFF_RECOVERY_SUBJECT, 3);
+    // The write lands server-side but the response reports failure (e.g. a network
+    // timeout after the PATCH was applied). The API must not claim success.
+    const first = await post(deactivateRequest(owner));
+    assert.equal(first.status, 503);
+    assert.equal(((await first.json()) as { ok: boolean }).ok, false);
+    assert.equal(state.accounts.get(TARGET_ID)!.active, false);
+    // A retry is safe: the account is already in the target state, so the route
+    // confirms it idempotently without a second write.
+    state.patchAppliesThenFails = false;
+    const retry = await post(deactivateRequest(owner));
+    assert.equal(retry.status, 200);
+    const retryBody = (await retry.json()) as Record<string, unknown>;
+    assert.equal(retryBody.ok, true);
+    assert.equal(retryBody.changed, false);
+    assert.equal(state.patches.length, 1);
   } finally {
     restoreFetch();
     restoreEnv();

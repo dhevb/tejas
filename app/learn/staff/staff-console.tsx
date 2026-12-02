@@ -26,7 +26,18 @@ type Student = {
   payment: { bookId: string; status: string; amountInr: number }[];
 };
 
-type Flag = { severity: string; code: string; detail: string };
+type Flag = { severity: string; code: string; detail: string; book?: number; test?: number; question?: number };
+
+/** Display category for a catalog quality flag (mirrors lib/portal/staff-quality). */
+function flagCategoryLabel(code: string): string {
+  const value = code.toLowerCase();
+  if (value.includes("duplicate-option")) return "Answer options";
+  if (value.includes("placeholder") || value.includes("generic-explanation")) return "Placeholder / generic content";
+  if (value.includes("pdf") || value.includes("source") || value.includes("text-layer")) return "Source quality";
+  if (value.includes("mapping") || value.includes("class")) return "Class mapping";
+  if (value.includes("answer")) return "Answer key";
+  return "Content review";
+}
 type Audit = {
   id: string;
   at: string;
@@ -81,6 +92,24 @@ type PaymentsData = {
   page: number;
   pageSize: number;
   counts: Record<string, number>;
+};
+
+type AuditItem = {
+  id: string;
+  at: string;
+  action: string;
+  actor?: string;
+  studentId?: string | null;
+  reason?: string;
+};
+
+type AuditData = {
+  items: AuditItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+  pages: number;
+  actions: string[];
 };
 
 type AnalyticsData = {
@@ -234,6 +263,10 @@ export function StaffConsole({
   const [detailStudentId, setDetailStudentId] = useState<string | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [analyticsTestId, setAnalyticsTestId] = useState("");
+  const [auditData, setAuditData] = useState<AuditData | null>(null);
+  const [auditQuery, setAuditQuery] = useState("");
+  const [auditAction, setAuditAction] = useState("");
+  const [studentVisible, setStudentVisible] = useState(20);
   const [dupGroups, setDupGroups] = useState<{ reason: string; key: string; students: { id: string; fullName: string; email: string; classLevel: number }[] }[] | null>(null);
 
   async function load() {
@@ -373,6 +406,26 @@ export function StaffConsole({
   useEffect(() => {
     if (section === "analytics" && overview?.role === "owner" && analytics === null) {
       void loadAnalytics("");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section, overview?.role]);
+
+  async function loadAudit(page: number, q: string, action: string) {
+    const params = new URLSearchParams({ page: String(page), pageSize: "25" });
+    if (q.trim()) params.set("q", q.trim());
+    if (action) params.set("action", action);
+    const response = await fetch(`/api/learn/staff/audit?${params.toString()}`, { cache: "no-store" });
+    const body = (await response.json()) as AuditData & { ok?: boolean; error?: string };
+    if (!response.ok || !body.ok) {
+      setError(mapHttpError(response.status, "The audit log could not be loaded.", body.error));
+      return;
+    }
+    setAuditData(body);
+  }
+
+  useEffect(() => {
+    if (section === "audit" && overview && auditData === null) {
+      void loadAudit(1, "", "");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section, overview?.role]);
@@ -620,6 +673,54 @@ export function StaffConsole({
               </div>
             ))}
           </div>
+          <div className="flex flex-wrap gap-2">
+            {role === "owner" ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSection("payments")}
+                  className="rounded-full border border-[#C6530A] bg-[#C6530A]/10 px-3 py-1.5 text-sm font-semibold text-tejas-ink"
+                >
+                  Reported payments: {stats.paymentReported} → review queue
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSection("students")}
+                  className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-sm font-semibold text-tejas-ink"
+                >
+                  Students & corrections ({overview.students.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSection("analytics")}
+                  className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-sm font-semibold text-tejas-ink"
+                >
+                  Academic analytics
+                </button>
+              </>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => setSection("inventory")}
+              className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-sm font-semibold text-tejas-ink"
+            >
+              Content inventory ({stats.bookTotal + stats.testTotal})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSection("quality")}
+              className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-sm font-semibold text-tejas-ink"
+            >
+              Quality flags ({overview.flags.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSection("audit")}
+              className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-sm font-semibold text-tejas-ink"
+            >
+              Audit trail
+            </button>
+          </div>
           <div className="grid gap-3 sm:grid-cols-3">
             {["english", "mathematics", "technology"].map((key) => {
               const row = stats.byStream.get(key) ?? {
@@ -794,9 +895,9 @@ export function StaffConsole({
                 No catalog review flags are currently reported.
               </li>
             ) : (
-              overview.flags.map((flag) => (
+              overview.flags.map((flag, index) => (
                 <li
-                  key={flag.code}
+                  key={`${flag.code}-${flag.question ?? "q"}-${index}`}
                   className={`rounded-2xl border p-4 text-sm ${
                     flag.severity.toLowerCase().includes("error") || flag.severity.toLowerCase().includes("conflict")
                       ? "border-red-200 bg-red-50"
@@ -806,7 +907,10 @@ export function StaffConsole({
                   }`}
                 >
                   <p className="font-semibold text-tejas-ink">
-                    {flag.severity}: {flag.code}
+                    {flag.severity}: {flag.code}{" "}
+                    <span className="ml-1 rounded-full bg-tejas-ivory px-2 py-0.5 text-[11px] font-semibold text-tejas-muted">
+                      {flagCategoryLabel(flag.code)}
+                    </span>
                   </p>
                   <p className="mt-1 text-tejas-muted">{flag.detail}</p>
                 </li>
@@ -863,9 +967,9 @@ export function StaffConsole({
                 : env === "production"
                   ? "Saving a publication status writes it to the Production publication table"
                   : "Saving a publication status writes it to this environment’s portal store"}{" "}
-              and records the staff identity and reason in the audit trail. The catalog seed stays awaiting approval; the
-              publication table is the status students see. Save only when that status should change. Do not save again
-              for an item that is already published.
+              and records the staff identity and reason in the audit trail. The published status shown here is the
+              status students see after a verified payment for their stream and class. Save only when that status
+              should change; an item that is already published does not need to be saved again.
             </p>
           </div>
           <form
@@ -975,12 +1079,15 @@ export function StaffConsole({
             <input
               className={fieldClass}
               value={studentQuery}
-              onChange={(event) => setStudentQuery(event.target.value)}
+              onChange={(event) => {
+                setStudentQuery(event.target.value);
+                setStudentVisible(20);
+              }}
               placeholder="Name, email, stream, class, book id, payment status"
             />
           </label>
           <ul className="space-y-4">
-            {filteredStudents.map((student) => (
+            {filteredStudents.slice(0, studentVisible).map((student) => (
               <li key={student.id} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
@@ -1025,6 +1132,16 @@ export function StaffConsole({
               </li>
             ))}
           </ul>
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <span className="text-tejas-muted">
+              Showing {Math.min(studentVisible, filteredStudents.length)} of {filteredStudents.length} student(s)
+            </span>
+            {studentVisible < filteredStudents.length ? (
+              <Button type="button" variant="outline" disabled={busy} onClick={() => setStudentVisible((value) => value + 20)}>
+                Show more students
+              </Button>
+            ) : null}
+          </div>
         </section>
       ) : null}
 
@@ -1447,22 +1564,99 @@ export function StaffConsole({
           <p className="text-sm text-tejas-muted">
             {role === "reviewer"
               ? "Restricted content-publication events only. Student identifiers are omitted."
-              : "Recent staff actions returned by the overview API."}
+              : "Every privileged staff action, newest first. Times are IST."}
           </p>
-          <ul className="space-y-2 text-sm">
-            {overview.audit.map((item) => (
-              <li key={item.id} className="rounded-xl border border-tejas-border bg-white px-3 py-2">
-                <span className="font-semibold">{item.action}</span>
-                {role === "owner" ? (
-                  <>
-                    {" "}
-                    · {item.actor ?? "staff"} · {item.studentId ?? "content"} · {item.reason ?? ""}
-                  </>
-                ) : null}
-                {item.at ? <span className="mt-0.5 block text-xs text-tejas-muted">{item.at}</span> : null}
-              </li>
-            ))}
-          </ul>
+          <form
+            className="flex flex-wrap items-end gap-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void loadAudit(1, auditQuery, auditAction);
+            }}
+          >
+            <label className="block min-w-[200px] flex-1 text-sm font-semibold text-tejas-ink">
+              Search
+              <input
+                className={fieldClass}
+                value={auditQuery}
+                onChange={(event) => setAuditQuery(event.target.value)}
+                placeholder={role === "owner" ? "Action, staff member, student id or reason" : "Action"}
+              />
+            </label>
+            <label className="block text-sm font-semibold text-tejas-ink">
+              Action
+              <select
+                className={fieldClass}
+                value={auditAction}
+                onChange={(event) => {
+                  setAuditAction(event.target.value);
+                  void loadAudit(1, auditQuery, event.target.value);
+                }}
+              >
+                <option value="">All actions</option>
+                {(auditData?.actions ?? []).map((action) => (
+                  <option key={action} value={action}>
+                    {action}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Button type="submit" variant="outline" disabled={busy}>
+              Search
+            </Button>
+            {role === "owner" ? (
+              <a
+                className="rounded-xl border border-tejas-border bg-white px-3 py-2 text-sm font-semibold"
+                href={`/api/learn/staff/audit/export${auditAction || auditQuery.trim() ? `?${new URLSearchParams({ ...(auditAction ? { action: auditAction } : {}), ...(auditQuery.trim() ? { q: auditQuery.trim() } : {}) }).toString()}` : ""}`}
+              >
+                Export CSV
+              </a>
+            ) : null}
+          </form>
+          {!auditData ? (
+            <p className="text-sm text-tejas-muted">Loading audit log…</p>
+          ) : auditData.items.length === 0 ? (
+            <p className="rounded-2xl border border-dashed border-tejas-border bg-white p-6 text-sm text-tejas-muted">
+              No audit events match this filter.
+            </p>
+          ) : (
+            <>
+              <ul className="space-y-2 text-sm">
+                {auditData.items.map((item) => (
+                  <li key={item.id} className="rounded-xl border border-tejas-border bg-white px-3 py-2">
+                    <span className="font-semibold">{item.action}</span>
+                    {role === "owner" ? (
+                      <>
+                        {" "}
+                        · {item.actor ?? "staff"} · {item.studentId ?? "content"} · {item.reason ?? ""}
+                      </>
+                    ) : null}
+                    {item.at ? <span className="mt-0.5 block text-xs text-tejas-muted">{istDateTime(item.at)}</span> : null}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={busy || auditData.page <= 1}
+                  onClick={() => void loadAudit(auditData.page - 1, auditQuery, auditAction)}
+                >
+                  Previous
+                </Button>
+                <span className="text-tejas-muted">
+                  Page {auditData.page} of {auditData.pages} · {auditData.total} event(s)
+                </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={busy || auditData.page >= auditData.pages}
+                  onClick={() => void loadAudit(auditData.page + 1, auditQuery, auditAction)}
+                >
+                  Next
+                </Button>
+              </div>
+            </>
+          )}
         </section>
       ) : null}
     </div>

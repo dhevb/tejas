@@ -58,6 +58,7 @@ import {
   type AnalyticsAttemptInput,
   type AnalyticsTestInfo,
 } from "@/lib/portal/staff-analytics";
+import { deriveQualityFlags } from "@/lib/portal/staff-quality";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
@@ -1440,13 +1441,25 @@ export async function staffOverview(): Promise<{
   }
   return {
     rows,
-    flags: catalog.flags,
+    flags: [...catalog.flags, ...deriveQualityFlags(catalog)],
     students: db.students.map((student) => ({
       ...toPublicStudent(student),
       payment: db.entitlements.filter((item) => item.studentId === student.id).map((item) => ({ bookId: item.bookId, status: item.status, amountInr: item.amountInr })),
     })),
     audit: db.audit.slice().reverse(),
   };
+}
+
+/** Newest-first audit events for the Phase E audit log (both stores). */
+export async function staffAuditEvents(): Promise<AuditEvent[]> {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  if (mode === "remote") {
+    const { remoteStaffAuditEvents } = await import("@/lib/portal/remote-store");
+    return remoteStaffAuditEvents();
+  }
+  const db = await readDb();
+  return db.audit.slice().reverse();
 }
 
 export async function listAuditFor(studentId: string): Promise<AuditEvent[]> {

@@ -1,8 +1,12 @@
 /**
  * Learn-staff Upstash Redis access.
- * Credentials: UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN (server-only; never NEXT_PUBLIC_*).
- * Never log URL/token values.
+ *
+ * Transport delegates to the shared server-side client in lib/redis.ts
+ * (@upstash/redis). Credentials still come only from
+ * UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN (server-only; never
+ * NEXT_PUBLIC_*), and their values must never be logged.
  */
+import { getRedis, redisConfigured } from "@/lib/redis";
 
 export const LEARN_STAFF_REDIS_KEY_PREFIX = "tejas:learn-staff:";
 
@@ -34,68 +38,76 @@ export function setLearnStaffRedisForTests(client: LearnStaffRedis | null | unde
 
 export function learnStaffRedisConfigured(): boolean {
   if (testOverride !== undefined) return testOverride !== null;
-  const url = (process.env.UPSTASH_REDIS_REST_URL ?? "").trim();
-  const token = (process.env.UPSTASH_REDIS_REST_TOKEN ?? "").trim();
-  return url.length > 0 && token.length > 0;
+  return redisConfigured();
 }
 
-type UpstashResult = { result?: unknown; error?: string };
+/**
+ * CAS fallback for SET IFEQ. @upstash/redis v1.41 does not expose IFEQ in its
+ * typed SET options, so this runs as one atomic Lua script through the same
+ * shared SDK client instead of introducing another Redis transport.
+ */
+const SET_IFEQ_WITH_EX = [
+  "if redis.call('GET', KEYS[1]) == ARGV[1] then",
+  "return redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3])",
+  "end",
+  "return false",
+].join(" ");
 
-async function upstashCommand(command: (string | number)[]): Promise<unknown> {
-  const url = (process.env.UPSTASH_REDIS_REST_URL ?? "").trim();
-  const token = (process.env.UPSTASH_REDIS_REST_TOKEN ?? "").trim();
-  if (!url || !token) throw new Error("Learn staff Redis is not configured.");
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(command),
-  });
-  const payload = (await response.json().catch(() => null)) as UpstashResult | null;
-  if (!response.ok || !payload || payload.error) {
-    throw new Error("Learn staff Redis command failed.");
-  }
-  return payload.result;
-}
+const SET_IFEQ_WITHOUT_EX = [
+  "if redis.call('GET', KEYS[1]) == ARGV[1] then",
+  "return redis.call('SET', KEYS[1], ARGV[2])",
+  "end",
+  "return false",
+].join(" ");
 
-function createRestClient(): LearnStaffRedis {
+function createSdkClient(): LearnStaffRedis {
+  const redis = getRedis();
+  if (!redis) throw new Error("Learn staff Redis is not configured.");
+
   return {
     async get(key) {
-      const result = await upstashCommand(["GET", key]);
+      const result = await redis.get(key);
       if (result === null || result === undefined) return null;
-      return String(result);
+      return typeof result === "string" ? result : String(result);
     },
     async set(key, value, opts) {
-      const command: (string | number)[] = ["SET", key, value];
       if (opts?.ifeq !== undefined) {
-        command.push("IFEQ", opts.ifeq);
+        const hasExpiry = typeof opts.ex === "number";
+        const args: (string | number)[] = hasExpiry
+          ? [opts.ifeq, value, opts.ex as number]
+          : [opts.ifeq, value];
+        const result = await redis.eval(
+          hasExpiry ? SET_IFEQ_WITH_EX : SET_IFEQ_WITHOUT_EX,
+          [key],
+          args,
+        );
+        return result === "OK" ? "OK" : null;
+      }
+
+      let rawResult: unknown;
+      if (opts?.nx && typeof opts.ex === "number") {
+        rawResult = await redis.set(key, value, { nx: true, ex: opts.ex });
       } else if (opts?.nx) {
-        command.push("NX");
+        rawResult = await redis.set(key, value, { nx: true });
+      } else if (typeof opts?.ex === "number") {
+        rawResult = await redis.set(key, value, { ex: opts.ex });
+      } else {
+        rawResult = await redis.set(key, value);
       }
-      if (typeof opts?.ex === "number") {
-        command.push("EX", opts.ex);
-      }
-      const result = await upstashCommand(command);
-      return result === "OK" ? "OK" : null;
+      return rawResult === "OK" ? "OK" : null;
     },
     async incr(key) {
-      const result = await upstashCommand(["INCR", key]);
-      return Number(result);
+      return Number(await redis.incr(key));
     },
     async expire(key, seconds) {
-      const result = await upstashCommand(["EXPIRE", key, seconds]);
-      return Number(result);
+      return Number(await redis.expire(key, seconds));
     },
     async ttl(key) {
-      const result = await upstashCommand(["TTL", key]);
-      return Number(result);
+      return Number(await redis.ttl(key));
     },
     async del(...keys) {
       if (keys.length === 0) return 0;
-      const result = await upstashCommand(["DEL", ...keys]);
-      return Number(result);
+      return Number(await redis.del(...keys));
     },
   };
 }
@@ -103,7 +115,7 @@ function createRestClient(): LearnStaffRedis {
 export function getLearnStaffRedis(): LearnStaffRedis | null {
   if (testOverride !== undefined) return testOverride;
   if (!learnStaffRedisConfigured()) return null;
-  return createRestClient();
+  return createSdkClient();
 }
 
 export function learnStaffRedisKey(suffix: string): string {

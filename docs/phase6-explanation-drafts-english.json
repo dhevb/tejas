@@ -1,0 +1,2514 @@
+[
+ {
+  "testId": "eng-c03-mt01",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 4,
+  "prompt": "What is the plural of \"video\"?",
+  "correctOption": "D",
+  "correctText": "videos",
+  "draftExplanation": "The plural of \"video\" is \"videos\": most words simply add -s. So the correct answer is (D) videos.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c03-mt01",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 21,
+  "prompt": "Which word means the SAME as \"reach\"?",
+  "correctOption": "D",
+  "correctText": "arrive",
+  "draftExplanation": "\"Reach\" means to arrive at a place, so the word with the same meaning is \"arrive\". \"Depart\", \"go away\" and \"leave\" all mean moving away, the opposite direction.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c03-mt01",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 22,
+  "prompt": "The cat pounced on the mouse. What does \"pounced\" mean?",
+  "correctOption": "A",
+  "correctText": "jumped suddenly to catch",
+  "draftExplanation": "\"Pounced\" means jumped suddenly in order to catch something, just as the cat jumped on the mouse. It does not mean played gently, ran away or ignored.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c03-mt01",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 23,
+  "prompt": "What did the monkey give the crocodile every day?",
+  "correctOption": "B",
+  "correctText": "sweet jamuns",
+  "draftExplanation": "Look at this line from the passage \"The Monkey and the Crocodile\": \"Every day he gave sweet jamuns to a crocodile, and they became friends.\" This tells us the answer. So the correct answer is (B) sweet jamuns.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c03-mt02",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 4,
+  "prompt": "What is the plural of \"party\"?",
+  "correctOption": "D",
+  "correctText": "parties",
+  "draftExplanation": "The plural of \"party\" is \"parties\": words ending in consonant + y change y to i and add -es. So the correct answer is (D) parties.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c03-mt02",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 21,
+  "prompt": "Which word means the SAME as \"sea\"?",
+  "correctOption": "D",
+  "correctText": "ocean",
+  "draftExplanation": "\"Sea\" and \"ocean\" both name the great salt-water body; an ocean is the largest sea. Forest, desert and valley are land areas, not water.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c03-mt02",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 23,
+  "prompt": "In which month is Pongal celebrated?",
+  "correctOption": "D",
+  "correctText": "January",
+  "draftExplanation": "Look at this line from the passage \"Pongal in Tamil Nadu\": \"It is celebrated in January for four days.\" This tells us the answer. So the correct answer is (D) January.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c03-mt02",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 25,
+  "prompt": "Why are cows honoured on Mattu Pongal?",
+  "correctOption": "D",
+  "correctText": "They help the farmers.",
+  "draftExplanation": "Look at this line from the passage \"Pongal in Tamil Nadu\": \"When the rice and milk boil over, everyone shouts, \"Pongalo Pongal!\" The third day, Mattu Pongal, honours the cows and bullocks that help the farmers.\" This tells us the answer. So the correct answer is (D) They help the farmers..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c03-mt03",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 4,
+  "prompt": "Fill in the blank with the plural of \"chief\": \"The village ___ met at the panchayat.\"",
+  "correctOption": "D",
+  "correctText": "chiefs",
+  "draftExplanation": "The plural of \"chief\" is \"chiefs\": most words simply add -s. So the correct answer is (D) chiefs.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c03-mt03",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 21,
+  "prompt": "Which word is OPPOSITE in meaning to \"joy\"?",
+  "correctOption": "A",
+  "correctText": "sorrow",
+  "draftExplanation": "\"Joy\" means great happiness. Its opposite is \"sorrow\", which means sadness. Pleasure, fun and delight are all similar to joy, not opposite.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c03-mt03",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 23,
+  "prompt": "Who wrote rules for using zero?",
+  "correctOption": "A",
+  "correctText": "Brahmagupta",
+  "draftExplanation": "Look at this line from the passage \"The Gift of Zero\": \"Brahmagupta wrote rules for using zero in sums more than 1,300 years ago.\" This tells us the answer. So the correct answer is (A) Brahmagupta.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c03-mt03",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 24,
+  "prompt": "In \"this simple but powerful idea\", which word is a conjunction?",
+  "correctOption": "B",
+  "correctText": "but",
+  "draftExplanation": "Look at this line from the passage \"The Gift of Zero\": \"Today, computers and calculators all use this simple but powerful idea.\" This tells us the answer. So the correct answer is (B) but.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c03-mt03",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 25,
+  "prompt": "Why is zero called a powerful idea in the passage?",
+  "correctOption": "C",
+  "correctText": "With zero and nine digits, we can write any number.",
+  "draftExplanation": "Look at this line from the passage \"The Gift of Zero\": \"With zero and nine other digits, we can write any number, however big.\" This tells us the answer. So the correct answer is (C) With zero and nine digits, we can write any number..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c03-mt04",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 5,
+  "prompt": "Fill in the blank with the plural of \"half\": \"Cut the orange into two ___.\"",
+  "correctOption": "C",
+  "correctText": "halves",
+  "draftExplanation": "The plural of \"half\" is \"halves\": special plural form. So the correct answer is (C) halves.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c03-mt04",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 21,
+  "prompt": "In \"The river is very deep here.\", which word is OPPOSITE in meaning to \"deep\"?",
+  "correctOption": "D",
+  "correctText": "shallow",
+  "draftExplanation": "\"Deep\" tells how far down something goes. Its opposite is \"shallow\", which means not deep. Wide, cold and long describe other qualities.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c03-mt04",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 22,
+  "prompt": "Which word is spelt correctly?",
+  "correctOption": "C",
+  "correctText": "restaurant",
+  "draftExplanation": "The correct spelling is \"restaurant\" — read it letter by letter and compare: the other choices (\"restaraunt\", \"restaurent\", \"resturant\") change, drop or add letters. So the correct answer is (C) restaurant.",
+  "verification": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-spelling"
+ },
+ {
+  "testId": "eng-c03-mt04",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 23,
+  "prompt": "What did the squirrel carry?",
+  "correctOption": "A",
+  "correctText": "sand",
+  "draftExplanation": "Look at this line from the passage \"The Squirrel's Help\": \"It rolled in the sand and shook the sand off between the stones.\" This tells us the answer. So the correct answer is (A) sand.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c03-mt04",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 24,
+  "prompt": "What is the plural of \"squirrel\"?",
+  "correctOption": "B",
+  "correctText": "squirrels",
+  "draftExplanation": "The plural of \"squirrel\" is \"squirrels\": most words simply add -s. So the correct answer is (B) squirrels.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c03-mt05",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 22,
+  "prompt": "Which word is spelt correctly?",
+  "correctOption": "A",
+  "correctText": "banana",
+  "draftExplanation": "The correct spelling is \"banana\" — read it letter by letter and compare: the other choices (\"bannana\", \"bananna\", \"banan\") change, drop or add letters. So the correct answer is (A) banana.",
+  "verification": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-spelling"
+ },
+ {
+  "testId": "eng-c03-mt05",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 23,
+  "prompt": "Which trees did Amrita Devi try to save?",
+  "correctOption": "D",
+  "correctText": "khejri trees",
+  "draftExplanation": "Look at this line from the passage \"Amrita Devi and the Khejri Trees\": \"Nearly three hundred years ago, in the village of Khejarli in Rajasthan, soldiers came to cut khejri trees.\" This tells us the answer. So the correct answer is (D) khejri trees.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c03-mt05",
+  "bookId": "eng-class-03",
+  "subject": "English",
+  "classLevel": [
+   3
+  ],
+  "questionNumber": 25,
+  "prompt": "What do the Bishnoi people still do today?",
+  "correctOption": "D",
+  "correctText": "They protect trees and animals.",
+  "draftExplanation": "Look at this line from the passage \"Amrita Devi and the Khejri Trees\": \"The Bishnoi people still protect trees and animals today.\" This tells us the answer. So the correct answer is (D) They protect trees and animals..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt01",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word closest in meaning to \"courageous\".",
+  "correctOption": "B",
+  "correctText": "brave",
+  "draftExplanation": "\"Courageous\" means having courage, that is, being brave. Lazy, afraid and careless do not show courage; \"afraid\" is nearly its opposite.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c04-mt01",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 23,
+  "prompt": "Where were the elephants going when they passed through the village?",
+  "correctOption": "D",
+  "correctText": "to the lake",
+  "draftExplanation": "Look at this line from the passage \"The Elephants and the Mice\": \"Long ago, a group of mice lived in the ruins of an old village near a lake.\" This tells us the answer. So the correct answer is (D) to the lake.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt01",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 24,
+  "prompt": "In \"The mice came at once and cut the ropes\", which word is a conjunction?",
+  "correctOption": "C",
+  "correctText": "and",
+  "draftExplanation": "Look at this line from the passage \"The Elephants and the Mice\": \"The king of the mice went to the elephant king and said politely, \"Please take another path to the lake.\" This tells us the answer. So the correct answer is (C) and.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt02",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word opposite in meaning to \"ancient\".",
+  "correctOption": "C",
+  "correctText": "modern",
+  "draftExplanation": "\"Ancient\" means very old. Its opposite is \"modern\", meaning of the present time. \"Old\" has the same meaning as ancient, so it cannot be the opposite.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c04-mt02",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 23,
+  "prompt": "What is a pookalam?",
+  "correctOption": "D",
+  "correctText": "a flower carpet",
+  "draftExplanation": "Look at this line from the passage \"Onam in Kerala\": \"To welcome him, families make a beautiful flower carpet called a pookalam in front of their homes.\" This tells us the answer. So the correct answer is (D) a flower carpet.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt02",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 25,
+  "prompt": "Why do families make a pookalam during Onam?",
+  "correctOption": "B",
+  "correctText": "to welcome King Mahabali",
+  "draftExplanation": "Look at this line from the passage \"Onam in Kerala\": \"People believe that the kind king Mahabali visits his people during Onam.\" This tells us the answer. So the correct answer is (B) to welcome King Mahabali.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt03",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 3,
+  "prompt": "What is the plural of \"leaf\"?",
+  "correctOption": "C",
+  "correctText": "leaves",
+  "draftExplanation": "The plural of \"leaf\" is \"leaves\": special plural form. So the correct answer is (C) leaves.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c04-mt03",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 21,
+  "prompt": "\"Ishaan tried to break the ice at his new school.\" What does \"break the ice\" mean?",
+  "correctOption": "C",
+  "correctText": "to start a friendly conversation",
+  "draftExplanation": "\"Break the ice\" is an idiom: at a new place it means to start a friendly conversation so that people feel comfortable. It has nothing to do with real ice or eating.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c04-mt03",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 23,
+  "prompt": "Who built the Jantar Mantar in Jaipur?",
+  "correctOption": "C",
+  "correctText": "Maharaja Sawai Jai Singh II",
+  "draftExplanation": "Look at this line from the passage \"Jantar Mantar\": \"About three hundred years ago, Maharaja Sawai Jai Singh II built five observatories in India.\" This tells us the answer. So the correct answer is (C) Maharaja Sawai Jai Singh II.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt03",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 24,
+  "prompt": "What is the Samrat Yantra?",
+  "correctOption": "B",
+  "correctText": "a giant sundial",
+  "draftExplanation": "Look at this line from the passage \"Jantar Mantar\": \"One of them is a giant sundial called the Samrat Yantra.\" This tells us the answer. So the correct answer is (B) a giant sundial.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt03",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 25,
+  "prompt": "How does the Samrat Yantra tell the time?",
+  "correctOption": "A",
+  "correctText": "Its shadow moves across a curved scale.",
+  "draftExplanation": "Look at this line from the passage \"Jantar Mantar\": \"Its shadow moves across a curved scale and tells the local time very accurately.\" This tells us the answer. So the correct answer is (A) Its shadow moves across a curved scale..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt04",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 21,
+  "prompt": "\"It is raining cats and dogs.\" What does this mean?",
+  "correctOption": "B",
+  "correctText": "It is raining very heavily.",
+  "draftExplanation": "\"Raining cats and dogs\" is an idiom that means raining very heavily. No animals are falling from the sky; the other options take the words literally.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c04-mt04",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 23,
+  "prompt": "Who went first to look for water?",
+  "correctOption": "D",
+  "correctText": "Nakula",
+  "draftExplanation": "Look at this line from the passage \"Yudhishthira and the Yaksha\": \"Nakula went to look for water and found a clear lake.\" This tells us the answer. So the correct answer is (D) Nakula.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt04",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 25,
+  "prompt": "Why did the Yaksha bring the brothers back to life?",
+  "correctOption": "D",
+  "correctText": "Yudhishthira answered his questions wisely.",
+  "draftExplanation": "Look at this line from the passage \"Yudhishthira and the Yaksha\": \"The Yaksha asked, \"What is faster than the wind?\" Yudhishthira replied, \"The mind.\" He answered every question wisely.\" This tells us the answer. So the correct answer is (D) Yudhishthira answered his questions wisely..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt05",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 3,
+  "prompt": "What is the plural of \"mouse\"?",
+  "correctOption": "D",
+  "correctText": "mice",
+  "draftExplanation": "The plural of \"mouse\" is \"mice\": special plural form. So the correct answer is (D) mice.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c04-mt05",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word opposite in meaning to \"arrive\".",
+  "correctOption": "D",
+  "correctText": "depart",
+  "draftExplanation": "\"Arrive\" means to reach a place; its opposite is \"depart\", to leave a place. Reach, come and enter are close in meaning to arrive.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c04-mt05",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 23,
+  "prompt": "Where do the Olive Ridley turtles lay their eggs?",
+  "correctOption": "C",
+  "correctText": "on the beaches of Odisha",
+  "draftExplanation": "Look at this line from the passage \"The Olive Ridley Turtles\": \"Every winter, thousands of Olive Ridley sea turtles swim to the beaches of Odisha.\" This tells us the answer. So the correct answer is (C) on the beaches of Odisha.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c04-mt05",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 24,
+  "prompt": "What is the plural of \"baby\", as used in the passage?",
+  "correctOption": "A",
+  "correctText": "babies",
+  "draftExplanation": "The plural of \"baby\" is \"babies\": special plural form. So the correct answer is (A) babies.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c04-mt05",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 25,
+  "prompt": "Why do people keep the lights low near the beaches?",
+  "correctOption": "B",
+  "correctText": "so that the baby turtles do not lose their way",
+  "draftExplanation": "Look at this line from the passage \"The Olive Ridley Turtles\": \"Forest officers and local villagers guard the beaches and keep the lights low so that the babies do not lose their way.\" This tells us the answer. So the correct answer is (B) so that the baby turtles do not lose their way.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c05-mt01",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the correct question tag: \"Arjun is your cousin, ______?\"",
+  "correctOption": "C",
+  "correctText": "isn't he",
+  "draftExplanation": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"isn't he\". So the correct answer is (C) isn't he.",
+  "verification": "tag form and polarity matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-question-tag"
+ },
+ {
+  "testId": "eng-c05-mt01",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 23,
+  "prompt": "What does the word \"chipko\" mean?",
+  "correctOption": "B",
+  "correctText": "to cling",
+  "draftExplanation": "\"Chipko\" means to cling or stick to something — in the Chipko movement people clung to trees to protect them. So \"chipko\" means \"to cling\".",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c05-mt01",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 25,
+  "prompt": "Why did the villagers want to save the forest?",
+  "correctOption": "B",
+  "correctText": "They depended on it for firewood, fodder and water.",
+  "draftExplanation": "Look at this line from the passage \"The Chipko Movement\": \"The villagers depended on the forest for firewood, fodder and water.\" This tells us the answer. So the correct answer is (B) They depended on it for firewood, fodder and water..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c05-mt02",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 4,
+  "prompt": "What is the plural of \"potato\"?",
+  "correctOption": "D",
+  "correctText": "potatoes",
+  "draftExplanation": "The plural of \"potato\" is \"potatoes\": special plural form. So the correct answer is (D) potatoes.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c05-mt02",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 12,
+  "prompt": "What is the superlative of \"little\" (meaning amount)?",
+  "correctOption": "C",
+  "correctText": "least",
+  "draftExplanation": "For \"little\" meaning amount, the degrees are little – less – least. So the superlative is \"least\", not \"most little\" or \"littlest\".",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c05-mt02",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the correct question tag: \"You don't like spicy food, ______?\"",
+  "correctOption": "A",
+  "correctText": "do you",
+  "draftExplanation": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"do you\". So the correct answer is (A) do you.",
+  "verification": "tag form and polarity matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-question-tag"
+ },
+ {
+  "testId": "eng-c05-mt02",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 23,
+  "prompt": "In which present-day state was Nalanda University?",
+  "correctOption": "C",
+  "correctText": "Bihar",
+  "draftExplanation": "Look at this line from the passage \"Nalanda University\": \"More than fifteen hundred years ago, one of the greatest centres of learning in the world stood at Nalanda in present-day Bihar.\" This tells us the answer. So the correct answer is (C) Bihar.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c05-mt02",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 24,
+  "prompt": "What was the name of Nalanda's library?",
+  "correctOption": "B",
+  "correctText": "Dharmaganja",
+  "draftExplanation": "Look at this line from the passage \"Nalanda University\": \"Nalanda had a huge library called Dharmaganja.\" This tells us the answer. So the correct answer is (B) Dharmaganja.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c05-mt03",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the correct question tag: \"Priya can ride a bicycle, ______?\"",
+  "correctOption": "D",
+  "correctText": "can't she",
+  "draftExplanation": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"can't she\". So the correct answer is (D) can't she.",
+  "verification": "tag form and polarity matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-question-tag"
+ },
+ {
+  "testId": "eng-c05-mt03",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 23,
+  "prompt": "Who was Jatayu?",
+  "correctOption": "B",
+  "correctText": "an old vulture",
+  "draftExplanation": "Look at this line from the passage \"Jatayu, the Brave Bird\": \"An old vulture named Jatayu heard her cries.\" This tells us the answer. So the correct answer is (B) an old vulture.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c05-mt03",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 25,
+  "prompt": "How did Jatayu help Rama even after he was wounded?",
+  "correctOption": "B",
+  "correctText": "He told Rama which way Ravana had taken Sita.",
+  "draftExplanation": "Look at this line from the passage \"Jatayu, the Brave Bird\": \"Later, when Rama and Lakshmana came searching for Sita, Jatayu told them that Ravana had taken her towards the south.\" This tells us the answer. So the correct answer is (B) He told Rama which way Ravana had taken Sita..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c05-mt04",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 4,
+  "prompt": "What is the plural of \"sheep\"?",
+  "correctOption": "A",
+  "correctText": "sheep",
+  "draftExplanation": "The plural of \"sheep\" is \"sheep\": special plural form. So the correct answer is (A) sheep.",
+  "verification": "plural computed by formation rule and matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-plural"
+ },
+ {
+  "testId": "eng-c05-mt04",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the correct question tag: \"They went to the temple, ______?\"",
+  "correctOption": "A",
+  "correctText": "didn't they",
+  "draftExplanation": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"didn't they\". So the correct answer is (A) didn't they.",
+  "verification": "tag form and polarity matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-question-tag"
+ },
+ {
+  "testId": "eng-c05-mt04",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 23,
+  "prompt": "When is National Science Day celebrated?",
+  "correctOption": "C",
+  "correctText": "28th February",
+  "draftExplanation": "Look at this line from the passage \"Sir C. V. Raman\": \"India celebrates National Science Day on 28th February every year to remember his great discovery.\" This tells us the answer. So the correct answer is (C) 28th February.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c05-mt04",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 25,
+  "prompt": "What made Raman curious during his sea voyage?",
+  "correctOption": "C",
+  "correctText": "the deep blue colour of the sea",
+  "draftExplanation": "Look at this line from the passage \"Sir C. V. Raman\": \"During a sea voyage to Europe in 1921, he looked at the deep blue colour of the Mediterranean Sea and wondered why it was blue.\" This tells us the answer. So the correct answer is (C) the deep blue colour of the sea.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c05-mt05",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the correct question tag: \"Let's go to the park, ______?\"",
+  "correctOption": "B",
+  "correctText": "shall we",
+  "draftExplanation": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"shall we\". So the correct answer is (B) shall we.",
+  "verification": "tag form and polarity matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-question-tag"
+ },
+ {
+  "testId": "eng-c05-mt05",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 23,
+  "prompt": "How many Bihus are there in a year?",
+  "correctOption": "C",
+  "correctText": "three",
+  "draftExplanation": "Look at this line from the passage \"Bihu in Assam\": \"In fact, there are three Bihus in a year, and each is linked to farming.\" This tells us the answer. So the correct answer is (C) three.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt01",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word closest in meaning to \"enormous\".",
+  "correctOption": "A",
+  "correctText": "huge",
+  "draftExplanation": "\"Enormous\" means extremely large, so \"huge\" is closest in meaning. Tiny is its opposite, and narrow and empty describe other qualities.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c06-mt01",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 23,
+  "prompt": "Who warned the deer about the jackal?",
+  "correctOption": "D",
+  "correctText": "the crow",
+  "draftExplanation": "Look at this line from the passage \"The Deer, the Crow and the Jackal\": \"In a forest near the river Bhagirathi lived a deer and a crow who were close friends.\" This tells us the answer. So the correct answer is (D) the crow.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt01",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 25,
+  "prompt": "Why did the jackal want to become the deer's friend?",
+  "correctOption": "C",
+  "correctText": "He planned to eat the deer one day.",
+  "draftExplanation": "Look at this line from the passage \"The Deer, the Crow and the Jackal\": \"One day, a cunning jackal saw the healthy deer and thought, \"If I become his friend, I can one day eat his flesh.\" He spoke sweetly and soon became the deer's companion.\" This tells us the answer. So the correct answer is (C) He planned to eat the deer one day..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt02",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 18,
+  "prompt": "Choose the sentence with the same meaning: \"If you do not hurry, you will miss the train.\"",
+  "correctOption": "A",
+  "correctText": "Unless you hurry, you will miss the train.",
+  "draftExplanation": "\"If you do not hurry\" can be rewritten with \"unless\" (which means \"if not\"): \"Unless you hurry, you will miss the train.\" Adding \"do not\" after unless would reverse the meaning.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c06-mt02",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word opposite in meaning to \"generous\".",
+  "correctOption": "D",
+  "correctText": "selfish",
+  "draftExplanation": "\"Generous\" means happily giving to others. Its opposite is \"selfish\", thinking only of oneself. Helpful and kind are close to generous.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c06-mt02",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 23,
+  "prompt": "What was Rani Lakshmibai's childhood name?",
+  "correctOption": "D",
+  "correctText": "Manikarnika",
+  "draftExplanation": "Look at this line from the passage \"Rani Lakshmibai of Jhansi\": \"As a child named Manikarnika, she learnt horse riding, sword fighting and archery in Bithoor.\" This tells us the answer. So the correct answer is (D) Manikarnika.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt02",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 24,
+  "prompt": "\"She trained both men and women.\" Which pair of words is a correlative conjunction?",
+  "correctOption": "B",
+  "correctText": "both … and",
+  "draftExplanation": "Look at this line from the passage \"Rani Lakshmibai of Jhansi\": \"The Rani declared, \"I will not give up my Jhansi.\" She trained both men and women to defend the fort.\" This tells us the answer. So the correct answer is (B) both … and.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt02",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 25,
+  "prompt": "Why did the British try to take over Jhansi?",
+  "correctOption": "A",
+  "correctText": "They refused to accept her adopted son as the heir.",
+  "draftExplanation": "Look at this line from the passage \"Rani Lakshmibai of Jhansi\": \"After the death of her husband, the British refused to accept her adopted son as the heir and tried to take over Jhansi.\" This tells us the answer. So the correct answer is (A) They refused to accept her adopted son as the heir..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt03",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 12,
+  "prompt": "Choose the correct comparative of \"far\" (meaning distance).",
+  "correctOption": "C",
+  "correctText": "farther",
+  "draftExplanation": "For \"far\" meaning distance, the comparative is \"farther\" (far – farther – farthest). \"More far\" and \"farest\" are not correct forms.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c06-mt03",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 23,
+  "prompt": "What is the name of the book written by Sushruta?",
+  "correctOption": "D",
+  "correctText": "Sushruta Samhita",
+  "draftExplanation": "Look at this line from the passage \"Sushruta, the Father of Surgery\": \"He wrote a famous book called the Sushruta Samhita.\" This tells us the answer. So the correct answer is (D) Sushruta Samhita.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt04",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word closest in meaning to \"rapid\".",
+  "correctOption": "B",
+  "correctText": "quick",
+  "draftExplanation": "\"Rapid\" means happening very fast, so \"quick\" is closest in meaning. Slow is its opposite; calm and rough describe manner, not speed.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c06-mt04",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 23,
+  "prompt": "Who built the Sun Temple at Konark?",
+  "correctOption": "C",
+  "correctText": "King Narasimhadeva I",
+  "draftExplanation": "Look at this line from the passage \"The Sun Temple at Konark\": \"It was built in the thirteenth century by King Narasimhadeva I of the Eastern Ganga dynasty.\" This tells us the answer. So the correct answer is (C) King Narasimhadeva I.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt04",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 25,
+  "prompt": "Why did sailors call the temple the \"Black Pagoda\"?",
+  "correctOption": "C",
+  "correctText": "Its dark tower helped them find their way.",
+  "draftExplanation": "Look at this line from the passage \"The Sun Temple at Konark\": \"Sailors once called the temple the \"Black Pagoda\" because its dark tower helped them find their way along the coast.\" This tells us the answer. So the correct answer is (C) Its dark tower helped them find their way..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt05",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word opposite in meaning to \"visible\".",
+  "correctOption": "A",
+  "correctText": "invisible",
+  "draftExplanation": "The opposite of \"visible\" is formed with the prefix \"in-\": \"invisible\", meaning cannot be seen. \"Disvisible\" and \"unvisible\" are not English words.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c06-mt05",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word closest in meaning to \"fatigue\".",
+  "correctOption": "B",
+  "correctText": "tiredness",
+  "draftExplanation": "\"Fatigue\" means great tiredness, so \"tiredness\" is closest in meaning. Fear, anger and hunger are different feelings.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c06-mt05",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 23,
+  "prompt": "Which animal is the Sundarbans famous for?",
+  "correctOption": "D",
+  "correctText": "the Royal Bengal tiger",
+  "draftExplanation": "Look at this line from the passage \"The Tigers of the Sundarbans\": \"The Sundarbans is the home of the Royal Bengal tiger.\" This tells us the answer. So the correct answer is (D) the Royal Bengal tiger.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt05",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 24,
+  "prompt": "In \"Twice a day, the tide rises\", what is the subject of the verb \"rises\"?",
+  "correctOption": "C",
+  "correctText": "the tide",
+  "draftExplanation": "Look at this line from the passage \"The Tigers of the Sundarbans\": \"Twice a day, the tide rises and floods much of the forest.\" This tells us the answer. So the correct answer is (C) the tide.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c06-mt05",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 25,
+  "prompt": "Why is it important to save the mangroves of the Sundarbans?",
+  "correctOption": "A",
+  "correctText": "They protect the coast from cyclones and give a home to wildlife.",
+  "draftExplanation": "Look at this line from the passage \"The Tigers of the Sundarbans\": \"Mangroves also protect the coast from cyclones and storms, so saving the Sundarbans is important for both people and wildlife.\" This tells us the answer. So the correct answer is (A) They protect the coast from cyclones and give a home to wildlife..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt01",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 17,
+  "prompt": "Fill in the blank: \"Please refer ______ the dictionary for the meaning.\"",
+  "correctOption": "B",
+  "correctText": "to",
+  "draftExplanation": "The verb \"refer\" is followed by the preposition \"to\": we refer TO a dictionary for meaning. This is a fixed verb-and-preposition pairing.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c07-mt01",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 21,
+  "prompt": "\"Please look after my plants while I am away.\" What does \"look after\" mean?",
+  "correctOption": "C",
+  "correctText": "take care of",
+  "draftExplanation": "\"Look after\" is a phrasal verb meaning to take care of someone or something — here, caring for the plants. It does not mean grow, look at or search for.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c07-mt01",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word closest in meaning to \"diligent\".",
+  "correctOption": "B",
+  "correctText": "hardworking",
+  "draftExplanation": "\"Diligent\" describes a person who works hard and carefully, so \"hardworking\" is closest in meaning. Lazy and careless are its opposites.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c07-mt01",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 23,
+  "prompt": "Who was Arjuna's charioteer?",
+  "correctOption": "C",
+  "correctText": "Krishna",
+  "draftExplanation": "Look at this line from the passage \"Arjuna at Kurukshetra\": \"On the first morning of the great war at Kurukshetra, Arjuna asked his charioteer, Krishna, to take his chariot between the two armies.\" This tells us the answer. So the correct answer is (C) Krishna.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt01",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 25,
+  "prompt": "What is the central message that Krishna gives Arjuna in the passage?",
+  "correctOption": "D",
+  "correctText": "to do his duty without worrying about the results",
+  "draftExplanation": "Look at this line from the passage \"Arjuna at Kurukshetra\": \"He told Arjuna to do his duty without worrying about the results.\" This tells us the answer. So the correct answer is (D) to do his duty without worrying about the results.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt02",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 21,
+  "prompt": "\"The meeting has been put off until next week.\" What does \"put off\" mean?",
+  "correctOption": "B",
+  "correctText": "postponed",
+  "draftExplanation": "\"Put off\" means to postpone — to move something to a later time. The meeting will happen next week, so it is postponed, not cancelled forever.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c07-mt02",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 23,
+  "prompt": "Which book is Chanakya known for writing?",
+  "correctOption": "B",
+  "correctText": "the Arthashastra",
+  "draftExplanation": "Look at this line from the passage \"Takshashila\": \"Chanakya, who wrote the Arthashastra, is believed to have taught there, and the great physician Jivaka is said to have studied medicine there for seven years.\" This tells us the answer. So the correct answer is (B) the Arthashastra.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt02",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 25,
+  "prompt": "How was learning at Takshashila different from schools today?",
+  "correctOption": "B",
+  "correctText": "There were no fixed classrooms or exams; students learnt by living with teachers.",
+  "draftExplanation": "Look at this line from the passage \"Takshashila\": \"There were no fixed classrooms or examinations; instead, a student lived with his teacher and learnt through discussion and practice.\" This tells us the answer. So the correct answer is (B) There were no fixed classrooms or exams; students learnt by living with teachers..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt03",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word opposite in meaning to \"humble\".",
+  "correctOption": "D",
+  "correctText": "arrogant",
+  "draftExplanation": "\"Humble\" means not thinking oneself better than others. Its opposite is \"arrogant\", thinking oneself superior. Gentle, simple and polite are qualities a humble person may have.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c07-mt03",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 23,
+  "prompt": "Where was Bhaskaracharya the head of an observatory?",
+  "correctOption": "A",
+  "correctText": "Ujjain",
+  "draftExplanation": "Look at this line from the passage \"Bhaskaracharya and Lilavati\": \"He was born in 1114 CE and later headed the astronomical observatory at Ujjain.\" This tells us the answer. So the correct answer is (A) Ujjain.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt03",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 25,
+  "prompt": "What made Lilavati different from other mathematics books?",
+  "correctOption": "A",
+  "correctText": "It gave problems as poems about nature.",
+  "draftExplanation": "Look at this line from the passage \"Bhaskaracharya and Lilavati\": \"Instead of giving dry rules, it presents mathematical problems in the form of poems about bees, peacocks, monkeys and lotus flowers.\" This tells us the answer. So the correct answer is (A) It gave problems as poems about nature..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt04",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 21,
+  "prompt": "\"Ravi came across an old photograph in the cupboard.\" What does \"came across\" mean?",
+  "correctOption": "A",
+  "correctText": "found by chance",
+  "draftExplanation": "\"Came across\" means found by chance, without looking for it. Ravi was not searching; he happened to find the photograph.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c07-mt04",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 22,
+  "prompt": "What does \"to burn the midnight oil\" mean?",
+  "correctOption": "D",
+  "correctText": "to work or study late into the night",
+  "draftExplanation": "\"To burn the midnight oil\" is an idiom meaning to work or study late into the night, as people once worked by oil lamps. No real oil is being wasted or cooked.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c07-mt04",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 23,
+  "prompt": "From where did Gandhiji begin the Dandi March?",
+  "correctOption": "A",
+  "correctText": "Sabarmati Ashram",
+  "draftExplanation": "Look at this line from the passage \"The Dandi March\": \"On 12th March 1930, Mahatma Gandhi set out from Sabarmati Ashram in Ahmedabad with seventy-eight followers.\" This tells us the answer. So the correct answer is (A) Sabarmati Ashram.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt04",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 25,
+  "prompt": "Why did Gandhiji think the Salt Law was unfair?",
+  "correctOption": "C",
+  "correctText": "Salt was needed by everyone, rich or poor, and it was heavily taxed.",
+  "draftExplanation": "Look at this line from the passage \"The Dandi March\": \"Gandhiji believed that this was unfair, because salt was needed by every Indian, rich or poor.\" This tells us the answer. So the correct answer is (C) Salt was needed by everyone, rich or poor, and it was heavily taxed..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt05",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 7,
+  "prompt": "Which sentence has the same meaning as \"No other monument in Agra is as famous as the Taj Mahal\"?",
+  "correctOption": "A",
+  "correctText": "The Taj Mahal is the most famous monument in Agra.",
+  "draftExplanation": "\"No other monument in Agra is as famous as the Taj Mahal\" means the Taj Mahal stands highest, so: \"The Taj Mahal is the most famous monument in Agra.\" The other options make it less famous or equal, which changes the meaning.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c07-mt05",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 23,
+  "prompt": "Which of these rivers begins in the Western Ghats?",
+  "correctOption": "D",
+  "correctText": "the Kaveri",
+  "draftExplanation": "Look at this line from the passage \"The Western Ghats\": \"Many important rivers, such as the Godavari, the Krishna and the Kaveri, begin in the Western Ghats.\" This tells us the answer. So the correct answer is (D) the Kaveri.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c07-mt05",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 25,
+  "prompt": "Why has UNESCO declared the Western Ghats a World Heritage Site?",
+  "correctOption": "A",
+  "correctText": "Many species found there live nowhere else on Earth.",
+  "draftExplanation": "Look at this line from the passage \"The Western Ghats\": \"Many of these are found nowhere else on Earth.\" This tells us the answer. So the correct answer is (A) Many species found there live nowhere else on Earth..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c08-mt01",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 18,
+  "prompt": "Choose the word closest in meaning to \"abundant\".",
+  "correctOption": "A",
+  "correctText": "plentiful",
+  "draftExplanation": "\"Abundant\" means present in large quantities, so \"plentiful\" is closest. Scarce means almost the opposite — very little.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt01",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 20,
+  "prompt": "What does \"to turn a blind eye\" mean?",
+  "correctOption": "B",
+  "correctText": "to ignore something deliberately",
+  "draftExplanation": "\"To turn a blind eye\" means to deliberately ignore something one should notice. It does not involve actually closing the eyes or becoming blind.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt01",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 22,
+  "prompt": "Which word is spelt correctly?",
+  "correctOption": "C",
+  "correctText": "occasion",
+  "draftExplanation": "The correct spelling is \"occasion\" — read it letter by letter and compare: the other choices (\"ocassion\", \"ocasion\", \"occassion\") change, drop or add letters. So the correct answer is (C) occasion.",
+  "verification": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-spelling"
+ },
+ {
+  "testId": "eng-c08-mt01",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 23,
+  "prompt": "Which day is celebrated as National Mathematics Day?",
+  "correctOption": "D",
+  "correctText": "22nd December",
+  "draftExplanation": "Look at this line from the passage \"Srinivasa Ramanujan\": \"India celebrates his birthday, 22nd December, as National Mathematics Day.\" This tells us the answer. So the correct answer is (D) 22nd December.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c08-mt02",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 18,
+  "prompt": "Choose the word opposite in meaning to \"transparent\".",
+  "correctOption": "D",
+  "correctText": "opaque",
+  "draftExplanation": "\"Transparent\" means letting light through so things can be seen clearly. Its opposite is \"opaque\", which lets no light through. \"Clear\" is close in meaning to transparent.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt02",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 20,
+  "prompt": "What does \"to beat around the bush\" mean?",
+  "correctOption": "D",
+  "correctText": "to avoid coming to the main point",
+  "draftExplanation": "\"To beat around the bush\" means to avoid coming to the main point while speaking. It has nothing to do with walking in a garden or winning.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt02",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 22,
+  "prompt": "Which word is spelt correctly?",
+  "correctOption": "C",
+  "correctText": "accommodation",
+  "draftExplanation": "The correct spelling is \"accommodation\" — read it letter by letter and compare: the other choices (\"acommodation\", \"accomodation\", \"accommadation\") change, drop or add letters. So the correct answer is (C) accommodation.",
+  "verification": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-spelling"
+ },
+ {
+  "testId": "eng-c08-mt02",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 23,
+  "prompt": "On the banks of which river do the ruins of Hampi lie?",
+  "correctOption": "B",
+  "correctText": "the Tungabhadra",
+  "draftExplanation": "Look at this line from the passage \"The Ruins of Hampi\": \"On the banks of the Tungabhadra river in Karnataka lie the ruins of Hampi, once the capital of the mighty Vijayanagara Empire.\" This tells us the answer. So the correct answer is (B) the Tungabhadra.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c08-mt02",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 25,
+  "prompt": "What does the description of the markets tell us about Vijayanagara?",
+  "correctOption": "D",
+  "correctText": "The empire was very wealthy.",
+  "draftExplanation": "Look at this line from the passage \"The Ruins of Hampi\": \"The empire was founded in 1336 by two brothers, Harihara and Bukka.\" This tells us the answer. So the correct answer is (D) The empire was very wealthy..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c08-mt03",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 18,
+  "prompt": "Choose the word closest in meaning to \"vacant\".",
+  "correctOption": "B",
+  "correctText": "empty",
+  "draftExplanation": "\"Vacant\" means empty and not being used, so \"empty\" is closest in meaning. Full, crowded and busy all suggest the opposite.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt03",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 20,
+  "prompt": "Which suffix turns \"child\" into a noun meaning the stage of being a child?",
+  "correctOption": "B",
+  "correctText": "-hood",
+  "draftExplanation": "The suffix \"-hood\" means the state or stage of being something, as in childhood and brotherhood. So \"child\" + \"-hood\" gives the noun for the stage of being a child.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt03",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 21,
+  "prompt": "What does \"a blessing in disguise\" mean?",
+  "correctOption": "D",
+  "correctText": "something good that first seemed bad",
+  "draftExplanation": "\"A blessing in disguise\" means something that first seemed bad but turned out to be good — the good result was hidden (in disguise) at first.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt03",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word opposite in meaning to \"expand\".",
+  "correctOption": "C",
+  "correctText": "contract",
+  "draftExplanation": "\"Expand\" means to become larger. Its opposite is \"contract\", to become smaller. Stretch, enlarge and extend all mean nearly the same as expand.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt03",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 23,
+  "prompt": "Who taught the three princes?",
+  "correctOption": "A",
+  "correctText": "Vishnu Sharma",
+  "draftExplanation": "Look at this line from the passage \"How the Panchatantra Began\": \"His ministers advised him to send the princes to a learned scholar named Vishnu Sharma.\" This tells us the answer. So the correct answer is (A) Vishnu Sharma.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c08-mt04",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 18,
+  "prompt": "Choose the word closest in meaning to \"brief\".",
+  "correctOption": "C",
+  "correctText": "short",
+  "draftExplanation": "\"Brief\" used for time or writing means short. So \"short\" is closest in meaning; \"long\" is its opposite.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt04",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 21,
+  "prompt": "Which word is spelt correctly?",
+  "correctOption": "A",
+  "correctText": "embarrass",
+  "draftExplanation": "The correct spelling is \"embarrass\" — read it letter by letter and compare: the other choices (\"embarras\", \"embaras\", \"embarass\") change, drop or add letters. So the correct answer is (A) embarrass.",
+  "verification": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-spelling"
+ },
+ {
+  "testId": "eng-c08-mt04",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 22,
+  "prompt": "What does \"once in a blue moon\" mean?",
+  "correctOption": "B",
+  "correctText": "very rarely",
+  "draftExplanation": "\"Once in a blue moon\" is an idiom meaning very rarely, almost never — not every month and not only at night.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt04",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 23,
+  "prompt": "Which date is the International Day of Yoga?",
+  "correctOption": "D",
+  "correctText": "21st June",
+  "draftExplanation": "Look at this line from the passage \"International Day of Yoga\": \"The proposal received support from a record number of countries, and the United Nations declared 21st June as the International Day of Yoga.\" This tells us the answer. So the correct answer is (D) 21st June.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c08-mt04",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 25,
+  "prompt": "According to the passage, what is a common misunderstanding about yoga?",
+  "correctOption": "B",
+  "correctText": "that it is only a set of physical postures",
+  "draftExplanation": "Look at this line from the passage \"International Day of Yoga\": \"Today, many people think of yoga only as a set of physical postures, or asanas, but it also includes breathing exercises called pranayama, as well as meditation and good conduct.\" This tells us the answer. So the correct answer is (B) that it is only a set of physical postures.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c08-mt05",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 18,
+  "prompt": "Choose the word opposite in meaning to \"victory\".",
+  "correctOption": "C",
+  "correctText": "defeat",
+  "draftExplanation": "\"Victory\" means winning. Its opposite is \"defeat\", which means losing. Success, triumph and win are all close in meaning to victory.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt05",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 20,
+  "prompt": "Which word is spelt correctly?",
+  "correctOption": "A",
+  "correctText": "definitely",
+  "draftExplanation": "The correct spelling is \"definitely\" — read it letter by letter and compare: the other choices (\"defenitely\", \"definately\", \"definitly\") change, drop or add letters. So the correct answer is (A) definitely.",
+  "verification": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-spelling"
+ },
+ {
+  "testId": "eng-c08-mt05",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 21,
+  "prompt": "What does \"to keep one's fingers crossed\" mean?",
+  "correctOption": "D",
+  "correctText": "to hope for a good result",
+  "draftExplanation": "\"To keep one's fingers crossed\" means to hope for a good result. People cross their fingers for luck; it does not mean folding hands or stopping work.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c08-mt05",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 23,
+  "prompt": "What was the name of the rover of Chandrayaan-3?",
+  "correctOption": "C",
+  "correctText": "Pragyan",
+  "draftExplanation": "Look at this line from the passage \"Chandrayaan-3\": \"After the landing, a small six-wheeled rover named Pragyan rolled out of the lander.\" This tells us the answer. So the correct answer is (C) Pragyan.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c09-mt01",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 19,
+  "prompt": "\"The fire brigade managed to put out the fire quickly.\" What does \"put out\" mean?",
+  "correctOption": "B",
+  "correctText": "extinguish",
+  "draftExplanation": "\"Put out\" a fire means to extinguish it — to make it stop burning. The brigade did not report, spread or start the fire; they stopped it.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt01",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 23,
+  "prompt": "Who is the heroine of Abhijnanashakuntalam?",
+  "correctOption": "B",
+  "correctText": "Shakuntala",
+  "draftExplanation": "Look at this line from the passage \"Kalidasa, the Poet of Nature\": \"His most famous play, Abhijnanashakuntalam, tells the story of King Dushyanta and Shakuntala, a young woman raised in the hermitage of Sage Kanva.\" This tells us the answer. So the correct answer is (B) Shakuntala.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c09-mt02",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 20,
+  "prompt": "\"Ravi takes after his grandfather.\" What does this mean?",
+  "correctOption": "B",
+  "correctText": "He resembles his grandfather.",
+  "draftExplanation": "\"Takes after\" means resembles — Ravi is like his grandfather in looks or character. It does not mean he cares for him (looks after) or follows him around.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt02",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word closest in meaning to \"candid\".",
+  "correctOption": "D",
+  "correctText": "frank",
+  "draftExplanation": "\"Candid\" means open and honest in speaking, so \"frank\" is closest in meaning. Secretive is nearly its opposite.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt02",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word opposite in meaning to \"obscure\".",
+  "correctOption": "C",
+  "correctText": "clear",
+  "draftExplanation": "\"Obscure\" means unclear or hard to understand. Its opposite is \"clear\". Hidden, dark and vague are close in meaning to obscure.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt02",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 23,
+  "prompt": "Who built the Brihadeeswarar Temple?",
+  "correctOption": "D",
+  "correctText": "Rajaraja I",
+  "draftExplanation": "Look at this line from the passage \"The Brihadeeswarar Temple\": \"The Brihadeeswarar Temple in Thanjavur, Tamil Nadu, was built by the Chola king Rajaraja I and completed around 1010 CE.\" This tells us the answer. So the correct answer is (D) Rajaraja I.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c09-mt03",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 22,
+  "prompt": "What does \"to bell the cat\" mean?",
+  "correctOption": "B",
+  "correctText": "to do something dangerous for the good of others",
+  "draftExplanation": "\"To bell the cat\" means to do a dangerous task for the good of everyone, from the fable of the mice who wanted to bell the cat. It is not about a pet or catching a thief.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt03",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 23,
+  "prompt": "What does the word \"Ayurveda\" mean?",
+  "correctOption": "A",
+  "correctText": "the knowledge of life",
+  "draftExplanation": "\"Ayurveda\" comes from \"ayur\" (life) and \"veda\" (knowledge), so it means \"the knowledge of life\" — India's traditional system of health and medicine.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt04",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word closest in meaning to \"meticulous\".",
+  "correctOption": "A",
+  "correctText": "very careful",
+  "draftExplanation": "\"Meticulous\" means showing great care and attention to detail, so \"very careful\" is closest. Careless is its opposite.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt04",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 23,
+  "prompt": "Where was Subhas Chandra Bose born?",
+  "correctOption": "D",
+  "correctText": "Cuttack",
+  "draftExplanation": "Look at this line from the passage \"Netaji and the Azad Hind Fauj\": \"Subhas Chandra Bose, fondly called Netaji, was born in 1897 in Cuttack, Odisha.\" This tells us the answer. So the correct answer is (D) Cuttack.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c09-mt04",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 24,
+  "prompt": "\"He escaped in disguise.\" What does \"in disguise\" mean?",
+  "correctOption": "B",
+  "correctText": "dressed so as not to be recognised",
+  "draftExplanation": "\"In disguise\" means dressed or changed in appearance so as not to be recognised. He escaped by not looking like himself, not merely by hurrying or travelling at night.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt04",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 25,
+  "prompt": "According to the passage, what was one important effect of the INA, even though it did not achieve its military goals?",
+  "correctOption": "A",
+  "correctText": "The trials of its officers stirred strong national feeling.",
+  "draftExplanation": "Look at this line from the passage \"Netaji and the Azad Hind Fauj\": \"Although the INA did not achieve its military goals, the trials of its officers in 1945–46 stirred strong national feeling across India.\" This tells us the answer. So the correct answer is (A) The trials of its officers stirred strong national feeling..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c09-mt05",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 19,
+  "prompt": "\"The old building was pulled down last year.\" What does \"pulled down\" mean?",
+  "correctOption": "A",
+  "correctText": "demolished",
+  "draftExplanation": "\"Pulled down\" a building means demolished it — tore it down completely. It was not repaired, built or painted; it was destroyed.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt05",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 22,
+  "prompt": "Choose the word opposite in meaning to \"benevolent\".",
+  "correctOption": "B",
+  "correctText": "cruel",
+  "draftExplanation": "\"Benevolent\" means kind and generous towards others. Its opposite here is \"cruel\". Kind, generous and charitable are all close in meaning to benevolent.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c09-mt05",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 23,
+  "prompt": "About what share of the world's one-horned rhinos live in Kaziranga today?",
+  "correctOption": "A",
+  "correctText": "about two-thirds",
+  "draftExplanation": "Look at this line from the passage \"Saving the Rhinos of Kaziranga\": \"Today, it is home to about two-thirds of the world's one-horned rhinos.\" This tells us the answer. So the correct answer is (A) about two-thirds.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c09-mt05",
+  "bookId": "eng-class-09",
+  "subject": "English",
+  "classLevel": [
+   9
+  ],
+  "questionNumber": 25,
+  "prompt": "Which of these is NOT given in the passage as a reason for the rhinos' recovery?",
+  "correctOption": "A",
+  "correctText": "the ban on visitors to the park",
+  "draftExplanation": "Look at this line from the passage \"Saving the Rhinos of Kaziranga\": \"Yet the park faces many challenges.\" This tells us the answer. So the correct answer is (A) the ban on visitors to the park.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt01",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 6,
+  "prompt": "Identify the figure of speech: \"Her voice was as sweet as honey.\"",
+  "correctOption": "A",
+  "correctText": "simile",
+  "draftExplanation": "The sentence compares two things using \"like\" or \"as\", and such a direct comparison is called a simile. So the correct answer is (A) simile.",
+  "verification": "comparison marker (like/as) detected in the sentence; matched to stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-figure-of-speech"
+ },
+ {
+  "testId": "eng-c10-mt01",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 16,
+  "prompt": "\"The new rule will come into force next month.\" What does \"come into force\" mean?",
+  "correctOption": "C",
+  "correctText": "take effect",
+  "draftExplanation": "\"Come into force\" means to take effect — the rule will actually begin to apply next month. It is not about popularity or discussion.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt01",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word closest in meaning to \"ubiquitous\" in \"Mobile phones are ubiquitous in India today.\"",
+  "correctOption": "B",
+  "correctText": "found everywhere",
+  "draftExplanation": "\"Ubiquitous\" means found everywhere. The sentence says mobile phones are everywhere in India today, so \"found everywhere\" is correct.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt01",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 22,
+  "prompt": "What does \"to hit the nail on the head\" mean?",
+  "correctOption": "A",
+  "correctText": "to describe exactly what is causing a situation",
+  "draftExplanation": "\"To hit the nail on the head\" means to describe exactly what is causing a situation — to say precisely the right thing. No real hammer is involved.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt01",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 23,
+  "prompt": "How old was Aryabhata when he completed the Aryabhatiya?",
+  "correctOption": "D",
+  "correctText": "twenty-three",
+  "draftExplanation": "Look at this line from the passage \"Aryabhata and the Aryabhatiya\": \"Its author, Aryabhata, was then only twenty-three years old.\" This tells us the answer. So the correct answer is (D) twenty-three.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt01",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 25,
+  "prompt": "Which quality of Aryabhata does the passage praise most in its final sentence?",
+  "correctOption": "B",
+  "correctText": "the courage to question accepted ideas",
+  "draftExplanation": "Look at this line from the passage \"Aryabhata and the Aryabhatiya\": \"His life reminds us that curiosity, careful observation and the courage to question accepted ideas lie at the heart of science.\" This tells us the answer. So the correct answer is (B) the courage to question accepted ideas.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt02",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 16,
+  "prompt": "\"The students were asked to hand in their projects by Friday.\" What does \"hand in\" mean?",
+  "correctOption": "D",
+  "correctText": "submit",
+  "draftExplanation": "\"Hand in\" means to submit or give in work, as students hand in projects to a teacher. It does not mean destroy, collect or copy.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt02",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 19,
+  "prompt": "Change into a negative sentence without changing the meaning: \"Only a fool would believe such a story.\"",
+  "correctOption": "D",
+  "correctText": "None but a fool would believe such a story.",
+  "draftExplanation": "\"Only a fool would believe such a story\" is the same as \"None but a fool would believe such a story\" — \"none but\" means \"only\". The other options change who believes the story.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt02",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word opposite in meaning to \"frugal\".",
+  "correctOption": "B",
+  "correctText": "extravagant",
+  "draftExplanation": "\"Frugal\" means careful with money, not wasteful. Its opposite is \"extravagant\", spending far too much. Thrifty and careful are close in meaning to frugal.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt02",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 22,
+  "prompt": "\"Empty vessels make the most noise.\" What does this proverb mean?",
+  "correctOption": "A",
+  "correctText": "People with little knowledge often talk the most.",
+  "draftExplanation": "The proverb \"Empty vessels make the most noise\" means people with little knowledge often talk the most, just as an empty pot sounds loudest when struck. It is not really about pots or bravery.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt02",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 23,
+  "prompt": "In which town is the Rani ki Vav located?",
+  "correctOption": "B",
+  "correctText": "Patan",
+  "draftExplanation": "Look at this line from the passage \"The Stepwell of Rani ki Vav\": \"In the town of Patan in Gujarat stands one of the most beautiful water structures in the world: the Rani ki Vav, or \"the Queen's stepwell\".\" This tells us the answer. So the correct answer is (B) Patan.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt02",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 25,
+  "prompt": "Why were the carvings of Rani ki Vav found in good condition?",
+  "correctOption": "C",
+  "correctText": "The stepwell lay buried under silt for centuries, which protected it.",
+  "draftExplanation": "Look at this line from the passage \"The Stepwell of Rani ki Vav\": \"For centuries, the stepwell lay buried under silt after floods from the Saraswati river.\" This tells us the answer. So the correct answer is (C) The stepwell lay buried under silt for centuries, which protected it..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt03",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 10,
+  "prompt": "Choose the correct question tag: \"He has finished his work, ______?\"",
+  "correctOption": "B",
+  "correctText": "hasn't he",
+  "draftExplanation": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"hasn't he\". So the correct answer is (B) hasn't he.",
+  "verification": "tag form and polarity matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-question-tag"
+ },
+ {
+  "testId": "eng-c10-mt03",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 16,
+  "prompt": "\"The new teacher soon won over the class.\" What does \"won over\" mean?",
+  "correctOption": "D",
+  "correctText": "gained the support of",
+  "draftExplanation": "\"Won over\" means gained the support of — the teacher made the class favourable towards her. She did not punish, defeat or leave the class.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt03",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 22,
+  "prompt": "What does \"A stitch in time saves nine\" mean?",
+  "correctOption": "D",
+  "correctText": "Acting early prevents bigger problems later.",
+  "draftExplanation": "\"A stitch in time saves nine\" means acting early prevents a small problem from growing into a bigger one — one timely stitch saves nine later stitches.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt03",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 23,
+  "prompt": "What is National Milk Day?",
+  "correctOption": "C",
+  "correctText": "Dr Kurien's birthday, 26th November",
+  "draftExplanation": "Look at this line from the passage \"Dr Verghese Kurien and Operation Flood\": \"Kurien's birthday, 26th November, is now celebrated as National Milk Day.\" This tells us the answer. So the correct answer is (C) Dr Kurien's birthday, 26th November.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt03",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 25,
+  "prompt": "What was the main reason the Kheda farmers formed a cooperative?",
+  "correctOption": "A",
+  "correctText": "Private traders paid them very little for their milk.",
+  "draftExplanation": "Look at this line from the passage \"Dr Verghese Kurien and Operation Flood\": \"They sold their milk to private traders, who paid them very little.\" This tells us the answer. So the correct answer is (A) Private traders paid them very little for their milk..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt04",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 22,
+  "prompt": "What does \"to add fuel to the fire\" mean?",
+  "correctOption": "A",
+  "correctText": "to make a bad situation worse",
+  "draftExplanation": "\"To add fuel to the fire\" means to make a bad situation worse, as fuel makes a fire burn stronger. It is not about really putting out a fire or cooking.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt04",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 23,
+  "prompt": "Where was India's first rocket launched from?",
+  "correctOption": "B",
+  "correctText": "Thumba",
+  "draftExplanation": "Look at this line from the passage \"Dr Vikram Sarabhai\": \"India's first rocket was launched from Thumba, a fishing village near Thiruvananthapuram, in 1963.\" This tells us the answer. So the correct answer is (B) Thumba.",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt04",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 24,
+  "prompt": "\"The parts of the rocket were famously carried on a bicycle.\" Which is the active form of this sentence?",
+  "correctOption": "A",
+  "correctText": "People famously carried the parts of the rocket on a bicycle.",
+  "draftExplanation": "Look at this line from the passage \"Dr Vikram Sarabhai\": \"The parts of the rocket were famously carried on a bicycle, and a local church was used as an office.\" This tells us the answer. So the correct answer is (A) People famously carried the parts of the rocket on a bicycle..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt04",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 25,
+  "prompt": "What was Sarabhai's main argument for space research in India?",
+  "correctOption": "C",
+  "correctText": "Advanced technology could help solve the real problems of ordinary people.",
+  "draftExplanation": "Look at this line from the passage \"Dr Vikram Sarabhai\": \"At a time when many people questioned whether a developing nation should spend money on space research, Sarabhai argued that India must not be left behind in using advanced technology to solve the real problems of ordinary people, such a...\" This tells us the answer. So the correct answer is (C) Advanced technology could help solve the real problems of ordinary people..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ },
+ {
+  "testId": "eng-c10-mt05",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 21,
+  "prompt": "Choose the word closest in meaning to \"resilient\" in \"The people of Odisha are resilient in the face of cyclones.\"",
+  "correctOption": "C",
+  "correctText": "able to recover quickly",
+  "draftExplanation": "\"Resilient\" describes people who recover quickly from difficulties, as the people of Odisha recover after cyclones. So \"able to recover quickly\" is correct.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt05",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 22,
+  "prompt": "What does \"Where there's a will, there's a way\" mean?",
+  "correctOption": "A",
+  "correctText": "Determination helps us find a way to succeed.",
+  "draftExplanation": "\"Where there's a will, there's a way\" means that determination helps us find a way to succeed. It is about strong will power, not about wishes, roads or legal documents.",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt05",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 23,
+  "prompt": "What does \"Ashtadhyayi\" mean?",
+  "correctOption": "C",
+  "correctText": "eight chapters",
+  "draftExplanation": "\"Ashtadhyayi\" is formed from \"ashta\" (eight) and \"adhyayi\" (chapters) — Panini's famous Sanskrit grammar has eight chapters, so the word means \"eight chapters\".",
+  "verification": "agent-curated from standard school vocabulary; stored-key match checked",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "vocabulary-curated"
+ },
+ {
+  "testId": "eng-c10-mt05",
+  "bookId": "eng-class-10",
+  "subject": "English",
+  "classLevel": [
+   10
+  ],
+  "questionNumber": 25,
+  "prompt": "Why have some computer scientists compared Panini's work with programming languages?",
+  "correctOption": "C",
+  "correctText": "His rules are compact, connected and apply under specific conditions, like program instructions.",
+  "draftExplanation": "Look at this line from the passage \"Panini and the Ashtadhyayi\": \"One rule can refer to another, and some rules apply only when certain conditions are met, much like the instructions in a modern computer program.\" This tells us the answer. So the correct answer is (C) His rules are compact, connected and apply under specific conditions, like program instructions..",
+  "verification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "reading-comprehension-passage"
+ }
+]

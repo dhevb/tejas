@@ -7,7 +7,7 @@ import { resources, resourceCategories, getResourcesByCategory } from "@/data/re
 
 export const metadata = createMetadata({
   title: "Resources",
-  description: "Links that open a real TEJAS page or the Shiksha Mahakumbh website. Files that are not hosted here are not listed as downloads.",
+  description: "Syllabus, e-books, mock tests and official documents for TEJAS Olympiad 2026–27 — all in one place.",
   path: "/resources",
 });
 
@@ -17,7 +17,7 @@ export default function ResourcesPage() {
       <PageHero
         eyebrow="Resources"
         title="Learning Resources Hub"
-        subtitle="Only pages and sites that exist are linked. Workbooks, question banks, videos, and certificates are not listed until a file is published."
+        subtitle="Syllabus, e-books, mock tests and official documents for TEJAS Olympiad 2026–27 — all in one place."
         primaryCta={{ label: "Prepare Hub", href: "/prepare" }}
         secondaryCta={{ label: "Olympiads", href: "/olympiads" }}
       />

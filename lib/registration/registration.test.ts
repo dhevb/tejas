@@ -1322,10 +1322,13 @@ test("public pages do not post feedback to a third party or keep a bare hash lin
   assert.equal(learn.includes("stay unpublished"), false);
   assert.equal(learn.includes("PublicationStatus"), true);
   assert.equal(contact.includes("Phase 0"), false);
-  assert.equal(contact.includes("does not send a message"), true);
+  // Master List D1: the disabled contact form is removed entirely.
+  assert.equal(contact.includes("does not send a message"), false);
+  assert.equal(contact.includes("<form"), false);
   assert.equal(readFileSync("components/layout/TejasNavbar.tsx", "utf8").includes("SearchBox"), false);
   assert.match(readFileSync("next.config.ts", "utf8"), /\/olympiads\/future-tech/);
-  assert.equal(readFileSync("app/beta/page.tsx", "utf8").includes("does not send a form"), true);
+  // Master List O5: /beta is removed and redirects to /contact.
+  assert.equal(existsSync("app/beta/page.tsx"), false);
   assert.equal(formatDisplayDate("2026-12-10"), "10 December 2026");
   assert.equal(formatDisplayDate("2025-10-13"), "13 October 2025");
 });

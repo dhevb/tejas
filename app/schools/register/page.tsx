@@ -112,7 +112,7 @@ export default function SchoolRegisterPage() {
               <Link href="/schools/register/individual" className="font-semibold text-tejas-blue underline">
                 individual registration
               </Link>{" "}
-              (₹150 per stream, no school share). Printed-book orders are not offered in this release.
+              (₹150 per stream, no school share).
             </p>
             <SchoolRegistrationForm />
             <aside className="mt-8 grid gap-4 md:grid-cols-2">

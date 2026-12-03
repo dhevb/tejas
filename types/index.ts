@@ -35,6 +35,8 @@ export interface FAQItem {
   question: string;
   answer: string;
   category?: string;
+  /** Stable anchor id for direct links, e.g. "exam-day" (Master List J2). */
+  id?: string;
 }
 
 export interface HallOfFameEntry {

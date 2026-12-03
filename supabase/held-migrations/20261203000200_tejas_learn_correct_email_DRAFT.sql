@@ -6,6 +6,10 @@
 -- Corrects a student's login email after out-of-band ownership verification.
 -- Mirrors tejas_learn_correct_registration: security definer, service_role
 -- only, appends a tejas_learn_audit row with both emails masked.
+--
+-- Rollback: drop function public.tejas_learn_correct_email(uuid, text, text, text);
+-- (The function only acts when called; dropping it fully removes the feature
+-- and cannot affect existing student rows.)
 
 create or replace function public.tejas_learn_correct_email(
   p_student uuid,

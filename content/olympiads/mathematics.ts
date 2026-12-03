@@ -33,8 +33,8 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
       hi: "TEJAS ओलंपियाड वेबसाइट पर विद्यालय पंजीकरण। आयोजक समग्र शिक्षा विभाग (DHE) है।",
     },
     {
-      en: "Grade-appropriate level assignment (Levels B–E for current TEJAS Edition)",
-      hi: "कक्षा-अनुकूल स्तर निर्धारण",
+      en: "Classes 3–10, separate paper per class",
+      hi: "कक्षा 3–10, प्रत्येक कक्षा के लिए अलग प्रश्नपत्र",
     },
   ],
   examPattern: [
@@ -44,32 +44,32 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   syllabus: [],
   preparationRoadmap: [
     {
-      phase: { en: "Concepts (Weeks 1–2)", hi: "अवधारणाएँ (सप्ताह 1–2)" },
+      phase: { en: "Last 7 days — Revise", hi: "अंतिम 7 दिन — दोहराएँ" },
       description: {
-        en: "Revise NCERT chapters for your grade. Focus on fundamentals before attempting Olympiad-level questions.",
-        hi: "अपनी कक्षा के NCERT अध्यायों की समीक्षा।",
+        en: "Revise the syllabus chapters for your class from the TEJAS Mathematics e-book.",
+        hi: "TEJAS गणित ई-बुक से अपनी कक्षा के पाठ्यक्रम अध्याय दोहराएँ।",
       },
     },
     {
-      phase: { en: "Practice (Weeks 3–4)", hi: "अभ्यास (सप्ताह 3–4)" },
+      phase: { en: "Last 7 days — Mock tests", hi: "अंतिम 7 दिन — मॉक टेस्ट" },
       description: {
-        en: "Revise the school mathematics course. This website has not published a Mathematics sample paper.",
-        hi: "विद्यालय का गणित पाठ्यक्रम दोहराएँ। इस वेबसाइट पर गणित का नमूना प्रश्नपत्र प्रकाशित नहीं है।",
+        en: "Take the 5 mock tests in the student portal, one at a time, and review every mistake before the next.",
+        hi: "छात्र पोर्टल में 5 मॉक टेस्ट एक-एक करके दें और हर गलती की समीक्षा करें।",
       },
     },
     {
-      phase: { en: "Mock Tests (Weeks 5–6)", hi: "मॉक टेस्ट (सप्ताह 5–6)" },
+      phase: { en: "Last 7 days — OMR practice", hi: "अंतिम 7 दिन — OMR अभ्यास" },
       description: {
-        en: "Full-length timed tests with OMR practice. Aim for accuracy first, then speed.",
-        hi: "OMR अभ्यास के साथ पूर्ण लंबाई समयबद्ध टेस्ट।",
+        en: "Practise filling an OMR sheet within the 60-minute limit. Aim for accuracy first, then speed.",
+        hi: "60 मिनट की सीमा में OMR शीट भरने का अभ्यास करें। पहले सटीकता, फिर गति।",
       },
     },
   ],
   books: [
     {
-      title: { en: "TEJAS Mathematics Olympiad workbook", hi: "TEJAS गणित ओलंपियाड कार्यपुस्तिका" },
+      title: { en: "TEJAS Mathematics e-book, Classes 3–10", hi: "TEJAS गणित ई-बुक, कक्षा 3–10" },
       author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Not supplied", hi: "उपलब्ध नहीं" },
+      publisher: { en: "Student portal — ₹49 with 5 mock tests", hi: "छात्र पोर्टल — 5 मॉक टेस्ट सहित ₹49" },
     },
     {
       title: { en: "NCERT Mathematics — Grade-wise Revision", hi: "NCERT गणित — कक्षावार संशोधन" },
@@ -83,7 +83,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   videoLectures: [],
   awards: [
     {
-      level: { en: "National Top Achievers", hi: "राष्ट्रीय शीर्ष achievers" },
+      level: { en: "Class Toppers (all participating schools)", hi: "कक्षा टॉपर (सभी भागीदार विद्यालय)" },
       description: {
         en: "₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Gold, silver, and bronze medals for outstanding students.",
         hi: "पदक, प्रमाणपत्र और TEJAS राष्ट्रीय सम्मान",
@@ -99,8 +99,8 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       level: { en: "All Participants", hi: "सभी प्रतिभागी" },
       description: {
-        en: "Digital participation certificate with QR verification",
-        hi: "QR सत्यापन के साथ डिजिटल प्रमाणपत्र",
+        en: "Digital participation certificate",
+        hi: "डिजिटल भागीदारी प्रमाणपत्र",
       },
     },
   ],
@@ -178,11 +178,11 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   sampleQuestions: [
     {
       question: { en: "If 3x + 7 = 22, find x.", hi: "3x + 7 = 22 में x ज्ञात करें" },
-      hint: { en: "Level D — Algebra", hi: "स्तर D — बीजगणित" },
+      hint: { en: "Classes 7–8 — Algebra", hi: "कक्षा 7–8 — बीजगणित" },
     },
     {
       question: { en: "What is 25% of 480?", hi: "480 का 25% क्या है?" },
-      hint: { en: "Level C — Percentages", hi: "स्तर C — प्रतिशत" },
+      hint: { en: "Classes 5–6 — Percentages", hi: "कक्षा 5–6 — प्रतिशत" },
     },
   ],
 };

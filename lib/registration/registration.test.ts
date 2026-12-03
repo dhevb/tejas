@@ -1324,7 +1324,8 @@ test("public pages do not post feedback to a third party or keep a bare hash lin
   assert.equal(contact.includes("does not send a message"), true);
   assert.match(search, /Search is not available/);
   assert.match(readFileSync("next.config.ts", "utf8"), /\/olympiads\/future-tech/);
-  assert.equal(readFileSync("app/beta/page.tsx", "utf8").includes("does not send a form"), true);
+  // Master List O5/G3: /beta is removed and redirects to /contact.
+  assert.equal(existsSync("app/beta/page.tsx"), false);
   assert.equal(formatDisplayDate("2026-12-10"), "10 December 2026");
   assert.equal(formatDisplayDate("2025-10-13"), "13 October 2025");
 });

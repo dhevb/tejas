@@ -6,6 +6,7 @@ export const metadata = createMetadata({
   title: "Rankings",
   description: "National rankings for TEJAS Olympiad 2026–27 have not been published.",
   path: "/rankings",
+  noIndex: true,
 });
 
 export default function RankingsPage() {

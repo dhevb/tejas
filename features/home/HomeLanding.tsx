@@ -208,7 +208,7 @@ export function HomeLanding() {
                   <p className="mt-4 text-sm font-semibold text-tejas-ink">{stream.classes}</p>
                   <p className="text-sm text-tejas-saffron">{stream.when}</p>
                   <Link href={stream.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-tejas-blue hover:text-tejas-saffron">
-                    Explore more <ArrowRight className="h-4 w-4" aria-hidden />
+                    Explore {stream.title} <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                 </div>
               </article>

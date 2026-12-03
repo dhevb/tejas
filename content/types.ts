@@ -165,6 +165,8 @@ export interface HallOfFameFullEntry {
 }
 
 export type ResourceCategory =
+  | "exam-week"
+  | "syllabus"
   | "books"
   | "question-bank"
   | "practice"

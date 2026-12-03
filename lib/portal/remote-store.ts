@@ -946,12 +946,19 @@ export async function remoteRedeemPasswordReset(input: {
   tokenHash: string;
   newPassword: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
-  // Atomic path (Phase 12 race fix): when the held migration's RPC is
-  // deployed, redemption is a single serialised transaction — two
-  // simultaneous requests cannot both succeed; the second sees the first's
-  // committed completion event and receives the generic rejection. Until
-  // the Owner applies that migration, rpc() reports PortalUnavailable and
-  // we fall back to the legacy read-check-write path below.
+  // Atomic redemption (Phase 12/13): the held migration's RPC performs the
+  // whole redemption in one serialised transaction — two simultaneous
+  // requests cannot both succeed; the second sees the first's committed
+  // completion event and receives the generic rejection.
+  //
+  // FAIL-CLOSED (Phase 13, security over availability): if the RPC is not
+  // deployed yet (or the database is unreachable), redemption refuses with
+  // PortalUnavailable (HTTP 503). There is deliberately NO legacy
+  // read-check-write fallback: that path reintroduced the simultaneous
+  // double-redemption race. Consequence for release order: this code may
+  // deploy before the migration, but no token can be redeemed until the
+  // Owner applies the migration — issuing tokens first is harmless
+  // (30-minute expiry) yet pointless, so apply the migration first.
   const next = hashPassword(input.newPassword);
   try {
     await rpc("tejas_learn_redeem_password_reset", {
@@ -961,46 +968,9 @@ export async function remoteRedeemPasswordReset(input: {
     });
     return { ok: true };
   } catch (error) {
-    if (!(error instanceof PortalUnavailable)) {
-      return { ok: false, error: "This reset link is invalid or has expired." };
-    }
+    if (error instanceof PortalUnavailable) throw error;
+    return { ok: false, error: "This reset link is invalid or has expired." };
   }
-  const audit = await supabaseRest(
-    "/rest/v1/tejas_learn_audit?select=created_at,action_name,student_id,after_state&action_name=in.(password-reset-issued,password-reset-completed)&order=created_at.asc&limit=1000",
-    { method: "GET" },
-  );
-  if (audit.status !== 200) return { ok: false, error: "This reset link is invalid or has expired." };
-  const verdict = findRedeemableReset(
-    rows(audit.json).map((row) => ({
-      at: asText(row.created_at) ?? "",
-      action: asText(row.action_name) ?? "",
-      studentId: asText(row.student_id),
-      after: row.after_state ?? null,
-    })),
-    input.tokenHash,
-    new Date(),
-  );
-  if (!verdict.ok) return { ok: false, error: verdict.error };
-  const student = await remoteReadStudent(verdict.studentId);
-  if (!student) return { ok: false, error: "This reset link is invalid or has expired." };
-  const patched = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(verdict.studentId)}`, {
-    method: "PATCH",
-    headers: { "content-type": "application/json", prefer: "return=minimal" },
-    body: JSON.stringify({
-      password_hash: next.hash,
-      password_salt: next.salt,
-      session_version: student.sessionVersion + 1,
-    }),
-  });
-  if (patched.status !== 200 && patched.status !== 204) return { ok: false, error: "The password could not be updated." };
-  await remoteAppendStaffAuditEvent({
-    actor: "student",
-    action: "password-reset-completed",
-    studentId: verdict.studentId,
-    reason: "Password reset completed with a staff-issued link.",
-    after: { tokenHash: input.tokenHash },
-  });
-  return { ok: true };
 }
 
 /** Owner student detail (Phase C). Read-only. */

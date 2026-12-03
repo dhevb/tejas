@@ -827,6 +827,73 @@ export async function applyStreamCorrection(input: {
   });
 }
 
+/** Masked form used in audit records: first two characters + domain only. */
+export function maskEmailForAudit(email: string): string {
+  const at = email.indexOf("@");
+  if (at <= 0) return "***";
+  return `${email.slice(0, 2)}***@${email.slice(at + 1)}`;
+}
+
+const STUDENT_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/**
+ * Owner-only correction of a student's login email (Phase 10, Vinayak case).
+ *
+ * This exists because a malformed email captured at registration makes login
+ * (and therefore any password recovery) impossible. The correction never
+ * touches the password, entitlements, attempts or payments. Ownership must be
+ * verified out-of-band by staff first (registered mobile / verified payment
+ * history); the `reason` must document that verification and is stored in the
+ * audit event with both emails masked. In remote mode the work is done by the
+ * `tejas_learn_correct_email` RPC (held migration — not applied by this code).
+ */
+export async function correctStudentEmail(input: {
+  actor: string;
+  studentId: string;
+  newEmail: string;
+  reason: string;
+}): Promise<{ ok: true; student: PublicStudent } | { ok: false; error: string }> {
+  const reason = input.reason.trim();
+  if (reason.length < 10) {
+    return { ok: false, error: "Record how ownership was verified (at least 10 characters)." };
+  }
+  const newEmail = input.newEmail.trim().toLowerCase();
+  if (newEmail.length > 120 || !STUDENT_EMAIL_PATTERN.test(newEmail)) {
+    return { ok: false, error: "Enter a valid email address." };
+  }
+  const mode = portalPersistence();
+  if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  if (mode === "remote") {
+    const { remoteCorrectStudentEmail } = await import("@/lib/portal/remote-store");
+    const saved = await remoteCorrectStudentEmail({
+      actor: input.actor,
+      studentId: input.studentId,
+      newEmail,
+      reason,
+    });
+    if (!saved.ok) return saved;
+    const updated = await readStudent(input.studentId);
+    if (!updated) return { ok: false, error: "Account not found." };
+    return { ok: true as const, student: toPublicStudent(updated) };
+  }
+  return withLock(async () => {
+    const db = await readDb();
+    const student = db.students.find((item) => item.id === input.studentId);
+    if (!student) return { ok: false, error: "Account not found." };
+    if (student.email === newEmail) return { ok: false, error: "That is already the account email." };
+    if (db.students.some((item) => item.id !== student.id && item.email === newEmail)) {
+      return { ok: false, error: "Another account already uses that email." };
+    }
+    const before = { email: maskEmailForAudit(student.email) };
+    student.email = newEmail;
+    db.audit.push(
+      event(input.actor, "correct-email", student.id, reason, before, { email: maskEmailForAudit(newEmail) }),
+    );
+    await writeDb(db);
+    return { ok: true as const, student: toPublicStudent(student) };
+  });
+}
+
 function activeEntitlement(db: Database, studentId: string, bookId: string): Entitlement | undefined {
   return db.entitlements.find((item) => item.studentId === studentId && item.bookId === bookId && item.status !== "superseded");
 }

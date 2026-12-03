@@ -228,6 +228,25 @@ export async function remoteCorrect(input: {
   }
 }
 
+export async function remoteCorrectStudentEmail(input: {
+  actor: string;
+  studentId: string;
+  newEmail: string;
+  reason: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    await rpc("tejas_learn_correct_email", {
+      p_student: input.studentId,
+      p_email: input.newEmail,
+      p_actor: input.actor,
+      p_reason: input.reason,
+    });
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: messageFor(error, "The email correction could not be saved.") };
+  }
+}
+
 export async function remoteReportPayment(studentId: string, bookId: string, reference: string, amountInr: number): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
     await rpc("tejas_learn_report_payment", { p_student: studentId, p_book: bookId, p_reference: reference, p_amount: amountInr });

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +17,27 @@ interface MegaMenuProps {
 
 export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
   const pathname = usePathname();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelId = useId();
   const topLabel = item.label;
+
+  // Escape-to-close, outside-click close, and focus the first item (Master List A5).
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    const onPointerDown = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointerDown);
+    rootRef.current?.querySelector<HTMLElement>('[data-mega-panel] a')?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [isOpen, onClose]);
   const sectionActive =
     pathname === item.href ||
     pathname.startsWith(item.href + "/") ||
@@ -34,7 +55,7 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
   }
 
   return (
-    <div className="relative" onMouseEnter={onOpen} onMouseLeave={onClose}>
+    <div className="relative" ref={rootRef} onMouseEnter={onOpen} onMouseLeave={onClose}>
       <button
         type="button"
         className={cn(
@@ -42,6 +63,7 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
           isOpen || sectionActive ? "bg-tejas-saffron-soft/70 text-tejas-saffron" : "text-tejas-ink hover:text-tejas-saffron"
         )}
         aria-expanded={isOpen}
+        aria-controls={panelId}
         onClick={() => (isOpen ? onClose() : onOpen())}
       >
         {topLabel}
@@ -49,7 +71,7 @@ export function MegaMenu({ item, isOpen, onOpen, onClose }: MegaMenuProps) {
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 top-full z-50 pt-2">
+        <div id={panelId} data-mega-panel className="absolute left-0 top-full z-50 pt-2">
           <div className="w-[520px] rounded-2xl border border-stone-200 bg-white p-6 shadow-tejas-lg">
             <div className="grid gap-8 sm:grid-cols-2">
               {item.megaMenu.map((section) => (

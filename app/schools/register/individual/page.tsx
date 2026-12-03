@@ -25,7 +25,7 @@ export default function IndividualRegistrationPage() {
         title={open ? "Register one student" : REGISTRATION_CLOSED_MESSAGE}
         subtitle={
           open
-            ? "₹150 per selected stream. There is no school share. The full amount is payable to TEJAS. Printed books are not offered in this release."
+            ? "₹150 per selected stream. There is no school share. The full amount is payable to TEJAS."
             : "New individual registrations are no longer accepted. Existing registrations and the student portal remain available."
         }
         primaryCta={open ? { label: "School registration", href: "/schools/register" } : { label: "Student portal", href: "/learn" }}

@@ -1076,7 +1076,7 @@ export const hallOfFameRegistry: HallOfFameFullEntry[] = [
 ];
 
 export const hallOfFameCategories = [
-  { id: "national", label: { en: "National Toppers (Overall)", hi: "राष्ट्रीय शीर्ष (समग्र)" } },
+  { id: "national", label: { en: "Overall Toppers — 1st DHE English Olympiad 2025 (25 schools)", hi: "समग्र टॉपर — प्रथम DHE English Olympiad 2025 (25 विद्यालय)" } },
   { id: "state", label: { en: "State Toppers", hi: "राज्य शीर्ष" } },
   { id: "school", label: { en: "School-wise winners", hi: "विद्यालय विजेता" } },
   { id: "teacher", label: { en: "Teacher Excellence", hi: "शिक्षक उत्कृष्टता" } },

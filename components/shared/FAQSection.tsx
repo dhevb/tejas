@@ -3,7 +3,7 @@ import { SectionHeader } from "./SectionHeader";
 import { FadeIn } from "./FadeIn";
 
 interface FAQSectionProps {
-  items: { question: string; answer: string }[];
+  items: { question: string; answer: string; id?: string }[];
   title?: string;
   subtitle?: string;
   showHeader?: boolean;

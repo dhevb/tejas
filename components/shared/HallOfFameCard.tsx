@@ -14,8 +14,12 @@ const categoryIcons: Record<string, typeof Trophy> = {
   school: SchoolIcon,
 };
 
+const ordinal = (rank: number) => `${rank}${rank === 1 ? "st" : rank === 2 ? "nd" : rank === 3 ? "rd" : "th"}`;
+
 export function HallOfFameCard({ entry, className }: HallOfFameCardProps) {
   const Icon = categoryIcons[entry.category] ?? Trophy;
+  // Master List K1: school-wise winners are labelled "School 1st", not "#1".
+  const rankLabel = entry.category === "school" ? `School ${ordinal(entry.rank)}` : `#${entry.rank}`;
 
   return (
     <article
@@ -28,7 +32,7 @@ export function HallOfFameCard({ entry, className }: HallOfFameCardProps) {
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tejas-gold/15 text-tejas-gold-dark">
           <Icon className="h-6 w-6" aria-hidden />
         </div>
-        <Badge variant="gold">#{entry.rank}</Badge>
+        <Badge variant="gold">{rankLabel}</Badge>
       </div>
       <h3 className="mt-4 text-lg font-bold text-tejas-ink">{entry.name}</h3>
       <p className="text-sm font-medium text-tejas-saffron">{entry.achievement}</p>
@@ -43,7 +47,7 @@ export function HallOfFameCard({ entry, className }: HallOfFameCardProps) {
             <dd>{entry.state}</dd>
           </div>
         )}
-        {entry.school && entry.category !== "school" && (
+        {entry.school && (
           <div className="flex justify-between gap-4">
             <dt>School</dt>
             <dd className="text-right">{entry.school}</dd>

@@ -1,5 +1,6 @@
+import { createHash } from "node:crypto";
 import { learnCookieHeader } from "@/lib/portal/current";
-import { clientKey, noStore, rateLimit, sameOrigin } from "@/lib/registration/http";
+import { clientKey, noStore, rateLimit, recordFailedAttempt, sameOrigin } from "@/lib/registration/http";
 import { sealSession } from "@/lib/portal/session";
 import { authenticate, rotateSession } from "@/lib/portal/store";
 
@@ -14,6 +15,19 @@ export async function POST(request: Request) {
   const result = body ? await authenticate(body.email, body.password) : { ok: false as const, error: "The email or password was not accepted." };
   if (!result.ok) {
     const unavailable = "unavailable" in result && result.unavailable === true;
+    if (!unavailable) {
+      // Per-account failure throttle (on top of the per-IP limit above):
+      // 5 failed attempts for the same account from the same client within
+      // 15 minutes pauses further attempts. The email is hashed into the
+      // bucket key; it is never stored or logged in clear.
+      const emailKey = createHash("sha256")
+        .update(String(body?.email ?? "").trim().toLowerCase())
+        .digest("hex")
+        .slice(0, 32);
+      if (recordFailedAttempt(`learn-login-fail:${client}:${emailKey}`, 5, 15 * 60 * 1000)) {
+        return noStore({ ok: false, error: "Too many failed attempts for this account. Wait and try again, or ask your school coordinator for help." }, 429);
+      }
+    }
     return noStore({ ok: false, error: result.error }, unavailable ? 503 : 401);
   }
   let sessionVersion: number | null;

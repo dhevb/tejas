@@ -89,6 +89,23 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   return true;
 }
 
+/**
+ * Record one FAILED attempt against `key` and report whether the caller is
+ * now over the failure limit. Unlike {@link rateLimit} (which counts every
+ * request), this only counts failures, so legitimate successful sign-ins are
+ * never throttled by it. Returns true when limited.
+ */
+export function recordFailedAttempt(key: string, limit: number, windowMs: number): boolean {
+  const now = Date.now();
+  const bucket = buckets.get(key);
+  if (!bucket || bucket.reset < now) {
+    buckets.set(key, { n: 1, reset: now + windowMs });
+    return limit <= 1;
+  }
+  bucket.n += 1;
+  return bucket.n >= limit;
+}
+
 /** Test-only helper. Do not call from production handlers. */
 export function resetRateLimitBucketsForTests(): void {
   buckets.clear();

@@ -946,6 +946,25 @@ export async function remoteRedeemPasswordReset(input: {
   tokenHash: string;
   newPassword: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
+  // Atomic path (Phase 12 race fix): when the held migration's RPC is
+  // deployed, redemption is a single serialised transaction — two
+  // simultaneous requests cannot both succeed; the second sees the first's
+  // committed completion event and receives the generic rejection. Until
+  // the Owner applies that migration, rpc() reports PortalUnavailable and
+  // we fall back to the legacy read-check-write path below.
+  const next = hashPassword(input.newPassword);
+  try {
+    await rpc("tejas_learn_redeem_password_reset", {
+      p_token_hash: input.tokenHash,
+      p_password_hash: next.hash,
+      p_password_salt: next.salt,
+    });
+    return { ok: true };
+  } catch (error) {
+    if (!(error instanceof PortalUnavailable)) {
+      return { ok: false, error: "This reset link is invalid or has expired." };
+    }
+  }
   const audit = await supabaseRest(
     "/rest/v1/tejas_learn_audit?select=created_at,action_name,student_id,after_state&action_name=in.(password-reset-issued,password-reset-completed)&order=created_at.asc&limit=1000",
     { method: "GET" },
@@ -964,7 +983,6 @@ export async function remoteRedeemPasswordReset(input: {
   if (!verdict.ok) return { ok: false, error: verdict.error };
   const student = await remoteReadStudent(verdict.studentId);
   if (!student) return { ok: false, error: "This reset link is invalid or has expired." };
-  const next = hashPassword(input.newPassword);
   const patched = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(verdict.studentId)}`, {
     method: "PATCH",
     headers: { "content-type": "application/json", prefer: "return=minimal" },

@@ -42,7 +42,7 @@
   "prompt": "The cat pounced on the mouse. What does \"pounced\" mean?",
   "correctOption": "A",
   "correctText": "jumped suddenly to catch",
-  "draftExplanation": "\"Pounced\" means jumped suddenly in order to catch something, just as the cat jumped on the mouse. It does not mean played gently, ran away or ignored.",
+  "draftExplanation": "\"Pounced\" means \"jumped suddenly to catch\" — the cat leapt on the mouse without warning. It does not mean played with gently, ran away from, or ignored. So the correct answer is (A) jumped suddenly to catch.",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"

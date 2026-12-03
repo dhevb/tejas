@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PublicationStatus } from "@/components/portal/PublicationStatus";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ebookProductJsonLd } from "@/lib/seo/json-ld";
 import { SyllabusQuickLinks } from "@/components/shared/SyllabusQuickLinks";
 import { createMetadata } from "@/config/seo";
 import { currentCycle } from "@/content/current-cycle";
@@ -124,6 +126,7 @@ const mistakes = [
 export default function LearnHomePage() {
   return (
     <div className="bg-tejas-ivory">
+      <JsonLd data={ebookProductJsonLd()} />
       <section className="bg-tejas-blue text-white">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-gold">Student portal · parent guide</p>

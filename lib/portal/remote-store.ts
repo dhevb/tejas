@@ -946,28 +946,6 @@ export async function remoteApproveRetake(input: {
   return { ok: true };
 }
 
-/** Append a staff audit event (remote). */
-export async function remoteAppendStaffAuditEvent(input: {
-  actor: string;
-  action: string;
-  studentId: string | null;
-  reason: string;
-  after: unknown;
-}): Promise<void> {
-  const inserted = await supabaseRest("/rest/v1/tejas_learn_audit", {
-    method: "POST",
-    headers: { "content-type": "application/json", prefer: "return=minimal" },
-    body: JSON.stringify({
-      actor: input.actor,
-      action_name: input.action,
-      student_id: input.studentId,
-      reason: input.reason,
-      after_state: input.after ?? null,
-    }),
-  });
-  if (inserted.status !== 201 && inserted.status !== 200) throw new PortalUnavailable();
-}
-
 /** Owner-issued password reset (Master Audit Req B): token hash lives in the audit trail; plaintext returned once. */
 export async function remoteIssuePasswordReset(input: {
   actor: string;

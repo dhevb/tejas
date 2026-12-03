@@ -53,7 +53,7 @@ export async function POST(request: Request, context: { params: Promise<{ refere
   const ext = detectReceipt(bytes, receiptFile.name);
   if (!ext) return noStore({ ok: false, formErrors: ["Upload the receipt as a JPG, PNG, or PDF."] }, 400);
   if (ext === "pdf") {
-    return noStore({ ok: false, formErrors: ["Upload a JPG or PNG payment screenshot for automatic verification. PDF proofs stay pending staff review in a later release."] }, 400);
+    return noStore({ ok: false, formErrors: ["Upload a JPG or PNG payment screenshot. PDF proofs cannot be read automatically and are not accepted here."] }, 400);
   }
 
   const channel = record.channel === "individual-registration" ? "individual-registration" : "school-registration";
@@ -85,12 +85,15 @@ export async function POST(request: Request, context: { params: Promise<{ refere
       decision = blockAutoApproval(decision, utrRegistryUnavailableMessage());
     }
 
-    const approved = uniquenessOk && decision.outcome === "automatic";
+    // Policy (Master Audit §4): screenshot OCR is advisory only. It never
+    // confirms a payment by itself — every submission, matched or not, is
+    // queued as "reported" until an authorised staff member verifies it.
+    // The OCR decision is stored with the record for the reviewer.
     const updated = await attachReceipt(reference, paid.value.transactionReference, bytes, ext, {
       mode: paid.value.mode,
       paidOn: paid.value.paidOn,
       payerName: paid.value.payerName,
-      status: approved ? "confirmed" : "reported",
+      status: "reported",
       enteredUtr: paid.value.transactionReference,
       extractedUtr: ocr.utr,
       approvalMethod: decision.approvalMethod,

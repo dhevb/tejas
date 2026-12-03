@@ -90,7 +90,7 @@ test("bundled tesseract.js reads a synthetic payment screenshot", async () => {
     utrAlreadyUsed: false,
     ocrSource: ocr.source,
   });
-  assert.equal(decision.outcome, "automatic");
+  assert.equal(decision.outcome, "match");
   assert.equal(decision.verificationLabel, "screenshot_ocr_match");
 });
 
@@ -129,7 +129,7 @@ test("bundled OCR rejects wrong UTR and truncated-but-allowlisted beneficiary st
     utrAlreadyUsed: false,
     ocrSource: "tesseractjs",
   });
-  assert.equal(match.outcome, "automatic");
+  assert.equal(match.outcome, "match");
 });
 
 test("pending screenshot status does not auto-approve even with matching UTR text", async () => {

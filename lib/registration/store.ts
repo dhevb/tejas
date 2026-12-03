@@ -75,7 +75,7 @@ export type RegistrationRecord = {
     history?: PaymentEvent[];
     enteredUtr?: string | null;
     extractedUtr?: string | null;
-    approvalMethod?: "screenshot_ocr_automatic" | "pending_exception" | "staff" | null;
+    approvalMethod?: "screenshot_ocr_match" | "pending_exception" | "staff" | null;
     verificationLabel?: "screenshot_ocr_match" | "screenshot_ocr_exception" | null;
     beneficiaryMatch?: string | null;
     amountMatch?: boolean | null;
@@ -370,8 +370,8 @@ export async function attachReceipt(
     {
       at: new Date().toISOString(),
       status: nextStatus,
-      note: meta.approvalMethod === "screenshot_ocr_automatic"
-        ? `${purpose}; screenshot OCR automatic approval (not bank-statement confirmation)`
+      note: meta.approvalMethod === "screenshot_ocr_match"
+        ? `${purpose}; screenshot OCR matched the entered details — queued for staff verification (not bank-statement confirmation)`
         : purpose,
       actor: "school",
     },

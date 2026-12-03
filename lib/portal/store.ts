@@ -60,6 +60,13 @@ import {
 } from "@/lib/portal/staff-analytics";
 import { deriveQualityFlags } from "@/lib/portal/staff-quality";
 import type { PaidExportSourceRow } from "@/lib/portal/staff-paid-export";
+import {
+  findRedeemableReset,
+  hashResetToken,
+  maskMobile,
+  newResetToken,
+  RESET_TOKEN_TTL_MINUTES,
+} from "@/lib/portal/staff-password-reset";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
@@ -427,8 +434,77 @@ export async function authenticate(emailInput: unknown, password: unknown): Prom
   }
   const db = await readDb();
   const student = db.students.find((item) => item.email === email);
-  if (!student || !passwordMatches(password, student.passwordSalt, student.passwordHash)) return { ok: false, error: "The email or password was not accepted." };
+  if (!student) {
+    // Timing equalisation: unknown emails pay the same scrypt cost as known
+    // ones, so login timing does not reveal registered addresses.
+    passwordMatches(password, DUMMY_PASSWORD_SALT, DUMMY_PASSWORD_HASH);
+    return { ok: false, error: "The email or password was not accepted." };
+  }
+  if (!passwordMatches(password, student.passwordSalt, student.passwordHash)) return { ok: false, error: "The email or password was not accepted." };
   return { ok: true, student: toPublicStudent(student) };
+}
+
+const DUMMY_PASSWORD_SALT = "0".repeat(32);
+const DUMMY_PASSWORD_HASH = hashPassword("tejas-timing-equalisation", DUMMY_PASSWORD_SALT).hash;
+
+/** Owner-issued, single-use password reset (Master Audit Req B). Token shown once; only its hash is stored. */
+export async function issuePasswordReset(input: {
+  actor: string;
+  studentId: string;
+  reason: string;
+}): Promise<{ ok: true; token: string; expiresAt: string } | { ok: false; error: string }> {
+  const reason = input.reason.trim();
+  if (reason.length < 10) return { ok: false, error: "Record why this reset is issued (at least 10 characters)." };
+  const mode = portalPersistence();
+  if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  if (mode === "remote") {
+    const { remoteIssuePasswordReset } = await import("@/lib/portal/remote-store");
+    return remoteIssuePasswordReset({ ...input, reason });
+  }
+  return withLock(async () => {
+    const db = await readDb();
+    const student = db.students.find((item) => item.id === input.studentId);
+    if (!student) return { ok: false as const, error: "Account not found." };
+    const token = newResetToken();
+    const expiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MINUTES * 60 * 1000).toISOString();
+    db.audit.push(event(input.actor, "password-reset-issued", student.id, reason, null, { tokenHash: hashResetToken(token), expiresAt }));
+    await writeDb(db);
+    return { ok: true as const, token, expiresAt };
+  });
+}
+
+/** Redeem a staff-issued reset token. Bumps sessionVersion: every existing session is signed out (one-device rule preserved). */
+export async function redeemPasswordReset(input: {
+  token: string;
+  newPassword: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (typeof input.token !== "string" || input.token.trim().length < 20) {
+    return { ok: false, error: "This reset link is invalid or has expired." };
+  }
+  if (!passwordIsAcceptable(input.newPassword)) {
+    return { ok: false, error: "Choose a password of 8–72 characters (no leading or trailing spaces)." };
+  }
+  const tokenHash = hashResetToken(input.token);
+  const mode = portalPersistence();
+  if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  if (mode === "remote") {
+    const { remoteRedeemPasswordReset } = await import("@/lib/portal/remote-store");
+    return remoteRedeemPasswordReset({ tokenHash, newPassword: input.newPassword });
+  }
+  return withLock(async () => {
+    const db = await readDb();
+    const verdict = findRedeemableReset(db.audit, tokenHash, new Date());
+    if (!verdict.ok) return { ok: false as const, error: verdict.error };
+    const student = db.students.find((item) => item.id === verdict.studentId);
+    if (!student) return { ok: false as const, error: "This reset link is invalid or has expired." };
+    const next = hashPassword(input.newPassword);
+    student.passwordHash = next.hash;
+    student.passwordSalt = next.salt;
+    student.sessionVersion += 1;
+    db.audit.push(event("student", "password-reset-completed", student.id, "Password reset completed with a staff-issued link.", null, { tokenHash }));
+    await writeDb(db);
+    return { ok: true as const };
+  });
 }
 
 export async function readStudent(id: string): Promise<PortalStudent | null> {
@@ -1620,6 +1696,8 @@ export type StaffStudentDetail = {
     classLevel: number;
     createdAt: string;
     contentQa: boolean;
+    /** Masked mobile (last 4) so staff can verify a parent's identity before sharing the login ID. */
+    maskedMobile: string;
   };
   entitlements: StaffPaymentRow[];
   attempts: {
@@ -1660,6 +1738,7 @@ export async function staffStudentDetail(studentId: string): Promise<StaffStuden
       classLevel: student.classLevel,
       createdAt: student.createdAt,
       contentQa: isContentQaStudent(student),
+      maskedMobile: maskMobile(student.mobile),
     },
     entitlements: db.entitlements
       .filter((item) => item.studentId === studentId && item.status !== "superseded")

@@ -6,7 +6,7 @@ export const revalidate = 86400;
 /**
  * Master List I2/I3/O5/G3: only live, indexable routes are listed, each with a
  * fixed content date (not "now" on every request). Coming-soon Olympiad pages,
- * /beta and /prepare/ebook are excluded — they redirect.
+ * Retired routes are excluded — they redirect.
  */
 const CONTENT_UPDATED = new Date("2026-12-03T00:00:00+05:30");
 
@@ -14,6 +14,10 @@ const staticRoutes = [
   "",
   "/about",
   "/olympiads",
+  "/results",
+  "/privacy",
+  "/terms",
+  "/refund-policy",
   "/prepare",
   "/prepare/mock-tests",
   "/learn",
@@ -31,8 +35,6 @@ const staticRoutes = [
   "/syllabus/english",
   "/syllabus/mathematics",
   "/syllabus/technology",
-  "/rankings",
-  "/scholarships",
 ] as const;
 
 const activeOlympiadSlugs = ["mathematics", "english", "technology"] as const;

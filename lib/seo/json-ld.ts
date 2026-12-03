@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/seo";
 import { brand } from "@/design-system/tokens";
+import { currentCycle } from "@/content/current-cycle";
 import type { FAQItem } from "@/types";
 
 export function organizationJsonLd() {
@@ -10,10 +11,46 @@ export function organizationJsonLd() {
     alternateName: brand.fullName,
     url: siteConfig.url,
     description: siteConfig.description,
+    logo: `${siteConfig.url}/brand/tejas-logo.jpg`,
+    email: currentCycle.olympiadEmail,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "E7, Orchid Towers, Sector-125",
+      addressLocality: "SAS Nagar",
+      addressRegion: "Punjab",
+      postalCode: "140301",
+      addressCountry: "IN",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: currentCycle.olympiadEmail,
+      telephone: currentCycle.phones.map((phone) => phone.tel),
+      availableLanguage: ["en"],
+    },
     parentOrganization: {
       "@type": "Organization",
       name: brand.parentOrg,
       url: "https://www.dhe.org.in",
+    },
+  };
+}
+
+export function ebookProductJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "TEJAS Olympiad e-book + 5 mock tests (per stream)",
+    description:
+      "One TEJAS Olympiad e-book and five mock tests for one stream (English, Mathematics or Future Tech), opened in the student portal after payment verification. ₹49 per stream.",
+    url: `${siteConfig.url}/learn`,
+    brand: { "@type": "Organization", name: brand.name, url: siteConfig.url },
+    offers: {
+      "@type": "Offer",
+      url: `${siteConfig.url}/learn`,
+      priceCurrency: "INR",
+      price: 49,
+      availability: "https://schema.org/InStock",
     },
   };
 }

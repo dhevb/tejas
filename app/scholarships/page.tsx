@@ -6,6 +6,7 @@ export const metadata = createMetadata({
   title: "Scholarships",
   description: "Scholarship amounts for TEJAS Olympiad 2026–27 have not been announced.",
   path: "/scholarships",
+  noIndex: true,
 });
 
 export default function ScholarshipsPage() {

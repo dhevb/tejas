@@ -11,6 +11,7 @@ export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,7 +44,18 @@ export function LoginForm() {
         <input className={fieldClass} name="email" type="email" required autoComplete="username" />
       </label>
       <label className="block text-sm font-semibold">Password
-        <input className={fieldClass} name="password" type="password" required autoComplete="current-password" />
+        <span className="relative mt-1 block">
+          <input className={`${fieldClass} pr-16`} name="password" type={showPassword ? "text" : "password"} required autoComplete="current-password" />
+          <button
+            type="button"
+            onClick={() => setShowPassword((value) => !value)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-semibold text-tejas-blue underline"
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </span>
       </label>
       {error ? <p className="text-sm text-tejas-error" role="alert">{error}</p> : null}
       <Button type="submit" disabled={pending}>{pending ? "Signing in" : "Sign in"}</Button>

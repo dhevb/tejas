@@ -37,11 +37,14 @@ export default async function AttemptPage({ params }: { params: Promise<{ attemp
         <ol className="mt-6 space-y-4">
           {result.questions.map((question) => {
             const explanation = result.explanations.find((item) => item.number === question.number);
+            const showExplanation = Boolean(
+              explanation?.explanation && explanation.explanation.trim() !== "See the official answer key booklet.",
+            );
             return (
               <li key={question.number} className="rounded-2xl border border-tejas-border bg-white p-4 text-sm">
                 <p className="font-semibold">Question {question.number} · {question.right ? "Correct" : "Not correct"}</p>
-                <p className="mt-1 text-tejas-muted">Your answer: {question.chosen ?? "Not answered"} · Answer key: {question.correct}</p>
-                {explanation?.explanation ? <p className="mt-2">{explanation.explanation}</p> : null}
+                <p className="mt-1 text-tejas-muted">Your answer: {question.chosen ?? "Not answered"} · Correct answer: {question.correct}</p>
+                {showExplanation ? <p className="mt-2">{explanation?.explanation}</p> : null}
               </li>
             );
           })}

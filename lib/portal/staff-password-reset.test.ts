@@ -132,3 +132,47 @@ test("file store: staff-issued reset changes the password once and signs out oth
     assert.equal(audit.some((item) => item.action === "password-reset-completed"), true);
   });
 });
+
+test("concurrent redemption: exactly one of two simultaneous requests succeeds (Phase 12 race)", async () => {
+  await withPortalFile(async () => {
+    const created = await registerStudent({
+      fullName: "Race Student",
+      parentName: "Race Parent",
+      mobile: "9812345611",
+      email: "race@example.test",
+      schoolName: "Race School",
+      password: "password12",
+      streamId: "mathematics",
+      classLevel: 5,
+    });
+    assert.equal(created.ok, true);
+    if (!created.ok) return;
+    const before = await readStudent(created.student.id);
+    const issuedReset = await issuePasswordReset({
+      actor: "owner",
+      studentId: created.student.id,
+      reason: "Parent forgot the password; identity verified on call.",
+    });
+    assert.equal(issuedReset.ok, true);
+    if (!issuedReset.ok || !before) return;
+
+    // Fire both redemptions at once, as two simultaneous HTTP requests would.
+    const [first, second] = await Promise.all([
+      redeemPasswordReset({ token: issuedReset.token, newPassword: "winnerpass1" }),
+      redeemPasswordReset({ token: issuedReset.token, newPassword: "loserpass12" }),
+    ]);
+    const successes = [first, second].filter((r) => r.ok);
+    assert.equal(successes.length, 1, "exactly one concurrent redemption may succeed");
+
+    // The winning password is the one that works; session bumped exactly once.
+    const winnerWorks =
+      (await authenticate("race@example.test", "winnerpass1")).ok ||
+      (await authenticate("race@example.test", "loserpass12")).ok;
+    assert.equal(winnerWorks, true);
+    const after = await readStudent(created.student.id);
+    assert.equal(after?.sessionVersion, before.sessionVersion + 1);
+
+    // And the token stays dead afterwards.
+    assert.equal((await redeemPasswordReset({ token: issuedReset.token, newPassword: "thirdpass123" })).ok, false);
+  });
+});

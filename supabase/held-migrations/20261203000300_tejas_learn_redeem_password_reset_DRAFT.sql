@@ -30,9 +30,10 @@ declare
   v_issued_at timestamptz;
   v_expires timestamptz;
 begin
-  -- Serialise redemptions: exactly one transaction can claim a token.
+  -- Serialise redemptions of THIS token: exactly one transaction can claim
+  -- it, while unrelated tokens are not blocked behind a single global lock.
   perform pg_catalog.pg_advisory_xact_lock(
-    pg_catalog.hashtextextended('tejas-learn-password-reset', 0)
+    pg_catalog.hashtextextended('tejas-learn-password-reset:' || p_token_hash, 0)
   );
 
   select student_id, created_at, (after_state ->> 'expiresAt')::timestamptz
@@ -72,6 +73,10 @@ begin
       password_salt = p_password_salt,
       session_version = session_version + 1
   where id = v_student;
+  if not found then
+    -- The account vanished after issue: fail closed, consume nothing.
+    raise exception 'invalid or expired reset token';
+  end if;
 
   insert into public.tejas_learn_audit (actor, action_name, reason, student_id, after_state)
   values (

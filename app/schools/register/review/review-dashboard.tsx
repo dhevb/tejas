@@ -238,6 +238,7 @@ export function ReviewDashboard() {
   const [sortKey, setSortKey] = useState<"createdAt" | "schoolName" | "amountDue">("createdAt");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [pendingDownload, setPendingDownload] = useState<string | null>(null);
+  const [pendingAction, setPendingAction] = useState<string | null>(null);
 
   function readPendingDownloadFromUrl(): string | null {
     if (typeof window === "undefined") return null;
@@ -337,6 +338,37 @@ export function ReviewDashboard() {
     } finally {
       setLoading(false);
     }
+  }
+
+  const ACTION_LABELS: Record<string, string> = {
+    confirmed: "Mark verified",
+    rejected: "Reject",
+    refund_pending: "Refund or adjustment pending",
+    awaiting_payment: "Back to pending",
+  };
+
+  function requestStatus(status: string) {
+    if (!detail || saving) return;
+    if (status === detail.payment.status) {
+      setMessage("That payment status is already recorded.");
+      return;
+    }
+    if (
+      (status === "rejected" || status === "refund_pending" || status === "awaiting_payment") &&
+      note.trim().length < 5
+    ) {
+      setMessage("Enter the reason for this decision.");
+      return;
+    }
+    setMessage("");
+    setPendingAction(status);
+  }
+
+  async function confirmStatus() {
+    if (!pendingAction) return;
+    const status = pendingAction;
+    setPendingAction(null);
+    await setStatus(status);
   }
 
   async function setStatus(status: string) {
@@ -482,6 +514,20 @@ export function ReviewDashboard() {
     [filtered, classFilter],
   );
 
+  /** Confirmed registrations only — the headline student figures exclude
+   * pending, reported, rejected and refund/adjustment rows. Unique students
+   * are de-duplicated within each registration. */
+  const confirmedOverview = useMemo(
+    () =>
+      summarizeFilterableRows(
+        scopeFilterableRowsToClass(
+          filtered.filter((row) => row.paymentStatus === "confirmed").map(toFilterable),
+          classFilter,
+        ),
+      ),
+    [filtered, classFilter],
+  );
+
   /** Main Class-wise table: confirmed + pending/reported only (rejected/refund excluded from this table, not deleted). */
   const classTableOverview = useMemo(() => {
     const mainRows = filtered.filter((row) => isMainClassTableStatus(row.paymentStatus)).map(toFilterable);
@@ -578,7 +624,7 @@ export function ReviewDashboard() {
     return (
       <form onSubmit={signIn} className="mx-auto max-w-md space-y-3">
         <p className="text-sm text-tejas-muted">
-          Registration review is owner-only. School staff do not receive accounts or dashboard access. Use the owner access token configured on the server.
+          Registration review is owner-only. School staff do not receive accounts or dashboard access. Enter the owner password to continue.
           {pendingDownload ? (
             <span className="mt-2 block text-tejas-ink">After sign-in, your file download will continue automatically.</span>
           ) : null}
@@ -626,8 +672,19 @@ export function ReviewDashboard() {
           primaryValue={String(displayOverview.schools)}
           lines={[
             `Unique schools ${displayOverview.uniqueSchools}`,
-            `Unique students ${displayOverview.uniqueStudents}`,
+            `Unique students (all statuses) ${displayOverview.uniqueStudents}`,
             `Student-streams ${displayOverview.studentStreams}`,
+          ]}
+        />
+        <SummaryCard
+          title="Confirmed students"
+          tone="blue"
+          onClick={() => { setStatusFilter("confirmed"); setPage(1); }}
+          primaryLabel="Confirmed unique students"
+          primaryValue={String(confirmedOverview.uniqueStudents)}
+          lines={[
+            `OMR sheets (student × stream) ${confirmedOverview.studentStreams}`,
+            "Confirmed registrations only",
           ]}
         />
         <SummaryCard
@@ -647,12 +704,11 @@ export function ReviewDashboard() {
           title="Rejected / adjustment"
           tone="red"
           onClick={() => { setStatusFilter("rejected"); setPage(1); }}
-          primaryLabel="Rejected TEJAS (not received)"
-          primaryValue={inr.format(displayOverview.rejectedPayable)}
+          primaryLabel="Rejected registrations (not payable)"
+          primaryValue={String(displayOverview.rejectedCount ?? 0)}
           lines={[
-            `Rejected gross ${inr.format(displayOverview.rejectedGross)} · count ${displayOverview.rejectedCount}`,
-            `Refund/adj. TEJAS ${inr.format(displayOverview.refundPendingAmount)} · gross ${inr.format(displayOverview.refundPendingGross)}`,
-            "Not counted as received",
+            `Refund/adjustment pending ${displayOverview.refundPendingCount ?? 0}`,
+            "Rejected and refund amounts are not counted as received",
           ]}
         />
         <SummaryCard
@@ -1191,10 +1247,25 @@ export function ReviewDashboard() {
               <textarea value={note} onChange={(event) => setNote(event.target.value)} className="mt-1 w-full rounded-lg border border-tejas-border bg-white px-3 py-2 text-tejas-ink focus-visible:border-tejas-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tejas-blue/30" rows={3} />
             </label>
             <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" className="rounded-lg bg-tejas-blue px-3 py-2 font-semibold text-white disabled:opacity-60" disabled={saving || detail.payment.status === "confirmed"} onClick={() => setStatus("confirmed")}>Mark verified</button>
-              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "rejected"} onClick={() => setStatus("rejected")}>Reject</button>
-              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "refund_pending"} onClick={() => setStatus("refund_pending")}>Refund or adjustment pending</button>
+              <button type="button" className="rounded-lg bg-tejas-blue px-3 py-2 font-semibold text-white disabled:opacity-60" disabled={saving || detail.payment.status === "confirmed"} onClick={() => requestStatus("confirmed")}>Mark verified</button>
+              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "rejected"} onClick={() => requestStatus("rejected")}>Reject</button>
+              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "refund_pending"} onClick={() => requestStatus("refund_pending")}>Refund or adjustment pending</button>
+              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "awaiting_payment" || detail.payment.status === "reported" || detail.payment.status === "pending_instructions"} onClick={() => requestStatus("awaiting_payment")}>Back to pending</button>
             </div>
+            {pendingAction ? (
+              <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4" role="alertdialog" aria-label="Confirm payment decision">
+                <p className="font-semibold text-tejas-ink">Confirm: {ACTION_LABELS[pendingAction] ?? pendingAction}</p>
+                <dl className="mt-2 space-y-1 text-sm">
+                  <div><dt className="inline font-medium">School: </dt><dd className="inline">{detail.school.schoolName}</dd></div>
+                  <div><dt className="inline font-medium">Amount: </dt><dd className="inline">Gross {inr.format(shownFee?.totalStudentFees ?? 0)} · TEJAS payable {inr.format(shownFee?.registrationPayable ?? 0)}</dd></div>
+                  <div><dt className="inline font-medium">UTR / reference: </dt><dd className="inline">{detail.payment.enteredUtr ?? detail.payment.transactionReference ?? "—"}</dd></div>
+                </dl>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className="rounded-lg bg-tejas-blue px-3 py-2 font-semibold text-white disabled:opacity-60" disabled={saving} onClick={() => void confirmStatus()}>Confirm</button>
+                  <button type="button" className="rounded-lg border border-stone-300 bg-white px-3 py-2 font-semibold" onClick={() => setPendingAction(null)}>Cancel</button>
+                </div>
+              </div>
+            ) : null}
           </DetailBlock>
 
           <DetailBlock title="Files">

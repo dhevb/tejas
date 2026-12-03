@@ -20,8 +20,8 @@ export function TejasFooter() {
               </div>
             </div>
             <p className="mt-4 max-w-sm text-sm text-white/70 leading-relaxed">
-              {brand.fullName} — Bharat&apos;s National Talent Development Ecosystem by the{" "}
-              {brand.parentOrg}.
+              TEJAS Olympiad — Mathematics, English and Future Tech Olympiads for Classes 3–10, by the Department of
+              Holistic Education.
             </p>
             <address className="mt-5 space-y-1 text-sm not-italic text-white/75">
               <p>{currentCycle.administeredBy.en}</p>
@@ -118,6 +118,11 @@ export function TejasFooter() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/50 md:flex-row">
           <p>&copy; {new Date().getFullYear()} {brand.name} · {brand.parentOrg} · {brand.country}</p>
+          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white">Terms of Use</Link>
+            <Link href="/refund-policy" className="hover:text-white">Refund Policy</Link>
+          </nav>
           <p>{brand.domain}</p>
         </div>
       </div>

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { createMetadata, siteConfig } from "@/config/seo";
 import { PageHero } from "@/components/shared/PageHero";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { syllabusById } from "@/content/syllabus/official-2026-27";
 
 type Props = { params: Promise<{ subject: string }> };
@@ -9,14 +12,23 @@ export function generateStaticParams() {
   return [{ subject: "english" }, { subject: "mathematics" }, { subject: "technology" }];
 }
 
+const subjectNames: Record<string, { name: string; classes: string }> = {
+  english: { name: "English", classes: "Class 3 to 10" },
+  mathematics: { name: "Mathematics", classes: "Class 3 to 10" },
+  technology: { name: "Future Tech", classes: "Class 6 to 10" },
+};
+
+// Master List I1: hand-written metadata per subject via createMetadata.
 export async function generateMetadata({ params }: Props) {
   const { subject } = await params;
   const syllabus = syllabusById(subject);
   if (!syllabus) return { title: "Syllabus | TEJAS" };
-  return {
-    title: `${syllabus.title} | TEJAS`,
-    description: syllabus.intro.slice(0, 150),
-  };
+  const meta = subjectNames[subject] ?? { name: syllabus.title, classes: syllabus.classRange };
+  return createMetadata({
+    title: `TEJAS ${meta.name} Olympiad Syllabus 2026–27 — ${meta.classes}`,
+    description: `Official TEJAS ${meta.name} Olympiad syllabus 2026–27 (${meta.classes}) — class-wise chapters, exam pattern and the free PDF download.`,
+    path: `/syllabus/${subject}`,
+  });
 }
 
 export default async function SubjectSyllabusPage({ params }: Props) {
@@ -24,8 +36,16 @@ export default async function SubjectSyllabusPage({ params }: Props) {
   const syllabus = syllabusById(subject);
   if (!syllabus) notFound();
 
+  const subjectName = subjectNames[subject]?.name ?? syllabus.title;
   return (
     <main>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", url: siteConfig.url },
+          { name: "Syllabus", url: `${siteConfig.url}/syllabus` },
+          { name: `${subjectName} syllabus`, url: `${siteConfig.url}/syllabus/${subject}` },
+        ])}
+      />
       <PageHero title={syllabus.title} subtitle={syllabus.intro} />
       <section className="mx-auto max-w-5xl space-y-8 px-4 py-10">
         <p className="rounded-2xl border border-tejas-border bg-white px-4 py-3 text-sm text-tejas-ink">
@@ -48,6 +68,9 @@ export default async function SubjectSyllabusPage({ params }: Props) {
             href={`/olympiads/${syllabus.id === "technology" ? "technology" : syllabus.id}`}
           >
             Olympiad page
+          </Link>
+          <Link className="inline-flex rounded-full border border-tejas-border px-4 py-2 text-sm font-semibold text-tejas-ink" href="/learn">
+            E-book & mock tests
           </Link>
         </div>
 
@@ -119,8 +142,7 @@ export default async function SubjectSyllabusPage({ params }: Props) {
         </div>
 
         <p className="text-xs text-tejas-muted">
-          TEJAS Approved Syllabus · Academic year 2026–27. Public download is the PDF file. Source document kept for internal reference:{" "}
-          {syllabus.sourceFile}.
+          TEJAS Approved Syllabus · Academic year 2026–27. The public download above is the official PDF file.
         </p>
       </section>
     </main>

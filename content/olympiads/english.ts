@@ -70,26 +70,11 @@ export const englishOlympiad: OlympiadPortalContent = {
       },
     },
   ],
-  books: [
-    {
-      title: { en: "TEJAS English Olympiad workbook", hi: "TEJAS अंग्रेज़ी ओलंपियाड कार्यपुस्तिका" },
-      author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Not supplied", hi: "उपलब्ध नहीं" },
-      description: {
-        en: "A workbook file has not been published on this website.",
-        hi: "कार्यपुस्तिका की फाइल इस वेबसाइट पर प्रकाशित नहीं है।",
-      },
-    },
-    {
-      title: { en: "1st DHE English Olympiad — Previous Year Collection", hi: "प्रथम DHE अंग्रेज़ी ओलंपियाड — पिछले वर्ष संग्रह" },
-      author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Not supplied on this website", hi: "इस वेबसाइट पर उपलब्ध नहीं" },
-      description: {
-        en: "Historical 2025 English Olympiad material. Not a current-session partner listing for TEJAS Olympiad 2026–27.",
-        hi: "2025 अंग्रेज़ी ओलंपियाड की ऐतिहासिक सामग्री। TEJAS 2026–27 का वर्तमान साझेदार नहीं।",
-      },
-    },
-  ],
+  books: [3, 4, 5, 6, 7, 8, 9, 10].map((classLevel) => ({
+    title: { en: `TEJAS English e-book — Class ${classLevel}`, hi: `TEJAS अंग्रेज़ी ई-बुक — कक्षा ${classLevel}` },
+    author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
+    publisher: { en: "Student portal — ₹49 with 5 mock tests", hi: "छात्र पोर्टल — 5 मॉक टेस्ट सहित ₹49" },
+  })),
   mockTests: [],
   samplePapers: [],
   previousPapers: [
@@ -104,14 +89,14 @@ export const englishOlympiad: OlympiadPortalContent = {
   videoLectures: [],
   awards: [
     {
-      level: { en: "Overall Top 3 (Each Level)", hi: "समग्र शीर्ष 3 (प्रत्येक स्तर)" },
+      level: { en: "Overall Top 3 (each class)", hi: "समग्र शीर्ष 3 (प्रत्येक कक्षा)" },
       description: {
         en: "₹3,100, ₹2,100, and ₹1,500, plus ten consolation prizes of ₹500 each, for overall toppers in each class across participating schools. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Outstanding students also receive gold, silver, and bronze medals.",
         hi: "₹3,100, ₹2,100, ₹1,500 और दस सांत्वना पुरस्कार ₹500।",
       },
     },
     {
-      level: { en: "School-wise Top 3 (Each Level)", hi: "विद्यालयवार शीर्ष 3" },
+      level: { en: "School-wise Top 3 (each class)", hi: "विद्यालयवार शीर्ष 3 (प्रत्येक कक्षा)" },
       description: {
         en: "Medals, certificates, and recognition for school-level champions in each participating class (Classes 3–10)",
         hi: "कक्षा 3–10 में विद्यालय स्तर चैंपियन के लिए पदक और प्रमाणपत्र",
@@ -120,15 +105,8 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       level: { en: "All Participants", hi: "सभी प्रतिभागी" },
       description: {
-        en: "Digital participation certificate with verification QR code",
-        hi: "सत्यापन QR कोड के साथ डिजिटल सहभागिता प्रमाणपत्र",
-      },
-    },
-    {
-      level: { en: "TEJAS National Felicitation", hi: "TEJAS राष्ट्रीय सम्मान" },
-      description: {
-        en: "Top achievers honoured at the TEJAS National Felicitation Ceremony — independent event, details TBA",
-        hi: "TEJAS राष्ट्रीय सम्मान समारोह में शीर्ष achievers",
+        en: "Digital participation certificate",
+        hi: "डिजिटल सहभागिता प्रमाणपत्र",
       },
     },
   ],
@@ -199,7 +177,7 @@ export const englishOlympiad: OlympiadPortalContent = {
       title: { en: "Exam Day Tips", hi: "परीक्षा दिवस सुझाव" },
       points: [
         { en: "Ensure proper rest and a healthy breakfast", hi: "पर्याप्त विश्राम और स्वस्थ नाश्ता" },
-        { en: "Carry admit card, school ID, and required stationery", hi: "प्रवेश पत्र, ID और stationery लाएँ" },
+        { en: "The exam is held at your child's own school — follow the school's instructions for the day", hi: "परीक्षा आपके बच्चे के अपने विद्यालय में होती है — उस दिन के लिए विद्यालय के निर्देशों का पालन करें" },
         { en: "Teach OMR filling technique before exam day", hi: "परीक्षा से पहले OMR भरने की तकनीक सिखाएँ" },
       ],
     },
@@ -216,7 +194,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       title: { en: "Benefits for Schools", hi: "विद्यालयों के लिए लाभ" },
       points: [
-        { en: "Data-driven academic insights from Olympiad performance", hi: "ओलंपियाड प्रदर्शन से डेटा-संचालित अंतर्दृष्टि" },
+        { en: "Recognition for school-level toppers in each class", hi: "प्रत्येक कक्षा में विद्यालय-स्तरीय टॉपरों को मान्यता" },
         { en: "Multi-level recognition and motivation system", hi: "बहु-स्तरीय मान्यता प्रणाली" },
         { en: "Visibility at Shiksha Mahakumbh national platform", hi: "शिक्षा महाकुंभ राष्ट्रीय मंच पर दृश्यता" },
       ],
@@ -259,7 +237,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     { en: "Vocabulary building and contextual usage", hi: "शब्दावली निर्माण" },
     { en: "Reading comprehension and inference", hi: "पठन बोध और निष्कर्ष" },
     { en: "Grammar accuracy and sentence structure", hi: "व्याकरण शुद्धता" },
-    { en: "Creative and analytical writing", hi: "रचनात्मक और विश्लेषणात्मक लेखन" },
+    { en: "Usage and error spotting", hi: "प्रयोग और त्रुटि-पहचान" },
     { en: "OMR-based exam discipline and time management", hi: "OMR अनुशासन और समय प्रबंधन" },
   ],
   learningOutcomes: [

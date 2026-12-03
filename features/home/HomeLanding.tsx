@@ -64,9 +64,9 @@ const reasons = [
 ] as const;
 
 const steps = [
-  { n: "1", title: "School registration", text: "A school submits the form on this website. New registrations close at 1:00 PM IST on 1 December 2026." },
+  { n: "1", title: "School registration", text: "Registration closed on 1 December 2026, 1:00 PM IST." },
   { n: "2", title: "Student sheet", text: "The school uploads the student sheet and chooses a stream for each student." },
-  { n: "3", title: "Preparation", text: "Subject pages and published guides are available. They do not start an online test." },
+  { n: "3", title: "Preparation", text: "Subject e-books and their mock tests in the student portal support practice before the examination." },
   { n: "4", title: "Examination", text: "Mathematics, English, and Future Tech are held on 9, 10, and 11 December 2026." },
   { n: "5", title: "Results", text: "Results to be declared on 12 January 2027" },
 ] as const;
@@ -77,7 +77,7 @@ const learning = [
   { href: "/olympiads", title: "Olympiad guides", text: "What each stream covers, who may enter, and when it is examined." },
   { href: "/prepare", title: "Prepare hub", text: "Preparation notes already published. This is not a live course or a scored test." },
   { href: "/resources", title: "Resources", text: "Guides and published material for students, teachers, and parents." },
-  { href: "/prepare/mock-tests", title: "Mock test information", text: "This page does not start a test, show a score, or run an online examination." },
+  { href: "/learn", title: "Mock tests", text: "90 online mock tests — 5 with every e-book — in the student portal." },
 ] as const;
 
 const previewFaqs = faqItems.filter((item) =>
@@ -98,9 +98,9 @@ export function HomeLanding() {
         <div className="pointer-events-none absolute inset-0 tejas-pattern opacity-70" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:px-8 lg:py-20">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-saffron">TEJAS Olympiad 2026–27</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-saffron">Registration closed · Exams 9–11 December 2026</p>
             <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight text-tejas-blue sm:text-5xl lg:text-6xl">
-              Find your spark...
+              TEJAS Olympiad 2026–27 — Find your spark...
             </h1>
             <p className="mt-4 text-xl font-medium text-tejas-ink sm:text-2xl">
               Discover your talent. Explore your potential. Build your future.
@@ -138,6 +138,35 @@ export function HomeLanding() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section id="exam-day" className="scroll-mt-24 border-b border-tejas-border bg-white py-12 md:py-16" aria-labelledby="exam-day-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="exam-day-heading" className="text-2xl font-bold tracking-tight text-tejas-ink md:text-3xl">Exam day — what to know</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <article className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
+              <h3 className="font-bold text-tejas-blue">Dates</h3>
+              <p className="mt-2 text-sm leading-relaxed text-tejas-muted">Mathematics — 9 December 2026<br />English — 10 December 2026<br />Future Tech — 11 December 2026</p>
+            </article>
+            <article className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
+              <h3 className="font-bold text-tejas-blue">Duration</h3>
+              <p className="mt-2 text-sm leading-relaxed text-tejas-muted">60 minutes in total — OMR 10 minutes + answering 50 minutes, on an OMR sheet at your school.</p>
+            </article>
+            <article className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
+              <h3 className="font-bold text-tejas-blue">Venue</h3>
+              <p className="mt-2 text-sm leading-relaxed text-tejas-muted">At your own school. Schools receive the question papers and OMR sheets and conduct the exam on campus.</p>
+            </article>
+            <article className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
+              <h3 className="font-bold text-tejas-blue">Help</h3>
+              <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
+                Write to <a className="font-semibold text-tejas-blue underline" href={`mailto:${currentCycle.olympiadEmail}`}>{currentCycle.olympiadEmail}</a> or see the <Link href="/contact" className="font-semibold text-tejas-blue underline">contact page</Link>.
+              </p>
+            </article>
+          </div>
+          <p className="mt-5 rounded-xl border border-tejas-gold/40 bg-tejas-gold/10 px-4 py-3 text-sm font-medium text-tejas-ink">
+            Schools: pending payment proof? Upload it from your confirmation page — the page you received after submitting the registration form.
+          </p>
         </div>
       </section>
 
@@ -179,7 +208,7 @@ export function HomeLanding() {
                   <p className="mt-4 text-sm font-semibold text-tejas-ink">{stream.classes}</p>
                   <p className="text-sm text-tejas-saffron">{stream.when}</p>
                   <Link href={stream.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-tejas-blue hover:text-tejas-saffron">
-                    Explore more <ArrowRight className="h-4 w-4" aria-hidden />
+                    Explore {stream.title} <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                 </div>
               </article>
@@ -191,7 +220,7 @@ export function HomeLanding() {
       <section className="bg-white py-16 md:py-24" aria-labelledby="why-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 id="why-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Why TEJAS?</h2>
-          <p className="mt-3 max-w-2xl text-tejas-muted">TEJAS is a school Olympiad. It does not promise a rank, a scholarship, or a future result.</p>
+          <p className="mt-3 max-w-2xl text-tejas-muted">TEJAS is a school Olympiad, conducted at participating schools.</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map((item) => (
               <li key={item.title} className="rounded-2xl border border-tejas-border bg-tejas-ivory p-5">
@@ -261,7 +290,7 @@ export function HomeLanding() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="w-full border-white/40 text-white hover:bg-white/10 sm:w-auto">
-              <Link href="/faq">Registration Guidelines</Link>
+              <Link href="/#exam-day">Exam instructions for schools</Link>
             </Button>
           </div>
         </div>
@@ -270,7 +299,7 @@ export function HomeLanding() {
       <section className="bg-tejas-ivory py-16 md:py-24" aria-labelledby="learning-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 id="learning-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Learning and resources</h2>
-          <p className="mt-3 max-w-2xl text-tejas-muted">Only published pages are linked here. An online examination engine is not open.</p>
+          <p className="mt-3 max-w-2xl text-tejas-muted">The Olympiad exam is offline at your school. For practice, 90 online mock tests (5 per e-book) are in the student portal.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="w-full sm:w-auto">
               <Link href="/learn">E-book parent guide</Link>
@@ -304,7 +333,7 @@ export function HomeLanding() {
             <School className="h-7 w-7 text-tejas-saffron" aria-hidden />
             <h2 id="schools-heading" className="mt-3 text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Schools register their students</h2>
             <p className="mt-4 text-tejas-muted leading-relaxed">
-              TEJAS is organised through schools. The coordinator uploads one student sheet and selects the streams. The school collects ₹150 for each student-stream, retains ₹30, and remits ₹120 to the school-registration account. Printed books and the ₹49 e-book are separate payments. The school registration form does not charge either of them.
+              TEJAS is organised through schools. The coordinator uploads one student sheet and selects the streams. The school collects ₹150 for each student-stream, retains ₹30, and remits ₹120 to the school-registration account. The ₹49 e-book is a separate payment; the school registration form does not charge it.
             </p>
             <p className="mt-3 text-sm text-tejas-muted">{currentCycle.administeredBy.en}.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -323,7 +352,7 @@ export function HomeLanding() {
                     <Link href="/learn">Open student portal</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-                    <Link href="/prepare/ebook">E-book and mock tests</Link>
+                    <Link href="/learn">E-book and mock tests</Link>
                   </Button>
                 </>
               )}

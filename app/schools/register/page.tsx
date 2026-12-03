@@ -112,7 +112,7 @@ export default function SchoolRegisterPage() {
               <Link href="/schools/register/individual" className="font-semibold text-tejas-blue underline">
                 individual registration
               </Link>{" "}
-              (₹150 per stream, no school share). Printed-book orders are not offered in this release.
+              (₹150 per stream, no school share).
             </p>
             <SchoolRegistrationForm />
             <aside className="mt-8 grid gap-4 md:grid-cols-2">
@@ -142,9 +142,6 @@ export default function SchoolRegisterPage() {
                 <h2 className="text-lg font-bold text-tejas-blue">After you submit</h2>
                 <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
                   The confirmation page shows the registration reference and the net amount payable to TEJAS. The school retains its share. Payment proof, when that step is open, is uploaded against that net amount. Submitting this form does not by itself mark a payment as verified.
-                </p>
-                <p className="mt-4 text-sm">
-                  <Link href="/schools/register/review" className="font-semibold text-tejas-blue underline">Owner review</Link>
                 </p>
               </div>
             </aside>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { brand } from "@/design-system/tokens";
 
 const defaultDescription =
-  "TEJAS — Bharat's National Talent Development Ecosystem by the Department of Holistic Education. Olympiads, assessments, scholarships, and learning pathways for students across Bharat.";
+  "TEJAS Olympiad 2026–27 by DHE — Maths & English (Classes 3–10), Future Tech (6–10). Exams 9–11 Dec 2026; results 12 Jan 2027.";
 
 export const siteConfig = {
   name: brand.name,
@@ -38,7 +38,6 @@ export function createMetadata({
       canonical: url,
       languages: {
         en: url,
-        hi: `${url}?lang=hi`,
       },
     },
     openGraph: {
@@ -64,12 +63,10 @@ export function createMetadata({
     keywords: [
       "TEJAS",
       "TEJAS Olympiad",
-      "talent assessment Bharat",
-      "national olympiad",
       "Department of Holistic Education",
       "student olympiad",
       "mock tests",
-      "scholarships",
+      "e-books",
     ],
   };
 }

@@ -18,6 +18,13 @@ export const metadata = createMetadata({
 
 const STREAM_ORDER: StreamId[] = ["english", "mathematics", "technology"];
 
+function closedTestLabel(test: { attempts: number; latestScore: number | null | undefined }, canReadBook: boolean): string {
+  if (test.attempts > 0) {
+    return test.latestScore != null ? "Completed" : "Time ran out — ask support for a retake";
+  }
+  return canReadBook ? "Not open yet" : "Locked — payment not verified for this book";
+}
+
 export default async function DashboardPage() {
   const student = await currentStudent();
   if (!student) redirect("/learn/login");
@@ -37,6 +44,7 @@ export default async function DashboardPage() {
       canReadBook: book.canRead,
     })),
   );
+  const testTitleById = new Map(mockTests.map((test) => [test.id, test.title]));
   const paidNames = view.paidStreams.map((id) => streamById(id).name);
   const pendingOptions = view.purchaseOptions.filter((item) => item.status === "pending" || item.status === "available");
 
@@ -130,7 +138,7 @@ export default async function DashboardPage() {
                         {test.canStart ? (
                           <Link className="font-semibold text-tejas-blue underline" href={`/learn/tests/${test.id}`}>Open test</Link>
                         ) : (
-                          <span className="text-tejas-muted">Not open</span>
+                          <span className="text-tejas-muted">{closedTestLabel(test, book.canRead)}</span>
                         )}
                       </li>
                     ))}
@@ -161,7 +169,7 @@ export default async function DashboardPage() {
                     {test.canStart ? (
                       <Link className="font-semibold text-tejas-blue underline" href={`/learn/tests/${test.id}`}>Open test</Link>
                     ) : (
-                      <span className="text-tejas-muted">{test.canReadBook ? "Not open" : "Locked with book"}</span>
+                      <span className="text-tejas-muted">{closedTestLabel(test, test.canReadBook)}</span>
                     )}
                   </li>
                 ))}
@@ -181,7 +189,7 @@ export default async function DashboardPage() {
             <BuyMoreStreams options={view.purchaseOptions} />
             {pendingOptions.length > 0 ? (
               <p className="text-sm text-tejas-muted">
-                Ready to pay? Open <Link className="font-semibold text-tejas-blue underline" href="/learn/pay">Payment</Link> to transfer the total for your selected unpaid streams.
+                Ready to pay? Open <Link className="font-semibold text-tejas-blue underline" href="/learn/pay">Payment</Link> and pay ₹49 for each subject separately — one transfer and one UTR per subject.
               </p>
             ) : null}
           </section>
@@ -191,15 +199,18 @@ export default async function DashboardPage() {
           <article className="rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas">
             <h2 className="text-xl font-bold">Your attempts</h2>
             <ul className="mt-3 space-y-2 text-sm">
-              {view.history.map((attempt) => (
-                <li key={attempt.id}>
-                  {attempt.status === "submitted" ? (
-                    <Link className="font-semibold text-tejas-blue underline" href={`/learn/attempts/${attempt.id}`}>{attempt.testId}: {attempt.score}/{attempt.maxScore}</Link>
-                  ) : (
-                    <span>{attempt.testId}: {attempt.status}</span>
-                  )}
-                </li>
-              ))}
+              {view.history.map((attempt) => {
+                const title = testTitleById.get(attempt.testId) ?? attempt.testId;
+                return (
+                  <li key={attempt.id}>
+                    {attempt.status === "submitted" ? (
+                      <Link className="font-semibold text-tejas-blue underline" href={`/learn/attempts/${attempt.id}`}>{title}: {attempt.score}/{attempt.maxScore}</Link>
+                    ) : (
+                      <span>{title}: {attempt.status === "expired" ? "Time ran out — ask support for a retake" : attempt.status === "open" ? "In progress" : attempt.status}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </article>
         ) : null}

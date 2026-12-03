@@ -96,7 +96,8 @@ test("the three Olympiad pages use the result sentence and do not publish a syll
   assert.match(readFileSync("content/olympiads/mathematics.ts", "utf8"), /Classes 3–10/);
   assert.match(readFileSync("content/olympiads/technology.ts", "utf8"), /Classes 6–10/);
   assert.match(readFileSync("data/faq.ts", "utf8"), /Results to be declared on 12 January 2027/);
-  assert.match(readFileSync("data/faq.ts", "utf8"), /Enter one PAN on the school form/);
+  // Master List J3: PAN form-filling instructions are removed from the FAQ.
+  assert.equal(readFileSync("data/faq.ts", "utf8").includes("Enter one PAN on the school form"), false);
   assert.match(form, /If a student participates in two or more TEJAS streams, enter the student&apos;s details separately for each stream in separate rows\. Each stream entry will be considered a separate registration, and the registration fee will be charged separately for each stream\./);
 });
 

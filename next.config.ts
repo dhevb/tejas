@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/olympiads/future-tech", destination: "/olympiads/technology", permanent: false },
+      // Master List F3/O5: retired pages redirect permanently (308).
+      { source: "/prepare/ebook", destination: "/learn", permanent: true },
+      { source: "/beta", destination: "/contact", permanent: true },
+      // Master List G3: coming-soon subjects have no indexable pages this cycle.
+      { source: "/olympiads/science", destination: "/olympiads", permanent: true },
+      { source: "/olympiads/hindi", destination: "/olympiads", permanent: true },
+      { source: "/olympiads/sanskrit", destination: "/olympiads", permanent: true },
+      { source: "/olympiads/gk", destination: "/olympiads", permanent: true },
+      { source: "/olympiads/ai", destination: "/olympiads", permanent: true },
+      { source: "/olympiads/coding", destination: "/olympiads", permanent: true },
+      { source: "/olympiads/innovation", destination: "/olympiads", permanent: true },
     ];
   },
   images: {

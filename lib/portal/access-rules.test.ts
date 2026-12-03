@@ -83,6 +83,8 @@ test("no printed-book workflow remains in fee helpers for the current release", 
   assert.equal(fee.PRINTED_BOOKS_AVAILABLE, false);
   assert.equal(fee.calculateFee(1, { printedBooks: 9 }).printedBooks, 0);
   const form = await import("node:fs").then((fs) => fs.readFileSync("app/schools/register/school-registration-form.tsx", "utf8"));
-  assert.match(form, /Printed-book orders are not offered/);
+  // Master List A17: printed-book mentions are removed from current-cycle copy.
+  assert.equal(form.includes("Printed-book orders are not offered"), false);
+  assert.equal(form.includes("Printed books are not offered"), false);
   assert.equal(form.includes("/schools/books"), false);
 });

@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PublicationStatus } from "@/components/portal/PublicationStatus";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ebookProductJsonLd } from "@/lib/seo/json-ld";
 import { SyllabusQuickLinks } from "@/components/shared/SyllabusQuickLinks";
 import { createMetadata } from "@/config/seo";
 import { currentCycle } from "@/content/current-cycle";
@@ -64,7 +66,7 @@ const journey = [
     icon: KeyRound,
     titleEn: "Report payment (UTR)",
     bodyEn:
-      "After the bank transfer, enter the UTR / transaction reference on the payment page for that stream. Example only (not a real payment): UTR 123456789012. Do not invent or reuse a UTR, and do not submit the same payment repeatedly.",
+      "After the bank transfer, enter the UTR and upload the payment screenshot on the payment page for that stream. Example only (not a real payment): UTR 123456789012. Do not invent or reuse a UTR, and do not submit the same payment repeatedly.",
   },
   {
     n: "6",
@@ -124,6 +126,7 @@ const mistakes = [
 export default function LearnHomePage() {
   return (
     <div className="bg-tejas-ivory">
+      <JsonLd data={ebookProductJsonLd()} />
       <section className="bg-tejas-blue text-white">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-tejas-gold">Student portal · parent guide</p>
@@ -210,6 +213,14 @@ export default function LearnHomePage() {
             );
           })}
         </ol>
+        <div className="mt-6 rounded-3xl border border-tejas-border bg-tejas-ivory p-5 text-sm leading-relaxed text-tejas-ink sm:p-6">
+          <h3 className="font-bold text-tejas-blue">Before you start — portal rules</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>One account works on one device at a time. Signing in on a second device signs out the first.</li>
+            <li>Mock tests: 30 minutes, one attempt. Do not close the test page while a test is running.</li>
+            <li>Payment opens only the subject you paid for. Pay ₹49 for each subject separately.</li>
+          </ul>
+        </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8" aria-labelledby="publication-heading">

@@ -69,9 +69,9 @@ test("L1/L2: portal guidance uses verified payment wording", () => {
   assert.match(learn, /Mock tests: 30 minutes, one attempt/);
   const dashboard = read("app/learn/dashboard/page.tsx");
   assert.match(dashboard, /pay ₹49 for each subject separately/);
-  // Dependency: PR #108 owns the dashboard OCR-copy correction; this branch
-  // must not duplicate it.
-  assert.match(dashboard, /screenshot OCR automatic approval/);
+  // Dependency: PR #108 owns the dashboard OCR-copy correction. On the
+  // integrated tree its corrected wording must be present instead.
+  assert.match(dashboard, /Reading opens after a staff member verifies your payment\./);
 });
 
 test("L4: dashboard shows readable test names and status reasons", () => {

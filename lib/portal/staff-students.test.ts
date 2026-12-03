@@ -84,33 +84,33 @@ test("owner retake grant unlocks one more attempt and stays auditable", async ()
       email: "retake@example.test",
       schoolName: "Retake School",
       password: "password12",
-      streamId: "mathematics",
-      classLevel: 5,
+      streamId: "technology",
+      classLevel: 7,
     });
     assert.equal(created.ok, true);
     if (!created.ok) return;
     assert.equal((await reportPayment(created.student.id, "UTRRETAKE0001")).ok, true);
-    assert.equal((await reviewPayment({ actor: "owner", studentId: created.student.id, bookId: "mat-class-05", decision: "verified", note: "Bank credit checked." })).ok, true);
-    assert.equal((await setPublication({ actor: "owner", kind: "book", id: "mat-class-05", status: "published", reason: "Publish for retake workflow test." })).ok, true);
-    assert.equal((await setPublication({ actor: "owner", kind: "test", id: "mat-c05-mt01", status: "published", reason: "Publish for retake workflow test." })).ok, true);
+    assert.equal((await reviewPayment({ actor: "owner", studentId: created.student.id, bookId: "ft-book-1", decision: "verified", note: "Bank credit checked." })).ok, true);
+    assert.equal((await setPublication({ actor: "owner", kind: "book", id: "ft-book-1", status: "published", reason: "Publish for retake workflow test." })).ok, true);
+    assert.equal((await setPublication({ actor: "owner", kind: "test", id: "ft-b1-mt01", status: "published", reason: "Publish for retake workflow test." })).ok, true);
 
     const student = await readStudent(created.student.id);
     assert.ok(student);
     if (!student) return;
-    const first = await startAttempt(student, "mat-c05-mt01");
+    const first = await startAttempt(student, "ft-b1-mt01");
     assert.equal(first.ok, true);
     if (!first.ok) return;
     assert.equal((await submitAttempt(student, first.attemptId, {})).ok, true);
 
-    const blocked = await startAttempt(student, "mat-c05-mt01");
+    const blocked = await startAttempt(student, "ft-b1-mt01");
     assert.equal(blocked.ok, false);
 
-    const shortReason = await approveRetake({ actor: "owner", studentId: student.id, testId: "mat-c05-mt01", reason: "short" });
+    const shortReason = await approveRetake({ actor: "owner", studentId: student.id, testId: "ft-b1-mt01", reason: "short" });
     assert.equal(shortReason.ok, false);
-    const granted = await approveRetake({ actor: "owner", studentId: student.id, testId: "mat-c05-mt01", reason: "Student reported a power cut during the first attempt." });
+    const granted = await approveRetake({ actor: "owner", studentId: student.id, testId: "ft-b1-mt01", reason: "Student reported a power cut during the first attempt." });
     assert.equal(granted.ok, true);
 
-    const second = await startAttempt(student, "mat-c05-mt01");
+    const second = await startAttempt(student, "ft-b1-mt01");
     assert.equal(second.ok, true);
     if (!second.ok) return;
     assert.notEqual(second.attemptId, first.attemptId);

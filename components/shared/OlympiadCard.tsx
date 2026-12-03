@@ -38,6 +38,8 @@ interface OlympiadCardProps {
   grades: string;
   registrationOpen?: boolean;
   status?: "active" | "coming-soon" | "past";
+  /** Master List G4: one-line verified facts shown on the listing cards. */
+  facts?: string;
   className?: string;
 }
 
@@ -51,6 +53,7 @@ export function OlympiadCard({
   grades,
   registrationOpen = true,
   status,
+  facts,
   className,
 }: OlympiadCardProps) {
   const Icon = iconMap[icon] ?? BookOpen;
@@ -85,6 +88,7 @@ export function OlympiadCard({
         {description}
       </p>
       <p className="mt-4 text-xs font-medium text-tejas-blue">{grades}</p>
+      {facts ? <p className="mt-2 text-xs leading-relaxed text-tejas-muted">{facts}</p> : null}
     </Link>
   );
 }

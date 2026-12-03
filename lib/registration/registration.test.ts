@@ -1327,7 +1327,7 @@ test("public pages do not post feedback to a third party or keep a bare hash lin
   assert.equal(contact.includes("<form"), false);
   assert.equal(readFileSync("components/layout/TejasNavbar.tsx", "utf8").includes("SearchBox"), false);
   assert.match(readFileSync("next.config.ts", "utf8"), /\/olympiads\/future-tech/);
-  // Master List O5: /beta is removed and redirects to /contact.
+  // Master List O5/G3: /beta is removed and redirects to /contact.
   assert.equal(existsSync("app/beta/page.tsx"), false);
   assert.equal(formatDisplayDate("2026-12-10"), "10 December 2026");
   assert.equal(formatDisplayDate("2025-10-13"), "13 October 2025");

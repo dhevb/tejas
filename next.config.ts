@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/olympiads/future-tech", destination: "/olympiads/technology", permanent: false },
+      // Master List F3/O5: retired pages redirect permanently (308).
+      { source: "/prepare/ebook", destination: "/learn", permanent: true },
+      { source: "/beta", destination: "/contact", permanent: true },
     ];
   },
   images: {

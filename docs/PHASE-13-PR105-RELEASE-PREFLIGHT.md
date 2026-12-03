@@ -58,7 +58,7 @@ Held migration: `supabase/held-migrations/20261203000300_tejas_learn_redeem_pass
 - **Transaction / partial failure:** Single `create or replace function` statement — atomic; failure leaves any previous definition intact.
 - **Re-running:** Idempotent — applying the draft twice succeeded (§5).
 - **Lock behaviour:** The advisory lock is transaction-scoped and released at commit/rollback; it cannot deadlock unrelated redemptions (per-token keys).
-- **Ownership / grants:** Function owner is the applying role; EXECUTE is granted to `service_role` only and must be re-verified after apply (runbook step 5).
+- **Ownership / grants:** Function owner is the applying role; EXECUTE is granted to `service_role` only and must be re-verified after apply (runbook step 7).
 - **Rollback:** `drop function public.tejas_learn_redeem_password_reset(text, text, text);` — verified non-destructive: passwords, sessions and audit history are untouched; already-completed redemptions stay completed (they were legitimate). Already-issued, unexpired tokens are **not** destroyed by rollback; they simply cannot redeem while the function is absent (fail-closed 503) and work again if the function is restored before their 30-minute expiry.
 - **Legacy fallback retirement:** Completed in code (`30677f6`). No separate "disable" step is needed; if the migration is rolled back, redemption becomes unavailable rather than unsafe.
 
@@ -86,7 +86,7 @@ Result: **18 PASS, 0 FAIL.**
 
 - Live RPC execution on Preview/Production Supabase — scheduled post-apply (runbook steps 7–10).
 - Runtime "RPC unavailable → 503" over live HTTP — verified by code inspection, typecheck and tests (266/266 PASS), not by a live outage simulation.
-- PostgREST-level permission denial — SQL-level privilege denial is proven (§5.1); REST-level equivalent is checked in runbook step 5.
+- PostgREST-level permission denial — SQL-level privilege denial is proven (§5.1); REST-level equivalent is checked in runbook step 7.
 
 ### 5.4 Branch verification (PR #105 head `30677f6`)
 
@@ -109,7 +109,7 @@ Consequences:
 
 **Step 3 — Merge.** Actor: Owner. Preconditions: Step 2 approval; `vercel.json` gate confirmed unchanged; PR still MERGEABLE with no new commits since approval. Evidence: merge commit SHA on `main`. Pass: merged with green checks and the merged tree identical to the approved head. Stop: conflicts, failing CI, or head moved after approval → return to Step 1.
 
-**Step 4 — Deployment verification.** Actor: Owner/operator. Preconditions: Step 3. Note: the main-branch automatic deployment gate stays in force; production promotion is a separate explicit Owner action and the gate must not be silently changed. Evidence: production deployment commit == merge commit; production HTTP 200; login page exposes the password-recovery entry point. Pass: all three match. Stop: wrong commit or missing entry point → do not promote/announce.
+**Step 4 — Deployment verification.** Actor: Owner/operator. Preconditions: Step 3. Note: the main-branch automatic deployment gate stays in force; production promotion is a separate explicit Owner action and the gate must not be silently changed. Evidence: production deployment commit == merge commit; production HTTP 200; /learn/reset page loads and the staff console exposes the reset-issue action. Pass: all three match. Stop: wrong commit or missing entry point → do not promote/announce.
 
 **Step 5 — Schema precondition check (read-only).** Actor: operator. Preconditions: Step 4 (or, if the Owner prefers, before Step 4). Evidence: read-only query output confirming `tejas_learn_students.password_salt` and `session_version` exist and `tejas_learn_audit` matches §4. Pass: all columns present. Stop: any missing column → do not apply the migration; escalate to Owner.
 

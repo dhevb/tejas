@@ -59,6 +59,16 @@ import {
   type AnalyticsTestInfo,
 } from "@/lib/portal/staff-analytics";
 import { deriveQualityFlags } from "@/lib/portal/staff-quality";
+import type { PaidExportSourceRow } from "@/lib/portal/staff-paid-export";
+import {
+  findRedeemableReset,
+  hashResetToken,
+  maskMobile,
+  newResetToken,
+  RESET_TOKEN_TTL_MINUTES,
+} from "@/lib/portal/staff-password-reset";
+import { planStreamCorrection } from "@/lib/portal/staff-stream-correction";
+import { reconcilePayments } from "@/lib/portal/staff-reconciliation";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
@@ -426,8 +436,77 @@ export async function authenticate(emailInput: unknown, password: unknown): Prom
   }
   const db = await readDb();
   const student = db.students.find((item) => item.email === email);
-  if (!student || !passwordMatches(password, student.passwordSalt, student.passwordHash)) return { ok: false, error: "The email or password was not accepted." };
+  if (!student) {
+    // Timing equalisation: unknown emails pay the same scrypt cost as known
+    // ones, so login timing does not reveal registered addresses.
+    passwordMatches(password, DUMMY_PASSWORD_SALT, DUMMY_PASSWORD_HASH);
+    return { ok: false, error: "The email or password was not accepted." };
+  }
+  if (!passwordMatches(password, student.passwordSalt, student.passwordHash)) return { ok: false, error: "The email or password was not accepted." };
   return { ok: true, student: toPublicStudent(student) };
+}
+
+const DUMMY_PASSWORD_SALT = "0".repeat(32);
+const DUMMY_PASSWORD_HASH = hashPassword("tejas-timing-equalisation", DUMMY_PASSWORD_SALT).hash;
+
+/** Owner-issued, single-use password reset (Master Audit Req B). Token shown once; only its hash is stored. */
+export async function issuePasswordReset(input: {
+  actor: string;
+  studentId: string;
+  reason: string;
+}): Promise<{ ok: true; token: string; expiresAt: string } | { ok: false; error: string }> {
+  const reason = input.reason.trim();
+  if (reason.length < 10) return { ok: false, error: "Record why this reset is issued (at least 10 characters)." };
+  const mode = portalPersistence();
+  if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  if (mode === "remote") {
+    const { remoteIssuePasswordReset } = await import("@/lib/portal/remote-store");
+    return remoteIssuePasswordReset({ ...input, reason });
+  }
+  return withLock(async () => {
+    const db = await readDb();
+    const student = db.students.find((item) => item.id === input.studentId);
+    if (!student) return { ok: false as const, error: "Account not found." };
+    const token = newResetToken();
+    const expiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MINUTES * 60 * 1000).toISOString();
+    db.audit.push(event(input.actor, "password-reset-issued", student.id, reason, null, { tokenHash: hashResetToken(token), expiresAt }));
+    await writeDb(db);
+    return { ok: true as const, token, expiresAt };
+  });
+}
+
+/** Redeem a staff-issued reset token. Bumps sessionVersion: every existing session is signed out (one-device rule preserved). */
+export async function redeemPasswordReset(input: {
+  token: string;
+  newPassword: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (typeof input.token !== "string" || input.token.trim().length < 20) {
+    return { ok: false, error: "This reset link is invalid or has expired." };
+  }
+  if (!passwordIsAcceptable(input.newPassword)) {
+    return { ok: false, error: "Choose a password of 8–72 characters (no leading or trailing spaces)." };
+  }
+  const tokenHash = hashResetToken(input.token);
+  const mode = portalPersistence();
+  if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  if (mode === "remote") {
+    const { remoteRedeemPasswordReset } = await import("@/lib/portal/remote-store");
+    return remoteRedeemPasswordReset({ tokenHash, newPassword: input.newPassword });
+  }
+  return withLock(async () => {
+    const db = await readDb();
+    const verdict = findRedeemableReset(db.audit, tokenHash, new Date());
+    if (!verdict.ok) return { ok: false as const, error: verdict.error };
+    const student = db.students.find((item) => item.id === verdict.studentId);
+    if (!student) return { ok: false as const, error: "This reset link is invalid or has expired." };
+    const next = hashPassword(input.newPassword);
+    student.passwordHash = next.hash;
+    student.passwordSalt = next.salt;
+    student.sessionVersion += 1;
+    db.audit.push(event("student", "password-reset-completed", student.id, "Password reset completed with a staff-issued link.", null, { tokenHash }));
+    await writeDb(db);
+    return { ok: true as const };
+  });
 }
 
 export async function readStudent(id: string): Promise<PortalStudent | null> {
@@ -560,6 +639,26 @@ export async function correctRegistration(input: {
   if (!input.streamId && input.classLevel === undefined) return { ok: false, error: "Choose the corrected stream or class." };
   const mode = portalPersistence();
   if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  // Paid-account guard: the legacy correction supersedes every entitlement
+  // and re-bills the student. A stream change for a student with a verified
+  // payment must go through the payment-safe correction, which preserves
+  // the payment, attempts and history (Master Audit Req C).
+  if (input.streamId) {
+    const current = await readStudent(input.studentId);
+    if (current && input.streamId !== current.streamId) {
+      const hasVerified = mode === "remote"
+        ? await (await import("@/lib/portal/remote-store")).remoteHasVerifiedEntitlement(input.studentId)
+        : (await readDb()).entitlements.some(
+            (item) => item.studentId === input.studentId && item.status === "verified",
+          );
+      if (hasVerified) {
+        return {
+          ok: false,
+          error: "This student has a verified payment. Use the payment-safe stream correction so the payment, attempts and history are preserved.",
+        };
+      }
+    }
+  }
   if (mode === "remote") {
     const student = await readStudent(input.studentId);
     if (!student) return { ok: false, error: "Account not found." };
@@ -619,6 +718,112 @@ export async function correctRegistration(input: {
     db.audit.push(event(input.actor, "correct-registration", student.id, reason, before, { streamId: nextStream, classLevel: nextClass }));
     await writeDb(db);
     return { ok: true as const, student: toPublicStudent(student) };
+  });
+}
+
+/**
+ * Payment-safe stream/class correction (Master Audit Req C).
+ *
+ * Allocates an existing verified payment to the correct book. The original
+ * payment row is never edited; the original stream is retained unless the
+ * Owner explicitly chooses to move the source payment (keepOriginal=false),
+ * in which case only the source entitlement is superseded. Attempts and
+ * audit history are untouched. The grant never carries the source UTR, so
+ * the one-UTR-one-entitlement rule is preserved even for ₹98 payments.
+ */
+export async function applyStreamCorrection(input: {
+  actor: string;
+  studentId: string;
+  newStreamId?: StreamId;
+  newClassLevel?: number;
+  keepOriginal: boolean;
+  reason: string;
+}): Promise<{ ok: true; grantedBookId: string; sourceBookId: string } | { ok: false; error: string }> {
+  const reason = input.reason.trim();
+  if (reason.length < 10) return { ok: false, error: "Record a correction reason of at least 10 characters." };
+  if (!input.newStreamId && input.newClassLevel === undefined) {
+    return { ok: false, error: "Choose the correct stream or class." };
+  }
+  const mode = portalPersistence();
+  if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
+  const student = await readStudent(input.studentId);
+  if (!student) return { ok: false, error: "Account not found." };
+  const nextStream = input.newStreamId ?? student.streamId;
+  const nextClass = input.newClassLevel ?? student.classLevel;
+  if (nextStream === student.streamId && nextClass === student.classLevel) {
+    return { ok: false, error: "The account is already on that stream and class." };
+  }
+  if (!streamAcceptsClass(nextStream, nextClass)) {
+    return { ok: false, error: "That class is not offered for the selected stream." };
+  }
+  const quote = quoteFee(loadCatalog(), nextStream, nextClass);
+  const targetBookId = quote.status === "payable" ? quote.bookId : null;
+  const includedMockTests = quote.status === "payable" ? quote.includedMockTests : 0;
+  if (mode === "remote") {
+    const { remoteApplyStreamCorrection } = await import("@/lib/portal/remote-store");
+    return remoteApplyStreamCorrection({
+      actor: input.actor,
+      studentId: input.studentId,
+      fromStream: student.streamId,
+      fromClass: student.classLevel,
+      toStream: nextStream,
+      toClass: nextClass,
+      targetBookId,
+      includedMockTests,
+      keepOriginal: input.keepOriginal,
+      reason,
+    });
+  }
+  return withLock(async () => {
+    const db = await readDb();
+    const record = db.students.find((item) => item.id === input.studentId);
+    if (!record) return { ok: false as const, error: "Account not found." };
+    const active = db.entitlements.filter((item) => item.studentId === record.id && item.status !== "superseded");
+    const plan = planStreamCorrection({
+      targetBookId,
+      entitlements: active.map((item) => ({
+        bookId: item.bookId,
+        status: item.status,
+        amountInr: item.amountInr,
+        transactionReference: item.transactionReference,
+      })),
+    });
+    if (!plan.ok) return { ok: false as const, error: plan.error };
+    const sourceRow = active.find((item) => item.bookId === plan.source.bookId && item.status === "verified");
+    const now = new Date().toISOString();
+    db.entitlements.push({
+      id: randomUUID(),
+      studentId: record.id,
+      bookId: plan.targetBookId,
+      amountInr: 49,
+      includedMockTests,
+      mockTestAmountInr: 0,
+      status: "verified",
+      transactionReference: null,
+      reportedAt: null,
+      verifiedAt: now,
+      verifiedBy: input.actor,
+      note: `Owner stream correction: covered by the verified payment on ${plan.source.bookId}${plan.sourceIsCombined ? " (combined payment above ₹49)" : ""}. Not a new payment.`,
+    });
+    if (!input.keepOriginal && sourceRow) {
+      sourceRow.status = "superseded";
+      sourceRow.note = `${sourceRow.note ? `${sourceRow.note} ` : ""}Re-allocated by Owner stream correction to ${plan.targetBookId}; payment history preserved.`;
+    }
+    const before = { streamId: record.streamId, classLevel: record.classLevel };
+    record.streamId = nextStream;
+    record.classLevel = nextClass;
+    db.audit.push(
+      event(input.actor, "correct-stream", record.id, reason, before, {
+        streamId: nextStream,
+        classLevel: nextClass,
+        grantedBookId: plan.targetBookId,
+        sourceBookId: plan.source.bookId,
+        sourceIsCombined: plan.sourceIsCombined,
+        keepOriginal: input.keepOriginal,
+      }),
+    );
+    await writeDb(db);
+    return { ok: true as const, grantedBookId: plan.targetBookId, sourceBookId: plan.source.bookId };
   });
 }
 
@@ -828,12 +1033,12 @@ export async function reportPaymentWithScreenshot(
     // advisory for staff review only — it never verifies an e-book payment.
     // Every submission is queued as "reported" until a staff member verifies
     // or rejects it. The OCR checks stay visible to staff via the note/audit.
-    if (decision.outcome === "automatic") {
+    if (decision.outcome === "match") {
       decision = {
         ...decision,
         outcome: "exception",
         approvalMethod: "pending_exception",
-        reason: `${decision.reason} Held for staff verification — automatic approval is disabled, so this payment is queued as reported.`,
+        reason: `${decision.reason} Held for staff verification — OCR matches never confirm a payment, so this submission is queued as reported.`,
       };
     }
     if (mode === "remote") {
@@ -1507,10 +1712,99 @@ export async function staffPaymentsQueue(query: StaffPaymentsQuery) {
   return queryStaffPayments(rows, claims, query);
 }
 
+/** Owner payment↔entitlement reconciliation (Master Audit Req D). Read-only. */
+export async function staffReconciliation() {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  const catalog = loadCatalog();
+  const books = catalog.books.map((book) => ({
+    bookId: book.id,
+    streamId: book.streamId as string,
+    assignedClasses: book.assignedClasses,
+  }));
+  if (mode === "remote") {
+    const { remoteStaffReconciliationRows } = await import("@/lib/portal/remote-store");
+    return reconcilePayments(await remoteStaffReconciliationRows(), books);
+  }
+  const db = await readDb();
+  const byId = new Map(db.students.map((student) => [student.id, student]));
+  return reconcilePayments(
+    db.entitlements.flatMap((item) => {
+      const student = byId.get(item.studentId);
+      if (!student) return [];
+      return [{
+        studentId: item.studentId,
+        studentName: student.fullName,
+        email: student.email,
+        classLevel: student.classLevel,
+        studentStreamId: student.streamId as string,
+        bookId: item.bookId,
+        status: item.status,
+        amountInr: item.amountInr,
+        transactionReference: item.transactionReference,
+        verifiedBy: item.verifiedBy,
+        note: item.note,
+      }];
+    }),
+    books,
+  );
+}
+
 /** Owner-only unpaid e-book fee export (Phase B). Read-only. */
 export async function staffUnpaidPaymentsCsv(): Promise<string> {
   const { rows } = await staffPaymentRows();
   return staffUnpaidCsv(rows);
+}
+
+/** Source rows (incl. school) for the Owner paid-students export (Master Audit Req A). */
+export async function staffPaidExportSourceRows(): Promise<PaidExportSourceRow[]> {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  if (mode === "remote") {
+    const { remoteStaffPaidExportRows } = await import("@/lib/portal/remote-store");
+    return remoteStaffPaidExportRows();
+  }
+  const db = await readDb();
+  const studentById = new Map(db.students.map((student) => [student.id, student]));
+  const out: PaidExportSourceRow[] = [];
+  for (const item of db.entitlements) {
+    if (item.status === "superseded") continue;
+    const student = studentById.get(item.studentId);
+    if (!student) continue;
+    out.push({
+      studentId: item.studentId,
+      studentName: student.fullName,
+      email: student.email,
+      schoolName: student.schoolName,
+      streamId: student.streamId,
+      classLevel: student.classLevel,
+      bookId: item.bookId,
+      status: item.status,
+      amountInr: item.amountInr,
+      transactionReference: item.transactionReference,
+      reportedAt: item.reportedAt,
+      verifiedAt: item.verifiedAt,
+      verifiedBy: item.verifiedBy,
+    });
+  }
+  return out;
+}
+
+/** Audit-log every paid-student export (who, scope, row count — never row contents). */
+export async function recordStaffExportAudit(input: { actor: string; scope: string; rowCount: number }): Promise<void> {
+  const mode = portalPersistence();
+  if (mode === "unavailable") throw new PortalUnavailable();
+  const reason = `Paid students export (${input.scope}); ${input.rowCount} entitlement row(s).`;
+  if (mode === "remote") {
+    const { remoteAppendStaffAuditEvent } = await import("@/lib/portal/remote-store");
+    await remoteAppendStaffAuditEvent({ actor: input.actor, action: "export-paid-students", studentId: null, reason, after: { scope: input.scope, rowCount: input.rowCount } });
+    return;
+  }
+  await withLock(async () => {
+    const db = await readDb();
+    db.audit.push(event(input.actor, "export-paid-students", null, reason, null, { scope: input.scope, rowCount: input.rowCount }));
+    await writeDb(db);
+  });
 }
 
 export function retakeGrantsFromEvents(events: AuditEvent[], studentId: string): RetakeGrant[] {
@@ -1568,6 +1862,8 @@ export type StaffStudentDetail = {
     classLevel: number;
     createdAt: string;
     contentQa: boolean;
+    /** Masked mobile (last 4) so staff can verify a parent's identity before sharing the login ID. */
+    maskedMobile: string;
   };
   entitlements: StaffPaymentRow[];
   attempts: {
@@ -1608,6 +1904,7 @@ export async function staffStudentDetail(studentId: string): Promise<StaffStuden
       classLevel: student.classLevel,
       createdAt: student.createdAt,
       contentQa: isContentQaStudent(student),
+      maskedMobile: maskMobile(student.mobile),
     },
     entitlements: db.entitlements
       .filter((item) => item.studentId === studentId && item.status !== "superseded")

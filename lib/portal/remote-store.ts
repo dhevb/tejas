@@ -7,6 +7,7 @@ import {
   timeValidOpenAttempts,
 } from "@/lib/portal/attempt-open-integrity";
 import { isContentQaStudent, retakesAllowedFor } from "@/lib/portal/content-qa";
+import { planStreamCorrection } from "@/lib/portal/staff-stream-correction";
 import { deriveQualityFlags } from "@/lib/portal/staff-quality";
 import {
   booksForContentQa,
@@ -29,6 +30,16 @@ import {
   paidStreamIds,
 } from "@/lib/portal/entitlement-access";
 import { hashPassword, passwordMatches } from "@/lib/portal/session";
+import {
+  findRedeemableReset,
+  hashResetToken,
+  maskMobile,
+  newResetToken,
+  RESET_TOKEN_TTL_MINUTES,
+} from "@/lib/portal/staff-password-reset";
+
+const DUMMY_PASSWORD_SALT = "0".repeat(32);
+const DUMMY_PASSWORD_HASH = hashPassword("tejas-timing-equalisation", DUMMY_PASSWORD_SALT).hash;
 import { PortalUnavailable, schemaMissing, supabaseRest } from "@/lib/portal/supabase-rest";
 import { streamById, type StreamId } from "@/lib/registration/schema";
 import type { Attempt, AuditEvent, DashboardPurchaseOption, PaymentState, PortalStudent, PublicStudent } from "@/lib/portal/store";
@@ -147,7 +158,12 @@ export async function remoteAuthenticate(email: string, password: string): Promi
     if (schemaMissing(result.status, result.json)) return { ok: false, error: "The student portal tables are not ready.", unavailable: true };
     if (result.status !== 200) return { ok: false, error: "The student portal database is not available.", unavailable: true };
     const student = studentFrom(rows(result.json)[0] ?? {});
-    if (!student || !passwordMatches(password, student.passwordSalt, student.passwordHash)) return { ok: false, error: "The email or password was not accepted." };
+    if (!student) {
+      // Timing equalisation: unknown emails pay the same scrypt cost.
+      passwordMatches(password, DUMMY_PASSWORD_SALT, DUMMY_PASSWORD_HASH);
+      return { ok: false, error: "The email or password was not accepted." };
+    }
+    if (!passwordMatches(password, student.passwordSalt, student.passwordHash)) return { ok: false, error: "The email or password was not accepted." };
     return { ok: true, student: publicStudent(student) };
   } catch (error) {
     if (error instanceof PortalUnavailable) return { ok: false, error: error.message, unavailable: true };
@@ -292,6 +308,109 @@ export async function remoteEntitlementDetail(
     transactionReference:
       typeof row.transaction_reference === "string" ? row.transaction_reference : null,
   };
+}
+
+/** True when the student holds any verified entitlement (drives the paid-account correction guard). */
+export async function remoteHasVerifiedEntitlement(studentId: string): Promise<boolean> {
+  const result = await supabaseRest(
+    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=eq.verified&select=id&limit=1`,
+    { method: "GET" },
+  );
+  if (result.status !== 200) throw new PortalUnavailable();
+  return rows(result.json).length > 0;
+}
+
+/**
+ * Payment-safe stream correction (Master Audit Req C), remote store.
+ * Same rules as the file store via the shared planner; the source payment
+ * row keeps its UTR and amount — only its status may move to superseded
+ * when the Owner explicitly chose not to retain the original stream.
+ */
+export async function remoteApplyStreamCorrection(input: {
+  actor: string;
+  studentId: string;
+  fromStream: string;
+  fromClass: number;
+  toStream: string;
+  toClass: number;
+  targetBookId: string | null;
+  includedMockTests: number;
+  keepOriginal: boolean;
+  reason: string;
+}): Promise<{ ok: true; grantedBookId: string; sourceBookId: string } | { ok: false; error: string }> {
+  const entitlements = await supabaseRest(
+    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(input.studentId)}&status=neq.superseded&select=id,book_id,status,amount_inr,transaction_reference,note&order=created_at.asc`,
+    { method: "GET" },
+  );
+  if (entitlements.status !== 200) return { ok: false, error: "The correction could not be prepared." };
+  const activeRows = rows(entitlements.json);
+  const plan = planStreamCorrection({
+    targetBookId: input.targetBookId,
+    entitlements: activeRows.map((row) => ({
+      bookId: String(row.book_id),
+      status: String(row.status),
+      amountInr: typeof row.amount_inr === "number" ? row.amount_inr : 0,
+      transactionReference: asText(row.transaction_reference),
+    })),
+  });
+  if (!plan.ok) return { ok: false, error: plan.error };
+  const sourceRow = activeRows.find((row) => String(row.book_id) === plan.source.bookId && String(row.status) === "verified");
+  const inserted = await supabaseRest("/rest/v1/tejas_learn_entitlements", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      student_id: input.studentId,
+      book_id: plan.targetBookId,
+      amount_inr: 49,
+      included_mock_tests: input.includedMockTests,
+      mock_test_amount_inr: 0,
+      status: "verified",
+      transaction_reference: null,
+      verified_by: input.actor,
+      verified_at: new Date().toISOString(),
+      note: `Owner stream correction: covered by the verified payment on ${plan.source.bookId}${plan.sourceIsCombined ? " (combined payment above ₹49)" : ""}. Not a new payment.`,
+    }),
+  });
+  if (inserted.status !== 201 && inserted.status !== 200) return { ok: false, error: "The correction could not be saved." };
+  if (!input.keepOriginal && sourceRow) {
+    const previousNote = asText(sourceRow.note) ?? "";
+    const superseded = await supabaseRest(`/rest/v1/tejas_learn_entitlements?id=eq.${encodeURIComponent(String(sourceRow.id))}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json", prefer: "return=minimal" },
+      body: JSON.stringify({
+        status: "superseded",
+        note: `${previousNote ? `${previousNote} ` : ""}Re-allocated by Owner stream correction to ${plan.targetBookId}; payment history preserved.`,
+      }),
+    });
+    if (superseded.status !== 200 && superseded.status !== 204) return { ok: false, error: "The correction could not be saved." };
+  }
+  const studentPatch = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(input.studentId)}`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({ stream_id: input.toStream, class_level: input.toClass }),
+  });
+  if (studentPatch.status !== 200 && studentPatch.status !== 204) return { ok: false, error: "The correction could not be saved." };
+  const audit = await supabaseRest("/rest/v1/tejas_learn_audit", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      actor: input.actor,
+      action_name: "correct-stream",
+      student_id: input.studentId,
+      reason: input.reason,
+      before_state: { streamId: input.fromStream, classLevel: input.fromClass },
+      after_state: {
+        streamId: input.toStream,
+        classLevel: input.toClass,
+        grantedBookId: plan.targetBookId,
+        sourceBookId: plan.source.bookId,
+        sourceIsCombined: plan.sourceIsCombined,
+        keepOriginal: input.keepOriginal,
+      },
+    }),
+  });
+  if (audit.status !== 201 && audit.status !== 200) return { ok: false, error: "The correction could not be recorded." };
+  return { ok: true, grantedBookId: plan.targetBookId, sourceBookId: plan.source.bookId };
 }
 
 /** Create unpaid entitlement rows for additional streams (service-role). No-op when a non-superseded row already exists. */
@@ -831,6 +950,86 @@ export async function remoteStaffPaymentsData(): Promise<{
   };
 }
 
+/** Source rows (incl. school) for the Owner paid-students export (Master Audit Req A). */
+export async function remoteStaffPaidExportRows(): Promise<import("@/lib/portal/staff-paid-export").PaidExportSourceRow[]> {
+  const [entitlements, students] = await Promise.all([
+    supabaseRest("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by&status=neq.superseded&limit=10000", { method: "GET" }),
+    supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,school_name,stream_id,class_level&limit=10000", { method: "GET" }),
+  ]);
+  if (entitlements.status !== 200 || students.status !== 200) throw new PortalUnavailable();
+  const studentById = new Map(rows(students.json).map((row) => [String(row.id), row]));
+  return rows(entitlements.json).flatMap((item) => {
+    const student = studentById.get(String(item.student_id));
+    if (!student) return [];
+    const status = String(item.status);
+    if (status !== "unpaid" && status !== "reported" && status !== "verified" && status !== "rejected") return [];
+    return [{
+      studentId: String(item.student_id),
+      studentName: asText(student.full_name) ?? "",
+      email: asText(student.email) ?? "",
+      schoolName: asText(student.school_name) ?? "",
+      streamId: asText(student.stream_id) ?? "",
+      classLevel: typeof student.class_level === "number" ? student.class_level : 0,
+      bookId: String(item.book_id),
+      status: status as "unpaid" | "reported" | "verified" | "rejected",
+      amountInr: typeof item.amount_inr === "number" ? item.amount_inr : 0,
+      transactionReference: asText(item.transaction_reference),
+      reportedAt: asText(item.reported_at),
+      verifiedAt: asText(item.verified_at),
+      verifiedBy: asText(item.verified_by),
+    }];
+  });
+}
+
+/** Append a staff audit event (remote). Used by audited exports. */
+export async function remoteAppendStaffAuditEvent(input: {
+  actor: string;
+  action: string;
+  studentId: string | null;
+  reason: string;
+  after: unknown;
+}): Promise<void> {
+  const inserted = await supabaseRest("/rest/v1/tejas_learn_audit", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      actor: input.actor,
+      action_name: input.action,
+      student_id: input.studentId,
+      reason: input.reason,
+      after_state: input.after ?? null,
+    }),
+  });
+  if (inserted.status !== 201 && inserted.status !== 200) throw new PortalUnavailable();
+}
+
+
+/** Reconciliation source rows (Master Audit Req D): active entitlements + student stream/class. */
+export async function remoteStaffReconciliationRows(): Promise<import("@/lib/portal/staff-reconciliation").ReconEntitlement[]> {
+  const [entitlements, students] = await Promise.all([
+    supabaseRest("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,verified_by,note&status=neq.superseded&limit=10000", { method: "GET" }),
+    supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,stream_id,class_level&limit=10000", { method: "GET" }),
+  ]);
+  if (entitlements.status !== 200 || students.status !== 200) throw new PortalUnavailable();
+  const studentById = new Map(rows(students.json).map((row) => [String(row.id), row]));
+  return rows(entitlements.json).flatMap((item) => {
+    const student = studentById.get(String(item.student_id));
+    if (!student) return [];
+    return [{
+      studentId: String(item.student_id),
+      studentName: asText(student.full_name) ?? "",
+      email: asText(student.email) ?? "",
+      classLevel: typeof student.class_level === "number" ? student.class_level : 0,
+      studentStreamId: asText(student.stream_id) ?? "",
+      bookId: String(item.book_id),
+      status: String(item.status),
+      amountInr: typeof item.amount_inr === "number" ? item.amount_inr : 0,
+      transactionReference: asText(item.transaction_reference),
+      verifiedBy: asText(item.verified_by),
+      note: asText(item.note),
+    }];
+  });
+}
 /** Owner-approved retake grants recorded as immutable audit events (Phase C). */
 export async function remoteRetakeGrants(studentId: string): Promise<import("@/lib/portal/staff-students").RetakeGrant[]> {
   const result = await supabaseRest(
@@ -878,10 +1077,80 @@ export async function remoteApproveRetake(input: {
   return { ok: true };
 }
 
+/** Owner-issued password reset (Master Audit Req B): token hash lives in the audit trail; plaintext returned once. */
+export async function remoteIssuePasswordReset(input: {
+  actor: string;
+  studentId: string;
+  reason: string;
+}): Promise<{ ok: true; token: string; expiresAt: string } | { ok: false; error: string }> {
+  const student = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(input.studentId)}&select=id`, { method: "GET" });
+  if (student.status !== 200) return { ok: false, error: "The reset could not be recorded." };
+  if (!rows(student.json).length) return { ok: false, error: "Account not found." };
+  const token = newResetToken();
+  const expiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MINUTES * 60 * 1000).toISOString();
+  const inserted = await supabaseRest("/rest/v1/tejas_learn_audit", {
+    method: "POST",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      actor: input.actor,
+      action_name: "password-reset-issued",
+      student_id: input.studentId,
+      reason: input.reason,
+      after_state: { tokenHash: hashResetToken(token), expiresAt },
+    }),
+  });
+  if (inserted.status !== 201 && inserted.status !== 200) return { ok: false, error: "The reset could not be recorded." };
+  return { ok: true, token, expiresAt };
+}
+
+/** Redeem a staff-issued reset token (remote). Rotates the session version so every existing session is signed out. */
+export async function remoteRedeemPasswordReset(input: {
+  tokenHash: string;
+  newPassword: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  const audit = await supabaseRest(
+    "/rest/v1/tejas_learn_audit?select=created_at,action_name,student_id,after_state&action_name=in.(password-reset-issued,password-reset-completed)&order=created_at.asc&limit=1000",
+    { method: "GET" },
+  );
+  if (audit.status !== 200) return { ok: false, error: "This reset link is invalid or has expired." };
+  const verdict = findRedeemableReset(
+    rows(audit.json).map((row) => ({
+      at: asText(row.created_at) ?? "",
+      action: asText(row.action_name) ?? "",
+      studentId: asText(row.student_id),
+      after: row.after_state ?? null,
+    })),
+    input.tokenHash,
+    new Date(),
+  );
+  if (!verdict.ok) return { ok: false, error: verdict.error };
+  const student = await remoteReadStudent(verdict.studentId);
+  if (!student) return { ok: false, error: "This reset link is invalid or has expired." };
+  const next = hashPassword(input.newPassword);
+  const patched = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(verdict.studentId)}`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json", prefer: "return=minimal" },
+    body: JSON.stringify({
+      password_hash: next.hash,
+      password_salt: next.salt,
+      session_version: student.sessionVersion + 1,
+    }),
+  });
+  if (patched.status !== 200 && patched.status !== 204) return { ok: false, error: "The password could not be updated." };
+  await remoteAppendStaffAuditEvent({
+    actor: "student",
+    action: "password-reset-completed",
+    studentId: verdict.studentId,
+    reason: "Password reset completed with a staff-issued link.",
+    after: { tokenHash: input.tokenHash },
+  });
+  return { ok: true };
+}
+
 /** Owner student detail (Phase C). Read-only. */
 export async function remoteStaffStudentDetail(studentId: string) {
   const [studentRes, entitlements, attempts, audit] = await Promise.all([
-    supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(studentId)}&select=id,full_name,email,stream_id,class_level,created_at`, { method: "GET" }),
+    supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(studentId)}&select=id,full_name,email,mobile,stream_id,class_level,created_at`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&select=book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by,note`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_attempts?student_id=eq.${encodeURIComponent(studentId)}&select=id,test_id,book_id,status,score,max_score,started_at,submitted_at&order=started_at.desc&limit=200`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_audit?student_id=eq.${encodeURIComponent(studentId)}&select=id,created_at,actor,action_name,reason&order=created_at.desc&limit=100`, { method: "GET" }),
@@ -905,6 +1174,7 @@ export async function remoteStaffStudentDetail(studentId: string) {
       classLevel: typeof studentRow.class_level === "number" ? studentRow.class_level : 0,
       createdAt: asText(studentRow.created_at) ?? "",
       contentQa: isContentQaStudent({ id: String(studentRow.id), email: asText(studentRow.email) ?? "" }),
+      maskedMobile: maskMobile(asText(studentRow.mobile)),
     },
     entitlements: rows(entitlements.json).map((item) => ({
       studentId,

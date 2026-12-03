@@ -111,7 +111,7 @@ export default async function DashboardPage() {
                     <p className="mt-4 text-sm text-tejas-muted">
                       {book.publicationStatus !== "published"
                         ? "This file stays closed until the organisation publishes it."
-                        : "Reading opens after screenshot OCR automatic approval or staff verification."}
+                        : "Reading opens after a staff member verifies your payment."}
                       {" "}
                       {book.paymentStatus === "unpaid" || book.paymentStatus === "rejected" || book.paymentStatus === "none" ? (
                         <Link className="font-semibold text-tejas-blue underline" href="/learn/pay">Go to payment</Link>

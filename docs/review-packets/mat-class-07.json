@@ -1,0 +1,503 @@
+{
+ "packetId": "review-packet-mat-class-07",
+ "bookId": "mat-class-07",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "mat-c07-mt01-19",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 19,
+   "prompt": "What is the HCF of 84 and 120?",
+   "options": [
+    {
+     "key": "A",
+     "text": "420"
+    },
+    {
+     "key": "B",
+     "text": "6"
+    },
+    {
+     "key": "C",
+     "text": "12"
+    },
+    {
+     "key": "D",
+     "text": "24"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "12",
+   "explanationDraft": "The greatest number that divides both 84 and 120 exactly is 12. So the HCF of 84 and 120 is 12. The correct answer is (C) 12.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c07-mt01-21",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 21,
+   "prompt": "What is 3.6 × 0.25?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.9"
+    },
+    {
+     "key": "B",
+     "text": "0.85"
+    },
+    {
+     "key": "C",
+     "text": "0.09"
+    },
+    {
+     "key": "D",
+     "text": "9"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "0.9",
+   "explanationDraft": "Work it out step by step: 18/5 × 1/4 = 9/10. The correct answer is (A) 0.9.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c07-mt02-12",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 12,
+   "prompt": "Which number is divisible by 11?",
+   "options": [
+    {
+     "key": "A",
+     "text": "5,083"
+    },
+    {
+     "key": "B",
+     "text": "5,092"
+    },
+    {
+     "key": "C",
+     "text": "5,072"
+    },
+    {
+     "key": "D",
+     "text": "5,082"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "5,082",
+   "explanationDraft": "A number is divisible by 11 when dividing it by 11 leaves no remainder. Only 5,082 divides exactly by 11 among the choices. The correct answer is (D) 5,082.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c07-mt02-21",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 21,
+   "prompt": "What is 7.2 ÷ 0.08?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.9"
+    },
+    {
+     "key": "B",
+     "text": "90"
+    },
+    {
+     "key": "C",
+     "text": "9"
+    },
+    {
+     "key": "D",
+     "text": "900"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "90",
+   "explanationDraft": "Work it out step by step: 36/5 ÷ 2/25 = 90. The correct answer is (B) 90.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c07-mt03-11",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 11,
+   "prompt": "What is the remainder when 100 is divided by 7?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3"
+    },
+    {
+     "key": "B",
+     "text": "1"
+    },
+    {
+     "key": "C",
+     "text": "4"
+    },
+    {
+     "key": "D",
+     "text": "2"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "2",
+   "explanationDraft": "100 ÷ 7 = 14 remainder 2, because 7 × 14 = 98 and 100 − 98 = 2. The correct answer is (D) 2.",
+   "independentVerification": "recomputed exactly (remainder) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (remainder) and matched to the stored key",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c07-mt03-21",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 21,
+   "prompt": "What is 0.6 × 0.6?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.36"
+    },
+    {
+     "key": "B",
+     "text": "1.2"
+    },
+    {
+     "key": "C",
+     "text": "3.6"
+    },
+    {
+     "key": "D",
+     "text": "0.036"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "0.36",
+   "explanationDraft": "Work it out step by step: 3/5 × 3/5 = 9/25. The correct answer is (A) 0.36.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c07-mt04-11",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 11,
+   "prompt": "Which number is divisible by both 3 and 4?",
+   "options": [
+    {
+     "key": "A",
+     "text": "154"
+    },
+    {
+     "key": "B",
+     "text": "146"
+    },
+    {
+     "key": "C",
+     "text": "156"
+    },
+    {
+     "key": "D",
+     "text": "158"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "156",
+   "explanationDraft": "A number divisible by both 3 and 4 must be divisible by their LCM, 12. Only 156 is. The correct answer is (C) 156.",
+   "independentVerification": "recomputed exactly (divisible-both) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (divisible-both) and matched to the stored key",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c07-mt04-21",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 21,
+   "prompt": "What is 4.5 ÷ 9?",
+   "options": [
+    {
+     "key": "A",
+     "text": "5"
+    },
+    {
+     "key": "B",
+     "text": "0.5"
+    },
+    {
+     "key": "C",
+     "text": "0.05"
+    },
+    {
+     "key": "D",
+     "text": "0.45"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "0.5",
+   "explanationDraft": "Work it out step by step: 9/2 ÷ 9 = 1/2. The correct answer is (B) 0.5.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c07-mt05-21",
+   "bookId": "mat-class-07",
+   "testId": "mat-c07-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 21,
+   "prompt": "What is 0.96 ÷ 1.2?",
+   "options": [
+    {
+     "key": "A",
+     "text": "8"
+    },
+    {
+     "key": "B",
+     "text": "0.8"
+    },
+    {
+     "key": "C",
+     "text": "1.08"
+    },
+    {
+     "key": "D",
+     "text": "0.08"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "0.8",
+   "explanationDraft": "Work it out step by step: 24/25 ÷ 6/5 = 4/5. The correct answer is (B) 0.8.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

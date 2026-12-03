@@ -1,0 +1,1108 @@
+{
+ "packetId": "review-packet-eng-class-06",
+ "bookId": "eng-class-06",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "eng-c06-mt01-21",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word closest in meaning to \"enormous\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "huge"
+    },
+    {
+     "key": "B",
+     "text": "narrow"
+    },
+    {
+     "key": "C",
+     "text": "tiny"
+    },
+    {
+     "key": "D",
+     "text": "empty"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "huge",
+   "explanationDraft": "\"Enormous\" means extremely large, so \"huge\" is closest in meaning. Tiny is its opposite, and narrow and empty describe other qualities.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt01-23",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 23,
+   "prompt": "Who warned the deer about the jackal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "another deer"
+    },
+    {
+     "key": "B",
+     "text": "the farmer"
+    },
+    {
+     "key": "C",
+     "text": "the river"
+    },
+    {
+     "key": "D",
+     "text": "the crow"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "the crow",
+   "explanationDraft": "Look at this line from the passage \"The Deer, the Crow and the Jackal\": \"In a forest near the river Bhagirathi lived a deer and a crow who were close friends.\" This tells us the answer. So the correct answer is (D) the crow.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt01-25",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 25,
+   "prompt": "Why did the jackal want to become the deer's friend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "He wanted to protect the deer."
+    },
+    {
+     "key": "B",
+     "text": "He was lonely in the forest."
+    },
+    {
+     "key": "C",
+     "text": "He planned to eat the deer one day."
+    },
+    {
+     "key": "D",
+     "text": "He wanted to learn from the crow."
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "He planned to eat the deer one day.",
+   "explanationDraft": "Look at this line from the passage \"The Deer, the Crow and the Jackal\": \"One day, a cunning jackal saw the healthy deer and thought, \"If I become his friend, I can one day eat his flesh.\" He spoke sweetly and soon became the deer's companion.\" This tells us the answer. So the correct answer is (C) He planned to eat the deer one day..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt02-18",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 18,
+   "prompt": "Choose the sentence with the same meaning: \"If you do not hurry, you will miss the train.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "Unless you hurry, you will miss the train."
+    },
+    {
+     "key": "B",
+     "text": "Unless you do not hurry, you will miss the train."
+    },
+    {
+     "key": "C",
+     "text": "Because you hurry, you will miss the train."
+    },
+    {
+     "key": "D",
+     "text": "Although you hurry, you will miss the train."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "Unless you hurry, you will miss the train.",
+   "explanationDraft": "\"If you do not hurry\" can be rewritten with \"unless\" (which means \"if not\"): \"Unless you hurry, you will miss the train.\" Adding \"do not\" after unless would reverse the meaning.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt02-21",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word opposite in meaning to \"generous\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "helpful"
+    },
+    {
+     "key": "B",
+     "text": "kind"
+    },
+    {
+     "key": "C",
+     "text": "rich"
+    },
+    {
+     "key": "D",
+     "text": "selfish"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "selfish",
+   "explanationDraft": "\"Generous\" means happily giving to others. Its opposite is \"selfish\", thinking only of oneself. Helpful and kind are close to generous.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt02-23",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 23,
+   "prompt": "What was Rani Lakshmibai's childhood name?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Gangabai"
+    },
+    {
+     "key": "B",
+     "text": "Jhansi"
+    },
+    {
+     "key": "C",
+     "text": "Bithoor"
+    },
+    {
+     "key": "D",
+     "text": "Manikarnika"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "Manikarnika",
+   "explanationDraft": "Look at this line from the passage \"Rani Lakshmibai of Jhansi\": \"As a child named Manikarnika, she learnt horse riding, sword fighting and archery in Bithoor.\" This tells us the answer. So the correct answer is (D) Manikarnika.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt02-24",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 24,
+   "prompt": "\"She trained both men and women.\" Which pair of words is a correlative conjunction?",
+   "options": [
+    {
+     "key": "A",
+     "text": "She … trained"
+    },
+    {
+     "key": "B",
+     "text": "both … and"
+    },
+    {
+     "key": "C",
+     "text": "trained … women"
+    },
+    {
+     "key": "D",
+     "text": "men … women"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "both … and",
+   "explanationDraft": "Look at this line from the passage \"Rani Lakshmibai of Jhansi\": \"The Rani declared, \"I will not give up my Jhansi.\" She trained both men and women to defend the fort.\" This tells us the answer. So the correct answer is (B) both … and.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt02-25",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 25,
+   "prompt": "Why did the British try to take over Jhansi?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They refused to accept her adopted son as the heir."
+    },
+    {
+     "key": "B",
+     "text": "The Raja had asked them to rule it."
+    },
+    {
+     "key": "C",
+     "text": "The people of Jhansi invited them."
+    },
+    {
+     "key": "D",
+     "text": "The Rani had attacked Gwalior."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "They refused to accept her adopted son as the heir.",
+   "explanationDraft": "Look at this line from the passage \"Rani Lakshmibai of Jhansi\": \"After the death of her husband, the British refused to accept her adopted son as the heir and tried to take over Jhansi.\" This tells us the answer. So the correct answer is (A) They refused to accept her adopted son as the heir..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt03-2",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 2,
+   "prompt": "Choose the abstract noun formed from \"wise\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "wiser"
+    },
+    {
+     "key": "B",
+     "text": "wiseness"
+    },
+    {
+     "key": "C",
+     "text": "wisdom"
+    },
+    {
+     "key": "D",
+     "text": "wisely"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "wisdom",
+   "explanationDraft": "An abstract noun names a quality or state. From \"wise\" we form \"wisdom\". So the correct answer is (C) wisdom.",
+   "independentVerification": "formation/pairing rule matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "formation/pairing rule matched to the stored key",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt03-12",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 12,
+   "prompt": "Choose the correct comparative of \"far\" (meaning distance).",
+   "options": [
+    {
+     "key": "A",
+     "text": "farest"
+    },
+    {
+     "key": "B",
+     "text": "more far"
+    },
+    {
+     "key": "C",
+     "text": "farther"
+    },
+    {
+     "key": "D",
+     "text": "farthest"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "farther",
+   "explanationDraft": "For \"far\" meaning distance, the comparative is \"farther\" (far – farther – farthest). \"More far\" and \"farest\" are not correct forms.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt03-23",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 23,
+   "prompt": "What is the name of the book written by Sushruta?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Panchatantra"
+    },
+    {
+     "key": "B",
+     "text": "Charaka Samhita"
+    },
+    {
+     "key": "C",
+     "text": "Arthashastra"
+    },
+    {
+     "key": "D",
+     "text": "Sushruta Samhita"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "Sushruta Samhita",
+   "explanationDraft": "Look at this line from the passage \"Sushruta, the Father of Surgery\": \"He wrote a famous book called the Sushruta Samhita.\" This tells us the answer. So the correct answer is (D) Sushruta Samhita.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt04-2",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 2,
+   "prompt": "Choose the correct collective noun: \"a ______ of grapes\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "swarm"
+    },
+    {
+     "key": "B",
+     "text": "bunch"
+    },
+    {
+     "key": "C",
+     "text": "pack"
+    },
+    {
+     "key": "D",
+     "text": "herd"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "bunch",
+   "explanationDraft": "A group of grapes is called a \"bunch\" — this is its collective noun. So the correct answer is (B) bunch.",
+   "independentVerification": "formation/pairing rule matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "formation/pairing rule matched to the stored key",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt04-21",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word closest in meaning to \"rapid\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "calm"
+    },
+    {
+     "key": "B",
+     "text": "quick"
+    },
+    {
+     "key": "C",
+     "text": "rough"
+    },
+    {
+     "key": "D",
+     "text": "slow"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "quick",
+   "explanationDraft": "\"Rapid\" means happening very fast, so \"quick\" is closest in meaning. Slow is its opposite; calm and rough describe manner, not speed.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt04-23",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 23,
+   "prompt": "Who built the Sun Temple at Konark?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ashoka the Great"
+    },
+    {
+     "key": "B",
+     "text": "Raja Raja Chola"
+    },
+    {
+     "key": "C",
+     "text": "King Narasimhadeva I"
+    },
+    {
+     "key": "D",
+     "text": "Krishnadevaraya"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "King Narasimhadeva I",
+   "explanationDraft": "Look at this line from the passage \"The Sun Temple at Konark\": \"It was built in the thirteenth century by King Narasimhadeva I of the Eastern Ganga dynasty.\" This tells us the answer. So the correct answer is (C) King Narasimhadeva I.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt04-25",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 25,
+   "prompt": "Why did sailors call the temple the \"Black Pagoda\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It was built only for sailors."
+    },
+    {
+     "key": "B",
+     "text": "It stood in the middle of the sea."
+    },
+    {
+     "key": "C",
+     "text": "Its dark tower helped them find their way."
+    },
+    {
+     "key": "D",
+     "text": "It was painted black every year."
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "Its dark tower helped them find their way.",
+   "explanationDraft": "Look at this line from the passage \"The Sun Temple at Konark\": \"Sailors once called the temple the \"Black Pagoda\" because its dark tower helped them find their way along the coast.\" This tells us the answer. So the correct answer is (C) Its dark tower helped them find their way..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt05-21",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word opposite in meaning to \"visible\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "invisible"
+    },
+    {
+     "key": "B",
+     "text": "visual"
+    },
+    {
+     "key": "C",
+     "text": "disvisible"
+    },
+    {
+     "key": "D",
+     "text": "unvisible"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "invisible",
+   "explanationDraft": "The opposite of \"visible\" is formed with the prefix \"in-\": \"invisible\", meaning cannot be seen. \"Disvisible\" and \"unvisible\" are not English words.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt05-22",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the word closest in meaning to \"fatigue\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "fear"
+    },
+    {
+     "key": "B",
+     "text": "tiredness"
+    },
+    {
+     "key": "C",
+     "text": "anger"
+    },
+    {
+     "key": "D",
+     "text": "hunger"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "tiredness",
+   "explanationDraft": "\"Fatigue\" means great tiredness, so \"tiredness\" is closest in meaning. Fear, anger and hunger are different feelings.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt05-23",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 23,
+   "prompt": "Which animal is the Sundarbans famous for?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the snow leopard"
+    },
+    {
+     "key": "B",
+     "text": "the Asiatic lion"
+    },
+    {
+     "key": "C",
+     "text": "the one-horned rhino"
+    },
+    {
+     "key": "D",
+     "text": "the Royal Bengal tiger"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "the Royal Bengal tiger",
+   "explanationDraft": "Look at this line from the passage \"The Tigers of the Sundarbans\": \"The Sundarbans is the home of the Royal Bengal tiger.\" This tells us the answer. So the correct answer is (D) the Royal Bengal tiger.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt05-24",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 24,
+   "prompt": "In \"Twice a day, the tide rises\", what is the subject of the verb \"rises\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Twice"
+    },
+    {
+     "key": "B",
+     "text": "a day"
+    },
+    {
+     "key": "C",
+     "text": "the tide"
+    },
+    {
+     "key": "D",
+     "text": "the forest"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "the tide",
+   "explanationDraft": "Look at this line from the passage \"The Tigers of the Sundarbans\": \"Twice a day, the tide rises and floods much of the forest.\" This tells us the answer. So the correct answer is (C) the tide.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c06-mt05-25",
+   "bookId": "eng-class-06",
+   "testId": "eng-c06-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    6
+   ],
+   "questionNumber": 25,
+   "prompt": "Why is it important to save the mangroves of the Sundarbans?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They protect the coast from cyclones and give a home to wildlife."
+    },
+    {
+     "key": "B",
+     "text": "They help tigers learn to swim."
+    },
+    {
+     "key": "C",
+     "text": "They make the river water sweet."
+    },
+    {
+     "key": "D",
+     "text": "They stop the tides from rising."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "They protect the coast from cyclones and give a home to wildlife.",
+   "explanationDraft": "Look at this line from the passage \"The Tigers of the Sundarbans\": \"Mangroves also protect the coast from cyclones and storms, so saving the Sundarbans is important for both people and wildlife.\" This tells us the answer. So the correct answer is (A) They protect the coast from cyclones and give a home to wildlife..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-06-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

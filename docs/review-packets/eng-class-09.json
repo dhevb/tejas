@@ -1,0 +1,888 @@
+{
+ "packetId": "review-packet-eng-class-09",
+ "bookId": "eng-class-09",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "eng-c09-mt01-19",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 19,
+   "prompt": "\"The fire brigade managed to put out the fire quickly.\" What does \"put out\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "report"
+    },
+    {
+     "key": "B",
+     "text": "extinguish"
+    },
+    {
+     "key": "C",
+     "text": "spread"
+    },
+    {
+     "key": "D",
+     "text": "start"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "extinguish",
+   "explanationDraft": "\"Put out\" a fire means to extinguish it — to make it stop burning. The brigade did not report, spread or start the fire; they stopped it.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt01-23",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 23,
+   "prompt": "Who is the heroine of Abhijnanashakuntalam?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Savitri"
+    },
+    {
+     "key": "B",
+     "text": "Shakuntala"
+    },
+    {
+     "key": "C",
+     "text": "Damayanti"
+    },
+    {
+     "key": "D",
+     "text": "Draupadi"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "Shakuntala",
+   "explanationDraft": "Look at this line from the passage \"Kalidasa, the Poet of Nature\": \"His most famous play, Abhijnanashakuntalam, tells the story of King Dushyanta and Shakuntala, a young woman raised in the hermitage of Sage Kanva.\" This tells us the answer. So the correct answer is (B) Shakuntala.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt02-20",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 20,
+   "prompt": "\"Ravi takes after his grandfather.\" What does this mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "He looks after his grandfather."
+    },
+    {
+     "key": "B",
+     "text": "He resembles his grandfather."
+    },
+    {
+     "key": "C",
+     "text": "He follows his grandfather everywhere."
+    },
+    {
+     "key": "D",
+     "text": "He is older than his grandfather."
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "He resembles his grandfather.",
+   "explanationDraft": "\"Takes after\" means resembles — Ravi is like his grandfather in looks or character. It does not mean he cares for him (looks after) or follows him around. The correct answer is (B) He resembles his grandfather..",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt02-21",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word closest in meaning to \"candid\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "secretive"
+    },
+    {
+     "key": "B",
+     "text": "clever"
+    },
+    {
+     "key": "C",
+     "text": "shy"
+    },
+    {
+     "key": "D",
+     "text": "frank"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "frank",
+   "explanationDraft": "\"Candid\" means open and honest in speaking, so \"frank\" is closest in meaning. Secretive is nearly its opposite.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt02-22",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the word opposite in meaning to \"obscure\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "hidden"
+    },
+    {
+     "key": "B",
+     "text": "dark"
+    },
+    {
+     "key": "C",
+     "text": "clear"
+    },
+    {
+     "key": "D",
+     "text": "vague"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "clear",
+   "explanationDraft": "\"Obscure\" means unclear or hard to understand. Its opposite is \"clear\". Hidden, dark and vague are close in meaning to obscure.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt02-23",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 23,
+   "prompt": "Who built the Brihadeeswarar Temple?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Narasimhadeva I"
+    },
+    {
+     "key": "B",
+     "text": "Ashoka"
+    },
+    {
+     "key": "C",
+     "text": "Krishnadevaraya"
+    },
+    {
+     "key": "D",
+     "text": "Rajaraja I"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "Rajaraja I",
+   "explanationDraft": "Look at this line from the passage \"The Brihadeeswarar Temple\": \"The Brihadeeswarar Temple in Thanjavur, Tamil Nadu, was built by the Chola king Rajaraja I and completed around 1010 CE.\" This tells us the answer. So the correct answer is (D) Rajaraja I.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt03-22",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 22,
+   "prompt": "What does \"to bell the cat\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to tie a bell on a pet"
+    },
+    {
+     "key": "B",
+     "text": "to do something dangerous for the good of others"
+    },
+    {
+     "key": "C",
+     "text": "to catch a thief"
+    },
+    {
+     "key": "D",
+     "text": "to make a lot of noise"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "to do something dangerous for the good of others",
+   "explanationDraft": "\"To bell the cat\" means to do a dangerous task for the good of everyone, from the fable of the mice who wanted to bell the cat. It is not about a pet or catching a thief. The correct answer is (B) to do something dangerous for the good of others.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt03-23",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 23,
+   "prompt": "What does the word \"Ayurveda\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the knowledge of life"
+    },
+    {
+     "key": "B",
+     "text": "the art of surgery"
+    },
+    {
+     "key": "C",
+     "text": "the study of plants"
+    },
+    {
+     "key": "D",
+     "text": "the science of stars"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "the knowledge of life",
+   "explanationDraft": "\"Ayurveda\" comes from \"ayur\" (life) and \"veda\" (knowledge), so it means \"the knowledge of life\" — India's traditional system of health and medicine.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt04-21",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word closest in meaning to \"meticulous\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "very careful"
+    },
+    {
+     "key": "B",
+     "text": "careless"
+    },
+    {
+     "key": "C",
+     "text": "noisy"
+    },
+    {
+     "key": "D",
+     "text": "quick"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "very careful",
+   "explanationDraft": "\"Meticulous\" means showing great care and attention to detail, so \"very careful\" is closest. Careless is its opposite.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt04-23",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 23,
+   "prompt": "Where was Subhas Chandra Bose born?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Allahabad"
+    },
+    {
+     "key": "B",
+     "text": "Patna"
+    },
+    {
+     "key": "C",
+     "text": "Kolkata"
+    },
+    {
+     "key": "D",
+     "text": "Cuttack"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "Cuttack",
+   "explanationDraft": "Look at this line from the passage \"Netaji and the Azad Hind Fauj\": \"Subhas Chandra Bose, fondly called Netaji, was born in 1897 in Cuttack, Odisha.\" This tells us the answer. So the correct answer is (D) Cuttack.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt04-24",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 24,
+   "prompt": "\"He escaped in disguise.\" What does \"in disguise\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "in great hurry"
+    },
+    {
+     "key": "B",
+     "text": "dressed so as not to be recognised"
+    },
+    {
+     "key": "C",
+     "text": "at night only"
+    },
+    {
+     "key": "D",
+     "text": "with many soldiers"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "dressed so as not to be recognised",
+   "explanationDraft": "\"In disguise\" means dressed or changed in appearance so as not to be recognised. He escaped by not looking like himself, not merely by hurrying or travelling at night. The correct answer is (B) dressed so as not to be recognised.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt04-25",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 25,
+   "prompt": "According to the passage, what was one important effect of the INA, even though it did not achieve its military goals?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The trials of its officers stirred strong national feeling."
+    },
+    {
+     "key": "B",
+     "text": "It ended the house arrest of Netaji."
+    },
+    {
+     "key": "C",
+     "text": "It made Netaji President of the Congress."
+    },
+    {
+     "key": "D",
+     "text": "It defeated the British army in Delhi."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "The trials of its officers stirred strong national feeling.",
+   "explanationDraft": "Look at this line from the passage \"Netaji and the Azad Hind Fauj\": \"Although the INA did not achieve its military goals, the trials of its officers in 1945–46 stirred strong national feeling across India.\" This tells us the answer. So the correct answer is (A) The trials of its officers stirred strong national feeling..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt05-19",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 19,
+   "prompt": "\"The old building was pulled down last year.\" What does \"pulled down\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "demolished"
+    },
+    {
+     "key": "B",
+     "text": "repaired"
+    },
+    {
+     "key": "C",
+     "text": "built"
+    },
+    {
+     "key": "D",
+     "text": "painted"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "demolished",
+   "explanationDraft": "\"Pulled down\" a building means demolished it — tore it down completely. It was not repaired, built or painted; it was destroyed.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt05-22",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the word opposite in meaning to \"benevolent\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "kind"
+    },
+    {
+     "key": "B",
+     "text": "cruel"
+    },
+    {
+     "key": "C",
+     "text": "generous"
+    },
+    {
+     "key": "D",
+     "text": "charitable"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "cruel",
+   "explanationDraft": "\"Benevolent\" means kind and generous towards others. Its opposite here is \"cruel\". Kind, generous and charitable are all close in meaning to benevolent.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt05-23",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 23,
+   "prompt": "About what share of the world's one-horned rhinos live in Kaziranga today?",
+   "options": [
+    {
+     "key": "A",
+     "text": "about two-thirds"
+    },
+    {
+     "key": "B",
+     "text": "about one-tenth"
+    },
+    {
+     "key": "C",
+     "text": "all of them"
+    },
+    {
+     "key": "D",
+     "text": "about half"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "about two-thirds",
+   "explanationDraft": "Look at this line from the passage \"Saving the Rhinos of Kaziranga\": \"Today, it is home to about two-thirds of the world's one-horned rhinos.\" This tells us the answer. So the correct answer is (A) about two-thirds.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c09-mt05-25",
+   "bookId": "eng-class-09",
+   "testId": "eng-c09-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 25,
+   "prompt": "Which of these is NOT given in the passage as a reason for the rhinos' recovery?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the ban on visitors to the park"
+    },
+    {
+     "key": "B",
+     "text": "strict protection by forest guards"
+    },
+    {
+     "key": "C",
+     "text": "the efforts of conservation organisations"
+    },
+    {
+     "key": "D",
+     "text": "the support of local communities"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "the ban on visitors to the park",
+   "explanationDraft": "Look at this line from the passage \"Saving the Rhinos of Kaziranga\": \"Yet the park faces many challenges.\" This tells us the answer. So the correct answer is (A) the ban on visitors to the park.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

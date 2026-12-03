@@ -1,0 +1,1273 @@
+{
+ "packetId": "review-packet-mat-class-05",
+ "bookId": "mat-class-05",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "mat-c05-mt01-3",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 3,
+   "prompt": "What is the HCF of 30 and 45?",
+   "options": [
+    {
+     "key": "A",
+     "text": "5"
+    },
+    {
+     "key": "B",
+     "text": "3"
+    },
+    {
+     "key": "C",
+     "text": "15"
+    },
+    {
+     "key": "D",
+     "text": "90"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "15",
+   "explanationDraft": "The greatest number that divides both 30 and 45 exactly is 15. So the HCF of 30 and 45 is 15. The correct answer is (C) 15.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt01-9",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 9,
+   "prompt": "What is 3/4 as a percentage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "60%"
+    },
+    {
+     "key": "B",
+     "text": "34%"
+    },
+    {
+     "key": "C",
+     "text": "43%"
+    },
+    {
+     "key": "D",
+     "text": "75%"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "75%",
+   "explanationDraft": "To change a fraction to a percentage, multiply by 100: 3/4 × 100 = 75%. The correct answer is (D) 75%.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt01-11",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 11,
+   "prompt": "What is 4.6 + 2.35?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7.05"
+    },
+    {
+     "key": "B",
+     "text": "6.81"
+    },
+    {
+     "key": "C",
+     "text": "6.41"
+    },
+    {
+     "key": "D",
+     "text": "6.95"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "6.95",
+   "explanationDraft": "Work it out step by step: 23/5 + 47/20 = 139/20. The correct answer is (D) 6.95.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt01-12",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 12,
+   "prompt": "What is 0.4 × 0.3?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.012"
+    },
+    {
+     "key": "B",
+     "text": "0.12"
+    },
+    {
+     "key": "C",
+     "text": "0.7"
+    },
+    {
+     "key": "D",
+     "text": "1.2"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "0.12",
+   "explanationDraft": "Work it out step by step: 2/5 × 3/10 = 3/25. The correct answer is (B) 0.12.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt01-14",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 14,
+   "prompt": "How many millimetres are there in 1 m?",
+   "options": [
+    {
+     "key": "A",
+     "text": "10,000 mm"
+    },
+    {
+     "key": "B",
+     "text": "100 mm"
+    },
+    {
+     "key": "C",
+     "text": "1,000 mm"
+    },
+    {
+     "key": "D",
+     "text": "10 mm"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "1,000 mm",
+   "explanationDraft": "1 m = 1000 mm, so 1 m = 1 × 1000 = 1000 mm. The correct answer is (C) 1,000 mm.",
+   "independentVerification": "recomputed exactly (unit-m-mm) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (unit-m-mm) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt02-3",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 3,
+   "prompt": "What is the LCM of 10 and 15?",
+   "options": [
+    {
+     "key": "A",
+     "text": "30"
+    },
+    {
+     "key": "B",
+     "text": "5"
+    },
+    {
+     "key": "C",
+     "text": "60"
+    },
+    {
+     "key": "D",
+     "text": "150"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "30",
+   "explanationDraft": "The smallest number that is a multiple of both 10 and 15 is 30. So the LCM of 10 and 15 is 30. The correct answer is (A) 30.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt02-9",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 9,
+   "prompt": "What is 0.45 as a percentage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.5%"
+    },
+    {
+     "key": "B",
+     "text": "0.45%"
+    },
+    {
+     "key": "C",
+     "text": "45%"
+    },
+    {
+     "key": "D",
+     "text": "450%"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "45%",
+   "explanationDraft": "Multiply the decimal by 100: 0.45 × 100 = 45%. The correct answer is (C) 45%.",
+   "independentVerification": "recomputed exactly (decimal-to-percent) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (decimal-to-percent) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt02-12",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 12,
+   "prompt": "What is 10 − 3.75?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7.35"
+    },
+    {
+     "key": "B",
+     "text": "7.25"
+    },
+    {
+     "key": "C",
+     "text": "6.75"
+    },
+    {
+     "key": "D",
+     "text": "6.25"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "6.25",
+   "explanationDraft": "Work it out step by step: 10 - 15/4 = 25/4. The correct answer is (D) 6.25.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt02-13",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 13,
+   "prompt": "What is 4.56 × 100?",
+   "options": [
+    {
+     "key": "A",
+     "text": "456"
+    },
+    {
+     "key": "B",
+     "text": "45.6"
+    },
+    {
+     "key": "C",
+     "text": "0.0456"
+    },
+    {
+     "key": "D",
+     "text": "4,560"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "456",
+   "explanationDraft": "Work it out step by step: 114/25 × 100 = 456. The correct answer is (A) 456.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt02-14",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 14,
+   "prompt": "How many grams are there in 3.5 kg?",
+   "options": [
+    {
+     "key": "A",
+     "text": "35 g"
+    },
+    {
+     "key": "B",
+     "text": "350 g"
+    },
+    {
+     "key": "C",
+     "text": "3,500 g"
+    },
+    {
+     "key": "D",
+     "text": "3,050 g"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "3,500 g",
+   "explanationDraft": "1 kg = 1000 g, so 7/2 kg = 7/2 × 1000 = 3500 g. The correct answer is (C) 3,500 g.",
+   "independentVerification": "recomputed exactly (unit-kg-g) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (unit-kg-g) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt02-22",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 22,
+   "prompt": "What is the perimeter of a rectangle 15 cm by 10 cm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "50 cm"
+    },
+    {
+     "key": "B",
+     "text": "150 cm"
+    },
+    {
+     "key": "C",
+     "text": "25 cm"
+    },
+    {
+     "key": "D",
+     "text": "40 cm"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "50 cm",
+   "explanationDraft": "Perimeter of a rectangle = 2 × (length + width) = 2 × (15 + 10) = 50 cm. The correct answer is (A) 50 cm.",
+   "independentVerification": "recomputed exactly (perimeter-rect) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (perimeter-rect) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt03-8",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 8,
+   "prompt": "What is 50% of 360?",
+   "options": [
+    {
+     "key": "A",
+     "text": "36"
+    },
+    {
+     "key": "B",
+     "text": "120"
+    },
+    {
+     "key": "C",
+     "text": "180"
+    },
+    {
+     "key": "D",
+     "text": "50"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "180",
+   "explanationDraft": "To find 50% of 360, calculate 360 × 50/100 = 180. The correct answer is (C) 180.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt03-9",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 9,
+   "prompt": "What is 7/20 as a percentage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "35%"
+    },
+    {
+     "key": "B",
+     "text": "70%"
+    },
+    {
+     "key": "C",
+     "text": "27%"
+    },
+    {
+     "key": "D",
+     "text": "14%"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "35%",
+   "explanationDraft": "To change a fraction to a percentage, multiply by 100: 7/20 × 100 = 35%. The correct answer is (A) 35%.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt03-12",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 12,
+   "prompt": "What is 2.5 × 1.2?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.7"
+    },
+    {
+     "key": "B",
+     "text": "3"
+    },
+    {
+     "key": "C",
+     "text": "0.3"
+    },
+    {
+     "key": "D",
+     "text": "30"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "3",
+   "explanationDraft": "Work it out step by step: 5/2 × 6/5 = 3. The correct answer is (B) 3.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt03-18",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 18,
+   "prompt": "Using °F = °C × 9/5 + 32, what is 40 °C in °F?",
+   "options": [
+    {
+     "key": "A",
+     "text": "112 °F"
+    },
+    {
+     "key": "B",
+     "text": "86 °F"
+    },
+    {
+     "key": "C",
+     "text": "104 °F"
+    },
+    {
+     "key": "D",
+     "text": "72 °F"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "104 °F",
+   "explanationDraft": "Use the formula: °F = 40 × 9/5 + 32 = 72 + 32 = 104. The correct answer is (C) 104 °F.",
+   "independentVerification": "recomputed exactly (fahrenheit) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (fahrenheit) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt04-3",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 3,
+   "prompt": "What is the HCF of 14 and 21?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7"
+    },
+    {
+     "key": "B",
+     "text": "1"
+    },
+    {
+     "key": "C",
+     "text": "3"
+    },
+    {
+     "key": "D",
+     "text": "42"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "7",
+   "explanationDraft": "The greatest number that divides both 14 and 21 exactly is 7. So the HCF of 14 and 21 is 7. The correct answer is (A) 7.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt04-8",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 8,
+   "prompt": "What is 100% of 75?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.75"
+    },
+    {
+     "key": "B",
+     "text": "75"
+    },
+    {
+     "key": "C",
+     "text": "100"
+    },
+    {
+     "key": "D",
+     "text": "7.5"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "75",
+   "explanationDraft": "To find 100% of 75, calculate 75 × 100/100 = 75. The correct answer is (B) 75.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt04-13",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 13,
+   "prompt": "What is 0.05 × 40?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.2"
+    },
+    {
+     "key": "B",
+     "text": "0.02"
+    },
+    {
+     "key": "C",
+     "text": "2"
+    },
+    {
+     "key": "D",
+     "text": "20"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "2",
+   "explanationDraft": "Work it out step by step: 1/20 × 40 = 2. The correct answer is (C) 2.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt04-14",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 14,
+   "prompt": "How many metres are there in 2.4 km?",
+   "options": [
+    {
+     "key": "A",
+     "text": "24 m"
+    },
+    {
+     "key": "B",
+     "text": "240 m"
+    },
+    {
+     "key": "C",
+     "text": "24,000 m"
+    },
+    {
+     "key": "D",
+     "text": "2,400 m"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "2,400 m",
+   "explanationDraft": "1 km = 1000 m, so 12/5 km = 12/5 × 1000 = 2400 m. The correct answer is (D) 2,400 m.",
+   "independentVerification": "recomputed exactly (unit-km-m) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (unit-km-m) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt04-16",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 16,
+   "prompt": "What is 9:45 p.m. in 24-hour time?",
+   "options": [
+    {
+     "key": "A",
+     "text": "22:45"
+    },
+    {
+     "key": "B",
+     "text": "09:45"
+    },
+    {
+     "key": "C",
+     "text": "19:45"
+    },
+    {
+     "key": "D",
+     "text": "21:45"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "21:45",
+   "explanationDraft": "For p.m. times add 12 to the hour: 9:45 p.m. = 21:45 in 24-hour time. The correct answer is (D) 21:45.",
+   "independentVerification": "24-hour conversion computed and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "24-hour conversion computed and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt05-3",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 3,
+   "prompt": "What is the LCM of 9 and 12?",
+   "options": [
+    {
+     "key": "A",
+     "text": "108"
+    },
+    {
+     "key": "B",
+     "text": "72"
+    },
+    {
+     "key": "C",
+     "text": "3"
+    },
+    {
+     "key": "D",
+     "text": "36"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "36",
+   "explanationDraft": "The smallest number that is a multiple of both 9 and 12 is 36. So the LCM of 9 and 12 is 36. The correct answer is (D) 36.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt05-12",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 12,
+   "prompt": "What is 5.4 − 2.75?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.65"
+    },
+    {
+     "key": "B",
+     "text": "3.65"
+    },
+    {
+     "key": "C",
+     "text": "2.75"
+    },
+    {
+     "key": "D",
+     "text": "3.35"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "2.65",
+   "explanationDraft": "Work it out step by step: 27/5 - 11/4 = 53/20. The correct answer is (A) 2.65.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c05-mt05-18",
+   "bookId": "mat-class-05",
+   "testId": "mat-c05-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 18,
+   "prompt": "Using °F = °C × 9/5 + 32, what is 25 °C in °F?",
+   "options": [
+    {
+     "key": "A",
+     "text": "45 °F"
+    },
+    {
+     "key": "B",
+     "text": "77 °F"
+    },
+    {
+     "key": "C",
+     "text": "67 °F"
+    },
+    {
+     "key": "D",
+     "text": "57 °F"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "77 °F",
+   "explanationDraft": "Use the formula: °F = 25 × 9/5 + 32 = 45 + 32 = 77. The correct answer is (B) 77 °F.",
+   "independentVerification": "recomputed exactly (fahrenheit) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (fahrenheit) and matched to the stored key",
+    "sourceFilename": "math-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

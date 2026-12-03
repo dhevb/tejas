@@ -1,0 +1,1108 @@
+{
+ "packetId": "review-packet-eng-class-07",
+ "bookId": "eng-class-07",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "eng-c07-mt01-17",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 17,
+   "prompt": "Fill in the blank: \"Please refer ______ the dictionary for the meaning.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "for"
+    },
+    {
+     "key": "B",
+     "text": "to"
+    },
+    {
+     "key": "C",
+     "text": "at"
+    },
+    {
+     "key": "D",
+     "text": "with"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "to",
+   "explanationDraft": "The verb \"refer\" is followed by the preposition \"to\": we refer TO a dictionary for meaning. This is a fixed verb-and-preposition pairing.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt01-21",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 21,
+   "prompt": "\"Please look after my plants while I am away.\" What does \"look after\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "grow"
+    },
+    {
+     "key": "B",
+     "text": "look at"
+    },
+    {
+     "key": "C",
+     "text": "take care of"
+    },
+    {
+     "key": "D",
+     "text": "search for"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "take care of",
+   "explanationDraft": "\"Look after\" is a phrasal verb meaning to take care of someone or something — here, caring for the plants. It does not mean grow, look at or search for.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt01-22",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the word closest in meaning to \"diligent\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "lazy"
+    },
+    {
+     "key": "B",
+     "text": "hardworking"
+    },
+    {
+     "key": "C",
+     "text": "careless"
+    },
+    {
+     "key": "D",
+     "text": "clever"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "hardworking",
+   "explanationDraft": "\"Diligent\" describes a person who works hard and carefully, so \"hardworking\" is closest in meaning. Lazy and careless are its opposites.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt01-23",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 23,
+   "prompt": "Who was Arjuna's charioteer?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Drona"
+    },
+    {
+     "key": "B",
+     "text": "Bhima"
+    },
+    {
+     "key": "C",
+     "text": "Krishna"
+    },
+    {
+     "key": "D",
+     "text": "Bhishma"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "Krishna",
+   "explanationDraft": "Look at this line from the passage \"Arjuna at Kurukshetra\": \"On the first morning of the great war at Kurukshetra, Arjuna asked his charioteer, Krishna, to take his chariot between the two armies.\" This tells us the answer. So the correct answer is (C) Krishna.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt01-25",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 25,
+   "prompt": "What is the central message that Krishna gives Arjuna in the passage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to leave the battlefield at once"
+    },
+    {
+     "key": "B",
+     "text": "to fight only for the sake of winning"
+    },
+    {
+     "key": "C",
+     "text": "to make peace with the Kauravas by giving up his kingdom"
+    },
+    {
+     "key": "D",
+     "text": "to do his duty without worrying about the results"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "to do his duty without worrying about the results",
+   "explanationDraft": "Look at this line from the passage \"Arjuna at Kurukshetra\": \"He told Arjuna to do his duty without worrying about the results.\" This tells us the answer. So the correct answer is (D) to do his duty without worrying about the results.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt02-21",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 21,
+   "prompt": "\"The meeting has been put off until next week.\" What does \"put off\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "started"
+    },
+    {
+     "key": "B",
+     "text": "postponed"
+    },
+    {
+     "key": "C",
+     "text": "cancelled forever"
+    },
+    {
+     "key": "D",
+     "text": "shifted to a new place"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "postponed",
+   "explanationDraft": "\"Put off\" means to postpone — to move something to a later time. The meeting will happen next week, so it is postponed, not cancelled forever.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt02-23",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 23,
+   "prompt": "Which book is Chanakya known for writing?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the Panchatantra"
+    },
+    {
+     "key": "B",
+     "text": "the Arthashastra"
+    },
+    {
+     "key": "C",
+     "text": "the Ramayana"
+    },
+    {
+     "key": "D",
+     "text": "the Sushruta Samhita"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "the Arthashastra",
+   "explanationDraft": "Look at this line from the passage \"Takshashila\": \"Chanakya, who wrote the Arthashastra, is believed to have taught there, and the great physician Jivaka is said to have studied medicine there for seven years.\" This tells us the answer. So the correct answer is (B) the Arthashastra.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt02-25",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 25,
+   "prompt": "How was learning at Takshashila different from schools today?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Students learnt only by reading books."
+    },
+    {
+     "key": "B",
+     "text": "There were no fixed classrooms or exams; students learnt by living with teachers."
+    },
+    {
+     "key": "C",
+     "text": "Students studied only one subject."
+    },
+    {
+     "key": "D",
+     "text": "Only kings' sons could study there."
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "There were no fixed classrooms or exams; students learnt by living with teachers.",
+   "explanationDraft": "Look at this line from the passage \"Takshashila\": \"There were no fixed classrooms or examinations; instead, a student lived with his teacher and learnt through discussion and practice.\" This tells us the answer. So the correct answer is (B) There were no fixed classrooms or exams; students learnt by living with teachers..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt03-22",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the word opposite in meaning to \"humble\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "gentle"
+    },
+    {
+     "key": "B",
+     "text": "simple"
+    },
+    {
+     "key": "C",
+     "text": "polite"
+    },
+    {
+     "key": "D",
+     "text": "arrogant"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "arrogant",
+   "explanationDraft": "\"Humble\" means not thinking oneself better than others. Its opposite is \"arrogant\", thinking oneself superior. Gentle, simple and polite are qualities a humble person may have.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt03-23",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 23,
+   "prompt": "Where was Bhaskaracharya the head of an observatory?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ujjain"
+    },
+    {
+     "key": "B",
+     "text": "Jaipur"
+    },
+    {
+     "key": "C",
+     "text": "Nalanda"
+    },
+    {
+     "key": "D",
+     "text": "Konark"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "Ujjain",
+   "explanationDraft": "Look at this line from the passage \"Bhaskaracharya and Lilavati\": \"He was born in 1114 CE and later headed the astronomical observatory at Ujjain.\" This tells us the answer. So the correct answer is (A) Ujjain.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt03-25",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 25,
+   "prompt": "What made Lilavati different from other mathematics books?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It gave problems as poems about nature."
+    },
+    {
+     "key": "B",
+     "text": "It had no numbers in it."
+    },
+    {
+     "key": "C",
+     "text": "It was written only for kings."
+    },
+    {
+     "key": "D",
+     "text": "It was written in Persian."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "It gave problems as poems about nature.",
+   "explanationDraft": "Look at this line from the passage \"Bhaskaracharya and Lilavati\": \"Instead of giving dry rules, it presents mathematical problems in the form of poems about bees, peacocks, monkeys and lotus flowers.\" This tells us the answer. So the correct answer is (A) It gave problems as poems about nature..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt04-2",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 2,
+   "prompt": "Fill in the blank with the feminine of \"host\": \"The ______ welcomed the guests with garlands.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "hostess"
+    },
+    {
+     "key": "B",
+     "text": "hoster"
+    },
+    {
+     "key": "C",
+     "text": "she-host"
+    },
+    {
+     "key": "D",
+     "text": "hostessa"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "hostess",
+   "explanationDraft": "The feminine form of \"host\" is \"hostess\". So the correct answer is (A) hostess.",
+   "independentVerification": "formation/pairing rule matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "formation/pairing rule matched to the stored key",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt04-21",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 21,
+   "prompt": "\"Ravi came across an old photograph in the cupboard.\" What does \"came across\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "found by chance"
+    },
+    {
+     "key": "B",
+     "text": "crossed over"
+    },
+    {
+     "key": "C",
+     "text": "threw away"
+    },
+    {
+     "key": "D",
+     "text": "lost"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "found by chance",
+   "explanationDraft": "\"Came across\" means found by chance, without looking for it. Ravi was not searching; he happened to find the photograph.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt04-22",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 22,
+   "prompt": "What does \"to burn the midnight oil\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to waste oil"
+    },
+    {
+     "key": "B",
+     "text": "to cook late at night"
+    },
+    {
+     "key": "C",
+     "text": "to light a lamp at Diwali"
+    },
+    {
+     "key": "D",
+     "text": "to work or study late into the night"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "to work or study late into the night",
+   "explanationDraft": "\"To burn the midnight oil\" is an idiom meaning to work or study late into the night, as people once worked by oil lamps. No real oil is being wasted or cooked.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt04-23",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 23,
+   "prompt": "From where did Gandhiji begin the Dandi March?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sabarmati Ashram"
+    },
+    {
+     "key": "B",
+     "text": "Champaran"
+    },
+    {
+     "key": "C",
+     "text": "Porbandar"
+    },
+    {
+     "key": "D",
+     "text": "Sevagram Ashram"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "Sabarmati Ashram",
+   "explanationDraft": "Look at this line from the passage \"The Dandi March\": \"On 12th March 1930, Mahatma Gandhi set out from Sabarmati Ashram in Ahmedabad with seventy-eight followers.\" This tells us the answer. So the correct answer is (A) Sabarmati Ashram.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt04-25",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 25,
+   "prompt": "Why did Gandhiji think the Salt Law was unfair?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Salt was not available in Gujarat."
+    },
+    {
+     "key": "B",
+     "text": "The British sold salt only to the rich."
+    },
+    {
+     "key": "C",
+     "text": "Salt was needed by everyone, rich or poor, and it was heavily taxed."
+    },
+    {
+     "key": "D",
+     "text": "The salt from Dandi was the best in India."
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "Salt was needed by everyone, rich or poor, and it was heavily taxed.",
+   "explanationDraft": "Look at this line from the passage \"The Dandi March\": \"Gandhiji believed that this was unfair, because salt was needed by every Indian, rich or poor.\" This tells us the answer. So the correct answer is (C) Salt was needed by everyone, rich or poor, and it was heavily taxed..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt05-2",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 2,
+   "prompt": "Choose the correct collective noun: \"a ______ of lions\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "school"
+    },
+    {
+     "key": "B",
+     "text": "pride"
+    },
+    {
+     "key": "C",
+     "text": "swarm"
+    },
+    {
+     "key": "D",
+     "text": "herd"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "pride",
+   "explanationDraft": "A group of lions is called a \"pride\" — this is its collective noun. So the correct answer is (B) pride.",
+   "independentVerification": "formation/pairing rule matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "formation/pairing rule matched to the stored key",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt05-7",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 7,
+   "prompt": "Which sentence has the same meaning as \"No other monument in Agra is as famous as the Taj Mahal\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The Taj Mahal is the most famous monument in Agra."
+    },
+    {
+     "key": "B",
+     "text": "Some monuments in Agra are more famous than the Taj Mahal."
+    },
+    {
+     "key": "C",
+     "text": "The Taj Mahal is less famous than other monuments in Agra."
+    },
+    {
+     "key": "D",
+     "text": "The Taj Mahal is as famous as other monuments in Agra."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "The Taj Mahal is the most famous monument in Agra.",
+   "explanationDraft": "\"No other monument in Agra is as famous as the Taj Mahal\" means the Taj Mahal stands highest, so: \"The Taj Mahal is the most famous monument in Agra.\" The other options make it less famous or equal, which changes the meaning.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt05-23",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 23,
+   "prompt": "Which of these rivers begins in the Western Ghats?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the Ganga"
+    },
+    {
+     "key": "B",
+     "text": "the Brahmaputra"
+    },
+    {
+     "key": "C",
+     "text": "the Yamuna"
+    },
+    {
+     "key": "D",
+     "text": "the Kaveri"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "the Kaveri",
+   "explanationDraft": "Look at this line from the passage \"The Western Ghats\": \"Many important rivers, such as the Godavari, the Krishna and the Kaveri, begin in the Western Ghats.\" This tells us the answer. So the correct answer is (D) the Kaveri.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c07-mt05-25",
+   "bookId": "eng-class-07",
+   "testId": "eng-c07-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    7
+   ],
+   "questionNumber": 25,
+   "prompt": "Why has UNESCO declared the Western Ghats a World Heritage Site?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Many species found there live nowhere else on Earth."
+    },
+    {
+     "key": "B",
+     "text": "It is the only place where it rains in India."
+    },
+    {
+     "key": "C",
+     "text": "It has the longest rivers in India."
+    },
+    {
+     "key": "D",
+     "text": "The mountains are higher than the Himalayas."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "Many species found there live nowhere else on Earth.",
+   "explanationDraft": "Look at this line from the passage \"The Western Ghats\": \"Many of these are found nowhere else on Earth.\" This tells us the answer. So the correct answer is (A) Many species found there live nowhere else on Earth..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-07-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,1163 @@
+{
+ "packetId": "review-packet-eng-class-03",
+ "bookId": "eng-class-03",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "eng-c03-mt01-4",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 4,
+   "prompt": "What is the plural of \"video\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "videoes"
+    },
+    {
+     "key": "B",
+     "text": "vides"
+    },
+    {
+     "key": "C",
+     "text": "videoies"
+    },
+    {
+     "key": "D",
+     "text": "videos"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "videos",
+   "explanationDraft": "The plural of \"video\" is \"videos\": most words simply add -s. So the correct answer is (D) videos.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt01-21",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 21,
+   "prompt": "Which word means the SAME as \"reach\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "depart"
+    },
+    {
+     "key": "B",
+     "text": "go away"
+    },
+    {
+     "key": "C",
+     "text": "leave"
+    },
+    {
+     "key": "D",
+     "text": "arrive"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "arrive",
+   "explanationDraft": "\"Reach\" means to arrive at a place, so the word with the same meaning is \"arrive\". \"Depart\", \"go away\" and \"leave\" all mean moving away, the opposite direction.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt01-22",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 22,
+   "prompt": "The cat pounced on the mouse. What does \"pounced\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "jumped suddenly to catch"
+    },
+    {
+     "key": "B",
+     "text": "played with gently"
+    },
+    {
+     "key": "C",
+     "text": "ran away from"
+    },
+    {
+     "key": "D",
+     "text": "ignored"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "jumped suddenly to catch",
+   "explanationDraft": "\"Pounced\" means \"jumped suddenly to catch\" — the cat leapt on the mouse without warning. It does not mean played with gently, ran away from, or ignored. So the correct answer is (A) jumped suddenly to catch.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt01-23",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 23,
+   "prompt": "What did the monkey give the crocodile every day?",
+   "options": [
+    {
+     "key": "A",
+     "text": "ripe mangoes"
+    },
+    {
+     "key": "B",
+     "text": "sweet jamuns"
+    },
+    {
+     "key": "C",
+     "text": "bananas"
+    },
+    {
+     "key": "D",
+     "text": "fresh fish"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "sweet jamuns",
+   "explanationDraft": "Look at this line from the passage \"The Monkey and the Crocodile\": \"Every day he gave sweet jamuns to a crocodile, and they became friends.\" This tells us the answer. So the correct answer is (B) sweet jamuns.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt02-4",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 4,
+   "prompt": "What is the plural of \"party\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "partys"
+    },
+    {
+     "key": "B",
+     "text": "partyies"
+    },
+    {
+     "key": "C",
+     "text": "partyes"
+    },
+    {
+     "key": "D",
+     "text": "parties"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "parties",
+   "explanationDraft": "The plural of \"party\" is \"parties\": words ending in consonant + y change y to i and add -es. So the correct answer is (D) parties.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt02-21",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 21,
+   "prompt": "Which word means the SAME as \"sea\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "forest"
+    },
+    {
+     "key": "B",
+     "text": "desert"
+    },
+    {
+     "key": "C",
+     "text": "valley"
+    },
+    {
+     "key": "D",
+     "text": "ocean"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "ocean",
+   "explanationDraft": "\"Sea\" and \"ocean\" both name the great salt-water body; an ocean is the largest sea. Forest, desert and valley are land areas, not water.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt02-23",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 23,
+   "prompt": "In which month is Pongal celebrated?",
+   "options": [
+    {
+     "key": "A",
+     "text": "November"
+    },
+    {
+     "key": "B",
+     "text": "August"
+    },
+    {
+     "key": "C",
+     "text": "March"
+    },
+    {
+     "key": "D",
+     "text": "January"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "January",
+   "explanationDraft": "Look at this line from the passage \"Pongal in Tamil Nadu\": \"It is celebrated in January for four days.\" This tells us the answer. So the correct answer is (D) January.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt02-25",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 25,
+   "prompt": "Why are cows honoured on Mattu Pongal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They pull chariots in the city."
+    },
+    {
+     "key": "B",
+     "text": "They are very old."
+    },
+    {
+     "key": "C",
+     "text": "They give sweets."
+    },
+    {
+     "key": "D",
+     "text": "They help the farmers."
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "They help the farmers.",
+   "explanationDraft": "Look at this line from the passage \"Pongal in Tamil Nadu\": \"When the rice and milk boil over, everyone shouts, \"Pongalo Pongal!\" The third day, Mattu Pongal, honours the cows and bullocks that help the farmers.\" This tells us the answer. So the correct answer is (D) They help the farmers..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt03-4",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 4,
+   "prompt": "Fill in the blank with the plural of \"chief\": \"The village ___ met at the panchayat.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "chieves"
+    },
+    {
+     "key": "B",
+     "text": "chiefies"
+    },
+    {
+     "key": "C",
+     "text": "chiefes"
+    },
+    {
+     "key": "D",
+     "text": "chiefs"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "chiefs",
+   "explanationDraft": "The plural of \"chief\" is \"chiefs\": most words simply add -s. So the correct answer is (D) chiefs.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt03-21",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 21,
+   "prompt": "Which word is OPPOSITE in meaning to \"joy\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "sorrow"
+    },
+    {
+     "key": "B",
+     "text": "pleasure"
+    },
+    {
+     "key": "C",
+     "text": "fun"
+    },
+    {
+     "key": "D",
+     "text": "delight"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "sorrow",
+   "explanationDraft": "\"Joy\" means great happiness. Its opposite is \"sorrow\", which means sadness. Pleasure, fun and delight are all similar to joy, not opposite.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt03-23",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 23,
+   "prompt": "Who wrote rules for using zero?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Brahmagupta"
+    },
+    {
+     "key": "B",
+     "text": "Charaka"
+    },
+    {
+     "key": "C",
+     "text": "Aryabhata"
+    },
+    {
+     "key": "D",
+     "text": "Kalidasa"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "Brahmagupta",
+   "explanationDraft": "Look at this line from the passage \"The Gift of Zero\": \"Brahmagupta wrote rules for using zero in sums more than 1,300 years ago.\" This tells us the answer. So the correct answer is (A) Brahmagupta.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt03-24",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 24,
+   "prompt": "In \"this simple but powerful idea\", which word is a conjunction?",
+   "options": [
+    {
+     "key": "A",
+     "text": "simple"
+    },
+    {
+     "key": "B",
+     "text": "but"
+    },
+    {
+     "key": "C",
+     "text": "idea"
+    },
+    {
+     "key": "D",
+     "text": "powerful"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "but",
+   "explanationDraft": "Look at this line from the passage \"The Gift of Zero\": \"Today, computers and calculators all use this simple but powerful idea.\" This tells us the answer. So the correct answer is (B) but.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt03-25",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 25,
+   "prompt": "Why is zero called a powerful idea in the passage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It is used only in India."
+    },
+    {
+     "key": "B",
+     "text": "It is the biggest number."
+    },
+    {
+     "key": "C",
+     "text": "With zero and nine digits, we can write any number."
+    },
+    {
+     "key": "D",
+     "text": "It was found in a forest."
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "With zero and nine digits, we can write any number.",
+   "explanationDraft": "Look at this line from the passage \"The Gift of Zero\": \"With zero and nine other digits, we can write any number, however big.\" This tells us the answer. So the correct answer is (C) With zero and nine digits, we can write any number..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt04-5",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 5,
+   "prompt": "Fill in the blank with the plural of \"half\": \"Cut the orange into two ___.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "halfes"
+    },
+    {
+     "key": "B",
+     "text": "halfies"
+    },
+    {
+     "key": "C",
+     "text": "halves"
+    },
+    {
+     "key": "D",
+     "text": "halfs"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "halves",
+   "explanationDraft": "The plural of \"half\" is \"halves\": special plural form. So the correct answer is (C) halves.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt04-21",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 21,
+   "prompt": "In \"The river is very deep here.\", which word is OPPOSITE in meaning to \"deep\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "wide"
+    },
+    {
+     "key": "B",
+     "text": "cold"
+    },
+    {
+     "key": "C",
+     "text": "long"
+    },
+    {
+     "key": "D",
+     "text": "shallow"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "shallow",
+   "explanationDraft": "\"Deep\" tells how far down something goes. Its opposite is \"shallow\", which means not deep. Wide, cold and long describe other qualities.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt04-22",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 22,
+   "prompt": "Which word is spelt correctly?",
+   "options": [
+    {
+     "key": "A",
+     "text": "restaraunt"
+    },
+    {
+     "key": "B",
+     "text": "restaurent"
+    },
+    {
+     "key": "C",
+     "text": "restaurant"
+    },
+    {
+     "key": "D",
+     "text": "resturant"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "restaurant",
+   "explanationDraft": "The correct spelling is \"restaurant\" — read it letter by letter and compare: the other choices (\"restaraunt\", \"restaurent\", \"resturant\") change, drop or add letters. So the correct answer is (C) restaurant.",
+   "independentVerification": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt04-23",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 23,
+   "prompt": "What did the squirrel carry?",
+   "options": [
+    {
+     "key": "A",
+     "text": "sand"
+    },
+    {
+     "key": "B",
+     "text": "water"
+    },
+    {
+     "key": "C",
+     "text": "leaves"
+    },
+    {
+     "key": "D",
+     "text": "rocks"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "sand",
+   "explanationDraft": "Look at this line from the passage \"The Squirrel's Help\": \"It rolled in the sand and shook the sand off between the stones.\" This tells us the answer. So the correct answer is (A) sand.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt04-24",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 24,
+   "prompt": "What is the plural of \"squirrel\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "squirreles"
+    },
+    {
+     "key": "B",
+     "text": "squirrels"
+    },
+    {
+     "key": "C",
+     "text": "squirrel"
+    },
+    {
+     "key": "D",
+     "text": "squirrelies"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "squirrels",
+   "explanationDraft": "The plural of \"squirrel\" is \"squirrels\": most words simply add -s. So the correct answer is (B) squirrels.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt05-22",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 22,
+   "prompt": "Which word is spelt correctly?",
+   "options": [
+    {
+     "key": "A",
+     "text": "banana"
+    },
+    {
+     "key": "B",
+     "text": "bannana"
+    },
+    {
+     "key": "C",
+     "text": "bananna"
+    },
+    {
+     "key": "D",
+     "text": "banan"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "banana",
+   "explanationDraft": "The correct spelling is \"banana\" — read it letter by letter and compare: the other choices (\"bannana\", \"bananna\", \"banan\") change, drop or add letters. So the correct answer is (A) banana.",
+   "independentVerification": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "correct spelling taken from stored key; distractors differ letter-wise (checked)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt05-23",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 23,
+   "prompt": "Which trees did Amrita Devi try to save?",
+   "options": [
+    {
+     "key": "A",
+     "text": "banyan trees"
+    },
+    {
+     "key": "B",
+     "text": "neem trees"
+    },
+    {
+     "key": "C",
+     "text": "mango trees"
+    },
+    {
+     "key": "D",
+     "text": "khejri trees"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "khejri trees",
+   "explanationDraft": "Look at this line from the passage \"Amrita Devi and the Khejri Trees\": \"Nearly three hundred years ago, in the village of Khejarli in Rajasthan, soldiers came to cut khejri trees.\" This tells us the answer. So the correct answer is (D) khejri trees.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c03-mt05-25",
+   "bookId": "eng-class-03",
+   "testId": "eng-c03-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    3
+   ],
+   "questionNumber": 25,
+   "prompt": "What do the Bishnoi people still do today?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They cut trees for wood."
+    },
+    {
+     "key": "B",
+     "text": "They have left Rajasthan."
+    },
+    {
+     "key": "C",
+     "text": "They hunt deer."
+    },
+    {
+     "key": "D",
+     "text": "They protect trees and animals."
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "They protect trees and animals.",
+   "explanationDraft": "Look at this line from the passage \"Amrita Devi and the Khejri Trees\": \"The Bishnoi people still protect trees and animals today.\" This tells us the answer. So the correct answer is (D) They protect trees and animals..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-03-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,1053 @@
+{
+ "packetId": "review-packet-eng-class-05",
+ "bookId": "eng-class-05",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "eng-c05-mt01-22",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the correct question tag: \"Arjun is your cousin, ______?\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "is he"
+    },
+    {
+     "key": "B",
+     "text": "doesn't he"
+    },
+    {
+     "key": "C",
+     "text": "isn't he"
+    },
+    {
+     "key": "D",
+     "text": "aren't he"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "isn't he",
+   "explanationDraft": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"isn't he\". So the correct answer is (C) isn't he.",
+   "independentVerification": "tag form and polarity matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "tag form and polarity matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt01-23",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 23,
+   "prompt": "What does the word \"chipko\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to plant"
+    },
+    {
+     "key": "B",
+     "text": "to cling"
+    },
+    {
+     "key": "C",
+     "text": "to cut"
+    },
+    {
+     "key": "D",
+     "text": "to walk"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "to cling",
+   "explanationDraft": "\"Chipko\" means to cling or stick to something — in the Chipko movement people clung to trees to protect them. So \"chipko\" means \"to cling\".",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt01-25",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 25,
+   "prompt": "Why did the villagers want to save the forest?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They wanted to sell the trees themselves."
+    },
+    {
+     "key": "B",
+     "text": "They depended on it for firewood, fodder and water."
+    },
+    {
+     "key": "C",
+     "text": "They wanted to build a new road."
+    },
+    {
+     "key": "D",
+     "text": "They were afraid of the company's workers."
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "They depended on it for firewood, fodder and water.",
+   "explanationDraft": "Look at this line from the passage \"The Chipko Movement\": \"The villagers depended on the forest for firewood, fodder and water.\" This tells us the answer. So the correct answer is (B) They depended on it for firewood, fodder and water..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt02-4",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 4,
+   "prompt": "What is the plural of \"potato\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "potatoies"
+    },
+    {
+     "key": "B",
+     "text": "potatos"
+    },
+    {
+     "key": "C",
+     "text": "potato"
+    },
+    {
+     "key": "D",
+     "text": "potatoes"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "potatoes",
+   "explanationDraft": "The plural of \"potato\" is \"potatoes\": special plural form. So the correct answer is (D) potatoes.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt02-12",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 12,
+   "prompt": "What is the superlative of \"little\" (meaning amount)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "most little"
+    },
+    {
+     "key": "B",
+     "text": "littlest"
+    },
+    {
+     "key": "C",
+     "text": "least"
+    },
+    {
+     "key": "D",
+     "text": "less"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "least",
+   "explanationDraft": "For \"little\" meaning amount, the degrees are little – less – least. So the superlative is \"least\", not \"most little\" or \"littlest\".",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt02-22",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the correct question tag: \"You don't like spicy food, ______?\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "do you"
+    },
+    {
+     "key": "B",
+     "text": "did you"
+    },
+    {
+     "key": "C",
+     "text": "are you"
+    },
+    {
+     "key": "D",
+     "text": "don't you"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "do you",
+   "explanationDraft": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"do you\". So the correct answer is (A) do you.",
+   "independentVerification": "tag form and polarity matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "tag form and polarity matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt02-23",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 23,
+   "prompt": "In which present-day state was Nalanda University?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Punjab"
+    },
+    {
+     "key": "B",
+     "text": "Odisha"
+    },
+    {
+     "key": "C",
+     "text": "Bihar"
+    },
+    {
+     "key": "D",
+     "text": "Gujarat"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "Bihar",
+   "explanationDraft": "Look at this line from the passage \"Nalanda University\": \"More than fifteen hundred years ago, one of the greatest centres of learning in the world stood at Nalanda in present-day Bihar.\" This tells us the answer. So the correct answer is (C) Bihar.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt02-24",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 24,
+   "prompt": "What was the name of Nalanda's library?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Vikramashila"
+    },
+    {
+     "key": "B",
+     "text": "Dharmaganja"
+    },
+    {
+     "key": "C",
+     "text": "Takshashila"
+    },
+    {
+     "key": "D",
+     "text": "Gyanpeeth"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "Dharmaganja",
+   "explanationDraft": "Look at this line from the passage \"Nalanda University\": \"Nalanda had a huge library called Dharmaganja.\" This tells us the answer. So the correct answer is (B) Dharmaganja.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt03-22",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the correct question tag: \"Priya can ride a bicycle, ______?\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "doesn't she"
+    },
+    {
+     "key": "B",
+     "text": "isn't she"
+    },
+    {
+     "key": "C",
+     "text": "can she"
+    },
+    {
+     "key": "D",
+     "text": "can't she"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "can't she",
+   "explanationDraft": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"can't she\". So the correct answer is (D) can't she.",
+   "independentVerification": "tag form and polarity matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "tag form and polarity matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt03-23",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 23,
+   "prompt": "Who was Jatayu?",
+   "options": [
+    {
+     "key": "A",
+     "text": "a monkey warrior"
+    },
+    {
+     "key": "B",
+     "text": "an old vulture"
+    },
+    {
+     "key": "C",
+     "text": "a soldier of Ravana"
+    },
+    {
+     "key": "D",
+     "text": "a sage in the forest"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "an old vulture",
+   "explanationDraft": "Look at this line from the passage \"Jatayu, the Brave Bird\": \"An old vulture named Jatayu heard her cries.\" This tells us the answer. So the correct answer is (B) an old vulture.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt03-25",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 25,
+   "prompt": "How did Jatayu help Rama even after he was wounded?",
+   "options": [
+    {
+     "key": "A",
+     "text": "He carried Rama to Lanka."
+    },
+    {
+     "key": "B",
+     "text": "He told Rama which way Ravana had taken Sita."
+    },
+    {
+     "key": "C",
+     "text": "He brought Sita back to Rama."
+    },
+    {
+     "key": "D",
+     "text": "He fought Ravana a second time."
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "He told Rama which way Ravana had taken Sita.",
+   "explanationDraft": "Look at this line from the passage \"Jatayu, the Brave Bird\": \"Later, when Rama and Lakshmana came searching for Sita, Jatayu told them that Ravana had taken her towards the south.\" This tells us the answer. So the correct answer is (B) He told Rama which way Ravana had taken Sita..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt04-3",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 3,
+   "prompt": "Choose the abstract noun formed from \"brave\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "bravely"
+    },
+    {
+     "key": "B",
+     "text": "braves"
+    },
+    {
+     "key": "C",
+     "text": "braver"
+    },
+    {
+     "key": "D",
+     "text": "bravery"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "bravery",
+   "explanationDraft": "An abstract noun names a quality or state. From \"brave\" we form \"bravery\". So the correct answer is (D) bravery.",
+   "independentVerification": "formation/pairing rule matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "formation/pairing rule matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt04-4",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 4,
+   "prompt": "What is the plural of \"sheep\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "sheep"
+    },
+    {
+     "key": "B",
+     "text": "sheeps"
+    },
+    {
+     "key": "C",
+     "text": "shoop"
+    },
+    {
+     "key": "D",
+     "text": "sheepes"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "sheep",
+   "explanationDraft": "The plural of \"sheep\" is \"sheep\": special plural form. So the correct answer is (A) sheep.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt04-22",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the correct question tag: \"They went to the temple, ______?\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "didn't they"
+    },
+    {
+     "key": "B",
+     "text": "weren't they"
+    },
+    {
+     "key": "C",
+     "text": "don't they"
+    },
+    {
+     "key": "D",
+     "text": "did they"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "didn't they",
+   "explanationDraft": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"didn't they\". So the correct answer is (A) didn't they.",
+   "independentVerification": "tag form and polarity matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "tag form and polarity matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt04-23",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 23,
+   "prompt": "When is National Science Day celebrated?",
+   "options": [
+    {
+     "key": "A",
+     "text": "14th November"
+    },
+    {
+     "key": "B",
+     "text": "5th September"
+    },
+    {
+     "key": "C",
+     "text": "28th February"
+    },
+    {
+     "key": "D",
+     "text": "15th August"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "28th February",
+   "explanationDraft": "Look at this line from the passage \"Sir C. V. Raman\": \"India celebrates National Science Day on 28th February every year to remember his great discovery.\" This tells us the answer. So the correct answer is (C) 28th February.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt04-25",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 25,
+   "prompt": "What made Raman curious during his sea voyage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the size of the ship"
+    },
+    {
+     "key": "B",
+     "text": "the light from the moon"
+    },
+    {
+     "key": "C",
+     "text": "the deep blue colour of the sea"
+    },
+    {
+     "key": "D",
+     "text": "the speed of the waves"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "the deep blue colour of the sea",
+   "explanationDraft": "Look at this line from the passage \"Sir C. V. Raman\": \"During a sea voyage to Europe in 1921, he looked at the deep blue colour of the Mediterranean Sea and wondered why it was blue.\" This tells us the answer. So the correct answer is (C) the deep blue colour of the sea.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt05-3",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 3,
+   "prompt": "Choose the correct collective noun: \"a ______ of musicians\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "flock"
+    },
+    {
+     "key": "B",
+     "text": "band"
+    },
+    {
+     "key": "C",
+     "text": "herd"
+    },
+    {
+     "key": "D",
+     "text": "crowd"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "band",
+   "explanationDraft": "A group of musicians is called a \"band\" — this is its collective noun. So the correct answer is (B) band.",
+   "independentVerification": "formation/pairing rule matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "formation/pairing rule matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt05-22",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the correct question tag: \"Let's go to the park, ______?\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "don't we"
+    },
+    {
+     "key": "B",
+     "text": "shall we"
+    },
+    {
+     "key": "C",
+     "text": "aren't we"
+    },
+    {
+     "key": "D",
+     "text": "will we"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "shall we",
+   "explanationDraft": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"shall we\". So the correct answer is (B) shall we.",
+   "independentVerification": "tag form and polarity matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "tag form and polarity matched to the stored key",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c05-mt05-23",
+   "bookId": "eng-class-05",
+   "testId": "eng-c05-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    5
+   ],
+   "questionNumber": 23,
+   "prompt": "How many Bihus are there in a year?",
+   "options": [
+    {
+     "key": "A",
+     "text": "four"
+    },
+    {
+     "key": "B",
+     "text": "two"
+    },
+    {
+     "key": "C",
+     "text": "three"
+    },
+    {
+     "key": "D",
+     "text": "one"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "three",
+   "explanationDraft": "Look at this line from the passage \"Bihu in Assam\": \"In fact, there are three Bihus in a year, and each is linked to farming.\" This tells us the answer. So the correct answer is (C) three.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-05-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

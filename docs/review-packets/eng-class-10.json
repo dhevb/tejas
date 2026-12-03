@@ -1,0 +1,1383 @@
+{
+ "packetId": "review-packet-eng-class-10",
+ "bookId": "eng-class-10",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "eng-c10-mt01-6",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 6,
+   "prompt": "Identify the figure of speech: \"Her voice was as sweet as honey.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "simile"
+    },
+    {
+     "key": "B",
+     "text": "personification"
+    },
+    {
+     "key": "C",
+     "text": "metaphor"
+    },
+    {
+     "key": "D",
+     "text": "hyperbole"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "simile",
+   "explanationDraft": "The sentence compares two things using \"like\" or \"as\", and such a direct comparison is called a simile. So the correct answer is (A) simile.",
+   "independentVerification": "comparison marker (like/as) detected in the sentence; matched to stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "comparison marker (like/as) detected in the sentence; matched to stored key",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt01-16",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 16,
+   "prompt": "\"The new rule will come into force next month.\" What does \"come into force\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "become popular"
+    },
+    {
+     "key": "B",
+     "text": "be discussed"
+    },
+    {
+     "key": "C",
+     "text": "take effect"
+    },
+    {
+     "key": "D",
+     "text": "be cancelled"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "take effect",
+   "explanationDraft": "\"Come into force\" means to take effect — the rule will actually begin to apply next month. It is not about popularity or discussion.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt01-21",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word closest in meaning to \"ubiquitous\" in \"Mobile phones are ubiquitous in India today.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "rarely used"
+    },
+    {
+     "key": "B",
+     "text": "found everywhere"
+    },
+    {
+     "key": "C",
+     "text": "old-fashioned"
+    },
+    {
+     "key": "D",
+     "text": "very costly"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "found everywhere",
+   "explanationDraft": "\"Ubiquitous\" means found everywhere. The sentence says mobile phones are everywhere in India today, so \"found everywhere\" is correct.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt01-22",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 22,
+   "prompt": "What does \"to hit the nail on the head\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to describe exactly what is causing a situation"
+    },
+    {
+     "key": "B",
+     "text": "to make a big mistake"
+    },
+    {
+     "key": "C",
+     "text": "to hurt oneself with a hammer"
+    },
+    {
+     "key": "D",
+     "text": "to work as a carpenter"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "to describe exactly what is causing a situation",
+   "explanationDraft": "\"To hit the nail on the head\" means to describe exactly what is causing a situation — to say precisely the right thing. No real hammer is involved.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt01-23",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 23,
+   "prompt": "How old was Aryabhata when he completed the Aryabhatiya?",
+   "options": [
+    {
+     "key": "A",
+     "text": "nineteen"
+    },
+    {
+     "key": "B",
+     "text": "thirty-three"
+    },
+    {
+     "key": "C",
+     "text": "forty-nine"
+    },
+    {
+     "key": "D",
+     "text": "twenty-three"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "twenty-three",
+   "explanationDraft": "Look at this line from the passage \"Aryabhata and the Aryabhatiya\": \"Its author, Aryabhata, was then only twenty-three years old.\" This tells us the answer. So the correct answer is (D) twenty-three.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt01-25",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 25,
+   "prompt": "Which quality of Aryabhata does the passage praise most in its final sentence?",
+   "options": [
+    {
+     "key": "A",
+     "text": "his obedience to older scholars"
+    },
+    {
+     "key": "B",
+     "text": "the courage to question accepted ideas"
+    },
+    {
+     "key": "C",
+     "text": "his wealth and fame"
+    },
+    {
+     "key": "D",
+     "text": "his skill in writing poetry"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "the courage to question accepted ideas",
+   "explanationDraft": "Look at this line from the passage \"Aryabhata and the Aryabhatiya\": \"His life reminds us that curiosity, careful observation and the courage to question accepted ideas lie at the heart of science.\" This tells us the answer. So the correct answer is (B) the courage to question accepted ideas.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt02-16",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 16,
+   "prompt": "\"The students were asked to hand in their projects by Friday.\" What does \"hand in\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "destroy"
+    },
+    {
+     "key": "B",
+     "text": "collect"
+    },
+    {
+     "key": "C",
+     "text": "copy"
+    },
+    {
+     "key": "D",
+     "text": "submit"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "submit",
+   "explanationDraft": "\"Hand in\" means to submit or give in work, as students hand in projects to a teacher. It does not mean destroy, collect or copy.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt02-19",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 19,
+   "prompt": "Change into a negative sentence without changing the meaning: \"Only a fool would believe such a story.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "No fool would believe such a story."
+    },
+    {
+     "key": "B",
+     "text": "Only a fool would not believe such a story."
+    },
+    {
+     "key": "C",
+     "text": "A fool would not believe such a story."
+    },
+    {
+     "key": "D",
+     "text": "None but a fool would believe such a story."
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "None but a fool would believe such a story.",
+   "explanationDraft": "\"Only a fool would believe such a story\" is the same as \"None but a fool would believe such a story\" — \"none but\" means \"only\". The other options change who believes the story. The correct answer is (D) None but a fool would believe such a story..",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt02-21",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word opposite in meaning to \"frugal\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "simple"
+    },
+    {
+     "key": "B",
+     "text": "extravagant"
+    },
+    {
+     "key": "C",
+     "text": "thrifty"
+    },
+    {
+     "key": "D",
+     "text": "careful"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "extravagant",
+   "explanationDraft": "\"Frugal\" means careful with money, not wasteful. Its opposite is \"extravagant\", spending far too much. Thrifty and careful are close in meaning to frugal.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt02-22",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 22,
+   "prompt": "\"Empty vessels make the most noise.\" What does this proverb mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "People with little knowledge often talk the most."
+    },
+    {
+     "key": "B",
+     "text": "Empty pots should be filled with water."
+    },
+    {
+     "key": "C",
+     "text": "Noise is a sign of wisdom."
+    },
+    {
+     "key": "D",
+     "text": "Loud people are always brave."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "People with little knowledge often talk the most.",
+   "explanationDraft": "The proverb \"Empty vessels make the most noise\" means people with little knowledge often talk the most, just as an empty pot sounds loudest when struck. It is not really about pots or bravery. The correct answer is (A) People with little knowledge often talk the most..",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt02-23",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 23,
+   "prompt": "In which town is the Rani ki Vav located?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Jaipur"
+    },
+    {
+     "key": "B",
+     "text": "Patan"
+    },
+    {
+     "key": "C",
+     "text": "Bhuj"
+    },
+    {
+     "key": "D",
+     "text": "Ahmedabad"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "Patan",
+   "explanationDraft": "Look at this line from the passage \"The Stepwell of Rani ki Vav\": \"In the town of Patan in Gujarat stands one of the most beautiful water structures in the world: the Rani ki Vav, or \"the Queen's stepwell\".\" This tells us the answer. So the correct answer is (B) Patan.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt02-25",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 25,
+   "prompt": "Why were the carvings of Rani ki Vav found in good condition?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They were kept inside a museum."
+    },
+    {
+     "key": "B",
+     "text": "They were made of gold."
+    },
+    {
+     "key": "C",
+     "text": "The stepwell lay buried under silt for centuries, which protected it."
+    },
+    {
+     "key": "D",
+     "text": "They were repainted every year."
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "The stepwell lay buried under silt for centuries, which protected it.",
+   "explanationDraft": "Look at this line from the passage \"The Stepwell of Rani ki Vav\": \"For centuries, the stepwell lay buried under silt after floods from the Saraswati river.\" This tells us the answer. So the correct answer is (C) The stepwell lay buried under silt for centuries, which protected it..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt03-10",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 10,
+   "prompt": "Choose the correct question tag: \"He has finished his work, ______?\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "doesn't he"
+    },
+    {
+     "key": "B",
+     "text": "hasn't he"
+    },
+    {
+     "key": "C",
+     "text": "didn't he"
+    },
+    {
+     "key": "D",
+     "text": "isn't he"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "hasn't he",
+   "explanationDraft": "A question tag turns a statement into a short question. When the statement is positive, the tag is negative (and the reverse), using the same helping verb and pronoun. Here the correct tag is \"hasn't he\". So the correct answer is (B) hasn't he.",
+   "independentVerification": "tag form and polarity matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "tag form and polarity matched to the stored key",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt03-16",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 16,
+   "prompt": "\"The new teacher soon won over the class.\" What does \"won over\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "punished"
+    },
+    {
+     "key": "B",
+     "text": "defeated"
+    },
+    {
+     "key": "C",
+     "text": "left"
+    },
+    {
+     "key": "D",
+     "text": "gained the support of"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "gained the support of",
+   "explanationDraft": "\"Won over\" means gained the support of — the teacher made the class favourable towards her. She did not punish, defeat or leave the class.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt03-22",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 22,
+   "prompt": "What does \"A stitch in time saves nine\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Time is more important than money."
+    },
+    {
+     "key": "B",
+     "text": "Tailors should work quickly."
+    },
+    {
+     "key": "C",
+     "text": "Nine stitches are better than one."
+    },
+    {
+     "key": "D",
+     "text": "Acting early prevents bigger problems later."
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "Acting early prevents bigger problems later.",
+   "explanationDraft": "\"A stitch in time saves nine\" means acting early prevents a small problem from growing into a bigger one — one timely stitch saves nine later stitches. The correct answer is (D) Acting early prevents bigger problems later..",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt03-23",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 23,
+   "prompt": "What is National Milk Day?",
+   "options": [
+    {
+     "key": "A",
+     "text": "the day Amul was founded"
+    },
+    {
+     "key": "B",
+     "text": "the first day of Operation Flood"
+    },
+    {
+     "key": "C",
+     "text": "Dr Kurien's birthday, 26th November"
+    },
+    {
+     "key": "D",
+     "text": "the day Anand became a city"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "Dr Kurien's birthday, 26th November",
+   "explanationDraft": "Look at this line from the passage \"Dr Verghese Kurien and Operation Flood\": \"Kurien's birthday, 26th November, is now celebrated as National Milk Day.\" This tells us the answer. So the correct answer is (C) Dr Kurien's birthday, 26th November.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt03-25",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 25,
+   "prompt": "What was the main reason the Kheda farmers formed a cooperative?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Private traders paid them very little for their milk."
+    },
+    {
+     "key": "B",
+     "text": "The government ordered them to do so."
+    },
+    {
+     "key": "C",
+     "text": "Verghese Kurien asked them to form it."
+    },
+    {
+     "key": "D",
+     "text": "They wanted to produce milk powder."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "Private traders paid them very little for their milk.",
+   "explanationDraft": "Look at this line from the passage \"Dr Verghese Kurien and Operation Flood\": \"They sold their milk to private traders, who paid them very little.\" This tells us the answer. So the correct answer is (A) Private traders paid them very little for their milk..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt04-22",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 22,
+   "prompt": "What does \"to add fuel to the fire\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to make a bad situation worse"
+    },
+    {
+     "key": "B",
+     "text": "to help put out a fire"
+    },
+    {
+     "key": "C",
+     "text": "to calm an angry person"
+    },
+    {
+     "key": "D",
+     "text": "to cook food quickly"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "to make a bad situation worse",
+   "explanationDraft": "\"To add fuel to the fire\" means to make a bad situation worse, as fuel makes a fire burn stronger. It is not about really putting out a fire or cooking.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt04-23",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 23,
+   "prompt": "Where was India's first rocket launched from?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sriharikota"
+    },
+    {
+     "key": "B",
+     "text": "Thumba"
+    },
+    {
+     "key": "C",
+     "text": "Ahmedabad"
+    },
+    {
+     "key": "D",
+     "text": "Chandipur"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "Thumba",
+   "explanationDraft": "Look at this line from the passage \"Dr Vikram Sarabhai\": \"India's first rocket was launched from Thumba, a fishing village near Thiruvananthapuram, in 1963.\" This tells us the answer. So the correct answer is (B) Thumba.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt04-24",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 24,
+   "prompt": "\"The parts of the rocket were famously carried on a bicycle.\" Which is the active form of this sentence?",
+   "options": [
+    {
+     "key": "A",
+     "text": "People famously carried the parts of the rocket on a bicycle."
+    },
+    {
+     "key": "B",
+     "text": "People were famously carried the parts on a bicycle."
+    },
+    {
+     "key": "C",
+     "text": "A bicycle was famously carrying the rocket's parts."
+    },
+    {
+     "key": "D",
+     "text": "The parts famously carried the rocket on a bicycle."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "People famously carried the parts of the rocket on a bicycle.",
+   "explanationDraft": "Look at this line from the passage \"Dr Vikram Sarabhai\": \"The parts of the rocket were famously carried on a bicycle, and a local church was used as an office.\" This tells us the answer. So the correct answer is (A) People famously carried the parts of the rocket on a bicycle..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt04-25",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 25,
+   "prompt": "What was Sarabhai's main argument for space research in India?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Space research would make India rich quickly."
+    },
+    {
+     "key": "B",
+     "text": "Only developed nations should spend on science."
+    },
+    {
+     "key": "C",
+     "text": "Advanced technology could help solve the real problems of ordinary people."
+    },
+    {
+     "key": "D",
+     "text": "India should compete with other countries to reach the Moon first."
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "Advanced technology could help solve the real problems of ordinary people.",
+   "explanationDraft": "Look at this line from the passage \"Dr Vikram Sarabhai\": \"At a time when many people questioned whether a developing nation should spend money on space research, Sarabhai argued that India must not be left behind in using advanced technology to solve the real problems of ordinary people, such a...\" This tells us the answer. So the correct answer is (C) Advanced technology could help solve the real problems of ordinary people..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt05-21",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 21,
+   "prompt": "Choose the word closest in meaning to \"resilient\" in \"The people of Odisha are resilient in the face of cyclones.\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "easily frightened"
+    },
+    {
+     "key": "B",
+     "text": "very rich"
+    },
+    {
+     "key": "C",
+     "text": "able to recover quickly"
+    },
+    {
+     "key": "D",
+     "text": "unwilling to help"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "able to recover quickly",
+   "explanationDraft": "\"Resilient\" describes people who recover quickly from difficulties, as the people of Odisha recover after cyclones. So \"able to recover quickly\" is correct.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt05-22",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 22,
+   "prompt": "What does \"Where there's a will, there's a way\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Determination helps us find a way to succeed."
+    },
+    {
+     "key": "B",
+     "text": "Wishes always come true."
+    },
+    {
+     "key": "C",
+     "text": "Roads are built wherever people want."
+    },
+    {
+     "key": "D",
+     "text": "A will is a legal document."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "Determination helps us find a way to succeed.",
+   "explanationDraft": "\"Where there's a will, there's a way\" means that determination helps us find a way to succeed. It is about strong will power, not about wishes, roads or legal documents. The correct answer is (A) Determination helps us find a way to succeed..",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt05-23",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 23,
+   "prompt": "What does \"Ashtadhyayi\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "four thousand rules"
+    },
+    {
+     "key": "B",
+     "text": "the grammar of Gandhara"
+    },
+    {
+     "key": "C",
+     "text": "eight chapters"
+    },
+    {
+     "key": "D",
+     "text": "the science of sounds"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "eight chapters",
+   "explanationDraft": "\"Ashtadhyayi\" is formed from \"ashta\" (eight) and \"adhyayi\" (chapters) — Panini's famous Sanskrit grammar has eight chapters, so the word means \"eight chapters\".",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c10-mt05-25",
+   "bookId": "eng-class-10",
+   "testId": "eng-c10-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    10
+   ],
+   "questionNumber": 25,
+   "prompt": "Why have some computer scientists compared Panini's work with programming languages?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Panini used computers to write his grammar."
+    },
+    {
+     "key": "B",
+     "text": "The Ashtadhyayi was written in a computer language."
+    },
+    {
+     "key": "C",
+     "text": "His rules are compact, connected and apply under specific conditions, like program instructions."
+    },
+    {
+     "key": "D",
+     "text": "Panini invented the first computer."
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "His rules are compact, connected and apply under specific conditions, like program instructions.",
+   "explanationDraft": "Look at this line from the passage \"Panini and the Ashtadhyayi\": \"One rule can refer to another, and some rules apply only when certain conditions are met, much like the instructions in a modern computer program.\" This tells us the answer. So the correct answer is (C) His rules are compact, connected and apply under specific conditions, like program instructions..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-10-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

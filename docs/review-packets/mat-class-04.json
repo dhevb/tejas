@@ -1,0 +1,1603 @@
+{
+ "packetId": "review-packet-mat-class-04",
+ "bookId": "mat-class-04",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "mat-c04-mt01-6",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 6,
+   "prompt": "What is 125 × 8?",
+   "options": [
+    {
+     "key": "A",
+     "text": "800"
+    },
+    {
+     "key": "B",
+     "text": "1,250"
+    },
+    {
+     "key": "C",
+     "text": "1,000"
+    },
+    {
+     "key": "D",
+     "text": "100"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "1,000",
+   "explanationDraft": "Compute step by step: 125 × 8 = 1000. The correct answer is (C) 1,000.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt01-10",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 10,
+   "prompt": "How many prime numbers are there between 20 and 40?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3"
+    },
+    {
+     "key": "B",
+     "text": "6"
+    },
+    {
+     "key": "C",
+     "text": "5"
+    },
+    {
+     "key": "D",
+     "text": "4"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "4",
+   "explanationDraft": "The prime numbers between 20 and 40 are 23, 29, 31, 37 — 4 in all. The correct answer is (D) 4.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt01-11",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 11,
+   "prompt": "What is the HCF of 24 and 36?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6"
+    },
+    {
+     "key": "B",
+     "text": "12"
+    },
+    {
+     "key": "C",
+     "text": "4"
+    },
+    {
+     "key": "D",
+     "text": "72"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "12",
+   "explanationDraft": "The greatest number that divides both 24 and 36 exactly is 12. So the HCF of 24 and 36 is 12. The correct answer is (B) 12.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt01-18",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 18,
+   "prompt": "How many centimetres are there in 7 m?",
+   "options": [
+    {
+     "key": "A",
+     "text": "700 cm"
+    },
+    {
+     "key": "B",
+     "text": "7,000 cm"
+    },
+    {
+     "key": "C",
+     "text": "7 cm"
+    },
+    {
+     "key": "D",
+     "text": "70 cm"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "700 cm",
+   "explanationDraft": "1 m = 100 cm, so 7 m = 7 × 100 = 700 cm. The correct answer is (A) 700 cm.",
+   "independentVerification": "recomputed exactly (unit-m-cm) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (unit-m-cm) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt02-3",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 3,
+   "prompt": "How many 5-digit numbers are there in all?",
+   "options": [
+    {
+     "key": "A",
+     "text": "90,000"
+    },
+    {
+     "key": "B",
+     "text": "10,000"
+    },
+    {
+     "key": "C",
+     "text": "99,999"
+    },
+    {
+     "key": "D",
+     "text": "89,999"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "90,000",
+   "explanationDraft": "5-digit numbers run from 10000 to 99999, which is 90000 numbers. The correct answer is (A) 90,000.",
+   "independentVerification": "recomputed exactly (n-digit-count) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (n-digit-count) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt02-4",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 4,
+   "prompt": "What is 36,450 + 21,325?",
+   "options": [
+    {
+     "key": "A",
+     "text": "57,675"
+    },
+    {
+     "key": "B",
+     "text": "58,775"
+    },
+    {
+     "key": "C",
+     "text": "57,775"
+    },
+    {
+     "key": "D",
+     "text": "15,125"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "57,775",
+   "explanationDraft": "Compute step by step: 36,450 + 21,325 = 57775. The correct answer is (C) 57,775.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt02-7",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 7,
+   "prompt": "What is 936 ÷ 6?",
+   "options": [
+    {
+     "key": "A",
+     "text": "166"
+    },
+    {
+     "key": "B",
+     "text": "136"
+    },
+    {
+     "key": "C",
+     "text": "146"
+    },
+    {
+     "key": "D",
+     "text": "156"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "156",
+   "explanationDraft": "Compute step by step: 936 ÷ 6 = 156. The correct answer is (D) 156.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt02-10",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 10,
+   "prompt": "Which number is divisible by both 2 and 5?",
+   "options": [
+    {
+     "key": "A",
+     "text": "372"
+    },
+    {
+     "key": "B",
+     "text": "375"
+    },
+    {
+     "key": "C",
+     "text": "370"
+    },
+    {
+     "key": "D",
+     "text": "255"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "370",
+   "explanationDraft": "A number divisible by both 2 and 5 must be divisible by their LCM, 10. Only 370 is. The correct answer is (C) 370.",
+   "independentVerification": "recomputed exactly (divisible-both) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (divisible-both) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt02-11",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 11,
+   "prompt": "What is the prime factorisation of 18?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2 × 3 × 3"
+    },
+    {
+     "key": "B",
+     "text": "3 × 6"
+    },
+    {
+     "key": "C",
+     "text": "2 × 9"
+    },
+    {
+     "key": "D",
+     "text": "2 × 2 × 3"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "2 × 3 × 3",
+   "explanationDraft": "Keep dividing 18 by prime numbers: 18 = 2 × 3 × 3. The correct answer is (A) 2 × 3 × 3.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt02-14",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 14,
+   "prompt": "Which fraction is the smallest?",
+   "options": [
+    {
+     "key": "A",
+     "text": "5/9"
+    },
+    {
+     "key": "B",
+     "text": "2/9"
+    },
+    {
+     "key": "C",
+     "text": "7/9"
+    },
+    {
+     "key": "D",
+     "text": "4/9"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "2/9",
+   "explanationDraft": "Compare all the choices as decimals or with a common denominator. The smallest value is 2/9. The correct answer is (B) 2/9.",
+   "independentVerification": "recomputed exactly (compare-extremum) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (compare-extremum) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt02-18",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt02",
+   "mockNumber": 2,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 18,
+   "prompt": "How many grams are there in 2 kg?",
+   "options": [
+    {
+     "key": "A",
+     "text": "20,000 g"
+    },
+    {
+     "key": "B",
+     "text": "20 g"
+    },
+    {
+     "key": "C",
+     "text": "200 g"
+    },
+    {
+     "key": "D",
+     "text": "2,000 g"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "2,000 g",
+   "explanationDraft": "1 kg = 1000 g, so 2 kg = 2 × 1000 = 2000 g. The correct answer is (D) 2,000 g.",
+   "independentVerification": "recomputed exactly (unit-kg-g) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (unit-kg-g) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-6",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 6,
+   "prompt": "What is 64 × 100?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6,400"
+    },
+    {
+     "key": "B",
+     "text": "64,000"
+    },
+    {
+     "key": "C",
+     "text": "6,040"
+    },
+    {
+     "key": "D",
+     "text": "640"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "6,400",
+   "explanationDraft": "Compute step by step: 64 × 100 = 6400. The correct answer is (A) 6,400.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-7",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 7,
+   "prompt": "What is the remainder when 500 is divided by 7?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "2"
+    },
+    {
+     "key": "C",
+     "text": "3"
+    },
+    {
+     "key": "D",
+     "text": "4"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "3",
+   "explanationDraft": "500 ÷ 7 = 71 remainder 3, because 7 × 71 = 497 and 500 − 497 = 3. The correct answer is (C) 3.",
+   "independentVerification": "recomputed exactly (remainder) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (remainder) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-8",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 8,
+   "prompt": "What is 245 × 12?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2,450"
+    },
+    {
+     "key": "B",
+     "text": "2,940"
+    },
+    {
+     "key": "C",
+     "text": "2,840"
+    },
+    {
+     "key": "D",
+     "text": "2,945"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "2,940",
+   "explanationDraft": "Compute step by step: 245 × 12 = 2940. The correct answer is (B) 2,940.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-9",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 9,
+   "prompt": "How many factors does 20 have?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6"
+    },
+    {
+     "key": "B",
+     "text": "5"
+    },
+    {
+     "key": "C",
+     "text": "4"
+    },
+    {
+     "key": "D",
+     "text": "8"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "6",
+   "explanationDraft": "The factors of 20 are 1, 2, 4, 5, 10, 20 — that is 6 factors in all. The correct answer is (A) 6.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-11",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 11,
+   "prompt": "What is the LCM of 4 and 6?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2"
+    },
+    {
+     "key": "B",
+     "text": "24"
+    },
+    {
+     "key": "C",
+     "text": "12"
+    },
+    {
+     "key": "D",
+     "text": "10"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "12",
+   "explanationDraft": "The smallest number that is a multiple of both 4 and 6 is 12. So the LCM of 4 and 6 is 12. The correct answer is (C) 12.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-12",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 12,
+   "prompt": "What is the HCF of 15 and 25?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3"
+    },
+    {
+     "key": "B",
+     "text": "5"
+    },
+    {
+     "key": "C",
+     "text": "15"
+    },
+    {
+     "key": "D",
+     "text": "75"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "5",
+   "explanationDraft": "The greatest number that divides both 15 and 25 exactly is 5. So the HCF of 15 and 25 is 5. The correct answer is (B) 5.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-17",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 17,
+   "prompt": "What is 1.25 + 2.5?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.75"
+    },
+    {
+     "key": "B",
+     "text": "1.50"
+    },
+    {
+     "key": "C",
+     "text": "3.25"
+    },
+    {
+     "key": "D",
+     "text": "3.30"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "3.75",
+   "explanationDraft": "Work it out step by step: 5/4 + 5/2 = 15/4. The correct answer is (A) 3.75.",
+   "independentVerification": "recomputed exactly (arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-20",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 20,
+   "prompt": "What is 3:30 p.m. in 24-hour time?",
+   "options": [
+    {
+     "key": "A",
+     "text": "13:30"
+    },
+    {
+     "key": "B",
+     "text": "03:30"
+    },
+    {
+     "key": "C",
+     "text": "18:30"
+    },
+    {
+     "key": "D",
+     "text": "15:30"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "15:30",
+   "explanationDraft": "For p.m. times add 12 to the hour: 3:30 p.m. = 15:30 in 24-hour time. The correct answer is (D) 15:30.",
+   "independentVerification": "24-hour conversion computed and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "24-hour conversion computed and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt03-24",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt03",
+   "mockNumber": 3,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 24,
+   "prompt": "What is the perimeter of a rectangle 12 cm long and 5 cm wide?",
+   "options": [
+    {
+     "key": "A",
+     "text": "60 cm"
+    },
+    {
+     "key": "B",
+     "text": "24 cm"
+    },
+    {
+     "key": "C",
+     "text": "17 cm"
+    },
+    {
+     "key": "D",
+     "text": "34 cm"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "34 cm",
+   "explanationDraft": "Perimeter of a rectangle = 2 × (length + width) = 2 × (12 + 5) = 34 cm. The correct answer is (D) 34 cm.",
+   "independentVerification": "recomputed exactly (perimeter-rect) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (perimeter-rect) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt04-4",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 4,
+   "prompt": "What is 50,000 − 1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "49,000"
+    },
+    {
+     "key": "B",
+     "text": "50,001"
+    },
+    {
+     "key": "C",
+     "text": "5,000"
+    },
+    {
+     "key": "D",
+     "text": "49,999"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "49,999",
+   "explanationDraft": "Compute step by step: 50,000 - 1 = 49999. The correct answer is (D) 49,999.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt04-6",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 6,
+   "prompt": "What is 0 ÷ 15?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "Not possible"
+    },
+    {
+     "key": "C",
+     "text": "0"
+    },
+    {
+     "key": "D",
+     "text": "15"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "0",
+   "explanationDraft": "Compute step by step: 0 ÷ 15 = 0. The correct answer is (C) 0.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt04-11",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 11,
+   "prompt": "What is the LCM of 3 and 5?",
+   "options": [
+    {
+     "key": "A",
+     "text": "15"
+    },
+    {
+     "key": "B",
+     "text": "5"
+    },
+    {
+     "key": "C",
+     "text": "8"
+    },
+    {
+     "key": "D",
+     "text": "1"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "15",
+   "explanationDraft": "The smallest number that is a multiple of both 3 and 5 is 15. So the LCM of 3 and 5 is 15. The correct answer is (A) 15.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt04-14",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt04",
+   "mockNumber": 4,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 14,
+   "prompt": "What is 9/11 − 4/11?",
+   "options": [
+    {
+     "key": "A",
+     "text": "5/22"
+    },
+    {
+     "key": "B",
+     "text": "13/11"
+    },
+    {
+     "key": "C",
+     "text": "5/11"
+    },
+    {
+     "key": "D",
+     "text": "4/11"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "5/11",
+   "explanationDraft": "The denominators are the same (11), so work with the numerators only: 9/11 - 4/11 = 5/11. The correct answer is (C) 5/11.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt05-4",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 4,
+   "prompt": "What is 9,999 + 1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "10,000"
+    },
+    {
+     "key": "B",
+     "text": "10,999"
+    },
+    {
+     "key": "C",
+     "text": "1,000"
+    },
+    {
+     "key": "D",
+     "text": "9,000"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "10,000",
+   "explanationDraft": "Compute step by step: 9,999 + 1 = 10000. The correct answer is (A) 10,000.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt05-6",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 6,
+   "prompt": "What is 15 × 6?",
+   "options": [
+    {
+     "key": "A",
+     "text": "90"
+    },
+    {
+     "key": "B",
+     "text": "96"
+    },
+    {
+     "key": "C",
+     "text": "80"
+    },
+    {
+     "key": "D",
+     "text": "75"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "90",
+   "explanationDraft": "Compute step by step: 15 × 6 = 90. The correct answer is (A) 90.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt05-7",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 7,
+   "prompt": "What is 1,440 ÷ 12?",
+   "options": [
+    {
+     "key": "A",
+     "text": "112"
+    },
+    {
+     "key": "B",
+     "text": "102"
+    },
+    {
+     "key": "C",
+     "text": "120"
+    },
+    {
+     "key": "D",
+     "text": "122"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "120",
+   "explanationDraft": "Compute step by step: 1,440 ÷ 12 = 120. The correct answer is (C) 120.",
+   "independentVerification": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly (fraction arithmetic) and matched to the stored key",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt05-11",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 11,
+   "prompt": "What is the HCF of 18 and 27?",
+   "options": [
+    {
+     "key": "A",
+     "text": "9"
+    },
+    {
+     "key": "B",
+     "text": "6"
+    },
+    {
+     "key": "C",
+     "text": "54"
+    },
+    {
+     "key": "D",
+     "text": "3"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "9",
+   "explanationDraft": "The greatest number that divides both 18 and 27 exactly is 9. So the HCF of 18 and 27 is 9. The correct answer is (A) 9.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c04-mt05-12",
+   "bookId": "mat-class-04",
+   "testId": "mat-c04-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 12,
+   "prompt": "What is the LCM of 8 and 12?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4"
+    },
+    {
+     "key": "B",
+     "text": "96"
+    },
+    {
+     "key": "C",
+     "text": "48"
+    },
+    {
+     "key": "D",
+     "text": "24"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "24",
+   "explanationDraft": "The smallest number that is a multiple of both 8 and 12 is 24. So the LCM of 8 and 12 is 24. The correct answer is (D) 24.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

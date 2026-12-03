@@ -1,0 +1,1108 @@
+{
+ "packetId": "review-packet-eng-class-04",
+ "bookId": "eng-class-04",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "eng-c04-mt01-22",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the word closest in meaning to \"courageous\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "lazy"
+    },
+    {
+     "key": "B",
+     "text": "brave"
+    },
+    {
+     "key": "C",
+     "text": "afraid"
+    },
+    {
+     "key": "D",
+     "text": "careless"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "brave",
+   "explanationDraft": "\"Courageous\" means having courage, that is, being brave. Lazy, afraid and careless do not show courage; \"afraid\" is nearly its opposite.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt01-23",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 23,
+   "prompt": "Where were the elephants going when they passed through the village?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to the forest"
+    },
+    {
+     "key": "B",
+     "text": "to the hunters"
+    },
+    {
+     "key": "C",
+     "text": "to the palace"
+    },
+    {
+     "key": "D",
+     "text": "to the lake"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "to the lake",
+   "explanationDraft": "Look at this line from the passage \"The Elephants and the Mice\": \"Long ago, a group of mice lived in the ruins of an old village near a lake.\" This tells us the answer. So the correct answer is (D) to the lake.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt01-24",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt01",
+   "mockNumber": 1,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 24,
+   "prompt": "In \"The mice came at once and cut the ropes\", which word is a conjunction?",
+   "options": [
+    {
+     "key": "A",
+     "text": "came"
+    },
+    {
+     "key": "B",
+     "text": "at"
+    },
+    {
+     "key": "C",
+     "text": "and"
+    },
+    {
+     "key": "D",
+     "text": "once"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "and",
+   "explanationDraft": "Look at this line from the passage \"The Elephants and the Mice\": \"The king of the mice went to the elephant king and said politely, \"Please take another path to the lake.\" This tells us the answer. So the correct answer is (C) and.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt02-22",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the word opposite in meaning to \"ancient\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "large"
+    },
+    {
+     "key": "B",
+     "text": "old"
+    },
+    {
+     "key": "C",
+     "text": "modern"
+    },
+    {
+     "key": "D",
+     "text": "famous"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "modern",
+   "explanationDraft": "\"Ancient\" means very old. Its opposite is \"modern\", meaning of the present time. \"Old\" has the same meaning as ancient, so it cannot be the opposite.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt02-23",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 23,
+   "prompt": "What is a pookalam?",
+   "options": [
+    {
+     "key": "A",
+     "text": "a grand feast"
+    },
+    {
+     "key": "B",
+     "text": "a sweet pudding"
+    },
+    {
+     "key": "C",
+     "text": "a snake boat"
+    },
+    {
+     "key": "D",
+     "text": "a flower carpet"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "a flower carpet",
+   "explanationDraft": "Look at this line from the passage \"Onam in Kerala\": \"To welcome him, families make a beautiful flower carpet called a pookalam in front of their homes.\" This tells us the answer. So the correct answer is (D) a flower carpet.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt02-25",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt02",
+   "mockNumber": 2,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 25,
+   "prompt": "Why do families make a pookalam during Onam?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to serve the feast"
+    },
+    {
+     "key": "B",
+     "text": "to welcome King Mahabali"
+    },
+    {
+     "key": "C",
+     "text": "to mark the end of the rains"
+    },
+    {
+     "key": "D",
+     "text": "to win the boat race"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "to welcome King Mahabali",
+   "explanationDraft": "Look at this line from the passage \"Onam in Kerala\": \"People believe that the kind king Mahabali visits his people during Onam.\" This tells us the answer. So the correct answer is (B) to welcome King Mahabali.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt03-3",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 3,
+   "prompt": "What is the plural of \"leaf\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "leafs"
+    },
+    {
+     "key": "B",
+     "text": "leafes"
+    },
+    {
+     "key": "C",
+     "text": "leaves"
+    },
+    {
+     "key": "D",
+     "text": "leaf"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "leaves",
+   "explanationDraft": "The plural of \"leaf\" is \"leaves\": special plural form. So the correct answer is (C) leaves.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt03-21",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 21,
+   "prompt": "\"Ishaan tried to break the ice at his new school.\" What does \"break the ice\" mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "to eat something cold"
+    },
+    {
+     "key": "B",
+     "text": "to leave the school"
+    },
+    {
+     "key": "C",
+     "text": "to start a friendly conversation"
+    },
+    {
+     "key": "D",
+     "text": "to break a window"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "to start a friendly conversation",
+   "explanationDraft": "\"Break the ice\" is an idiom: at a new place it means to start a friendly conversation so that people feel comfortable. It has nothing to do with real ice or eating.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt03-23",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 23,
+   "prompt": "Who built the Jantar Mantar in Jaipur?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Maharana Pratap"
+    },
+    {
+     "key": "B",
+     "text": "Emperor Akbar"
+    },
+    {
+     "key": "C",
+     "text": "Maharaja Sawai Jai Singh II"
+    },
+    {
+     "key": "D",
+     "text": "Raja Ravi Varma"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "Maharaja Sawai Jai Singh II",
+   "explanationDraft": "Look at this line from the passage \"Jantar Mantar\": \"About three hundred years ago, Maharaja Sawai Jai Singh II built five observatories in India.\" This tells us the answer. So the correct answer is (C) Maharaja Sawai Jai Singh II.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt03-24",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 24,
+   "prompt": "What is the Samrat Yantra?",
+   "options": [
+    {
+     "key": "A",
+     "text": "a brass telescope"
+    },
+    {
+     "key": "B",
+     "text": "a giant sundial"
+    },
+    {
+     "key": "C",
+     "text": "a stone temple"
+    },
+    {
+     "key": "D",
+     "text": "a royal palace"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "a giant sundial",
+   "explanationDraft": "Look at this line from the passage \"Jantar Mantar\": \"One of them is a giant sundial called the Samrat Yantra.\" This tells us the answer. So the correct answer is (B) a giant sundial.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt03-25",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt03",
+   "mockNumber": 3,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 25,
+   "prompt": "How does the Samrat Yantra tell the time?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Its shadow moves across a curved scale."
+    },
+    {
+     "key": "B",
+     "text": "Its brass hands move round a clock face."
+    },
+    {
+     "key": "C",
+     "text": "It shows the stars at night."
+    },
+    {
+     "key": "D",
+     "text": "It rings a bell every hour."
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "Its shadow moves across a curved scale.",
+   "explanationDraft": "Look at this line from the passage \"Jantar Mantar\": \"Its shadow moves across a curved scale and tells the local time very accurately.\" This tells us the answer. So the correct answer is (A) Its shadow moves across a curved scale..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt04-2",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 2,
+   "prompt": "Choose the correct collective noun: \"a ______ of bees\"",
+   "options": [
+    {
+     "key": "A",
+     "text": "swarm"
+    },
+    {
+     "key": "B",
+     "text": "bunch"
+    },
+    {
+     "key": "C",
+     "text": "herd"
+    },
+    {
+     "key": "D",
+     "text": "fleet"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "swarm",
+   "explanationDraft": "A group of bees is called a \"swarm\" — this is its collective noun. So the correct answer is (A) swarm.",
+   "independentVerification": "formation/pairing rule matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "formation/pairing rule matched to the stored key",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt04-21",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 21,
+   "prompt": "\"It is raining cats and dogs.\" What does this mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Animals are playing in the rain."
+    },
+    {
+     "key": "B",
+     "text": "It is raining very heavily."
+    },
+    {
+     "key": "C",
+     "text": "Cats and dogs are falling from the sky."
+    },
+    {
+     "key": "D",
+     "text": "It is raining a little."
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "It is raining very heavily.",
+   "explanationDraft": "\"Raining cats and dogs\" is an idiom that means raining very heavily. No animals are falling from the sky; the other options take the words literally. The correct answer is (B) It is raining very heavily..",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt04-23",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 23,
+   "prompt": "Who went first to look for water?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bhima"
+    },
+    {
+     "key": "B",
+     "text": "Yudhishthira"
+    },
+    {
+     "key": "C",
+     "text": "Arjuna"
+    },
+    {
+     "key": "D",
+     "text": "Nakula"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "Nakula",
+   "explanationDraft": "Look at this line from the passage \"Yudhishthira and the Yaksha\": \"Nakula went to look for water and found a clear lake.\" This tells us the answer. So the correct answer is (D) Nakula.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt04-25",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt04",
+   "mockNumber": 4,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 25,
+   "prompt": "Why did the Yaksha bring the brothers back to life?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The brothers were very thirsty."
+    },
+    {
+     "key": "B",
+     "text": "Bhima fought and defeated him."
+    },
+    {
+     "key": "C",
+     "text": "Nakula said sorry to him."
+    },
+    {
+     "key": "D",
+     "text": "Yudhishthira answered his questions wisely."
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "Yudhishthira answered his questions wisely.",
+   "explanationDraft": "Look at this line from the passage \"Yudhishthira and the Yaksha\": \"The Yaksha asked, \"What is faster than the wind?\" Yudhishthira replied, \"The mind.\" He answered every question wisely.\" This tells us the answer. So the correct answer is (D) Yudhishthira answered his questions wisely..",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt05-3",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 3,
+   "prompt": "What is the plural of \"mouse\"?",
+   "options": [
+    {
+     "key": "A",
+     "text": "mousees"
+    },
+    {
+     "key": "B",
+     "text": "mouses"
+    },
+    {
+     "key": "C",
+     "text": "mices"
+    },
+    {
+     "key": "D",
+     "text": "mice"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "mice",
+   "explanationDraft": "The plural of \"mouse\" is \"mice\": special plural form. So the correct answer is (D) mice.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt05-22",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 22,
+   "prompt": "Choose the word opposite in meaning to \"arrive\".",
+   "options": [
+    {
+     "key": "A",
+     "text": "reach"
+    },
+    {
+     "key": "B",
+     "text": "come"
+    },
+    {
+     "key": "C",
+     "text": "enter"
+    },
+    {
+     "key": "D",
+     "text": "depart"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "depart",
+   "explanationDraft": "\"Arrive\" means to reach a place; its opposite is \"depart\", to leave a place. Reach, come and enter are close in meaning to arrive.",
+   "independentVerification": "agent-curated from standard school vocabulary; stored-key match checked",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "agent-curated from standard school vocabulary; stored-key match checked",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt05-23",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 23,
+   "prompt": "Where do the Olive Ridley turtles lay their eggs?",
+   "options": [
+    {
+     "key": "A",
+     "text": "on the hills of Sikkim"
+    },
+    {
+     "key": "B",
+     "text": "in the forests of Kerala"
+    },
+    {
+     "key": "C",
+     "text": "on the beaches of Odisha"
+    },
+    {
+     "key": "D",
+     "text": "in the rivers of Assam"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "on the beaches of Odisha",
+   "explanationDraft": "Look at this line from the passage \"The Olive Ridley Turtles\": \"Every winter, thousands of Olive Ridley sea turtles swim to the beaches of Odisha.\" This tells us the answer. So the correct answer is (C) on the beaches of Odisha.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt05-24",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 24,
+   "prompt": "What is the plural of \"baby\", as used in the passage?",
+   "options": [
+    {
+     "key": "A",
+     "text": "babies"
+    },
+    {
+     "key": "B",
+     "text": "babys"
+    },
+    {
+     "key": "C",
+     "text": "babis"
+    },
+    {
+     "key": "D",
+     "text": "babyes"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "babies",
+   "explanationDraft": "The plural of \"baby\" is \"babies\": special plural form. So the correct answer is (A) babies.",
+   "independentVerification": "plural computed by formation rule and matched to the stored key",
+   "evidence": {
+    "kind": "rule-application",
+    "note": "plural computed by formation rule and matched to the stored key",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "eng-c04-mt05-25",
+   "bookId": "eng-class-04",
+   "testId": "eng-c04-mt05",
+   "mockNumber": 5,
+   "subject": "English",
+   "classLevel": [
+    4
+   ],
+   "questionNumber": 25,
+   "prompt": "Why do people keep the lights low near the beaches?",
+   "options": [
+    {
+     "key": "A",
+     "text": "so that the mother turtles lay more eggs"
+    },
+    {
+     "key": "B",
+     "text": "so that the baby turtles do not lose their way"
+    },
+    {
+     "key": "C",
+     "text": "so that the villagers save electricity"
+    },
+    {
+     "key": "D",
+     "text": "so that the birds can sleep"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "so that the baby turtles do not lose their way",
+   "explanationDraft": "Look at this line from the passage \"The Olive Ridley Turtles\": \"Forest officers and local villagers guard the beaches and keep the lights low so that the babies do not lose their way.\" This tells us the answer. So the correct answer is (B) so that the baby turtles do not lose their way.",
+   "independentVerification": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+   "evidence": {
+    "kind": "passage-quotation",
+    "note": "answer located in the quoted passage sentence (verbatim from PR #123 passages)",
+    "sourceFilename": "eng-class-04-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

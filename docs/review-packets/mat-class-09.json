@@ -1,0 +1,1053 @@
+{
+ "packetId": "review-packet-mat-class-09",
+ "bookId": "mat-class-09",
+ "generatedPhase": 8,
+ "instructions": "A subject expert records one decision per item in expertReview. AI editorial review is not human approval; EXPERT_APPROVED may only result from a completed human review record (see docs/EXPERT-REVIEW-WORKFLOW.md). Do not edit storedCorrectOption or the catalog.",
+ "items": [
+  {
+   "packetItemId": "mat-c09-mt01-1",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 1,
+   "prompt": "What is the distance between the points (2, 3) and (8, 11)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "10 units"
+    },
+    {
+     "key": "B",
+     "text": "100 units"
+    },
+    {
+     "key": "C",
+     "text": "14 units"
+    },
+    {
+     "key": "D",
+     "text": "8 units"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "10 units",
+   "explanationDraft": "Distance = √((x₂−x₁)² + (y₂−y₁)²) = √((8−2)² + (11−3)²) = √100 = 10. The correct answer is (A) 10 units.",
+   "independentVerification": "recomputed exactly (distance-points) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (distance-points) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-2",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 2,
+   "prompt": "What is the degree of the polynomial 4x³ − 7x⁵ + 2x − 9?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4"
+    },
+    {
+     "key": "B",
+     "text": "9"
+    },
+    {
+     "key": "C",
+     "text": "5"
+    },
+    {
+     "key": "D",
+     "text": "3"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "5",
+   "explanationDraft": "The degree of a polynomial is the highest power of x in it. Here the highest power is 5. The correct answer is (C) 5.",
+   "independentVerification": "recomputed exactly (polynomial-degree) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (polynomial-degree) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-3",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 3,
+   "prompt": "An auto fare in Pune is ₹30 plus ₹18 per km. The fare for x km is f(x) = 18x + 30. What is the fare for 7.5 km?",
+   "options": [
+    {
+     "key": "A",
+     "text": "₹156"
+    },
+    {
+     "key": "B",
+     "text": "₹178"
+    },
+    {
+     "key": "C",
+     "text": "₹135"
+    },
+    {
+     "key": "D",
+     "text": "₹165"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "₹165",
+   "explanationDraft": "Put x = 15/2 in f(x) = 18x + 30: f(15/2) = 18 × 15/2 + 30 = 165. The correct answer is (D) ₹165.",
+   "independentVerification": "recomputed exactly (function-evaluate) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (function-evaluate) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-9",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 9,
+   "prompt": "What is the common difference of the AP 7, 11, 15, 19, …?",
+   "options": [
+    {
+     "key": "A",
+     "text": "11"
+    },
+    {
+     "key": "B",
+     "text": "4"
+    },
+    {
+     "key": "C",
+     "text": "3"
+    },
+    {
+     "key": "D",
+     "text": "7"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "4",
+   "explanationDraft": "The common difference is found by subtracting one term from the next: 11 − 7 = 4. The correct answer is (B) 4.",
+   "independentVerification": "recomputed exactly (ap-common-difference) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (ap-common-difference) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-10",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 10,
+   "prompt": "What is the 20th term of the AP 3, 8, 13, …?",
+   "options": [
+    {
+     "key": "A",
+     "text": "98"
+    },
+    {
+     "key": "B",
+     "text": "95"
+    },
+    {
+     "key": "C",
+     "text": "100"
+    },
+    {
+     "key": "D",
+     "text": "103"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "98",
+   "explanationDraft": "In this AP, first term a = 3 and common difference d = 5. Term 20 = a + (n − 1)d = 3 + 19 × 5 = 98. The correct answer is (A) 98.",
+   "independentVerification": "recomputed exactly (ap-nth) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (ap-nth) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-13",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 13,
+   "prompt": "What is the circumference of a circle of radius 14 cm? (Use π = 22/7)",
+   "options": [
+    {
+     "key": "A",
+     "text": "176 cm"
+    },
+    {
+     "key": "B",
+     "text": "616 cm"
+    },
+    {
+     "key": "C",
+     "text": "88 cm"
+    },
+    {
+     "key": "D",
+     "text": "44 cm"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "88 cm",
+   "explanationDraft": "Circumference = 2πr = 2 × 22/7 × 14 = 88 cm. The correct answer is (C) 88 cm.",
+   "independentVerification": "recomputed exactly (circumference) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (circumference) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-14",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 14,
+   "prompt": "What is the area of a triangle with sides 13 cm, 14 cm and 15 cm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "84 square cm"
+    },
+    {
+     "key": "B",
+     "text": "90 square cm"
+    },
+    {
+     "key": "C",
+     "text": "42 square cm"
+    },
+    {
+     "key": "D",
+     "text": "105 square cm"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "84 square cm",
+   "explanationDraft": "Use Heron's formula. Semi-perimeter s = (13 + 14 + 15)/2 = 21 cm. Area = √(s(s−a)(s−b)(s−c)) = √(21 × 8 × 7 × 6) = 84 cm². The correct answer is (A) 84 square cm.",
+   "independentVerification": "recomputed exactly (heron-area) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (heron-area) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-15",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 15,
+   "prompt": "What is (a + b)² − (a − b)²?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0"
+    },
+    {
+     "key": "B",
+     "text": "2ab"
+    },
+    {
+     "key": "C",
+     "text": "4ab"
+    },
+    {
+     "key": "D",
+     "text": "2a² + 2b²"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "4ab",
+   "explanationDraft": "Expand: (a + b)² = a² + 2ab + b² and (a − b)² = a² − 2ab + b². Subtracting gives 4ab. The correct answer is (C) 4ab.",
+   "independentVerification": "recomputed exactly (identity-4ab) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (identity-4ab) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-16",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 16,
+   "prompt": "Factorise: x² − 49",
+   "options": [
+    {
+     "key": "A",
+     "text": "(x − 7)²"
+    },
+    {
+     "key": "B",
+     "text": "(x − 7)(x + 7)"
+    },
+    {
+     "key": "C",
+     "text": "(x − 49)(x + 1)"
+    },
+    {
+     "key": "D",
+     "text": "(x + 7)²"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "(x − 7)(x + 7)",
+   "explanationDraft": "x² − 49 is a difference of two squares: x² − 7² = (x − 7)(x + 7). The correct answer is (B) (x − 7)(x + 7).",
+   "independentVerification": "recomputed exactly (factorise-diff-squares) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (factorise-diff-squares) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-17",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 17,
+   "prompt": "In parallelogram PQRS, the diagonals meet at O. If PO = 6 cm, what is PR?",
+   "options": [
+    {
+     "key": "A",
+     "text": "12 cm"
+    },
+    {
+     "key": "B",
+     "text": "6 cm"
+    },
+    {
+     "key": "C",
+     "text": "18 cm"
+    },
+    {
+     "key": "D",
+     "text": "3 cm"
+    }
+   ],
+   "storedCorrectOption": "A",
+   "storedCorrectText": "12 cm",
+   "explanationDraft": "The diagonals of a parallelogram bisect each other, so the full diagonal is twice the half: 2 × 6 = 12 cm. The correct answer is (A) 12 cm.",
+   "independentVerification": "recomputed exactly (parallelogram-diagonal) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (parallelogram-diagonal) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-18",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 18,
+   "prompt": "In △ABC, D and E are the mid-points of AB and AC. If BC = 18 cm, what is DE?",
+   "options": [
+    {
+     "key": "A",
+     "text": "18 cm"
+    },
+    {
+     "key": "B",
+     "text": "6 cm"
+    },
+    {
+     "key": "C",
+     "text": "36 cm"
+    },
+    {
+     "key": "D",
+     "text": "9 cm"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "9 cm",
+   "explanationDraft": "By the mid-point theorem, the segment joining the mid-points of two sides is half the third side: DE = BC/2 = 18/2 = 9 cm. The correct answer is (D) 9 cm.",
+   "independentVerification": "recomputed exactly (midpoint-theorem) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (midpoint-theorem) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-19",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 19,
+   "prompt": "A chord is 16 cm long in a circle of radius 10 cm. How far is the chord from the centre?",
+   "options": [
+    {
+     "key": "A",
+     "text": "12 cm"
+    },
+    {
+     "key": "B",
+     "text": "6 cm"
+    },
+    {
+     "key": "C",
+     "text": "4 cm"
+    },
+    {
+     "key": "D",
+     "text": "8 cm"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "6 cm",
+   "explanationDraft": "The perpendicular from the centre bisects the chord, giving a right triangle with hypotenuse 10 and one side 16/2 = 8. Distance = √(10² − 8²) = 6 cm. The correct answer is (B) 6 cm.",
+   "independentVerification": "recomputed exactly (chord-distance) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (chord-distance) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-21",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 21,
+   "prompt": "Solve x + y = 14 and x − y = 4. What is x?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7"
+    },
+    {
+     "key": "B",
+     "text": "5"
+    },
+    {
+     "key": "C",
+     "text": "10"
+    },
+    {
+     "key": "D",
+     "text": "9"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "9",
+   "explanationDraft": "Add the two equations: 2x = 14 + 4 = 18, so x = 9. The correct answer is (D) 9.",
+   "independentVerification": "recomputed exactly (solve-linear-pair) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (solve-linear-pair) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-23",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 23,
+   "prompt": "What is the volume of a cylinder with radius 7 cm and height 10 cm? (π = 22/7)",
+   "options": [
+    {
+     "key": "A",
+     "text": "154 cubic cm"
+    },
+    {
+     "key": "B",
+     "text": "1,540 cubic cm"
+    },
+    {
+     "key": "C",
+     "text": "440 cubic cm"
+    },
+    {
+     "key": "D",
+     "text": "3,080 cubic cm"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "1,540 cubic cm",
+   "explanationDraft": "Volume of a cylinder = πr²h = 22/7 × 7² × 10 = 1540 cm³. The correct answer is (B) 1,540 cubic cm.",
+   "independentVerification": "recomputed exactly (cylinder-volume) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (cylinder-volume) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-24",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 24,
+   "prompt": "Aarav scored 80 in a test worth 40% and 90 in a test worth 60%. What is his weighted average?",
+   "options": [
+    {
+     "key": "A",
+     "text": "84"
+    },
+    {
+     "key": "B",
+     "text": "88"
+    },
+    {
+     "key": "C",
+     "text": "86"
+    },
+    {
+     "key": "D",
+     "text": "85"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "86",
+   "explanationDraft": "Weighted average = (80 × 40 + 90 × 60) ÷ (40 + 60) = 8600 ÷ 100 = 86. The correct answer is (C) 86.",
+   "independentVerification": "recomputed exactly (weighted-average) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (weighted-average) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt01-25",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt01",
+   "mockNumber": 1,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 25,
+   "prompt": "A fair die is rolled. What is the probability of getting an even number?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1/3"
+    },
+    {
+     "key": "B",
+     "text": "1/2"
+    },
+    {
+     "key": "C",
+     "text": "1/6"
+    },
+    {
+     "key": "D",
+     "text": "2/3"
+    }
+   ],
+   "storedCorrectOption": "B",
+   "storedCorrectText": "1/2",
+   "explanationDraft": "A die has 6 faces. Even numbers are 2, 4, 6 — 3 favourable outcomes. Probability = 3/6 = 1/2. The correct answer is (B) 1/2.",
+   "independentVerification": "recomputed exactly (probability-die) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (probability-die) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt05-13",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 13,
+   "prompt": "What is the area of a triangle with sides 5 cm, 5 cm and 6 cm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "24 square cm"
+    },
+    {
+     "key": "B",
+     "text": "15 square cm"
+    },
+    {
+     "key": "C",
+     "text": "12 square cm"
+    },
+    {
+     "key": "D",
+     "text": "10 square cm"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "12 square cm",
+   "explanationDraft": "Use Heron's formula. Semi-perimeter s = (5 + 5 + 6)/2 = 8 cm. Area = √(s(s−a)(s−b)(s−c)) = √(8 × 3 × 3 × 2) = 12 cm². The correct answer is (C) 12 square cm.",
+   "independentVerification": "recomputed exactly (heron-area) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (heron-area) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "MACHINE_VERIFIED_PENDING_EDITORIAL_REVIEW",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt05-15",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 15,
+   "prompt": "What is 99²?",
+   "options": [
+    {
+     "key": "A",
+     "text": "9,981"
+    },
+    {
+     "key": "B",
+     "text": "9,701"
+    },
+    {
+     "key": "C",
+     "text": "9,801"
+    },
+    {
+     "key": "D",
+     "text": "9,881"
+    }
+   ],
+   "storedCorrectOption": "C",
+   "storedCorrectText": "9,801",
+   "explanationDraft": "99² means 99 × 99 = 9801. The correct answer is (C) 9,801.",
+   "independentVerification": "answer recomputed exactly by script and matched to the stored key before drafting",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "answer recomputed exactly by script and matched to the stored key before drafting",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  },
+  {
+   "packetItemId": "mat-c09-mt05-21",
+   "bookId": "mat-class-09",
+   "testId": "mat-c09-mt05",
+   "mockNumber": 5,
+   "subject": "Mathematics",
+   "classLevel": [
+    9
+   ],
+   "questionNumber": 21,
+   "prompt": "The sum of two numbers is 50 and their difference is 12. What is the larger number?",
+   "options": [
+    {
+     "key": "A",
+     "text": "19"
+    },
+    {
+     "key": "B",
+     "text": "38"
+    },
+    {
+     "key": "C",
+     "text": "25"
+    },
+    {
+     "key": "D",
+     "text": "31"
+    }
+   ],
+   "storedCorrectOption": "D",
+   "storedCorrectText": "31",
+   "explanationDraft": "Larger number = (sum + difference) ÷ 2 = (50 + 12) ÷ 2 = 31. Check: 31 + 19 = 50. The correct answer is (D) 31.",
+   "independentVerification": "recomputed exactly (sum-difference) and matched to the stored key",
+   "evidence": {
+    "kind": "independent-recomputation",
+    "note": "recomputed exactly (sum-difference) and matched to the stored key",
+    "sourceFilename": "math-class-09-mocks.docx"
+   },
+   "editorialStatus": "EDITORIAL_REVIEW_PASS",
+   "expertReview": {
+    "decision": null,
+    "allowedDecisions": [
+     "ACCEPT",
+     "REQUEST_CORRECTION",
+     "REJECT",
+     "PROVIDE_CORRECTED_EXPLANATION"
+    ],
+    "reviewerName": "",
+    "reviewerRole": "",
+    "reviewedAt": "",
+    "comments": "",
+    "correctedExplanation": "",
+    "evidenceNotes": ""
+   }
+  }
+ ]
+}

@@ -522,7 +522,7 @@
   "prompt": "\"It is raining cats and dogs.\" What does this mean?",
   "correctOption": "B",
   "correctText": "It is raining very heavily.",
-  "draftExplanation": "\"Raining cats and dogs\" is an idiom that means raining very heavily. No animals are falling from the sky; the other options take the words literally.",
+  "draftExplanation": "\"Raining cats and dogs\" is an idiom that means raining very heavily. No animals are falling from the sky; the other options take the words literally. The correct answer is (B) It is raining very heavily..",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -1514,7 +1514,7 @@
   "prompt": "What does \"to turn a blind eye\" mean?",
   "correctOption": "B",
   "correctText": "to ignore something deliberately",
-  "draftExplanation": "\"To turn a blind eye\" means to deliberately ignore something one should notice. It does not involve actually closing the eyes or becoming blind.",
+  "draftExplanation": "\"To turn a blind eye\" means to deliberately ignore something one should notice. It does not involve actually closing the eyes or becoming blind. The correct answer is (B) to ignore something deliberately.",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -1674,7 +1674,7 @@
   "prompt": "What does \"a blessing in disguise\" mean?",
   "correctOption": "D",
   "correctText": "something good that first seemed bad",
-  "draftExplanation": "\"A blessing in disguise\" means something that first seemed bad but turned out to be good — the good result was hidden (in disguise) at first.",
+  "draftExplanation": "\"A blessing in disguise\" means something that first seemed bad but turned out to be good — the good result was hidden (in disguise) at first. The correct answer is (D) something good that first seemed bad.",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -1898,7 +1898,7 @@
   "prompt": "\"Ravi takes after his grandfather.\" What does this mean?",
   "correctOption": "B",
   "correctText": "He resembles his grandfather.",
-  "draftExplanation": "\"Takes after\" means resembles — Ravi is like his grandfather in looks or character. It does not mean he cares for him (looks after) or follows him around.",
+  "draftExplanation": "\"Takes after\" means resembles — Ravi is like his grandfather in looks or character. It does not mean he cares for him (looks after) or follows him around. The correct answer is (B) He resembles his grandfather..",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -1962,7 +1962,7 @@
   "prompt": "What does \"to bell the cat\" mean?",
   "correctOption": "B",
   "correctText": "to do something dangerous for the good of others",
-  "draftExplanation": "\"To bell the cat\" means to do a dangerous task for the good of everyone, from the fable of the mice who wanted to bell the cat. It is not about a pet or catching a thief.",
+  "draftExplanation": "\"To bell the cat\" means to do a dangerous task for the good of everyone, from the fable of the mice who wanted to bell the cat. It is not about a pet or catching a thief. The correct answer is (B) to do something dangerous for the good of others.",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -2026,7 +2026,7 @@
   "prompt": "\"He escaped in disguise.\" What does \"in disguise\" mean?",
   "correctOption": "B",
   "correctText": "dressed so as not to be recognised",
-  "draftExplanation": "\"In disguise\" means dressed or changed in appearance so as not to be recognised. He escaped by not looking like himself, not merely by hurrying or travelling at night.",
+  "draftExplanation": "\"In disguise\" means dressed or changed in appearance so as not to be recognised. He escaped by not looking like himself, not merely by hurrying or travelling at night. The correct answer is (B) dressed so as not to be recognised.",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -2234,7 +2234,7 @@
   "prompt": "Change into a negative sentence without changing the meaning: \"Only a fool would believe such a story.\"",
   "correctOption": "D",
   "correctText": "None but a fool would believe such a story.",
-  "draftExplanation": "\"Only a fool would believe such a story\" is the same as \"None but a fool would believe such a story\" — \"none but\" means \"only\". The other options change who believes the story.",
+  "draftExplanation": "\"Only a fool would believe such a story\" is the same as \"None but a fool would believe such a story\" — \"none but\" means \"only\". The other options change who believes the story. The correct answer is (D) None but a fool would believe such a story..",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -2266,7 +2266,7 @@
   "prompt": "\"Empty vessels make the most noise.\" What does this proverb mean?",
   "correctOption": "A",
   "correctText": "People with little knowledge often talk the most.",
-  "draftExplanation": "The proverb \"Empty vessels make the most noise\" means people with little knowledge often talk the most, just as an empty pot sounds loudest when struck. It is not really about pots or bravery.",
+  "draftExplanation": "The proverb \"Empty vessels make the most noise\" means people with little knowledge often talk the most, just as an empty pot sounds loudest when struck. It is not really about pots or bravery. The correct answer is (A) People with little knowledge often talk the most..",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -2346,7 +2346,7 @@
   "prompt": "What does \"A stitch in time saves nine\" mean?",
   "correctOption": "D",
   "correctText": "Acting early prevents bigger problems later.",
-  "draftExplanation": "\"A stitch in time saves nine\" means acting early prevents a small problem from growing into a bigger one — one timely stitch saves nine later stitches.",
+  "draftExplanation": "\"A stitch in time saves nine\" means acting early prevents a small problem from growing into a bigger one — one timely stitch saves nine later stitches. The correct answer is (D) Acting early prevents bigger problems later..",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"
@@ -2474,7 +2474,7 @@
   "prompt": "What does \"Where there's a will, there's a way\" mean?",
   "correctOption": "A",
   "correctText": "Determination helps us find a way to succeed.",
-  "draftExplanation": "\"Where there's a will, there's a way\" means that determination helps us find a way to succeed. It is about strong will power, not about wishes, roads or legal documents.",
+  "draftExplanation": "\"Where there's a will, there's a way\" means that determination helps us find a way to succeed. It is about strong will power, not about wishes, roads or legal documents. The correct answer is (A) Determination helps us find a way to succeed..",
   "verification": "agent-curated from standard school vocabulary; stored-key match checked",
   "reviewStatus": "draft_machine_verified_needs_human_review",
   "family": "vocabulary-curated"

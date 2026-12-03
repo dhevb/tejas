@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 
 type Question = { number: number; section: string; prompt: string; options: { key: string; text: string }[] };
 
+type Passage = { title: string; text: string };
+
 function storageKey(attemptId: string) {
   return `tejas-attempt-${attemptId}`;
 }
@@ -17,7 +19,7 @@ function formatRemaining(ms: number): string {
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
-export function TestRunner({ testId }: { testId: string }) {
+export function TestRunner({ testId, passage }: { testId: string; passage?: Passage | null }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -166,6 +168,14 @@ export function TestRunner({ testId }: { testId: string }) {
         return (
           <fieldset key={question.number} className="rounded-2xl border border-tejas-border bg-white p-4">
             {showSection ? <legend className="px-1 text-sm font-semibold text-tejas-saffron">{question.section}</legend> : <legend className="sr-only">Question {question.number}</legend>}
+            {showSection && passage && /^Section C\b/i.test(question.section) ? (
+              <div className="mb-3 rounded-xl bg-tejas-ivory p-3 text-sm leading-relaxed text-tejas-ink">
+                <p className="font-semibold">{passage.title}</p>
+                {passage.text.split(/\n{2,}/).map((paragraph, index) => (
+                  <p key={index} className="mt-2 whitespace-pre-line">{paragraph}</p>
+                ))}
+              </div>
+            ) : null}
             <p className="font-semibold text-tejas-ink">{question.number}. {question.prompt}</p>
             <div className="mt-3 space-y-2">
               {question.options.map((option) => (

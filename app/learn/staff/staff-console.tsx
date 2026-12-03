@@ -94,6 +94,43 @@ type PaymentsData = {
   counts: Record<string, number>;
 };
 
+type ReconData = {
+  summary: {
+    studentsScanned: number;
+    fullyMatched: number;
+    missingEntitlement: number;
+    incorrectStreamAllocation: number;
+    duplicateAllocation: number;
+    needsOwnerConfirmation: number;
+    correctionGrants: number;
+    legacyAutoApproved: number;
+  };
+  rows: {
+    studentId: string;
+    studentName: string;
+    email: string;
+    classLevel: number;
+    paymentRefMasked: string;
+    verifiedAmountInr: number;
+    intendedStreams: string[];
+    existingBooks: string[];
+    expectedBooks: string[];
+    mismatches: string[];
+    needsOwnerConfirmation: boolean;
+  }[];
+  generatedAt: string;
+};
+
+const RECON_LABELS: Record<string, string> = {
+  combined_amount: "Combined amount on one book (₹98-type) — second stream needs Owner confirmation",
+  verified_without_utr: "Verified without a payment reference (UTR)",
+  verified_without_payment: "Verified entitlement with no payment amount",
+  duplicate_utr: "Same UTR allocated more than once",
+  duplicate_book: "Same book granted more than once",
+  class_ineligible_book: "Book does not cover the student's class",
+  expected_book_missing: "Registered stream book is not unlocked",
+};
+
 type AuditItem = {
   id: string;
   at: string;
@@ -145,6 +182,7 @@ type SectionId =
   | "students"
   | "payments"
   | "analytics"
+  | "reconciliation"
   | "reviewers"
   | "audit";
 
@@ -165,6 +203,7 @@ function sectionsFor(role: "owner" | "reviewer" | undefined): { id: SectionId; l
       { id: "students", label: "Corrections" },
       { id: "payments", label: "Payments" },
       { id: "analytics", label: "Analytics" },
+      { id: "reconciliation", label: "Reconciliation" },
       { id: "reviewers", label: "Reviewers" },
       { id: "audit", label: "Audit" },
     ];
@@ -263,6 +302,7 @@ export function StaffConsole({
   const [detailStudentId, setDetailStudentId] = useState<string | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [analyticsTestId, setAnalyticsTestId] = useState("");
+  const [reconData, setReconData] = useState<ReconData | null>(null);
   const [auditData, setAuditData] = useState<AuditData | null>(null);
   const [auditQuery, setAuditQuery] = useState("");
   const [auditAction, setAuditAction] = useState("");
@@ -427,6 +467,20 @@ export function StaffConsole({
     if (section === "audit" && overview && auditData === null) {
       void loadAudit(1, "", "");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section, overview?.role]);
+
+  useEffect(() => {
+    if (section !== "reconciliation" || overview?.role !== "owner" || reconData !== null) return;
+    void (async () => {
+      const response = await fetch("/api/learn/staff/reconciliation", { cache: "no-store" });
+      const body = (await response.json()) as ReconData & { ok?: boolean; error?: string };
+      if (!response.ok || !body.ok) {
+        setError(mapHttpError(response.status, "Reconciliation could not be loaded.", body.error));
+        return;
+      }
+      setReconData(body);
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section, overview?.role]);
 
@@ -1512,6 +1566,110 @@ export function StaffConsole({
                 </div>
               </div>
               <p className="text-xs text-tejas-muted">Generated {istDateTime(analytics.generatedAt)}. Student table shows the 200 most active students; the CSV export always contains everyone.</p>
+            </>
+          )}
+        </section>
+      ) : null}
+
+      {section === "reconciliation" && role === "owner" ? (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-xl font-bold text-tejas-ink">Payment reconciliation</h2>
+            <p className="mt-1 text-sm text-tejas-muted">
+              Verified payments whose book access does not match. This queue never changes anything by itself —
+              resolve a case only through the audited workflows (payment review, payment-safe stream correction)
+              after Owner confirmation. A single ₹98 transfer is a combined payment: the second stream is an
+              Owner decision, never inferred from the amount.
+            </p>
+          </div>
+          {!reconData ? (
+            <p className="text-sm text-tejas-muted">Loading reconciliation…</p>
+          ) : (
+            <>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { label: "Students scanned", value: String(reconData.summary.studentsScanned) },
+                  { label: "Fully matched", value: String(reconData.summary.fullyMatched) },
+                  { label: "Needs Owner confirmation", value: String(reconData.summary.needsOwnerConfirmation) },
+                  { label: "Expected book missing", value: String(reconData.summary.missingEntitlement) },
+                  { label: "Duplicate allocations", value: String(reconData.summary.duplicateAllocation) },
+                  { label: "Correction grants (resolved)", value: String(reconData.summary.correctionGrants) },
+                  { label: "Legacy auto-approved", value: String(reconData.summary.legacyAutoApproved) },
+                  { label: "Stream allocation issues", value: String(reconData.summary.incorrectStreamAllocation) },
+                ].map((card) => (
+                  <div key={card.label} className="rounded-2xl border border-tejas-border bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-tejas-muted">{card.label}</p>
+                    <p className="mt-1 text-2xl font-bold text-tejas-ink">{card.value}</p>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <a className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-xs font-semibold" href="/api/learn/staff/reconciliation/export">
+                  Download mismatch queue CSV
+                </a>
+              </div>
+              <div className="overflow-x-auto rounded-2xl border border-tejas-border bg-white">
+                <table className="w-full min-w-[900px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-tejas-border text-xs uppercase tracking-wide text-tejas-muted">
+                      <th className="px-4 py-3">Student</th>
+                      <th className="px-4 py-3">Class</th>
+                      <th className="px-4 py-3">Payment ref</th>
+                      <th className="px-4 py-3">Verified ₹</th>
+                      <th className="px-4 py-3">Intended streams</th>
+                      <th className="px-4 py-3">Existing books</th>
+                      <th className="px-4 py-3">Expected books</th>
+                      <th className="px-4 py-3">Mismatch</th>
+                      <th className="px-4 py-3">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {reconData.rows.length === 0 ? (
+                      <tr>
+                        <td className="px-4 py-4 text-tejas-muted" colSpan={9}>
+                          No mismatches. Every verified payment matches an unlocked book.
+                        </td>
+                      </tr>
+                    ) : (
+                      reconData.rows.map((row) => (
+                        <tr key={row.studentId} className="border-b border-tejas-border/60 align-top last:border-0">
+                          <td className="px-4 py-3 font-medium">
+                            {row.studentName}
+                            <span className="block text-xs font-normal text-tejas-muted">{row.email}</span>
+                          </td>
+                          <td className="px-4 py-3">{row.classLevel}</td>
+                          <td className="px-4 py-3">{row.paymentRefMasked || "—"}</td>
+                          <td className="px-4 py-3">{row.verifiedAmountInr}</td>
+                          <td className="px-4 py-3">{row.intendedStreams.join(", ")}</td>
+                          <td className="px-4 py-3">{row.existingBooks.join(", ")}</td>
+                          <td className="px-4 py-3">{row.expectedBooks.join(", ") || "—"}</td>
+                          <td className="px-4 py-3">
+                            <ul className="list-inside list-disc space-y-0.5 text-xs">
+                              {row.mismatches.map((kind) => (
+                                <li key={kind}>{RECON_LABELS[kind] ?? kind}</li>
+                              ))}
+                            </ul>
+                          </td>
+                          <td className="px-4 py-3">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              disabled={busy}
+                              onClick={() => {
+                                setDetailStudentId(row.studentId);
+                                setSection("students");
+                              }}
+                            >
+                              Open student
+                            </Button>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-tejas-muted">Generated {istDateTime(reconData.generatedAt)}. Showing at most 500 cases; the CSV contains the full queue.</p>
             </>
           )}
         </section>

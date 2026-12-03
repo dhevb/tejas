@@ -164,19 +164,19 @@ test("file store analytics reflect a real submitted attempt", async () => {
       email: "analytics@example.test",
       schoolName: "Analytics School",
       password: "password12",
-      streamId: "mathematics",
-      classLevel: 5,
+      streamId: "technology",
+      classLevel: 7,
     });
     assert.equal(created.ok, true);
     if (!created.ok) return;
     assert.equal((await reportPayment(created.student.id, "UTRANALYTICS01")).ok, true);
-    assert.equal((await reviewPayment({ actor: "owner", studentId: created.student.id, bookId: "mat-class-05", decision: "verified", note: "Bank credit checked." })).ok, true);
-    assert.equal((await setPublication({ actor: "owner", kind: "book", id: "mat-class-05", status: "published", reason: "Publish for analytics test." })).ok, true);
-    assert.equal((await setPublication({ actor: "owner", kind: "test", id: "mat-c05-mt01", status: "published", reason: "Publish for analytics test." })).ok, true);
+    assert.equal((await reviewPayment({ actor: "owner", studentId: created.student.id, bookId: "ft-book-1", decision: "verified", note: "Bank credit checked." })).ok, true);
+    assert.equal((await setPublication({ actor: "owner", kind: "book", id: "ft-book-1", status: "published", reason: "Publish for analytics test." })).ok, true);
+    assert.equal((await setPublication({ actor: "owner", kind: "test", id: "ft-b1-mt01", status: "published", reason: "Publish for analytics test." })).ok, true);
     const student = await readStudent(created.student.id);
     assert.ok(student);
     if (!student) return;
-    const started = await startAttempt(student, "mat-c05-mt01");
+    const started = await startAttempt(student, "ft-b1-mt01");
     assert.equal(started.ok, true);
     if (!started.ok) return;
     const answers = Object.fromEntries(started.questions.map((question) => [String(question.number), "A"]));
@@ -187,7 +187,7 @@ test("file store analytics reflect a real submitted attempt", async () => {
     assert.equal(attempts[0].qa, false);
     const summary = summariseAttempts(attempts);
     assert.equal(summary.learnerSubmitted, 1);
-    const info = tests.find((item) => item.testId === "mat-c05-mt01");
+    const info = tests.find((item) => item.testId === "ft-b1-mt01");
     assert.ok(info);
     if (!info) return;
     const errors = questionErrors(attempts, info);

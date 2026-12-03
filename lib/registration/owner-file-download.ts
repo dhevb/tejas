@@ -3,7 +3,7 @@
  * Does not weaken auth: only validates safe return paths after Owner login.
  */
 
-const REFERENCE_RE = /^TEJAS-2026-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{20}$/;
+const REFERENCE_RE = /^TEJAS-\d{4}-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{20}$/;
 
 /** True when the browser is navigating to the URL (Excel link / address bar), not an XHR/fetch. */
 export function isBrowserNavigationRequest(request: Request): boolean {

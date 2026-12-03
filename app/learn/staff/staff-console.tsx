@@ -1163,6 +1163,18 @@ export function StaffConsole({
             >
               Download unpaid CSV
             </a>
+            <a
+              className="rounded-xl border border-[#C6530A] bg-[#C6530A]/10 px-3 py-2 text-sm font-semibold text-tejas-ink shadow-sm"
+              href="/api/learn/staff/payments/export?scope=paid"
+            >
+              Paid students Excel (all verified)
+            </a>
+            <a
+              className="rounded-xl border border-tejas-border bg-white px-3 py-2 text-sm font-semibold text-tejas-ink shadow-sm"
+              href={`/api/learn/staff/payments/export?scope=paid&format=csv${payQuery.trim() ? `&q=${encodeURIComponent(payQuery.trim())}` : ""}`}
+            >
+              {payQuery.trim() ? "Paid students CSV (current search)" : "Paid students CSV"}
+            </a>
           </div>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Payment status filter">

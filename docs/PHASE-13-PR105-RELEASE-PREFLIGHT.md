@@ -45,14 +45,14 @@ No secrets, token values, passwords, full student identifiers or payment details
 | 13 | SQL injection / dynamic SQL | PASS | No dynamic SQL; all inputs are bound parameters |
 | 14 | Generic errors, no sensitive leakage | PASS | RPC raises one generic message; the app maps every failure to a single generic response (plus 503 for unavailability) |
 
-Phase 12 had recorded "RPC never executed on live Postgres; legacy fallback present" as an unresolved blocker. Phase 13 resolved the test-evidence gap on a real (isolated) PostgreSQL engine and removed the fallback. Live-database execution remains a post-apply runbook verification (§7, steps 5–8), not a pre-merge claim.
+Phase 12 had recorded "RPC never executed on live Postgres; legacy fallback present" as an unresolved blocker. Phase 13 resolved the test-evidence gap on a real (isolated) PostgreSQL engine and removed the fallback. Live-database execution remains a post-apply runbook verification (§7, steps 7–10), not a pre-merge claim.
 
 ## 4. Migration and rollback audit
 
 Held migration: `supabase/held-migrations/20261203000300_tejas_learn_redeem_password_reset_DRAFT.sql` (not applied anywhere).
 
 - **Syntax / compatibility:** The exact draft file was applied cleanly on a real PostgreSQL engine (§5). Supabase runs the same PostgreSQL; no extensions beyond the durable schema are required.
-- **Schema preconditions:** Requires `public.tejas_learn_students` (`password_hash`, `password_salt`, `session_version`) and `public.tejas_learn_audit` (`student_id`, `actor`, `action_name`, `reason`, `after_state`). These match the durable production schema; a read-only precondition check is mandatory at apply time (runbook step 4).
+- **Schema preconditions:** Requires `public.tejas_learn_students` (`password_hash`, `password_salt`, `session_version`) and `public.tejas_learn_audit` (`student_id`, `actor`, `action_name`, `reason`, `after_state`). These match the durable production schema; a read-only precondition check is mandatory before apply (runbook step 5).
 - **Transaction / partial failure:** Single `create or replace function` statement — atomic; failure leaves any previous definition intact.
 - **Re-running:** Idempotent — applying the draft twice succeeded (§5).
 - **Lock behaviour:** The advisory lock is transaction-scoped and released at commit/rollback; it cannot deadlock unrelated redemptions (per-token keys).
@@ -82,7 +82,7 @@ Result: **18 PASS, 0 FAIL.**
 
 ### 5.3 NOT RUN (must not be claimed as proven)
 
-- Live RPC execution on Preview/Production Supabase — scheduled post-apply (runbook steps 5–8).
+- Live RPC execution on Preview/Production Supabase — scheduled post-apply (runbook steps 7–10).
 - Runtime "RPC unavailable → 503" over live HTTP — verified by code inspection, typecheck and tests (266/266 PASS), not by a live outage simulation.
 - PostgREST-level permission denial — SQL-level privilege denial is proven (§5.1); REST-level equivalent is checked in runbook step 5.
 
@@ -101,23 +101,27 @@ Consequences:
 
 ## 7. Ordered production release runbook (each step separately authorised; nothing pre-approved)
 
-**Step 1 — Owner PR review.** Actor: Owner. Preconditions: this preflight + PR #105 diff. Evidence: review of §3–§6 and the PR comment evidence. Pass: explicit approval. Stop: any requested change → return to development; do not proceed.
+**Step 1 — Owner review.** Actor: Owner. Preconditions: this preflight + PR #105 diff + §10 addendum. Evidence: review of §3–§6 and the PR comment evidence. Pass: Owner records review outcome. Stop: any requested change → return to development; do not proceed. *(This review does not approve anything else.)*
 
-**Step 2 — Approval and merge.** Actor: Owner. Preconditions: Step 1 approval; confirm `vercel.json` gate unchanged and CI green. Evidence: merge commit SHA on `main`. Pass: merged with green checks. Stop: conflicts/failing CI → no merge.
+**Step 2 — PR approval.** Actor: Owner. Preconditions: Step 1 complete; CI green on the exact head being approved. Evidence: formal approval recorded on PR #105. Pass: approval present. Stop: approval absent or CI red → no merge.
 
-**Step 3 — Deployment verification.** Actor: Owner/operator. Preconditions: Step 2. Note: the main-branch automatic deployment gate stays in force; production promotion is a separate explicit Owner action and the gate must not be silently changed. Evidence: production deployment commit == merge commit; production HTTP 200; login page exposes the password-recovery entry point. Pass: all three match. Stop: wrong commit or missing entry point → do not promote/announce.
+**Step 3 — Merge.** Actor: Owner. Preconditions: Step 2 approval; `vercel.json` gate confirmed unchanged; PR still MERGEABLE with no new commits since approval. Evidence: merge commit SHA on `main`. Pass: merged with green checks and the merged tree identical to the approved head. Stop: conflicts, failing CI, or head moved after approval → return to Step 1.
 
-**Step 4 — Migration apply (separate operation).** Actor: Owner/DB operator. Preconditions: read-only verification that `password_salt` and `session_version` columns exist and the audit table matches §4; low-traffic window; the exact held draft file content confirmed by checksum/read-back. Evidence: apply output without errors; `\df` listing shows the function. Pass: clean apply. Stop: any error → stop; absence of the function is a safe state (redemption 503s, nothing else changes).
+**Step 4 — Deployment verification.** Actor: Owner/operator. Preconditions: Step 3. Note: the main-branch automatic deployment gate stays in force; production promotion is a separate explicit Owner action and the gate must not be silently changed. Evidence: production deployment commit == merge commit; production HTTP 200; login page exposes the password-recovery entry point. Pass: all three match. Stop: wrong commit or missing entry point → do not promote/announce.
 
-**Step 5 — RPC permission verification.** Actor: operator. Preconditions: Step 4. Evidence: `has_function_privilege` results — `service_role` true; `anon`, `authenticated`, PUBLIC false. Pass: exactly that matrix. Stop: any excess privilege → revoke/rollback (Step 9) before proceeding.
+**Step 5 — Schema precondition check (read-only).** Actor: operator. Preconditions: Step 4 (or, if the Owner prefers, before Step 4). Evidence: read-only query output confirming `tejas_learn_students.password_salt` and `session_version` exist and `tejas_learn_audit` matches §4. Pass: all columns present. Stop: any missing column → do not apply the migration; escalate to Owner.
 
-**Step 6 — Real-database concurrent redemption test.** Actor: operator with explicit Owner approval for a synthetic test student. Preconditions: Steps 4–5; synthetic student created via the normal registration flow; two reset issues prepared so one token is tested. Evidence: two (then five) simultaneous redemption calls for the same token → exactly one success, others generic rejection; `session_version` advanced exactly once; one completion event. Pass: exactly-one semantics on the live database. Stop: any double success → immediate rollback (Step 9) and incident review.
+**Step 6 — Migration apply (separate operation, separate approval).** Actor: Owner/DB operator. Preconditions: Step 5 passed; low-traffic window; the exact held draft file content confirmed by read-back; explicit Owner approval for this step alone. Evidence: apply output without errors; `\df` listing shows the function. Pass: clean apply. Stop: any error → stop; absence of the function is a safe state (redemption 503s, nothing else changes).
 
-**Step 7 — Password-recovery end-to-end smoke.** Actor: operator (same synthetic student). Evidence: issue → redeem → old password login fails → new password login succeeds. Pass: all four outcomes. Stop: any mismatch → rollback decision (Step 9).
+**Step 7 — RPC privilege verification.** Actor: operator. Preconditions: Step 6. Evidence: `has_function_privilege` results — `service_role` true; `anon`, `authenticated`, PUBLIC false. Pass: exactly that matrix. Stop: any excess privilege → revoke/rollback (Step 11) before proceeding.
 
-**Step 8 — Session invalidation verification.** Actor: operator. Evidence: a session created before redemption is rejected after redemption; a fresh login works. Pass: old session rejected. Stop: old session still valid → treat as blocker; rollback decision (Step 9).
+**Step 8 — Live synthetic-account concurrent redemption test.** Actor: operator with explicit Owner approval for a synthetic test student. Preconditions: Steps 6–7; synthetic student created via the normal registration flow; one reset token issued for it. Evidence: two (then five) simultaneous redemption calls for the same token → exactly one success, others generic rejection; `session_version` advanced exactly once; one completion event. Pass: exactly-one semantics on the live database. Stop: any double success → immediate rollback (Step 11) and incident review.
 
-**Step 9 — Rollback triggers and execution.** Triggers: double redemption, excess RPC privilege, expired/superseded token succeeding, old session surviving redemption, or error spikes on the reset route. Action: `drop function public.tejas_learn_redeem_password_reset(text, text, text);` (redemption fails closed at 503; issuance unaffected), and if the defect is in application code, revert the production deployment to the previous commit. Completed legitimate redemptions are **not** undone. Evidence: privilege/function listing after rollback + route returns 503 on redeem.
+**Step 9 — Recovery end-to-end smoke.** Actor: operator (same synthetic student). Evidence: issue → redeem → old password login fails → new password login succeeds. Pass: all four outcomes. Stop: any mismatch → rollback decision (Step 11).
+
+**Step 10 — Session invalidation check.** Actor: operator. Evidence: a session created before redemption is rejected after redemption; a fresh login works. Pass: old session rejected. Stop: old session still valid → treat as blocker; rollback decision (Step 11).
+
+**Step 11 — Rollback triggers and procedure.** Triggers: double redemption, excess RPC privilege, expired/superseded token succeeding, old session surviving redemption, or error spikes on the reset route. Action: `drop function public.tejas_learn_redeem_password_reset(text, text, text);` (redemption fails closed at 503; issuance unaffected), and if the defect is in application code, revert the production deployment to the previous commit. Completed legitimate redemptions are **not** undone. Evidence: privilege/function listing after rollback + route returns 503 on redeem.
 
 ## 8. Unresolved blockers and release conditions
 
@@ -125,10 +129,10 @@ Blocking defects found in Phase 13: **none remaining in code or SQL** — the tw
 
 Conditions that must hold before password recovery is declared live (all are runbook steps, none yet performed):
 
-- **C1:** Owner review, merge, deployment promotion and migration apply are four separate approvals (§7 steps 1–4). None has been given.
+- **C1:** Owner review, PR approval, merge, deployment promotion, schema check and migration apply are separate approvals (§7 steps 1–6). None has been given.
 - **C2:** The held migration must be applied before redemption is relied upon; until then redemption safely returns 503.
-- **C3:** Post-apply live verification (steps 5–8, including the concurrent exactly-one test with a synthetic student) must pass on the real database.
-- **C4:** Read-only schema precondition check at apply time (step 4).
+- **C3:** Post-apply live verification (steps 7–10, including the concurrent exactly-one test with a synthetic student) must pass on the real database.
+- **C4:** Read-only schema precondition check before apply (step 5).
 - **C5:** The live runtime 503 path (§5.3) remains unverified by outage simulation; accepted because the code path is fail-closed by construction.
 
 ## 9. Production-unchanged statement
@@ -136,3 +140,17 @@ Conditions that must hold before password recovery is declared live (all are run
 During Phase 13: **Production data, deployment, migrations, passwords, sessions and accounts remain unchanged.** All database testing ran on an isolated local PostgreSQL instance with synthetic data; all GitHub changes are two commits on the PR #105 branch and this document on the reports branch. No PR was merged, nothing was deployed or promoted, and no production migration was applied. PR #131, editorial, bracket and results work were not touched.
 
 **Verdict: READY WITH DOCUMENTED CONDITIONS (C1–C5). STOP — awaiting Owner review.**
+
+---
+
+## 10. Phase 14 addendum — independent Owner release review (supersedes the verdict line above)
+
+Phase 14 re-verified everything from live GitHub state, without trusting the Phase 13 text:
+
+- **GitHub state (re-checked):** `origin/main` `eb7e7bbe13d04760b14c1fcc6778481f58fa6027`; PR #105 OPEN/unmerged, MERGEABLE, base `main`, head `30677f62670034e7d09a517344fc42cd0f0a04a5` (5 commits, merge-base = main, 0 behind); PR #119 OPEN/unmerged, MERGEABLE, docs-only (18 `docs/*.md` files). No file overlap between the two PRs; no reviews or unresolved threads on either; CI on both: `validate` SUCCESS, `guard` SUCCESS, Vercel SUCCESS (Supabase Preview SKIPPED).
+- **Independent code re-read (PR #105 head, file:line evidence in the Phase 14 Owner packet):** token generation, hash-only storage, expiry/single-use/supersede, RPC transaction + per-token advisory lock, `SECURITY DEFINER` + fixed `search_path`, `service_role`-only EXECUTE, fail-closed 503 (legacy remote fallback confirmed deleted; the remaining in-app check serves only the local file store under a process lock and is unreachable in Production, where persistence resolves to remote-or-unavailable), generic errors, owner-only issue gate, IP rate limiting, no token/password material in audit views or logs. No alternate redemption route exists; the browser never calls the RPC; no account identifier is accepted anywhere in the redeem path, so cross-account redemption is not possible.
+- **Tests re-run on the exact head (isolated local environment):** `npm test` 266/266 PASS · `npx tsc --noEmit` clean · ESLint on touched files clean · `npm run build` PASS · real-PostgreSQL (PGlite) matrix re-run against the branch's current draft: **18/18 PASS** (valid/invalid/expired/used/superseded, concurrent ×2 and ×5 exactly-one, mid-transaction rollback with no partial state, permission matrix, idempotent re-apply, non-destructive rollback). PGlite evidence is an isolated real-Postgres proof, **not** live Supabase proof; §5.3 NOT RUN items stand.
+- **Minor non-blocking observations (no code change made, so the reviewed head stays byte-identical to the CI-green head):** (a) unused `findRedeemableReset` import in `lib/portal/remote-store.ts` after the fallback removal — cosmetic; (b) the held draft's header comment still says the advisory lock "serialises all redemptions" — the lock is per-token since Phase 13 (the function body comment is accurate); comment-only; (c) redeem rate limiting is in-memory per server instance — defence-in-depth only, behind a 256-bit token. Owner may optionally request a cleanup commit before merge; it would need fresh CI on the new head.
+- **Documentation corrections made in Phase 14:** §7 runbook finalised to 11 separately-approved steps (schema precondition check is now its own Step 5; approval and merge are separate Steps 2–3); cross-references in §3/§4/§5/§8 updated to match. All other technical claims in §1–§6 were re-verified against the code and SQL and stand.
+- **Dependency / merge order:** PR #119 is documentation-only and neither PR depends on the other. Recommended: merge order is technically free; merging #119 does not approve or affect #105. PR #105 may merge alone — merging changes nothing in Production (deployment gate), and once deployed without the migration, redemption safely returns 503 while issuance works; the migration remains a separate operation (Steps 5–7). No hidden deployment risk was found, provided the gate is not silently changed (Step 3 stop condition).
+- **Phase 14 verdict: READY FOR SEPARATE OWNER APPROVALS** — namely, as separate decisions: (1) approve/merge PR #105, (2) approve/merge PR #119 (documentation, any time), (3) approve production deployment promotion, (4) approve migration apply, (5) approve the synthetic-account live tests (runbook Steps 8–10). Production remained unchanged throughout Phase 14. **STOP — awaiting Owner.**

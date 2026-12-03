@@ -1,0 +1,138 @@
+[
+ {
+  "testId": "eng-c04-mt04",
+  "bookId": "eng-class-04",
+  "subject": "English",
+  "classLevel": [
+   4
+  ],
+  "questionNumber": 2,
+  "prompt": "Choose the correct collective noun: \"a ______ of bees\"",
+  "correctOption": "A",
+  "correctText": "swarm",
+  "draftExplanation": "A group of bees is called a \"swarm\" — this is its collective noun. So the correct answer is (A) swarm.",
+  "verification": "formation/pairing rule matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-collective-noun",
+  "origin": "phase7-generator"
+ },
+ {
+  "testId": "eng-c05-mt04",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 3,
+  "prompt": "Choose the abstract noun formed from \"brave\".",
+  "correctOption": "D",
+  "correctText": "bravery",
+  "draftExplanation": "An abstract noun names a quality or state. From \"brave\" we form \"bravery\". So the correct answer is (D) bravery.",
+  "verification": "formation/pairing rule matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-abstract-noun",
+  "origin": "phase7-generator"
+ },
+ {
+  "testId": "eng-c05-mt05",
+  "bookId": "eng-class-05",
+  "subject": "English",
+  "classLevel": [
+   5
+  ],
+  "questionNumber": 3,
+  "prompt": "Choose the correct collective noun: \"a ______ of musicians\"",
+  "correctOption": "B",
+  "correctText": "band",
+  "draftExplanation": "A group of musicians is called a \"band\" — this is its collective noun. So the correct answer is (B) band.",
+  "verification": "formation/pairing rule matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-collective-noun",
+  "origin": "phase7-generator"
+ },
+ {
+  "testId": "eng-c06-mt03",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 2,
+  "prompt": "Choose the abstract noun formed from \"wise\".",
+  "correctOption": "C",
+  "correctText": "wisdom",
+  "draftExplanation": "An abstract noun names a quality or state. From \"wise\" we form \"wisdom\". So the correct answer is (C) wisdom.",
+  "verification": "formation/pairing rule matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-abstract-noun",
+  "origin": "phase7-generator"
+ },
+ {
+  "testId": "eng-c06-mt04",
+  "bookId": "eng-class-06",
+  "subject": "English",
+  "classLevel": [
+   6
+  ],
+  "questionNumber": 2,
+  "prompt": "Choose the correct collective noun: \"a ______ of grapes\"",
+  "correctOption": "B",
+  "correctText": "bunch",
+  "draftExplanation": "A group of grapes is called a \"bunch\" — this is its collective noun. So the correct answer is (B) bunch.",
+  "verification": "formation/pairing rule matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-collective-noun",
+  "origin": "phase7-generator"
+ },
+ {
+  "testId": "eng-c07-mt04",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 2,
+  "prompt": "Fill in the blank with the feminine of \"host\": \"The ______ welcomed the guests with garlands.\"",
+  "correctOption": "A",
+  "correctText": "hostess",
+  "draftExplanation": "The feminine form of \"host\" is \"hostess\". So the correct answer is (A) hostess.",
+  "verification": "formation/pairing rule matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-feminine",
+  "origin": "phase7-generator"
+ },
+ {
+  "testId": "eng-c07-mt05",
+  "bookId": "eng-class-07",
+  "subject": "English",
+  "classLevel": [
+   7
+  ],
+  "questionNumber": 2,
+  "prompt": "Choose the correct collective noun: \"a ______ of lions\"",
+  "correctOption": "B",
+  "correctText": "pride",
+  "draftExplanation": "A group of lions is called a \"pride\" — this is its collective noun. So the correct answer is (B) pride.",
+  "verification": "formation/pairing rule matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-collective-noun",
+  "origin": "phase7-generator"
+ },
+ {
+  "testId": "eng-c08-mt05",
+  "bookId": "eng-class-08",
+  "subject": "English",
+  "classLevel": [
+   8
+  ],
+  "questionNumber": 1,
+  "prompt": "Choose the correct collective noun: \"a ______ of thieves\"",
+  "correctOption": "B",
+  "correctText": "gang",
+  "draftExplanation": "A group of thieves is called a \"gang\" — this is its collective noun. So the correct answer is (B) gang.",
+  "verification": "formation/pairing rule matched to the stored key",
+  "reviewStatus": "draft_machine_verified_needs_human_review",
+  "family": "grammar-collective-noun",
+  "origin": "phase7-generator"
+ }
+]

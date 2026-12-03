@@ -58,8 +58,12 @@ export type PortalTest = {
   publicationStatus: PublicationStatus;
   sourceCheck: string;
   assignedClasses: number[];
+  /** Section C reading-comprehension passage (English only). Shown above the Section C questions in the test UI. */
+  passage?: PortalPassage;
   questions: PortalQuestion[];
 };
+
+export type PortalPassage = { title: string; text: string };
 
 export type PortalBook = {
   id: string;
@@ -326,11 +330,19 @@ export function publicationOf(base: PublicationStatus, override: PublicationStat
   return override ?? base;
 }
 
+/** True when the test has a Section C reading-comprehension block. */
+export function hasReadingComprehension(test: Pick<PortalTest, "questions">): boolean {
+  return test.questions.some((question) => /^Section C\b/i.test(question.section));
+}
+
 export function contentChecked(test: PortalTest): boolean {
+  // D-23 (M2) stays strict: placeholder explanations keep English/Maths tests
+  // out of new publication. A Section C test must additionally carry its passage.
   return test.questionCount > 0
     && test.answerKeyAvailable
     && test.explanationAvailable
-    && test.questions.every((question) => question.answerKeyAvailable && question.explanationAvailable && question.options.length === 4);
+    && test.questions.every((question) => question.answerKeyAvailable && question.explanationAvailable && question.options.length === 4)
+    && (!hasReadingComprehension(test) || Boolean(test.passage?.title?.trim() && test.passage?.text?.trim()));
 }
 
 export function decideAccess(input: {

@@ -89,17 +89,17 @@ async function paidStudent(email: string, mobile: string) {
     email,
     schoolName: "Correction School",
     password: "password12",
-    streamId: "mathematics",
+    streamId: "technology",
     classLevel: 7,
   });
   assert.equal(created.ok, true);
   if (!created.ok) throw new Error("register failed");
-  assert.equal((await reportPayment(created.student.id, `UTR${mobile}`, ["mathematics"])).ok, true);
+  assert.equal((await reportPayment(created.student.id, `UTR${mobile}`, ["technology"])).ok, true);
   assert.equal(
-    (await reviewPayment({ actor: "owner", studentId: created.student.id, bookId: "mat-class-07", decision: "verified", note: "Credit matched." })).ok,
+    (await reviewPayment({ actor: "owner", studentId: created.student.id, bookId: "ft-book-1", decision: "verified", note: "Credit matched." })).ok,
     true,
   );
-  assert.equal((await setPublication({ actor: "owner", kind: "book", id: "mat-class-07", status: "published", reason: "Correction test setup." })).ok, true);
+  assert.equal((await setPublication({ actor: "owner", kind: "book", id: "ft-book-1", status: "published", reason: "Correction test setup." })).ok, true);
   assert.equal((await setPublication({ actor: "owner", kind: "book", id: "eng-class-07", status: "published", reason: "Correction test setup." })).ok, true);
   const student = await readStudent(created.student.id);
   assert.ok(student);
@@ -110,8 +110,8 @@ async function paidStudent(email: string, mobile: string) {
 test("retain mode: new stream granted, original payment, book and attempts preserved", async () => {
   await withPortalFile(async () => {
     const student = await paidStudent("retain@example.test", "9812345620");
-    assert.equal((await setPublication({ actor: "owner", kind: "test", id: "mat-c07-mt01", status: "published", reason: "Correction test setup." })).ok, true);
-    const attempt = await startAttempt(student, "mat-c07-mt01");
+    assert.equal((await setPublication({ actor: "owner", kind: "test", id: "ft-b1-mt01", status: "published", reason: "Correction test setup." })).ok, true);
+    const attempt = await startAttempt(student, "ft-b1-mt01");
     assert.equal(attempt.ok, true);
     if (attempt.ok) assert.equal((await submitAttempt(student, attempt.attemptId, {})).ok, true);
 
@@ -128,13 +128,13 @@ test("retain mode: new stream granted, original payment, book and attempts prese
     if (!refreshed) return;
     assert.equal(refreshed.streamId, "english");
     assert.equal((await accessFor(refreshed, "eng-class-07")).ok, true);
-    assert.equal((await accessFor(refreshed, "mat-class-07")).ok, true);
+    assert.equal((await accessFor(refreshed, "ft-book-1")).ok, true);
 
     const detail = await staffStudentDetail(student.id);
     assert.equal(detail?.attempts.length, 1);
     assert.equal(detail?.entitlements.filter((item) => item.status === "verified").length, 2);
     assert.equal(detail?.audit.some((item) => item.action === "correct-stream"), true);
-    const source = detail?.entitlements.find((item) => item.bookId === "mat-class-07");
+    const source = detail?.entitlements.find((item) => item.bookId === "ft-book-1");
     assert.equal(source?.transactionReference, "UTR9812345620");
 
     // Duplicate grant is refused.
@@ -164,7 +164,7 @@ test("move mode: only the source book is superseded; history stays auditable", a
     assert.ok(refreshed);
     if (!refreshed) return;
     assert.equal((await accessFor(refreshed, "eng-class-07")).ok, true);
-    assert.equal((await accessFor(refreshed, "mat-class-07")).ok, false);
+    assert.equal((await accessFor(refreshed, "ft-book-1")).ok, false);
     const detail = await staffStudentDetail(student.id);
     assert.deepEqual(
       detail?.entitlements.map((item) => item.bookId),

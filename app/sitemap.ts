@@ -26,6 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/contact",
     "/beta",
+    "/schools",
+    "/results",
+    "/privacy",
+    "/terms",
+    "/refund-policy",
   ];
 
   return [

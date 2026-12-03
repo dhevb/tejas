@@ -6,6 +6,7 @@ import { FloatingCTA } from "@/components/shared/FloatingCTA";
 import { I18nProvider } from "@/lib/i18n/context";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { createMetadata } from "@/config/seo";
+import { isOlympiadRegistrationOpen } from "@/lib/registration/registration-window";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -33,6 +34,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Master List A1: the registration open/closed state is decided here, on the
+  // server, and passed down as a prop. No client polling; closed is the safe
+  // rendered default in server HTML.
+  const registrationOpen = isOlympiadRegistrationOpen();
   return (
     <html lang="en" className={`${jakarta.variable} ${notoDevanagari.variable}`}>
       <body className="min-h-screen flex flex-col font-sans">
@@ -44,12 +49,12 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
-          <TejasNavbar />
+          <TejasNavbar registrationOpen={registrationOpen} />
           <main id="main-content" className="flex-1">
             {children}
           </main>
           <TejasFooter />
-          <FloatingCTA label="Register for TEJAS" href="/schools/register" />
+          <FloatingCTA label="Register for TEJAS" href="/schools/register" registrationOpen={registrationOpen} />
         </I18nProvider>
       </body>
     </html>

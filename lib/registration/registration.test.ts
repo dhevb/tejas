@@ -1305,7 +1305,8 @@ test("public pages do not post feedback to a third party or keep a bare hash lin
   const school = readFileSync("app/schools/register/school-registration-form.tsx", "utf8");
   const learn = readFileSync("app/learn/page.tsx", "utf8");
   const contact = readFileSync("app/contact/page.tsx", "utf8");
-  const search = readFileSync("components/shared/SearchBox.tsx", "utf8");
+  // Master List A6: the unavailable-search placeholder component is removed.
+  assert.equal(existsSync("components/shared/SearchBox.tsx"), false);
   assert.equal(school.includes("student logins are not available"), false);
   assert.equal(school.includes("not for sale"), false);
   assert.equal(school.includes("does not charge the ₹49 e-book"), true);
@@ -1322,7 +1323,7 @@ test("public pages do not post feedback to a third party or keep a bare hash lin
   assert.equal(learn.includes("PublicationStatus"), true);
   assert.equal(contact.includes("Phase 0"), false);
   assert.equal(contact.includes("does not send a message"), true);
-  assert.match(search, /Search is not available/);
+  assert.equal(readFileSync("components/layout/TejasNavbar.tsx", "utf8").includes("SearchBox"), false);
   assert.match(readFileSync("next.config.ts", "utf8"), /\/olympiads\/future-tech/);
   assert.equal(readFileSync("app/beta/page.tsx", "utf8").includes("does not send a form"), true);
   assert.equal(formatDisplayDate("2026-12-10"), "10 December 2026");

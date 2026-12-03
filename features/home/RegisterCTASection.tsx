@@ -6,10 +6,13 @@ import { Button } from "@/components/ui/button";
 import { BackgroundPattern } from "@/components/shared/BackgroundPattern";
 import { currentCycle } from "@/content/current-cycle";
 import { AnalyticsEvents } from "@/lib/analytics/events";
-import { useRegistrationOpen } from "@/components/registration/useRegistrationOpen";
 
-export function RegisterCTASection() {
-  const registration = useRegistrationOpen();
+/**
+ * Registration state is decided on the server and passed in (Master List A1);
+ * this section never polls /api/register/status.
+ */
+export function RegisterCTASection({ registrationOpen }: { registrationOpen: boolean }) {
+  const registration = { open: registrationOpen, message: "Registration is now closed." };
   return (
     <section id="register" className="relative scroll-mt-24 overflow-hidden py-20 md:py-28">
       <BackgroundPattern variant="mandala" className="opacity-20" />

@@ -2,33 +2,59 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
-import { Menu, X, ExternalLink, User, BookOpen } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, ExternalLink, User, BookOpen, ChevronDown } from "lucide-react";
 import { mainNav } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/design-system/tokens";
 import { TejasEmblem } from "@/components/brand/TejasEmblem";
 import { MegaMenu } from "./MegaMenu";
-import { SearchBox } from "@/components/shared/SearchBox";
 import { AnalyticsEvents } from "@/lib/analytics/events";
-import { useRegistrationOpen } from "@/components/registration/useRegistrationOpen";
 
-export function TejasNavbar() {
+interface TejasNavbarProps {
+  /** Decided on the server in the root layout (Master List A1) — no client polling. */
+  registrationOpen: boolean;
+}
+
+export function TejasNavbar({ registrationOpen }: TejasNavbarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeMega, setActiveMega] = useState<string | null>(null);
-  const registration = useRegistrationOpen();
-  const registerHref = registration.open ? "/schools/register" : "/learn";
-  const registerLabel = registration.open ? "Register Now" : "Student portal";
-  const registerMobileLabel = registration.open ? "Register" : "Portal";
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const registerHref = registrationOpen ? "/schools/register" : "/learn";
+  const registerLabel = registrationOpen ? "Register Now" : "Student portal";
+  const registerMobileLabel = registrationOpen ? "Register" : "Portal";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Mobile menu: scroll-lock, Escape-to-close and focus the first item (A5).
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    mobileMenuRef.current?.querySelector<HTMLElement>("a, button")?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open ]);
+
+  // Close menus on navigation.
+  useEffect(() => {
+    setOpen(false);
+    setActiveMega(null);
+  }, [pathname]);
 
   return (
     <header
@@ -67,10 +93,6 @@ export function TejasNavbar() {
           </div>
         </Link>
 
-        <div className="hidden min-w-0 max-w-sm flex-1 justify-center 2xl:flex">
-          <SearchBox className="w-full max-w-xs" />
-        </div>
-
         {/*
           Desktop link row must fit inside max-w-7xl at 1366px with the Register CTA.
           Syllabus / Learning are already in mainNav — do not duplicate them as outline buttons
@@ -108,14 +130,15 @@ export function TejasNavbar() {
             <BookOpen className="h-4 w-4" aria-hidden />
             <span>E-book</span>
           </Link>
-          <Link href="/learn/login" className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium text-tejas-ink hover:bg-stone-100" aria-label="Student sign in">
+          <Link href="/learn/login" className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium text-tejas-ink hover:bg-stone-100" aria-label="Student login">
             <User className="h-4 w-4" aria-hidden />
+            <span>Login</span>
           </Link>
           <Button asChild size="sm" className="whitespace-nowrap">
             <Link
               href={registerHref}
               onClick={() => {
-                if (registration.open) AnalyticsEvents.registerClick("navbar");
+                if (registrationOpen) AnalyticsEvents.registerClick("navbar");
               }}
             >
               {registerLabel}
@@ -128,6 +151,7 @@ export function TejasNavbar() {
           className="rounded-lg p-2 text-tejas-ink xl:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
+          aria-controls="mobile-nav-menu"
           aria-label={open ? "Close menu" : "Open menu"}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -135,34 +159,76 @@ export function TejasNavbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-stone-200 bg-white px-4 py-4 xl:hidden">
-          <SearchBox className="mb-4" />
+        <div id="mobile-nav-menu" ref={mobileMenuRef} className="max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-stone-200 bg-white px-4 py-4 xl:hidden">
           <div className="flex flex-col gap-1">
             {mainNav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
+              if (!item.megaMenu?.length) {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "rounded-lg px-3 py-3 text-sm font-medium",
+                      active ? "bg-tejas-saffron-soft text-tejas-saffron" : "text-tejas-ink hover:bg-tejas-saffron-soft"
+                    )}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+              const expanded = mobileSection === item.label;
+              const panelId = `mobile-nav-${item.label.replace(/\s+/g, "-").toLowerCase()}`;
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "rounded-lg px-3 py-3 text-sm font-medium",
-                    active ? "bg-tejas-saffron-soft text-tejas-saffron" : "text-tejas-ink hover:bg-tejas-saffron-soft",
-                    item.href === "/syllabus" && "border border-tejas-saffron/30 bg-tejas-ivory font-semibold"
+                <div key={item.href} className="rounded-lg">
+                  <button
+                    type="button"
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-sm font-medium",
+                      active ? "bg-tejas-saffron-soft text-tejas-saffron" : "text-tejas-ink hover:bg-tejas-saffron-soft"
+                    )}
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    onClick={() => setMobileSection(expanded ? null : item.label)}
+                  >
+                    {item.label}
+                    <ChevronDown className={cn("h-4 w-4 transition", expanded && "rotate-180")} aria-hidden />
+                  </button>
+                  {expanded && (
+                    <div id={panelId} className="pb-2 pl-4">
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="block rounded-lg px-3 py-2 text-sm font-semibold text-tejas-saffron hover:bg-tejas-saffron-soft"
+                      >
+                        View all {item.label}
+                      </Link>
+                      {item.megaMenu.map((section) => (
+                        <div key={section.title} className="mt-1">
+                          <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-widest text-tejas-muted">
+                            {section.title}
+                          </p>
+                          {section.items.map((sub) => (
+                            <Link
+                              key={sub.href + sub.label}
+                              href={sub.href}
+                              onClick={() => setOpen(false)}
+                              className="block rounded-lg px-3 py-2 text-sm text-tejas-ink hover:bg-tejas-saffron-soft"
+                            >
+                              {sub.label}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
                   )}
-                  aria-current={active ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
+                </div>
               );
             })}
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            <Button asChild variant="outline" size="sm" className="w-full">
-              <Link href="/syllabus" onClick={() => setOpen(false)}>
-                Syllabus
-              </Link>
-            </Button>
+          <div className="mt-4 grid grid-cols-2 gap-2">
             <Button asChild variant="outline" size="sm" className="w-full">
               <Link href="/learn" onClick={() => setOpen(false)} className="inline-flex items-center justify-center gap-1.5">
                 <BookOpen className="h-4 w-4" aria-hidden />
@@ -174,13 +240,21 @@ export function TejasNavbar() {
                 href={registerHref}
                 onClick={() => {
                   setOpen(false);
-                  if (registration.open) AnalyticsEvents.registerClick("navbar");
+                  if (registrationOpen) AnalyticsEvents.registerClick("navbar");
                 }}
               >
                 {registerMobileLabel}
               </Link>
             </Button>
           </div>
+          <Link
+            href="/learn/login"
+            onClick={() => setOpen(false)}
+            className="mt-3 flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-tejas-ink hover:bg-tejas-saffron-soft"
+          >
+            <User className="h-4 w-4" aria-hidden />
+            Student login
+          </Link>
         </div>
       )}
     </header>

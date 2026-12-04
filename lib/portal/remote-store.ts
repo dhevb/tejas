@@ -1011,10 +1011,6 @@ export async function remoteStaffReconciliationRows(): Promise<import("@/lib/por
   });
 }
 
-    }];
-  });
-}
-
 /** Owner-approved retake grants recorded as immutable audit events (Phase C). */
 export async function remoteRetakeGrants(studentId: string): Promise<import("@/lib/portal/staff-students").RetakeGrant[]> {
   const result = await supabaseRest(

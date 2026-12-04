@@ -209,8 +209,9 @@ Evidence:
 
 ## 9. PR and merge status
 
-- PR URL: pending creation after this report commit.
-- PR scope: this consolidated report only; tested application code remains commit `6b48b0d...`.
+- PR URL: https://github.com/dhevb/tejas/pull/138
+- PR scope: the Phase 53/58/62/65 payment-safe move-only branch changes plus this consolidated report; tested application code remains commit `6b48b0d...`.
+- PR status: open.
 - Merge status: not merged.
 - Merge is intentionally withheld because real synthetic Preview correction execution remains blocked.
 - `vercel.json` retains `git.deploymentEnabled.main=false`.

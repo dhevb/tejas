@@ -333,10 +333,10 @@ export async function remoteEntitlementDetail(
   };
 }
 
-/** True when the student holds any verified entitlement (drives the paid-account correction guard). */
-export async function remoteHasVerifiedEntitlement(studentId: string): Promise<boolean> {
+/** True when any active entitlement is not safely unpaid (legacy correction must fail closed). */
+export async function remoteHasUnsafeLegacyCorrectionEntitlement(studentId: string): Promise<boolean> {
   const result = await supabaseRest(
-    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=eq.verified&select=id&limit=1`,
+    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&status=neq.unpaid&select=id&limit=1`,
     { method: "GET" },
   );
   if (result.status !== 200) throw new PortalUnavailable();

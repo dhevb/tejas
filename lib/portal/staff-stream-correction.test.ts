@@ -12,7 +12,10 @@ import {
   maskPaymentReference,
   sanitizeCorrectionReason,
 } from "@/lib/portal/stream-correction-reference";
-import { remoteApplyStreamCorrection } from "@/lib/portal/remote-store";
+import {
+  remoteApplyStreamCorrection,
+  remoteHasUnsafeLegacyCorrectionEntitlement,
+} from "@/lib/portal/remote-store";
 import { PortalUnavailable } from "@/lib/portal/supabase-rest";
 import {
   accessFor,
@@ -320,6 +323,17 @@ async function setFilePaymentCapacity(dir: string, entitlementId: string, paymen
   await writeFile(file, JSON.stringify(database));
 }
 
+async function setFileEntitlementStatus(dir: string, studentId: string, status: string): Promise<void> {
+  const file = path.join(dir, "portal.json");
+  const database = JSON.parse(await readFile(file, "utf8")) as {
+    entitlements: { studentId: string; status: string }[];
+  };
+  const entitlement = database.entitlements.find((item) => item.studentId === studentId);
+  assert.ok(entitlement);
+  entitlement.status = status;
+  await writeFile(file, JSON.stringify(database));
+}
+
 test("retain mode: new stream granted, original payment, book and attempts preserved", async () => {
   await withPortalFile(async (dir) => {
     const student = await paidStudent("retain@example.test", "9812345620");
@@ -605,4 +619,74 @@ test("unpaid students cannot receive a correction grant, and the legacy path is 
     assert.equal(classOnlyBlocked.ok, false);
     if (!classOnlyBlocked.ok) assert.match(classOnlyBlocked.error, /payment-safe stream correction/);
   });
+});
+
+test("legacy correction fails closed for every active non-unpaid or ambiguous status", async () => {
+  await withPortalFile(async (dir) => {
+    const created = await registerStudent({
+      fullName: "Legacy Guard Student",
+      parentName: "Legacy Guard Parent",
+      mobile: "9812345630",
+      email: "legacy-guard@example.test",
+      schoolName: "Correction School",
+      password: "password12",
+      streamId: "mathematics",
+      classLevel: 7,
+    });
+    assert.equal(created.ok, true);
+    if (!created.ok) return;
+
+    for (const status of ["reported", "rejected", "pending", "verified", "refunded", "inconsistent"]) {
+      await setFileEntitlementStatus(dir, created.student.id, status);
+      const blocked = await correctRegistration({
+        actor: "owner",
+        studentId: created.student.id,
+        streamId: "english",
+        reason: `Legacy guard must reject the ${status} state.`,
+      });
+      assert.equal(blocked.ok, false, `${status} must fail closed`);
+      if (!blocked.ok) assert.match(blocked.error, /not safely unpaid/);
+      assert.equal((await readStudent(created.student.id))?.streamId, "mathematics");
+    }
+
+    await setFileEntitlementStatus(dir, created.student.id, "unpaid");
+    const allowed = await correctRegistration({
+      actor: "owner",
+      studentId: created.student.id,
+      streamId: "english",
+      reason: "An explicitly unpaid entitlement remains eligible.",
+    });
+    assert.equal(allowed.ok, true);
+  });
+});
+
+test("remote legacy guard excludes superseded and unpaid rows, then blocks any returned state", async () => {
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    fetch: globalThis.fetch,
+  };
+  process.env.SUPABASE_URL = "https://exampleproject.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "s".repeat(24);
+  let requestUrl = "";
+  try {
+    globalThis.fetch = async (input) => {
+      requestUrl = String(input);
+      return new Response(JSON.stringify([{ id: "unsafe-entitlement" }]), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    };
+    assert.equal(
+      await remoteHasUnsafeLegacyCorrectionEntitlement("11111111-1111-4111-8111-111111111111"),
+      true,
+    );
+    assert.match(requestUrl, /status=neq\.superseded&status=neq\.unpaid/);
+  } finally {
+    globalThis.fetch = previous.fetch;
+    if (previous.url === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previous.url;
+    if (previous.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.key;
+  }
 });

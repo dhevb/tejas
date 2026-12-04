@@ -650,21 +650,15 @@ export async function correctRegistration(input: {
   if (!input.streamId && input.classLevel === undefined) return { ok: false, error: "Choose the corrected stream or class." };
   const mode = portalPersistence();
   if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
-  // The legacy workflow supersedes all active entitlements. Once any
-  // verified payment exists, every correction (including class-only) must
-  // use the payment-safe workflow.
-  const hasVerified = mode === "remote"
-    ? await (await import("@/lib/portal/remote-store")).remoteHasVerifiedEntitlement(input.studentId)
-    : (await readDb()).entitlements.some(
-        (item) => item.studentId === input.studentId && item.status === "verified",
-      );
-  if (hasVerified) {
-    return {
-      ok: false,
-      error: "This student has a verified payment. Use the payment-safe stream correction so the payment, attempts and history are preserved.",
-    };
-  }
+  const unsafeEntitlementError =
+    "This student's entitlement is not safely unpaid. Use the payment-safe stream correction so payment evidence, attempts and history are preserved.";
+  // The legacy workflow supersedes all active entitlements. Only explicitly
+  // unpaid active rows are safe; reported, rejected, verified and unknown
+  // states fail closed, matching the authoritative database guard.
   if (mode === "remote") {
+    const hasUnsafeActiveEntitlement =
+      await (await import("@/lib/portal/remote-store")).remoteHasUnsafeLegacyCorrectionEntitlement(input.studentId);
+    if (hasUnsafeActiveEntitlement) return { ok: false, error: unsafeEntitlementError };
     const student = await readStudent(input.studentId);
     if (!student) return { ok: false, error: "Account not found." };
     const nextStream = input.streamId ?? student.streamId;
@@ -689,6 +683,13 @@ export async function correctRegistration(input: {
   }
   return withLock(async () => {
     const db = await readDb();
+    const hasUnsafeActiveEntitlement = db.entitlements.some(
+      (item) =>
+        item.studentId === input.studentId
+        && item.status !== "superseded"
+        && item.status !== "unpaid",
+    );
+    if (hasUnsafeActiveEntitlement) return { ok: false, error: unsafeEntitlementError };
     const student = db.students.find((item) => item.id === input.studentId);
     if (!student) return { ok: false, error: "Account not found." };
     const nextStream = input.streamId ?? student.streamId;

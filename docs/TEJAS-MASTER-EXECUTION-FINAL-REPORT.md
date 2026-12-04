@@ -1,9 +1,9 @@
 # TEJAS Master Execution Final Report
 
-Date: 4 December 2026  
-Scope: Phase 71 onward — synthetic Preview verification, quality gates, and release-readiness handoff  
-Repository: `dhevb/tejas`  
-Branch: `phase65-enforce-move-only`  
+Date: 4 December 2026
+Scope: Phase 71 onward — synthetic Preview verification, quality gates, and release-readiness handoff
+Repository: `dhevb/tejas`
+Branch: `phase65-enforce-move-only`
 Final code commit tested: `6b48b0d726f080e5babf9f1a14af3a49ef299219`
 
 ## Executive result

@@ -1,6 +1,6 @@
 # TEJAS Phase 58 — Disposable PostgreSQL Verification and Legacy Guard Alignment
 
-Date: 4 December 2026  
+Date: 4 December 2026
 Decision: **NOT READY — disposable PostgreSQL integration evidence is unavailable.**
 
 > Historical Phase 58 record. Phase 65 supersedes its proposed ₹98 retain
@@ -32,7 +32,7 @@ No already-available disposable PostgreSQL environment was found:
 
 No software or infrastructure was installed. No Production or shared Preview database was contacted. No database, container, fixture, or temporary credential was created, so database cleanup was not required; the post-check still found no PostgreSQL process or service.
 
-PostgreSQL version: **not available**  
+PostgreSQL version: **not available**
 Live PostgreSQL result: **0 passed, 0 failed, 14 skipped (environment blocker)**
 
 The unit tests below are not represented as substitutes for live PostgreSQL evidence.

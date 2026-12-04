@@ -334,6 +334,21 @@ test("Learn staff RBAC API matrix enforces 401/403 and preserves owner recovery"
     );
     assert.equal(ownerInvalidStream.status, 400);
     assert.match(((await ownerInvalidStream.json()) as { error?: string }).error ?? "", /valid stream/i);
+    const ownerStaleRetain = await streamCorrectionPost(
+      new Request("http://localhost/api/learn/staff/stream-correction", {
+        method: "POST",
+        headers: originHeaders({ cookie: ownerCookie }),
+        body: JSON.stringify({
+          studentId: "s1",
+          sourceEntitlementId: "11111111-1111-4111-8111-111111111111",
+          newStreamId: "english",
+          keepOriginal: true,
+          reason: "A stale retain submission must fail before persistence.",
+        }),
+      }),
+    );
+    assert.equal(ownerStaleRetain.status, 400);
+    assert.match(((await ownerStaleRetain.json()) as { error?: string }).error ?? "", /retain mode is disabled/i);
 
     const reviewerCookie = cookieHeader(REVIEWER_ID, 5);
     const reviewerOverview = await overviewGet(

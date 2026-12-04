@@ -32,8 +32,9 @@ export function maskPaymentReference(reference: string | null | undefined): stri
 }
 
 export function correctionCapacityUnits(amountInr: number): number {
-  if (!Number.isFinite(amountInr) || amountInr < 49) return 0;
-  return Math.floor(amountInr / 49);
+  // Phase 65 is move-only: a verified source can authorize exactly one move.
+  // Higher historical payment metadata never creates retain capacity.
+  return Number.isFinite(amountInr) && amountInr >= 49 ? 1 : 0;
 }
 
 export function correctionSourceNote(sourceEntitlementId: string): string {

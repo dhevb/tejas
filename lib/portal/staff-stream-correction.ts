@@ -32,6 +32,9 @@ export function planStreamCorrection(input: {
   sourceEntitlementId: string;
   keepOriginal: boolean;
 }): StreamCorrectionPlan {
+  if (input.keepOriginal !== false) {
+    return { ok: false, error: "Retain mode is disabled. Stream corrections must move the verified payment." };
+  }
   if (!input.targetBookId) {
     return { ok: false, error: "That stream is not offered for this student's class." };
   }
@@ -70,16 +73,13 @@ export function planStreamCorrection(input: {
     return { ok: false, error: "The selected payment has less than ₹49 verified capacity." };
   }
   const consumedUnitsBefore = correctionConsumedUnits(source, input.entitlements);
-  if (consumedUnitsBefore > capacityUnits) {
-    return { ok: false, error: "The selected payment's correction capacity is already over-allocated." };
-  }
-  const consumedUnitsAfter = input.keepOriginal ? consumedUnitsBefore + 1 : consumedUnitsBefore;
-  if (consumedUnitsAfter > capacityUnits) {
+  if (consumedUnitsBefore !== 1) {
     return {
       ok: false,
-      error: `Keeping the original book needs another payment unit. This ₹${capacityInr} payment has no remaining correction capacity; choose move mode instead.`,
+      error: "The selected payment has already been allocated by a correction and cannot be moved again.",
     };
   }
+  const consumedUnitsAfter = 1;
   return {
     ok: true,
     targetBookId: input.targetBookId,

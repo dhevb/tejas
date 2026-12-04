@@ -1970,7 +1970,6 @@ function StudentDetail({
   const [corrStream, setCorrStream] = useState("");
   const [corrClass, setCorrClass] = useState("");
   const [corrSource, setCorrSource] = useState("");
-  const [corrKeep, setCorrKeep] = useState(true);
   const [corrReason, setCorrReason] = useState("");
   const [corrBusy, setCorrBusy] = useState(false);
   const [corrError, setCorrError] = useState("");
@@ -1982,7 +1981,7 @@ function StudentDetail({
       `Apply payment-safe correction for ${detail.student.fullName}?\n\n` +
         `Current: ${detail.student.streamName}, Class ${detail.student.classLevel}\n` +
         `New stream: ${corrStream || "(unchanged)"}${corrClass ? ` · New class: ${corrClass}` : ""}\n` +
-        `Original stream access: ${corrKeep ? "RETAINED (student keeps the old book too)" : "MOVED (the source payment's book is superseded; its history stays visible)"}\n\n` +
+        `Original stream access: MOVED (the source payment's book is superseded; its history stays visible)\n\n` +
         `The verified payment, mock-test attempts and audit history are preserved. No new payment is created and no amount changes.`,
     );
     if (!confirmed) return;
@@ -1998,7 +1997,7 @@ function StudentDetail({
           sourceEntitlementId: corrSource,
           newStreamId: corrStream || undefined,
           newClassLevel: corrClass ? Number(corrClass) : undefined,
-          keepOriginal: corrKeep,
+          keepOriginal: false,
           reason: corrReason.trim(),
         }),
       });
@@ -2042,6 +2041,7 @@ function StudentDetail({
   const eligibleCorrectionSources = detail.entitlements.filter(
     (item) =>
       item.status === "verified" &&
+      item.amountInr >= 49 &&
       Boolean(item.transactionReference) &&
       !isCorrectionReference(item.transactionReference),
   );
@@ -2201,15 +2201,16 @@ function StudentDetail({
       <div className="rounded-xl border border-tejas-border bg-white p-3">
         <h4 className="text-xs font-bold uppercase tracking-wide text-tejas-muted">Payment-safe stream correction</h4>
         <p className="mt-1 text-xs text-tejas-muted">
-          For a student who picked the wrong stream after paying: allocates the existing verified payment to the
-          correct book. The payment record, attempts and audit history never change, and no new payment is created.
+          For a student who picked the wrong stream after paying: moves the existing verified ₹49 payment to the
+          correct book. Retain mode is disabled. Payment history, attempts and audit history remain visible, and no
+          new payment is created.
         </p>
         <p className="mt-2 text-xs text-tejas-muted">
           Eligible verified payment sources on this account:{" "}
           {eligibleCorrectionSources.length === 0
             ? "none — a correction grant needs a verified payment first."
             : eligibleCorrectionSources
-                .map((item) => `${item.bookId} (₹${item.paymentCapacityInr ?? item.amountInr} verified capacity, ${maskPaymentReference(item.transactionReference)})`)
+                .map((item) => `${item.bookId} (₹${item.amountInr} verified, ${maskPaymentReference(item.transactionReference)})`)
                 .join("; ")}
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -2224,7 +2225,7 @@ function StudentDetail({
             <option value="">Choose the verified source payment…</option>
             {eligibleCorrectionSources.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.bookId} · ₹{item.paymentCapacityInr ?? item.amountInr} verified capacity · {maskPaymentReference(item.transactionReference)}
+                {item.bookId} · ₹{item.amountInr} verified · {maskPaymentReference(item.transactionReference)}
               </option>
             ))}
           </select>
@@ -2242,13 +2243,9 @@ function StudentDetail({
             disabled={corrBusy}
             onChange={(e) => setCorrClass(e.target.value)}
           />
-          <label className="flex items-start gap-2 text-sm text-tejas-ink sm:col-span-2">
-            <input type="checkbox" className="mt-1" checked={corrKeep} disabled={corrBusy} onChange={(e) => setCorrKeep(e.target.checked)} />
-            <span>
-              Keep the original stream as well. Uncheck only when the Owner has confirmed the payment should move —
-              then only the source payment&apos;s book is superseded; its history stays visible.
-            </span>
-          </label>
+          <p className="text-sm text-tejas-ink sm:col-span-2">
+            Move only: the source book access will be superseded. Its payment and audit history remain visible.
+          </p>
           <input
             className={fieldClass}
             placeholder="Correction reason (min 10 characters)"

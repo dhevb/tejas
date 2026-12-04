@@ -353,14 +353,16 @@ export async function remoteApplyStreamCorrection(input: {
   keepOriginal: boolean;
   reason: string;
 }): Promise<{ ok: true; grantedBookId: string; sourceBookId: string } | { ok: false; error: string }> {
+  if (input.keepOriginal !== false) {
+    return { ok: false, error: "Retain mode is disabled. Stream corrections must move the verified payment." };
+  }
   try {
-    const result = await rpc("tejas_learn_correct_stream", {
+    const result = await rpc("tejas_learn_correct_stream_move_only", {
       p_student: input.studentId,
       p_source_entitlement: input.sourceEntitlementId,
       p_stream: input.toStream,
       p_class: input.toClass,
       p_target_book: input.targetBookId,
-      p_keep_original: input.keepOriginal,
       p_actor: input.actor,
       p_reason: input.reason,
     });
@@ -385,7 +387,7 @@ export async function remoteApplyStreamCorrection(input: {
       "a correction grant cannot be reused as the source for another correction",
       "the selected source has no verified payment reference",
       "the selected payment's correction capacity is already over-allocated",
-      "keeping the original book needs another payment unit; choose move mode instead",
+      "the selected payment has already been allocated by a correction and cannot be moved again",
       "record a correction reason of at least 10 characters",
     ];
     const safe = safeMessages.find((candidate) => message.toLowerCase().includes(candidate));

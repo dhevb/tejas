@@ -44,16 +44,20 @@ function ent(partial: Partial<CorrectionEntitlement>): CorrectionEntitlement {
   };
 }
 
-test("held SQL contract closes direct-RPC, capacity, provenance and ACL blockers", async () => {
-  const sql = await readFile(
+test("held SQL contracts preserve Phase 62 and disable retain RPC execution", async () => {
+  const phase62 = await readFile(
     path.join(process.cwd(), "supabase/held-migrations/20261204000100_tejas_learn_correct_stream_DRAFT.sql"),
+    "utf8",
+  );
+  const moveOnly = await readFile(
+    path.join(process.cwd(), "supabase/held-migrations/20261204000200_tejas_learn_correct_stream_move_only_DRAFT.sql"),
     "utf8",
   );
   const durable = await readFile(
     path.join(process.cwd(), "supabase/migrations/20261118000200_tejas_learning_portal_durable.sql"),
     "utf8",
   );
-  const lower = sql.toLowerCase();
+  const lower = phase62.toLowerCase();
   const legacyStart = lower.indexOf("create or replace function public.tejas_learn_correct_registration");
   const streamStart = lower.indexOf("create or replace function public.tejas_learn_correct_stream");
   const legacy = lower.slice(legacyStart, streamStart);
@@ -85,6 +89,14 @@ test("held SQL contract closes direct-RPC, capacity, provenance and ACL blockers
   assert.match(lower, /to service_role/);
   assert.equal((lower.match(/security definer/g) ?? []).length, 2);
   assert.equal((lower.match(/set search_path = pg_catalog/g) ?? []).length, 2);
+  const moveOnlyLower = moveOnly.toLowerCase();
+  assert.match(moveOnlyLower, /revoke all on function public\.tejas_learn_correct_stream\([\s\S]*from public, anon, authenticated, service_role/);
+  assert.match(moveOnlyLower, /create or replace function public\.tejas_learn_correct_stream_move_only/);
+  assert.match(moveOnlyLower, /public\.tejas_learn_correct_stream\([\s\S]*false,/);
+  assert.match(moveOnlyLower, /security definer/);
+  assert.match(moveOnlyLower, /set search_path = pg_catalog/);
+  assert.match(moveOnlyLower, /grant execute on function public\.tejas_learn_correct_stream_move_only\([\s\S]*to service_role/);
+  assert.doesNotMatch(moveOnlyLower, /to anon|to authenticated/);
 });
 
 test("ordinary Staff browser responses and all three UI displays mask UTRs", async () => {
@@ -100,7 +112,7 @@ test("ordinary Staff browser responses and all three UI displays mask UTRs", asy
   assert.match(detailRoute, /transactionReference: item\.transactionReference[\s\S]*maskPaymentReference/);
 });
 
-test("CORR reference, masking, capacity and reason helpers follow the durable contract", () => {
+test("CORR reference, masking, move-only capacity and reason helpers follow the durable contract", () => {
   const reference = buildCorrectionReference("123e4567-e89b-12d3-a456-426614174000");
   assert.equal(reference, "CORR-123e4567e89b12d3a456426614174000");
   assert.equal(reference.length >= 6 && reference.length <= 80, true);
@@ -108,7 +120,7 @@ test("CORR reference, masking, capacity and reason helpers follow the durable co
   assert.equal(isCorrectionReference("UTR111122223333"), false);
   assert.equal(maskPaymentReference("ABCD123456"), "••••3456");
   assert.equal(maskPaymentReference(reference), "CORR-••••");
-  for (const [amount, expected] of [[0, 0], [1, 0], [48, 0], [48.99, 0], [49, 1], [98, 2]] as const) {
+  for (const [amount, expected] of [[0, 0], [1, 0], [48, 0], [48.99, 0], [49, 1], [98, 1]] as const) {
     assert.equal(correctionCapacityUnits(amount), expected, `₹${amount} capacity`);
   }
   assert.equal(sanitizeCorrectionReason(` \u0000Owner confirmed.${"x".repeat(600)}`).length, 500);
@@ -148,7 +160,7 @@ test("planner refuses unsafe, duplicate, implicit, and ineligible sources", () =
   assert.equal(planStreamCorrection({ targetBookId: "eng-class-07", entitlements: [correction], sourceEntitlementId: correction.id, keepOriginal: false }).ok, false);
 });
 
-test("planner enforces ₹49 retain capacity while allowing move and explicit ₹98 retain", () => {
+test("planner allows one ≥₹49 move and rejects retain even with ₹98 metadata", () => {
   const source49 = ent({});
   const blocked = planStreamCorrection({
     targetBookId: "eng-class-07",
@@ -157,6 +169,7 @@ test("planner enforces ₹49 retain capacity while allowing move and explicit �
     keepOriginal: true,
   });
   assert.equal(blocked.ok, false);
+  if (!blocked.ok) assert.match(blocked.error, /retain mode is disabled/i);
   const moved = planStreamCorrection({
     targetBookId: "eng-class-07",
     entitlements: [source49],
@@ -166,20 +179,23 @@ test("planner enforces ₹49 retain capacity while allowing move and explicit �
   assert.equal(moved.ok, true);
   if (moved.ok) assert.equal(moved.consumedUnitsAfter, 1);
 
-  // Durable amountInr remains exactly ₹49. A genuine combined transfer is
-  // represented by explicit verified capacity metadata instead.
   const source98 = ent({ amountInr: 49, paymentCapacityInr: 98 });
-  const retained = planStreamCorrection({
+  const retained98 = planStreamCorrection({
     targetBookId: "eng-class-07",
     entitlements: [source98],
     sourceEntitlementId: source98.id,
     keepOriginal: true,
   });
-  assert.equal(retained.ok, true);
-  if (retained.ok) {
-    assert.equal(retained.capacityUnits, 2);
-    assert.equal(retained.consumedUnitsAfter, 2);
-  }
+  assert.equal(retained98.ok, false);
+  if (!retained98.ok) assert.match(retained98.error, /retain mode is disabled/i);
+  const moved98 = planStreamCorrection({
+    targetBookId: "eng-class-07",
+    entitlements: [source98],
+    sourceEntitlementId: source98.id,
+    keepOriginal: false,
+  });
+  assert.equal(moved98.ok, true);
+  if (moved98.ok) assert.equal(moved98.capacityUnits, 1);
 });
 
 test("remote correction uses one atomic RPC and fails closed when the RPC is missing", async () => {
@@ -214,9 +230,24 @@ test("remote correction uses one atomic RPC and fails closed when the RPC is mis
     });
     assert.equal(saved.ok, true);
     assert.equal(requests.length, 1);
-    assert.match(requests[0].url, /\/rest\/v1\/rpc\/tejas_learn_correct_stream$/);
+    assert.match(requests[0].url, /\/rest\/v1\/rpc\/tejas_learn_correct_stream_move_only$/);
     assert.equal(requests[0].body.p_source_entitlement, "22222222-2222-4222-8222-222222222222");
     assert.equal("p_included" in requests[0].body, false);
+    assert.equal("p_keep_original" in requests[0].body, false);
+
+    const retained = await remoteApplyStreamCorrection({
+      actor: "owner",
+      studentId: "11111111-1111-4111-8111-111111111111",
+      sourceEntitlementId: "22222222-2222-4222-8222-222222222222",
+      toStream: "english",
+      toClass: 7,
+      targetBookId: "eng-class-07",
+      keepOriginal: true,
+      reason: "A stale retain request must fail before any RPC.",
+    });
+    assert.equal(retained.ok, false);
+    if (!retained.ok) assert.match(retained.error, /retain mode is disabled/i);
+    assert.equal(requests.length, 1);
 
     globalThis.fetch = async () =>
       new Response(JSON.stringify({ code: "PGRST202", message: "function not found" }), {
@@ -312,17 +343,6 @@ async function verifiedSourceId(studentId: string): Promise<string> {
   return source.id;
 }
 
-async function setFilePaymentCapacity(dir: string, entitlementId: string, paymentCapacityInr: number): Promise<void> {
-  const file = path.join(dir, "portal.json");
-  const database = JSON.parse(await readFile(file, "utf8")) as {
-    entitlements: { id: string; amountInr: number; paymentCapacityInr?: number }[];
-  };
-  const entitlement = database.entitlements.find((item) => item.id === entitlementId);
-  assert.ok(entitlement);
-  entitlement.paymentCapacityInr = paymentCapacityInr;
-  await writeFile(file, JSON.stringify(database));
-}
-
 async function setFileEntitlementStatus(dir: string, studentId: string, status: string): Promise<void> {
   const file = path.join(dir, "portal.json");
   const database = JSON.parse(await readFile(file, "utf8")) as {
@@ -334,19 +354,17 @@ async function setFileEntitlementStatus(dir: string, studentId: string, status: 
   await writeFile(file, JSON.stringify(database));
 }
 
-test("retain mode: new stream granted, original payment, book and attempts preserved", async () => {
+test("store rejects stale retain requests without mutating access, attempts, or audit", async () => {
   await withPortalFile(async (dir) => {
     const student = await paidStudent("retain@example.test", "9812345620");
     const sourceEntitlementId = await verifiedSourceId(student.id);
-    // The Durable fee remains ₹49; only explicit payment-capacity metadata
-    // records an Owner-verified combined ₹98 transfer.
-    await setFilePaymentCapacity(dir, sourceEntitlementId, 98);
     assert.equal((await setPublication({ actor: "owner", kind: "test", id: "mat-c07-mt01", status: "published", reason: "Correction test setup." })).ok, true);
     const attempt = await startAttempt(student, "mat-c07-mt01");
     assert.equal(attempt.ok, true);
     if (attempt.ok) assert.equal((await submitAttempt(student, attempt.attemptId, {})).ok, true);
+    const before = await readFile(path.join(dir, "portal.json"), "utf8");
 
-    const fixed = await applyStreamCorrection({
+    const blocked = await applyStreamCorrection({
       actor: "owner",
       studentId: student.id,
       sourceEntitlementId,
@@ -354,67 +372,30 @@ test("retain mode: new stream granted, original payment, book and attempts prese
       keepOriginal: true,
       reason: "Parent confirmed English was intended at admission.",
     });
-    assert.equal(fixed.ok, true);
+    assert.equal(blocked.ok, false);
+    if (!blocked.ok) assert.match(blocked.error, /retain mode is disabled/i);
+    assert.equal(await readFile(path.join(dir, "portal.json"), "utf8"), before);
+
     const refreshed = await readStudent(student.id);
     assert.ok(refreshed);
-    if (!refreshed) return;
-    assert.equal(refreshed.streamId, "english");
-    assert.equal((await accessFor(refreshed, "eng-class-07")).ok, true);
+    if (!refreshed) throw new Error("student missing after rejected retain");
+    assert.equal(refreshed.streamId, "mathematics");
+    assert.equal((await accessFor(refreshed, "eng-class-07")).ok, false);
     assert.equal((await accessFor(refreshed, "mat-class-07")).ok, true);
 
     const detail = await staffStudentDetail(student.id);
     assert.equal(detail?.attempts.length, 1);
-    assert.equal(detail?.entitlements.filter((item) => item.status === "verified").length, 2);
-    assert.equal(detail?.audit.some((item) => item.action === "correct-stream"), true);
+    assert.equal(detail?.entitlements.filter((item) => item.status === "verified").length, 1);
+    assert.equal(detail?.audit.some((item) => item.action === "correct-stream"), false);
     const source = detail?.entitlements.find((item) => item.bookId === "mat-class-07");
     assert.equal(source?.transactionReference, "UTR9812345620");
-    // The original payment record itself is never edited by a correction.
     assert.equal(source?.amountInr, 49);
     assert.equal(source?.status, "verified");
-    const grant = detail?.entitlements.find((item) => item.bookId === "eng-class-07");
-    assert.equal(isCorrectionReference(grant?.transactionReference), true);
-    assert.match(grant?.note ?? "", new RegExp(sourceEntitlementId));
-
-    const raw = await readFile(path.join(dir, "portal.json"), "utf8");
-    const database = JSON.parse(raw) as {
-      audit: { action: string; reason: string; after: Record<string, unknown> }[];
-    };
-    const audit = database.audit.find((item) => item.action === "correct-stream");
-    assert.ok(audit);
-    assert.deepEqual(
-      Object.keys(audit.after).sort(),
-      [
-        "capacityUnits",
-        "classLevel",
-        "consumedUnitsAfter",
-        "grantedBookId",
-        "grantedEntitlementId",
-        "keepOriginal",
-        "sourceBookId",
-        "sourceEntitlementId",
-        "sourceReferenceMasked",
-        "streamId",
-      ].sort(),
-    );
-    assert.equal(audit.after.sourceEntitlementId, sourceEntitlementId);
-    assert.equal(audit.after.sourceReferenceMasked, "••••5620");
-    assert.equal(raw.includes("UTR9812345620") && JSON.stringify(audit).includes("UTR9812345620"), false);
-
-    // Duplicate grant is refused.
-    const again = await applyStreamCorrection({
-      actor: "owner",
-      studentId: student.id,
-      sourceEntitlementId,
-      newStreamId: "english",
-      keepOriginal: true,
-      reason: "Trying to grant the same book twice.",
-    });
-    assert.equal(again.ok, false);
   });
 });
 
 test("move mode: only the source book is superseded; history stays auditable", async () => {
-  await withPortalFile(async () => {
+  await withPortalFile(async (dir) => {
     const student = await paidStudent("move@example.test", "9812345621");
     const sourceEntitlementId = await verifiedSourceId(student.id);
     const fixed = await applyStreamCorrection({
@@ -437,6 +418,17 @@ test("move mode: only the source book is superseded; history stays auditable", a
       ["eng-class-07"],
     );
     assert.equal(detail?.audit.some((item) => item.action === "correct-stream"), true);
+    const raw = await readFile(path.join(dir, "portal.json"), "utf8");
+    const database = JSON.parse(raw) as {
+      audit: { action: string; after: Record<string, unknown> }[];
+    };
+    const audit = database.audit.find((item) => item.action === "correct-stream");
+    assert.ok(audit);
+    assert.equal(audit.after.keepOriginal, false);
+    assert.equal(audit.after.capacityUnits, 1);
+    assert.equal(audit.after.consumedUnitsAfter, 1);
+    assert.equal(audit.after.sourceReferenceMasked, "••••5621");
+    assert.equal(JSON.stringify(audit).includes("UTR9812345621"), false);
 
     const correctionGrant = detail?.entitlements.find((item) => item.bookId === "eng-class-07");
     assert.ok(correctionGrant);

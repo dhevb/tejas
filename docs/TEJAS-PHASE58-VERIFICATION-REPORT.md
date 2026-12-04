@@ -3,6 +3,11 @@
 Date: 4 December 2026  
 Decision: **NOT READY — disposable PostgreSQL integration evidence is unavailable.**
 
+> Historical Phase 58 record. Phase 65 supersedes its proposed ₹98 retain
+> path with a permanent move-only correction policy. The results below remain
+> a record of what Phase 58 did and did not verify; they are not current
+> authorization for retain mode.
+
 ## Baseline and isolation
 
 - Required worktree: `C:\Users\Admin\Desktop\tejas\p53-stream-safety`

@@ -117,7 +117,7 @@ export type Entitlement = {
   paymentCapacityInr?: number;
   correctionSourceEntitlementId?: string | null;
   correctionCapacityUnit?: number | null;
-  correctionMode?: "move" | "retain" | null;
+  correctionMode?: "move" | null;
   includedMockTests: number;
   mockTestAmountInr: 0;
   status: PaymentState;
@@ -730,12 +730,10 @@ export async function correctRegistration(input: {
 /**
  * Payment-safe stream/class correction (Master Audit Req C).
  *
- * Allocates an existing verified payment to the correct book. The original
- * payment row is never edited; the original stream is retained unless the
- * Owner explicitly chooses to move the source payment (keepOriginal=false),
- * in which case only the source entitlement is superseded. Attempts and
- * audit history are untouched. The grant never carries the source UTR, so
- * the one-UTR-one-entitlement rule is preserved even for ₹98 payments.
+ * Moves an existing verified payment to the correct book. The source
+ * entitlement is superseded while its payment history remains auditable.
+ * Attempts and audit history are untouched. The grant never carries the
+ * source UTR, preserving the one-UTR-one-entitlement rule.
  */
 export async function applyStreamCorrection(input: {
   actor: string;
@@ -748,6 +746,9 @@ export async function applyStreamCorrection(input: {
 }): Promise<{ ok: true; grantedBookId: string; sourceBookId: string } | { ok: false; error: string }> {
   const reason = sanitizeCorrectionReason(input.reason);
   if (reason.length < 10) return { ok: false, error: "Record a correction reason of at least 10 characters." };
+  if (input.keepOriginal !== false) {
+    return { ok: false, error: "Retain mode is disabled. Stream corrections must move the verified payment." };
+  }
   if (!input.sourceEntitlementId) {
     return { ok: false, error: "Choose the verified payment that authorizes this correction." };
   }
@@ -778,7 +779,7 @@ export async function applyStreamCorrection(input: {
       toClass: nextClass,
       targetBookId,
       sourceEntitlementId: input.sourceEntitlementId,
-      keepOriginal: input.keepOriginal,
+      keepOriginal: false,
       reason,
     });
   }
@@ -790,7 +791,7 @@ export async function applyStreamCorrection(input: {
     const plan = planStreamCorrection({
       targetBookId,
       sourceEntitlementId: input.sourceEntitlementId,
-      keepOriginal: input.keepOriginal,
+      keepOriginal: false,
       entitlements: active.map((item) => ({
         id: item.id,
         bookId: item.bookId,
@@ -815,7 +816,7 @@ export async function applyStreamCorrection(input: {
       paymentCapacityInr: 49,
       correctionSourceEntitlementId: sourceRow.id,
       correctionCapacityUnit: plan.consumedUnitsAfter,
-      correctionMode: input.keepOriginal ? "retain" : "move",
+      correctionMode: "move",
       includedMockTests,
       mockTestAmountInr: 0,
       status: "verified",
@@ -825,10 +826,8 @@ export async function applyStreamCorrection(input: {
       verifiedBy: input.actor,
       note: `Owner stream correction: ${correctionSourceNote(sourceRow.id)}; covered by the verified payment on ${sourceRow.bookId}. Not a new payment.`,
     });
-    if (!input.keepOriginal) {
-      sourceRow.status = "superseded";
-      sourceRow.note = `${sourceRow.note ? `${sourceRow.note} ` : ""}Re-allocated by Owner stream correction to ${plan.targetBookId}; payment history preserved.`;
-    }
+    sourceRow.status = "superseded";
+    sourceRow.note = `${sourceRow.note ? `${sourceRow.note} ` : ""}Re-allocated by Owner stream correction to ${plan.targetBookId}; payment history preserved.`;
     const before = { streamId: record.streamId, classLevel: record.classLevel };
     record.streamId = nextStream;
     record.classLevel = nextClass;
@@ -841,7 +840,7 @@ export async function applyStreamCorrection(input: {
         sourceEntitlementId: sourceRow.id,
         sourceBookId: sourceRow.bookId,
         sourceReferenceMasked: maskPaymentReference(sourceRow.transactionReference),
-        keepOriginal: input.keepOriginal,
+        keepOriginal: false,
         capacityUnits: plan.capacityUnits,
         consumedUnitsAfter: plan.consumedUnitsAfter,
       }),

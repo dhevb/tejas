@@ -1,6 +1,10 @@
 # TEJAS Phase 58 — Future ₹98 Production Backfill Policy
 
-Status: policy only. No Production scan, classification, or backfill is authorized by this document.
+Status: **SUPERSEDED BY PHASE 65.** This historical proposal no longer
+authorizes planning or enabling retain mode. Phase 65 establishes a permanent
+move-only correction policy: a verified source authorizes one move, regardless
+of ₹98 metadata. No Production scan, classification, backfill, or retain-mode
+enablement is authorized by this document.
 
 ## Safety default
 

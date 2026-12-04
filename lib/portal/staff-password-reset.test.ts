@@ -8,6 +8,7 @@ import {
   findRedeemableReset,
   hashResetToken,
   maskMobile,
+  passwordResetEnabled,
   type ResetAuditEvent,
 } from "@/lib/portal/staff-password-reset";
 import {
@@ -175,4 +176,23 @@ test("concurrent redemption: exactly one of two simultaneous requests succeeds (
     // And the token stays dead afterwards.
     assert.equal((await redeemPasswordReset({ token: issuedReset.token, newPassword: "thirdpass123" })).ok, false);
   });
+});
+
+test("password reset feature flag is off unless explicitly enabled per environment", () => {
+  const previous = process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED;
+  try {
+    delete process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED;
+    assert.equal(passwordResetEnabled(), false);
+    process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED = "1";
+    assert.equal(passwordResetEnabled(), true);
+    process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED = "true";
+    assert.equal(passwordResetEnabled(), false);
+    process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED = "0";
+    assert.equal(passwordResetEnabled(), false);
+    process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED = "";
+    assert.equal(passwordResetEnabled(), false);
+  } finally {
+    if (previous === undefined) delete process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED;
+    else process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED = previous;
+  }
 });

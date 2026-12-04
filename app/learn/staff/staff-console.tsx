@@ -1732,6 +1732,8 @@ type StudentDetailData = {
   attempts: { id: string; testId: string; testTitle: string; bookId: string; status: string; score: number | null; maxScore: number; startedAt: string; submittedAt: string | null }[];
   retakeGrants: { testId: string; at: string; actor: string; reason: string }[];
   audit: { id: string; at: string; actor: string; action: string; reason: string }[];
+  /** Server feature flag: reset issuance controls render only when enabled. */
+  passwordResetEnabled?: boolean;
 };
 
 function StudentDetail({
@@ -1832,6 +1834,7 @@ function StudentDetail({
           Registered mobile on file: {detail.student.maskedMobile ?? "—"} — confirm these digits with the parent
           before sharing the login ID or a reset link. Passwords can never be viewed or recovered, only reset.
         </p>
+        {detail.passwordResetEnabled ? (<>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <input
             className={fieldClass}
@@ -1867,6 +1870,7 @@ function StudentDetail({
             </button>
           </div>
         ) : null}
+        </>) : null}
       </div>
 
       <div>

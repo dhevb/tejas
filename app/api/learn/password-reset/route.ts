@@ -1,5 +1,6 @@
 import { clientKey, noStore, rateLimit, sameOrigin } from "@/lib/registration/http";
 import { PortalUnavailable, redeemPasswordReset } from "@/lib/portal/store";
+import { passwordResetEnabled } from "@/lib/portal/staff-password-reset";
 
 export const runtime = "nodejs";
 
@@ -9,6 +10,11 @@ export const runtime = "nodejs";
  * reveals whether a token existed, expired, or was already used.
  */
 export async function POST(request: Request) {
+  // Feature gate (fail closed): while password reset is disabled on this
+  // deployment, redemption refuses before any other processing.
+  if (!passwordResetEnabled()) {
+    return noStore({ ok: false, error: "Password reset is temporarily unavailable." }, 503);
+  }
   if (!sameOrigin(request)) {
     return noStore({ ok: false, error: "Open this page on the TEJAS website." }, 403);
   }

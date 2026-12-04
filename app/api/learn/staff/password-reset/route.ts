@@ -1,6 +1,7 @@
 import { noStore } from "@/lib/registration/http";
 import { authorizeLearnStaffMutation } from "@/lib/registration/learn-staff-mutate";
 import { issuePasswordReset, PortalUnavailable } from "@/lib/portal/store";
+import { passwordResetEnabled } from "@/lib/portal/staff-password-reset";
 
 export const runtime = "nodejs";
 
@@ -12,6 +13,11 @@ export const runtime = "nodejs";
  * identity-verified parent through their own channel.
  */
 export async function POST(request: Request) {
+  // Feature gate (fail closed): while password reset is disabled on this
+  // deployment, issuance refuses before any auth, rate-limit, or audit write.
+  if (!passwordResetEnabled()) {
+    return noStore({ ok: false, error: "Password reset is temporarily unavailable." }, 503);
+  }
   const gate = await authorizeLearnStaffMutation(request);
   if (!gate.ok) return gate.response;
   let body: { studentId?: unknown; reason?: unknown } | null = null;

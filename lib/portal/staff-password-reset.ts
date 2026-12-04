@@ -24,6 +24,19 @@ import { createHash, randomBytes } from "node:crypto";
 
 export const RESET_TOKEN_TTL_MINUTES = 30;
 
+/**
+ * Password reset ships DISABLED. It may only be enabled per environment by
+ * setting TEJAS_LEARN_PASSWORD_RESET_ENABLED=1 after that environment's
+ * redemption RPC migration is applied and staff-mutation rate limiting is
+ * operational there. While disabled, the issuance/redemption routes refuse
+ * every request (fail closed) and the reset UI is not exposed; the rest of
+ * the credential-support surface (registered login ID, masked mobile) is
+ * unaffected.
+ */
+export function passwordResetEnabled(): boolean {
+  return process.env.TEJAS_LEARN_PASSWORD_RESET_ENABLED === "1";
+}
+
 export function newResetToken(): string {
   return randomBytes(32).toString("base64url");
 }

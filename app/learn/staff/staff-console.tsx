@@ -94,6 +94,43 @@ type PaymentsData = {
   counts: Record<string, number>;
 };
 
+type ReconData = {
+  summary: {
+    studentsScanned: number;
+    fullyMatched: number;
+    missingEntitlement: number;
+    incorrectStreamAllocation: number;
+    duplicateAllocation: number;
+    needsOwnerConfirmation: number;
+    correctionGrants: number;
+    legacyAutoApproved: number;
+  };
+  rows: {
+    studentId: string;
+    studentName: string;
+    email: string;
+    classLevel: number;
+    paymentRefMasked: string;
+    verifiedAmountInr: number;
+    intendedStreams: string[];
+    existingBooks: string[];
+    expectedBooks: string[];
+    mismatches: string[];
+    needsOwnerConfirmation: boolean;
+  }[];
+  generatedAt: string;
+};
+
+const RECON_LABELS: Record<string, string> = {
+  combined_amount: "Combined amount on one book (₹98-type) — second stream needs Owner confirmation",
+  verified_without_utr: "Verified without a payment reference (UTR)",
+  verified_without_payment: "Verified entitlement with no payment amount",
+  duplicate_utr: "Same UTR allocated more than once",
+  duplicate_book: "Same book granted more than once",
+  class_ineligible_book: "Book does not cover the student's class",
+  expected_book_missing: "Registered stream book is not unlocked",
+};
+
 type AuditItem = {
   id: string;
   at: string;
@@ -145,6 +182,7 @@ type SectionId =
   | "students"
   | "payments"
   | "analytics"
+  | "reconciliation"
   | "reviewers"
   | "audit";
 
@@ -165,6 +203,7 @@ function sectionsFor(role: "owner" | "reviewer" | undefined): { id: SectionId; l
       { id: "students", label: "Corrections" },
       { id: "payments", label: "Payments" },
       { id: "analytics", label: "Analytics" },
+      { id: "reconciliation", label: "Reconciliation" },
       { id: "reviewers", label: "Reviewers" },
       { id: "audit", label: "Audit" },
     ];
@@ -263,6 +302,7 @@ export function StaffConsole({
   const [detailStudentId, setDetailStudentId] = useState<string | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [analyticsTestId, setAnalyticsTestId] = useState("");
+  const [reconData, setReconData] = useState<ReconData | null>(null);
   const [auditData, setAuditData] = useState<AuditData | null>(null);
   const [auditQuery, setAuditQuery] = useState("");
   const [auditAction, setAuditAction] = useState("");
@@ -427,6 +467,20 @@ export function StaffConsole({
     if (section === "audit" && overview && auditData === null) {
       void loadAudit(1, "", "");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section, overview?.role]);
+
+  useEffect(() => {
+    if (section !== "reconciliation" || overview?.role !== "owner" || reconData !== null) return;
+    void (async () => {
+      const response = await fetch("/api/learn/staff/reconciliation", { cache: "no-store" });
+      const body = (await response.json()) as ReconData & { ok?: boolean; error?: string };
+      if (!response.ok || !body.ok) {
+        setError(mapHttpError(response.status, "Reconciliation could not be loaded.", body.error));
+        return;
+      }
+      setReconData(body);
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section, overview?.role]);
 
@@ -1163,6 +1217,18 @@ export function StaffConsole({
             >
               Download unpaid CSV
             </a>
+            <a
+              className="rounded-xl border border-[#C6530A] bg-[#C6530A]/10 px-3 py-2 text-sm font-semibold text-tejas-ink shadow-sm"
+              href="/api/learn/staff/payments/export?scope=paid"
+            >
+              Paid students Excel (all verified)
+            </a>
+            <a
+              className="rounded-xl border border-tejas-border bg-white px-3 py-2 text-sm font-semibold text-tejas-ink shadow-sm"
+              href={`/api/learn/staff/payments/export?scope=paid&format=csv${payQuery.trim() ? `&q=${encodeURIComponent(payQuery.trim())}` : ""}`}
+            >
+              {payQuery.trim() ? "Paid students CSV (current search)" : "Paid students CSV"}
+            </a>
           </div>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Payment status filter">
@@ -1505,6 +1571,110 @@ export function StaffConsole({
         </section>
       ) : null}
 
+      {section === "reconciliation" && role === "owner" ? (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-xl font-bold text-tejas-ink">Payment reconciliation</h2>
+            <p className="mt-1 text-sm text-tejas-muted">
+              Verified payments whose book access does not match. This queue never changes anything by itself —
+              resolve a case only through the audited workflows (payment review, payment-safe stream correction)
+              after Owner confirmation. A single ₹98 transfer is a combined payment: the second stream is an
+              Owner decision, never inferred from the amount.
+            </p>
+          </div>
+          {!reconData ? (
+            <p className="text-sm text-tejas-muted">Loading reconciliation…</p>
+          ) : (
+            <>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { label: "Students scanned", value: String(reconData.summary.studentsScanned) },
+                  { label: "Fully matched", value: String(reconData.summary.fullyMatched) },
+                  { label: "Needs Owner confirmation", value: String(reconData.summary.needsOwnerConfirmation) },
+                  { label: "Expected book missing", value: String(reconData.summary.missingEntitlement) },
+                  { label: "Duplicate allocations", value: String(reconData.summary.duplicateAllocation) },
+                  { label: "Correction grants (resolved)", value: String(reconData.summary.correctionGrants) },
+                  { label: "Legacy auto-approved", value: String(reconData.summary.legacyAutoApproved) },
+                  { label: "Stream allocation issues", value: String(reconData.summary.incorrectStreamAllocation) },
+                ].map((card) => (
+                  <div key={card.label} className="rounded-2xl border border-tejas-border bg-white p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-tejas-muted">{card.label}</p>
+                    <p className="mt-1 text-2xl font-bold text-tejas-ink">{card.value}</p>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <a className="rounded-full border border-tejas-border bg-white px-3 py-1.5 text-xs font-semibold" href="/api/learn/staff/reconciliation/export">
+                  Download mismatch queue CSV
+                </a>
+              </div>
+              <div className="overflow-x-auto rounded-2xl border border-tejas-border bg-white">
+                <table className="w-full min-w-[900px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-tejas-border text-xs uppercase tracking-wide text-tejas-muted">
+                      <th className="px-4 py-3">Student</th>
+                      <th className="px-4 py-3">Class</th>
+                      <th className="px-4 py-3">Payment ref</th>
+                      <th className="px-4 py-3">Verified ₹</th>
+                      <th className="px-4 py-3">Intended streams</th>
+                      <th className="px-4 py-3">Existing books</th>
+                      <th className="px-4 py-3">Expected books</th>
+                      <th className="px-4 py-3">Mismatch</th>
+                      <th className="px-4 py-3">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {reconData.rows.length === 0 ? (
+                      <tr>
+                        <td className="px-4 py-4 text-tejas-muted" colSpan={9}>
+                          No mismatches. Every verified payment matches an unlocked book.
+                        </td>
+                      </tr>
+                    ) : (
+                      reconData.rows.map((row) => (
+                        <tr key={row.studentId} className="border-b border-tejas-border/60 align-top last:border-0">
+                          <td className="px-4 py-3 font-medium">
+                            {row.studentName}
+                            <span className="block text-xs font-normal text-tejas-muted">{row.email}</span>
+                          </td>
+                          <td className="px-4 py-3">{row.classLevel}</td>
+                          <td className="px-4 py-3">{row.paymentRefMasked || "—"}</td>
+                          <td className="px-4 py-3">{row.verifiedAmountInr}</td>
+                          <td className="px-4 py-3">{row.intendedStreams.join(", ")}</td>
+                          <td className="px-4 py-3">{row.existingBooks.join(", ")}</td>
+                          <td className="px-4 py-3">{row.expectedBooks.join(", ") || "—"}</td>
+                          <td className="px-4 py-3">
+                            <ul className="list-inside list-disc space-y-0.5 text-xs">
+                              {row.mismatches.map((kind) => (
+                                <li key={kind}>{RECON_LABELS[kind] ?? kind}</li>
+                              ))}
+                            </ul>
+                          </td>
+                          <td className="px-4 py-3">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              disabled={busy}
+                              onClick={() => {
+                                setDetailStudentId(row.studentId);
+                                setSection("students");
+                              }}
+                            >
+                              Open student
+                            </Button>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-tejas-muted">Generated {istDateTime(reconData.generatedAt)}. Showing at most 500 cases; the CSV contains the full queue.</p>
+            </>
+          )}
+        </section>
+      ) : null}
+
       {section === "reviewers" && role === "owner" ? (
         <section className="max-w-xl space-y-3 rounded-2xl border border-tejas-border bg-white p-4" aria-labelledby="staff-reviewers-heading">
           <h2 id="staff-reviewers-heading" className="text-lg font-bold text-tejas-blue">
@@ -1786,6 +1956,56 @@ function StudentDetail({
     }
   }
 
+  const [corrStream, setCorrStream] = useState("");
+  const [corrClass, setCorrClass] = useState("");
+  const [corrKeep, setCorrKeep] = useState(true);
+  const [corrReason, setCorrReason] = useState("");
+  const [corrBusy, setCorrBusy] = useState(false);
+  const [corrError, setCorrError] = useState("");
+  const [corrDone, setCorrDone] = useState("");
+
+  async function applyCorrection() {
+    if (!detail || corrReason.trim().length < 10 || (!corrStream && !corrClass)) return;
+    const confirmed = window.confirm(
+      `Apply payment-safe correction for ${detail.student.fullName}?\n\n` +
+        `Current: ${detail.student.streamName}, Class ${detail.student.classLevel}\n` +
+        `New stream: ${corrStream || "(unchanged)"}${corrClass ? ` · New class: ${corrClass}` : ""}\n` +
+        `Original stream access: ${corrKeep ? "RETAINED (student keeps the old book too)" : "MOVED (the source payment's book is superseded; its history stays visible)"}\n\n` +
+        `The verified payment, mock-test attempts and audit history are preserved. No new payment is created and no amount changes.`,
+    );
+    if (!confirmed) return;
+    setCorrBusy(true);
+    setCorrError("");
+    setCorrDone("");
+    try {
+      const response = await fetch("/api/learn/staff/stream-correction", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          studentId: detail.student.id,
+          newStreamId: corrStream || undefined,
+          newClassLevel: corrClass ? Number(corrClass) : undefined,
+          keepOriginal: corrKeep,
+          reason: corrReason.trim(),
+        }),
+      });
+      const body = (await response.json()) as { ok?: boolean; grantedBookId?: string; error?: string };
+      if (!response.ok || !body.ok) {
+        setCorrError(body.error ?? "The correction could not be applied.");
+        return;
+      }
+      setCorrDone(`Access granted to ${body.grantedBookId}. The original payment and attempts are unchanged.`);
+      setCorrReason("");
+      setCorrStream("");
+      setCorrClass("");
+      await loadDetail();
+    } catch {
+      setCorrError("The correction could not be applied.");
+    } finally {
+      setCorrBusy(false);
+    }
+  }
+
   async function loadDetail() {
     const response = await fetch(`/api/learn/staff/students/${encodeURIComponent(studentId)}`, { cache: "no-store" });
     const body = (await response.json()) as StudentDetailData & { ok?: boolean };
@@ -1956,6 +2176,63 @@ function StudentDetail({
             </Button>
           </form>
         ) : null}
+      </div>
+
+      <div className="rounded-xl border border-tejas-border bg-white p-3">
+        <h4 className="text-xs font-bold uppercase tracking-wide text-tejas-muted">Payment-safe stream correction</h4>
+        <p className="mt-1 text-xs text-tejas-muted">
+          For a student who picked the wrong stream after paying: allocates the existing verified payment to the
+          correct book. The payment record, attempts and audit history never change, and no new payment is created.
+        </p>
+        <p className="mt-2 text-xs text-tejas-muted">
+          Verified payments on this account:{" "}
+          {detail.entitlements.filter((item) => item.status === "verified").length === 0
+            ? "none — a correction grant needs a verified payment first."
+            : detail.entitlements
+                .filter((item) => item.status === "verified")
+                .map((item) => `${item.bookId} (₹${item.amountInr}${item.transactionReference ? `, UTR ${item.transactionReference.slice(0, 4)}••••` : ", staff grant"})`)
+                .join("; ")}
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <select className={fieldClass} value={corrStream} disabled={corrBusy} onChange={(e) => setCorrStream(e.target.value)} aria-label="Correct stream">
+            <option value="">Correct stream…</option>
+            <option value="english">TEJAS English</option>
+            <option value="mathematics">TEJAS Mathematics</option>
+            <option value="technology">TEJAS Future Tech</option>
+          </select>
+          <input
+            className={fieldClass}
+            inputMode="numeric"
+            placeholder="Correct class (only if also wrong)"
+            value={corrClass}
+            disabled={corrBusy}
+            onChange={(e) => setCorrClass(e.target.value)}
+          />
+          <label className="flex items-start gap-2 text-sm text-tejas-ink sm:col-span-2">
+            <input type="checkbox" className="mt-1" checked={corrKeep} disabled={corrBusy} onChange={(e) => setCorrKeep(e.target.checked)} />
+            <span>
+              Keep the original stream as well. Uncheck only when the Owner has confirmed the payment should move —
+              then only the source payment&apos;s book is superseded; its history stays visible.
+            </span>
+          </label>
+          <input
+            className={fieldClass}
+            placeholder="Correction reason (min 10 characters)"
+            value={corrReason}
+            disabled={corrBusy}
+            onChange={(e) => setCorrReason(e.target.value)}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            disabled={corrBusy || corrReason.trim().length < 10 || (!corrStream && !corrClass)}
+            onClick={() => void applyCorrection()}
+          >
+            Apply correction
+          </Button>
+        </div>
+        {corrError ? <p className="mt-2 text-sm text-red-700">{corrError}</p> : null}
+        {corrDone ? <p className="mt-2 text-sm text-emerald-700">{corrDone}</p> : null}
       </div>
 
       <div>

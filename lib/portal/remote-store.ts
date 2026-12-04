@@ -981,28 +981,6 @@ export async function remoteStaffPaidExportRows(): Promise<import("@/lib/portal/
   });
 }
 
-/** Append a staff audit event (remote). Used by audited exports. */
-export async function remoteAppendStaffAuditEvent(input: {
-  actor: string;
-  action: string;
-  studentId: string | null;
-  reason: string;
-  after: unknown;
-}): Promise<void> {
-  const inserted = await supabaseRest("/rest/v1/tejas_learn_audit", {
-    method: "POST",
-    headers: { "content-type": "application/json", prefer: "return=minimal" },
-    body: JSON.stringify({
-      actor: input.actor,
-      action_name: input.action,
-      student_id: input.studentId,
-      reason: input.reason,
-      after_state: input.after ?? null,
-    }),
-  });
-  if (inserted.status !== 201 && inserted.status !== 200) throw new PortalUnavailable();
-}
-
 /** Owner-approved retake grants recorded as immutable audit events (Phase C). */
 export async function remoteRetakeGrants(studentId: string): Promise<import("@/lib/portal/staff-students").RetakeGrant[]> {
   const result = await supabaseRest(

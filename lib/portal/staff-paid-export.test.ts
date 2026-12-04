@@ -8,6 +8,7 @@ import * as XLSX from "xlsx";
 import {
   buildPaidExportRows,
   buildPaidStudentsWorkbook,
+  collectAllPages,
   maskUtr,
   paidStudentsCsv,
   summarisePaidExport,
@@ -81,6 +82,44 @@ test("a multi-stream student appears once per stream and is counted once", () =>
   assert.equal(summary.uniqueStudents, 1);
   assert.equal(summary.entitlementRows, 3);
   assert.equal(summary.totalVerifiedInr, 147);
+});
+
+test("collectAllPages walks every batch and stops at the first short page", async () => {
+  const data = Array.from({ length: 2500 }, (_, i) => i);
+  const offsets: number[] = [];
+  const out = await collectAllPages(async (offset, pageSize) => {
+    offsets.push(offset);
+    return data.slice(offset, offset + pageSize);
+  }, 1000);
+  assert.equal(out.length, 2500);
+  assert.deepEqual(offsets, [0, 1000, 2000]);
+  assert.equal(out[2499], 2499);
+});
+
+test("collectAllPages handles an exact page boundary without losing or duplicating rows", async () => {
+  const data = Array.from({ length: 2000 }, (_, i) => i);
+  const out = await collectAllPages(async (offset, pageSize) => data.slice(offset, offset + pageSize), 1000);
+  assert.equal(out.length, 2000);
+  assert.equal(new Set(out).size, 2000);
+  assert.deepEqual(await collectAllPages(async () => [] as number[], 1000), []);
+});
+
+test("collectAllPages refuses an unbounded dataset instead of truncating silently", async () => {
+  await assert.rejects(
+    collectAllPages(async (offset, pageSize) => Array.from({ length: pageSize }, (_, i) => offset + i), 1000, 2500),
+    /refusing to produce a truncated export/,
+  );
+});
+
+test("more than 10,000 verified rows all reach the export (no fetch-cap loss)", () => {
+  const many = Array.from({ length: 10_001 }, (_, i) =>
+    source({ studentId: `s${i}`, studentName: `Student ${i}`, email: `s${i}@example.test` }),
+  );
+  const rows = buildPaidExportRows(many);
+  assert.equal(rows.length, 10_001);
+  const summary = summarisePaidExport(rows);
+  assert.equal(summary.uniqueStudents, 10_001);
+  assert.equal(summary.totalVerifiedInr, 49 * 10_001);
 });
 
 test("export is not paginated: every verified row is present", () => {

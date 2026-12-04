@@ -7,6 +7,7 @@ import {
   timeValidOpenAttempts,
 } from "@/lib/portal/attempt-open-integrity";
 import { isContentQaStudent, retakesAllowedFor } from "@/lib/portal/content-qa";
+import { collectAllPages } from "@/lib/portal/staff-paid-export";
 import { planStreamCorrection } from "@/lib/portal/staff-stream-correction";
 import { deriveQualityFlags } from "@/lib/portal/staff-quality";
 import {
@@ -951,14 +952,27 @@ export async function remoteStaffPaymentsData(): Promise<{
 }
 
 /** Source rows (incl. school) for the Owner paid-students export (Master Audit Req A). */
+/** Fetch every row of a table in stable id order — never silently cap an export/reconciliation source. */
+async function fetchAllRows(path: string): Promise<Record<string, unknown>[]> {
+  try {
+    return await collectAllPages(async (offset, pageSize) => {
+      const res = await supabaseRest(`${path}&order=id.asc&limit=${pageSize}&offset=${offset}`, { method: "GET" });
+      if (res.status !== 200) throw new PortalUnavailable();
+      return rows(res.json);
+    });
+  } catch (error) {
+    if (error instanceof PortalUnavailable) throw error;
+    throw new PortalUnavailable();
+  }
+}
+
 export async function remoteStaffPaidExportRows(): Promise<import("@/lib/portal/staff-paid-export").PaidExportSourceRow[]> {
-  const [entitlements, students] = await Promise.all([
-    supabaseRest("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by&status=neq.superseded&limit=10000", { method: "GET" }),
-    supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,parent_name,mobile,school_name,stream_id,class_level,created_at&limit=10000", { method: "GET" }),
+  const [entitlementRows, studentRows] = await Promise.all([
+    fetchAllRows("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by&status=neq.superseded"),
+    fetchAllRows("/rest/v1/tejas_learn_students?select=id,full_name,email,parent_name,mobile,school_name,stream_id,class_level,created_at"),
   ]);
-  if (entitlements.status !== 200 || students.status !== 200) throw new PortalUnavailable();
-  const studentById = new Map(rows(students.json).map((row) => [String(row.id), row]));
-  return rows(entitlements.json).flatMap((item) => {
+  const studentById = new Map(studentRows.map((row) => [String(row.id), row]));
+  return entitlementRows.flatMap((item) => {
     const student = studentById.get(String(item.student_id));
     if (!student) return [];
     const status = String(item.status);
@@ -986,13 +1000,12 @@ export async function remoteStaffPaidExportRows(): Promise<import("@/lib/portal/
 
 /** Reconciliation source rows (Master Audit Req D): active entitlements + student stream/class. */
 export async function remoteStaffReconciliationRows(): Promise<import("@/lib/portal/staff-reconciliation").ReconEntitlement[]> {
-  const [entitlements, students] = await Promise.all([
-    supabaseRest("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,verified_by,note&status=neq.superseded&limit=10000", { method: "GET" }),
-    supabaseRest("/rest/v1/tejas_learn_students?select=id,full_name,email,stream_id,class_level&limit=10000", { method: "GET" }),
+  const [entitlementRows, studentRows] = await Promise.all([
+    fetchAllRows("/rest/v1/tejas_learn_entitlements?select=student_id,book_id,status,amount_inr,transaction_reference,verified_by,note&status=neq.superseded"),
+    fetchAllRows("/rest/v1/tejas_learn_students?select=id,full_name,email,stream_id,class_level"),
   ]);
-  if (entitlements.status !== 200 || students.status !== 200) throw new PortalUnavailable();
-  const studentById = new Map(rows(students.json).map((row) => [String(row.id), row]));
-  return rows(entitlements.json).flatMap((item) => {
+  const studentById = new Map(studentRows.map((row) => [String(row.id), row]));
+  return entitlementRows.flatMap((item) => {
     const student = studentById.get(String(item.student_id));
     if (!student) return [];
     return [{

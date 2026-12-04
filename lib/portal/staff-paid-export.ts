@@ -67,6 +67,29 @@ export type PaidExportRow = {
   bookAccess: "active" | "not-active";
 };
 
+/**
+ * Collect every row of a large source table, page by page. The export must
+ * never silently truncate at a fetch cap: either the complete dataset is
+ * collected or this throws, and the caller turns that into an explicit
+ * error — no partial file is ever produced. `maxRows` is a runaway/memory
+ * guard, not a data limit; exceeding it fails loudly instead of truncating.
+ */
+export async function collectAllPages<T>(
+  fetchPage: (offset: number, pageSize: number) => Promise<T[]>,
+  pageSize = 1000,
+  maxRows = 200_000,
+): Promise<T[]> {
+  const all: T[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const page = await fetchPage(offset, pageSize);
+    all.push(...page);
+    if (all.length > maxRows) {
+      throw new Error("Export source exceeds the safe collection limit; refusing to produce a truncated export.");
+    }
+    if (page.length < pageSize) return all;
+  }
+}
+
 export function maskUtr(reference: string | null | undefined): string {
   if (!reference) return "";
   const trimmed = reference.trim();

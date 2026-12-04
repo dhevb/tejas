@@ -349,7 +349,6 @@ export async function remoteApplyStreamCorrection(input: {
   toStream: string;
   toClass: number;
   targetBookId: string | null;
-  includedMockTests: number;
   sourceEntitlementId: string;
   keepOriginal: boolean;
   reason: string;
@@ -361,7 +360,6 @@ export async function remoteApplyStreamCorrection(input: {
       p_stream: input.toStream,
       p_class: input.toClass,
       p_target_book: input.targetBookId,
-      p_included: input.includedMockTests,
       p_keep_original: input.keepOriginal,
       p_actor: input.actor,
       p_reason: input.reason,
@@ -1136,7 +1134,7 @@ export async function remoteRedeemPasswordReset(input: {
 export async function remoteStaffStudentDetail(studentId: string) {
   const [studentRes, entitlements, attempts, audit] = await Promise.all([
     supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(studentId)}&select=id,full_name,email,mobile,stream_id,class_level,created_at`, { method: "GET" }),
-    supabaseRest(`/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&select=id,book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by,note`, { method: "GET" }),
+    supabaseRest(`/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&select=id,book_id,status,amount_inr,payment_capacity_inr,transaction_reference,reported_at,verified_at,verified_by,note`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_attempts?student_id=eq.${encodeURIComponent(studentId)}&select=id,test_id,book_id,status,score,max_score,started_at,submitted_at&order=started_at.desc&limit=200`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_audit?student_id=eq.${encodeURIComponent(studentId)}&select=id,created_at,actor,action_name,reason&order=created_at.desc&limit=100`, { method: "GET" }),
   ]);
@@ -1171,6 +1169,10 @@ export async function remoteStaffStudentDetail(studentId: string) {
       bookId: String(item.book_id),
       status: String(item.status) as "unpaid" | "reported" | "verified" | "rejected",
       amountInr: typeof item.amount_inr === "number" ? item.amount_inr : 0,
+      paymentCapacityInr:
+        typeof item.payment_capacity_inr === "number"
+          ? item.payment_capacity_inr
+          : (typeof item.amount_inr === "number" ? item.amount_inr : 0),
       transactionReference: asText(item.transaction_reference),
       reportedAt: asText(item.reported_at),
       verifiedAt: asText(item.verified_at),

@@ -41,16 +41,88 @@ function ent(partial: Partial<CorrectionEntitlement>): CorrectionEntitlement {
   };
 }
 
+test("held SQL contract closes direct-RPC, capacity, provenance and ACL blockers", async () => {
+  const sql = await readFile(
+    path.join(process.cwd(), "supabase/held-migrations/20261204000100_tejas_learn_correct_stream_DRAFT.sql"),
+    "utf8",
+  );
+  const durable = await readFile(
+    path.join(process.cwd(), "supabase/migrations/20261118000200_tejas_learning_portal_durable.sql"),
+    "utf8",
+  );
+  const lower = sql.toLowerCase();
+  const legacyStart = lower.indexOf("create or replace function public.tejas_learn_correct_registration");
+  const streamStart = lower.indexOf("create or replace function public.tejas_learn_correct_stream");
+  const legacy = lower.slice(legacyStart, streamStart);
+  const stream = lower.slice(streamStart);
+
+  assert.ok(legacyStart > lower.indexOf("begin;"));
+  assert.ok(streamStart > legacyStart);
+  assert.match(lower.trimEnd(), /commit;$/);
+  assert.match(legacy, /status <> 'superseded'\s+and status <> 'unpaid'/);
+  assert.ok(
+    legacy.indexOf("legacy correction is unavailable unless every active entitlement is safely unpaid")
+      < legacy.indexOf("update public.tejas_learn_students"),
+    "the direct legacy RPC guard must run before access-affecting updates",
+  );
+  assert.match(legacy, /for update/);
+  assert.match(stream, /payment_capacity_inr/);
+  assert.match(stream, /correction_source_entitlement_id/);
+  assert.match(stream, /remainingcapacityinr/);
+  assert.doesNotMatch(stream, /greatest\s*\(\s*1/);
+  assert.doesNotMatch(
+    stream.slice(0, stream.indexOf(") returns jsonb")),
+    /p_included/,
+  );
+  assert.match(stream, /from public\.tejas_learn_tests\s+where book_id = p_target_book/);
+  assert.match(lower, /tejas_learn_entitlements_fee_49/);
+  assert.doesNotMatch(lower, /drop\s+constraint\s+tejas_learn_entitlements_fee_49/);
+  assert.match(durable, /constraint tejas_learn_entitlements_fee_49[\s\S]*amount_inr = 49/);
+  assert.match(lower, /from public, anon, authenticated/);
+  assert.match(lower, /to service_role/);
+  assert.equal((lower.match(/security definer/g) ?? []).length, 2);
+  assert.equal((lower.match(/set search_path = pg_catalog/g) ?? []).length, 2);
+});
+
+test("ordinary Staff browser responses and all three UI displays mask UTRs", async () => {
+  const [consoleSource, paymentsRoute, detailRoute] = await Promise.all([
+    readFile(path.join(process.cwd(), "app/learn/staff/staff-console.tsx"), "utf8"),
+    readFile(path.join(process.cwd(), "app/api/learn/staff/payments/route.ts"), "utf8"),
+    readFile(path.join(process.cwd(), "app/api/learn/staff/students/[studentId]/route.ts"), "utf8"),
+  ]);
+  assert.equal((consoleSource.match(/maskPaymentReference\(item\.transactionReference\)/g) ?? []).length >= 4, true);
+  assert.match(consoleSource, /maskPaymentReference\(utr\)/);
+  assert.doesNotMatch(consoleSource, /UTR: \$\{utr \?\? "—"\}/);
+  assert.match(paymentsRoute, /transactionReference: item\.transactionReference[\s\S]*maskPaymentReference/);
+  assert.match(detailRoute, /transactionReference: item\.transactionReference[\s\S]*maskPaymentReference/);
+});
+
 test("CORR reference, masking, capacity and reason helpers follow the durable contract", () => {
   const reference = buildCorrectionReference("123e4567-e89b-12d3-a456-426614174000");
   assert.equal(reference, "CORR-123e4567e89b12d3a456426614174000");
   assert.equal(reference.length >= 6 && reference.length <= 80, true);
   assert.equal(isCorrectionReference(reference), true);
   assert.equal(isCorrectionReference("UTR111122223333"), false);
-  assert.equal(maskPaymentReference("ABCD123456"), "ABCD••••");
-  assert.equal(correctionCapacityUnits(49), 1);
-  assert.equal(correctionCapacityUnits(98), 2);
+  assert.equal(maskPaymentReference("ABCD123456"), "••••3456");
+  assert.equal(maskPaymentReference(reference), "CORR-••••");
+  for (const [amount, expected] of [[0, 0], [1, 0], [48, 0], [48.99, 0], [49, 1], [98, 2]] as const) {
+    assert.equal(correctionCapacityUnits(amount), expected, `₹${amount} capacity`);
+  }
   assert.equal(sanitizeCorrectionReason(` \u0000Owner confirmed.${"x".repeat(600)}`).length, 500);
+});
+
+test("planner rejects every sub-₹49 verified source boundary", () => {
+  for (const amountInr of [0, 1, 48, 48.99]) {
+    const source = ent({ amountInr });
+    const result = planStreamCorrection({
+      targetBookId: "eng-class-07",
+      entitlements: [source],
+      sourceEntitlementId: source.id,
+      keepOriginal: false,
+    });
+    assert.equal(result.ok, false, `₹${amountInr} must not fund access`);
+    if (!result.ok) assert.match(result.error, /less than ₹49/);
+  }
 });
 
 test("planner refuses unsafe, duplicate, implicit, and ineligible sources", () => {
@@ -91,7 +163,9 @@ test("planner enforces ₹49 retain capacity while allowing move and explicit �
   assert.equal(moved.ok, true);
   if (moved.ok) assert.equal(moved.consumedUnitsAfter, 1);
 
-  const source98 = ent({ amountInr: 98 });
+  // Durable amountInr remains exactly ₹49. A genuine combined transfer is
+  // represented by explicit verified capacity metadata instead.
+  const source98 = ent({ amountInr: 49, paymentCapacityInr: 98 });
   const retained = planStreamCorrection({
     targetBookId: "eng-class-07",
     entitlements: [source98],
@@ -132,7 +206,6 @@ test("remote correction uses one atomic RPC and fails closed when the RPC is mis
       toStream: "english",
       toClass: 7,
       targetBookId: "eng-class-07",
-      includedMockTests: 10,
       keepOriginal: false,
       reason: "Owner confirmed the corrected stream with the parent.",
     });
@@ -140,6 +213,7 @@ test("remote correction uses one atomic RPC and fails closed when the RPC is mis
     assert.equal(requests.length, 1);
     assert.match(requests[0].url, /\/rest\/v1\/rpc\/tejas_learn_correct_stream$/);
     assert.equal(requests[0].body.p_source_entitlement, "22222222-2222-4222-8222-222222222222");
+    assert.equal("p_included" in requests[0].body, false);
 
     globalThis.fetch = async () =>
       new Response(JSON.stringify({ code: "PGRST202", message: "function not found" }), {
@@ -154,7 +228,6 @@ test("remote correction uses one atomic RPC and fails closed when the RPC is mis
         toStream: "english",
         toClass: 7,
         targetBookId: "eng-class-07",
-        includedMockTests: 10,
         keepOriginal: false,
         reason: "Owner confirmed the corrected stream with the parent.",
       }),
@@ -236,14 +309,14 @@ async function verifiedSourceId(studentId: string): Promise<string> {
   return source.id;
 }
 
-async function setFileEntitlementAmount(dir: string, entitlementId: string, amountInr: number): Promise<void> {
+async function setFilePaymentCapacity(dir: string, entitlementId: string, paymentCapacityInr: number): Promise<void> {
   const file = path.join(dir, "portal.json");
   const database = JSON.parse(await readFile(file, "utf8")) as {
-    entitlements: { id: string; amountInr: number }[];
+    entitlements: { id: string; amountInr: number; paymentCapacityInr?: number }[];
   };
   const entitlement = database.entitlements.find((item) => item.id === entitlementId);
   assert.ok(entitlement);
-  entitlement.amountInr = amountInr;
+  entitlement.paymentCapacityInr = paymentCapacityInr;
   await writeFile(file, JSON.stringify(database));
 }
 
@@ -251,9 +324,9 @@ test("retain mode: new stream granted, original payment, book and attempts prese
   await withPortalFile(async (dir) => {
     const student = await paidStudent("retain@example.test", "9812345620");
     const sourceEntitlementId = await verifiedSourceId(student.id);
-    // Durable rows are ₹49-only; file mode intentionally supports historical
-    // combined payments so the capacity contract can be exercised locally.
-    await setFileEntitlementAmount(dir, sourceEntitlementId, 98);
+    // The Durable fee remains ₹49; only explicit payment-capacity metadata
+    // records an Owner-verified combined ₹98 transfer.
+    await setFilePaymentCapacity(dir, sourceEntitlementId, 98);
     assert.equal((await setPublication({ actor: "owner", kind: "test", id: "mat-c07-mt01", status: "published", reason: "Correction test setup." })).ok, true);
     const attempt = await startAttempt(student, "mat-c07-mt01");
     assert.equal(attempt.ok, true);
@@ -282,7 +355,7 @@ test("retain mode: new stream granted, original payment, book and attempts prese
     const source = detail?.entitlements.find((item) => item.bookId === "mat-class-07");
     assert.equal(source?.transactionReference, "UTR9812345620");
     // The original payment record itself is never edited by a correction.
-    assert.equal(source?.amountInr, 98);
+    assert.equal(source?.amountInr, 49);
     assert.equal(source?.status, "verified");
     const grant = detail?.entitlements.find((item) => item.bookId === "eng-class-07");
     assert.equal(isCorrectionReference(grant?.transactionReference), true);
@@ -310,7 +383,7 @@ test("retain mode: new stream granted, original payment, book and attempts prese
       ].sort(),
     );
     assert.equal(audit.after.sourceEntitlementId, sourceEntitlementId);
-    assert.equal(audit.after.sourceReferenceMasked, "UTR9••••");
+    assert.equal(audit.after.sourceReferenceMasked, "••••5620");
     assert.equal(raw.includes("UTR9812345620") && JSON.stringify(audit).includes("UTR9812345620"), false);
 
     // Duplicate grant is refused.

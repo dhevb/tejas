@@ -113,6 +113,11 @@ export type Entitlement = {
   studentId: string;
   bookId: string;
   amountInr: number;
+  /** Separate from the exact-₹49 entitlement fee; legacy rows default to one unit. */
+  paymentCapacityInr?: number;
+  correctionSourceEntitlementId?: string | null;
+  correctionCapacityUnit?: number | null;
+  correctionMode?: "move" | "retain" | null;
   includedMockTests: number;
   mockTestAmountInr: 0;
   status: PaymentState;
@@ -771,7 +776,6 @@ export async function applyStreamCorrection(input: {
       toStream: nextStream,
       toClass: nextClass,
       targetBookId,
-      includedMockTests,
       sourceEntitlementId: input.sourceEntitlementId,
       keepOriginal: input.keepOriginal,
       reason,
@@ -791,6 +795,8 @@ export async function applyStreamCorrection(input: {
         bookId: item.bookId,
         status: item.status,
         amountInr: item.amountInr,
+        paymentCapacityInr: item.paymentCapacityInr,
+        correctionSourceEntitlementId: item.correctionSourceEntitlementId,
         transactionReference: item.transactionReference,
         note: item.note,
       })),
@@ -805,6 +811,10 @@ export async function applyStreamCorrection(input: {
       studentId: record.id,
       bookId: plan.targetBookId,
       amountInr: 49,
+      paymentCapacityInr: 49,
+      correctionSourceEntitlementId: sourceRow.id,
+      correctionCapacityUnit: plan.consumedUnitsAfter,
+      correctionMode: input.keepOriginal ? "retain" : "move",
       includedMockTests,
       mockTestAmountInr: 0,
       status: "verified",
@@ -2008,6 +2018,7 @@ export async function staffStudentDetail(studentId: string): Promise<StaffStuden
         // Filtered above: "superseded" rows are historical and excluded.
         status: item.status as StaffPaymentRow["status"],
         amountInr: item.amountInr,
+        paymentCapacityInr: item.paymentCapacityInr ?? item.amountInr,
         transactionReference: item.transactionReference,
         reportedAt: item.reportedAt,
         verifiedAt: item.verifiedAt,

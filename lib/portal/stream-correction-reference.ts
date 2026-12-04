@@ -5,6 +5,7 @@ export type CorrectionReferenceEntitlement = {
   id: string;
   status: string;
   amountInr: number;
+  correctionSourceEntitlementId?: string | null;
   transactionReference: string | null;
   note?: string | null;
 };
@@ -24,11 +25,15 @@ export function buildCorrectionReference(grantId: string): string {
 
 export function maskPaymentReference(reference: string | null | undefined): string {
   if (!reference) return "—";
-  return `${reference.slice(0, 4)}••••`;
+  const trimmed = reference.trim();
+  if (isCorrectionReference(trimmed)) return "CORR-••••";
+  if (trimmed.length <= 4) return "••••";
+  return `••••${trimmed.slice(-4)}`;
 }
 
 export function correctionCapacityUnits(amountInr: number): number {
-  return Math.max(1, Math.floor(amountInr / 49));
+  if (!Number.isFinite(amountInr) || amountInr < 49) return 0;
+  return Math.floor(amountInr / 49);
 }
 
 export function correctionSourceNote(sourceEntitlementId: string): string {
@@ -48,7 +53,13 @@ export function correctionConsumedUnits(
     (item) =>
       item.status === "verified" &&
       isCorrectionReference(item.transactionReference) &&
-      correctionGrantCitesSource(item.note, source.id),
+      (
+        item.correctionSourceEntitlementId === source.id
+        || (
+          item.correctionSourceEntitlementId == null
+          && correctionGrantCitesSource(item.note, source.id)
+        )
+      ),
   ).length;
   return sourceUnit + correctionUnits;
 }

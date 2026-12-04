@@ -1326,7 +1326,7 @@ export function StaffConsole({
                 <dl className="mt-2 grid gap-1 text-xs text-tejas-muted sm:grid-cols-2">
                   <div>
                     <dt className="inline font-semibold text-tejas-ink">UTR: </dt>
-                    <dd className="inline font-mono">{item.transactionReference ?? "—"}</dd>
+                    <dd className="inline font-mono">{maskPaymentReference(item.transactionReference)}</dd>
                   </div>
                   <div>
                     <dt className="inline font-semibold text-tejas-ink">Reported: </dt>
@@ -1909,7 +1909,7 @@ function CorrectionForm({
 
 type StudentDetailData = {
   student: { id: string; fullName: string; email: string; streamName: string; classLevel: number; createdAt: string; contentQa: boolean; maskedMobile?: string };
-  entitlements: { id: string; bookId: string; status: string; amountInr: number; transactionReference: string | null; reportedAt: string | null; verifiedBy: string | null; note: string | null }[];
+  entitlements: { id: string; bookId: string; status: string; amountInr: number; paymentCapacityInr?: number; transactionReference: string | null; reportedAt: string | null; verifiedBy: string | null; note: string | null }[];
   attempts: { id: string; testId: string; testTitle: string; bookId: string; status: string; score: number | null; maxScore: number; startedAt: string; submittedAt: string | null }[];
   retakeGrants: { testId: string; at: string; actor: string; reason: string }[];
   audit: { id: string; at: string; actor: string; action: string; reason: string }[];
@@ -2125,7 +2125,7 @@ function StudentDetail({
                 <StatusPill value={item.status} />
                 <span className="text-tejas-muted">
                   ₹{item.amountInr}
-                  {item.transactionReference ? ` · UTR ${item.transactionReference}` : ""}
+                  {item.transactionReference ? ` · UTR ${maskPaymentReference(item.transactionReference)}` : ""}
                   {item.reportedAt ? ` · reported ${istDateTime(item.reportedAt)}` : ""}
                   {item.verifiedBy ? ` · by ${item.verifiedBy}` : ""}
                 </span>
@@ -2209,7 +2209,7 @@ function StudentDetail({
           {eligibleCorrectionSources.length === 0
             ? "none — a correction grant needs a verified payment first."
             : eligibleCorrectionSources
-                .map((item) => `${item.bookId} (₹${item.amountInr}, ${maskPaymentReference(item.transactionReference)})`)
+                .map((item) => `${item.bookId} (₹${item.paymentCapacityInr ?? item.amountInr} verified capacity, ${maskPaymentReference(item.transactionReference)})`)
                 .join("; ")}
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -2224,7 +2224,7 @@ function StudentDetail({
             <option value="">Choose the verified source payment…</option>
             {eligibleCorrectionSources.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.bookId} · ₹{item.amountInr} · {maskPaymentReference(item.transactionReference)}
+                {item.bookId} · ₹{item.paymentCapacityInr ?? item.amountInr} verified capacity · {maskPaymentReference(item.transactionReference)}
               </option>
             ))}
           </select>
@@ -2317,7 +2317,7 @@ function PaymentForm({
         if (!ready) return;
         const verb = decision === "verified" ? "Verify" : "Reject";
         const confirmed = window.confirm(
-          `${verb} the ₹${amountInr} payment for ${studentName} (${bookId})?\nUTR: ${utr ?? "—"}\n\nThis takes effect immediately and is recorded in the audit trail.`,
+          `${verb} the ₹${amountInr} payment for ${studentName} (${bookId})?\nUTR: ${maskPaymentReference(utr)}\n\nThis takes effect immediately and is recorded in the audit trail.`,
         );
         if (!confirmed) return;
         void onSubmit({ studentId, bookId, decision, note }).then((ok) => {

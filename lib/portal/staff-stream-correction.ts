@@ -9,6 +9,8 @@ export type CorrectionEntitlement = {
   bookId: string;
   status: string;
   amountInr: number;
+  /** Authoritative verified payment capacity; absent legacy/local rows use amountInr. */
+  paymentCapacityInr?: number;
   transactionReference: string | null;
   note: string | null;
 };
@@ -62,7 +64,11 @@ export function planStreamCorrection(input: {
   if (!source.transactionReference) {
     return { ok: false, error: "The selected source has no verified payment reference." };
   }
-  const capacityUnits = correctionCapacityUnits(source.amountInr);
+  const capacityInr = source.paymentCapacityInr ?? source.amountInr;
+  const capacityUnits = correctionCapacityUnits(capacityInr);
+  if (capacityUnits < 1) {
+    return { ok: false, error: "The selected payment has less than ₹49 verified capacity." };
+  }
   const consumedUnitsBefore = correctionConsumedUnits(source, input.entitlements);
   if (consumedUnitsBefore > capacityUnits) {
     return { ok: false, error: "The selected payment's correction capacity is already over-allocated." };
@@ -71,7 +77,7 @@ export function planStreamCorrection(input: {
   if (consumedUnitsAfter > capacityUnits) {
     return {
       ok: false,
-      error: `Keeping the original book needs another payment unit. This ₹${source.amountInr} payment has no remaining correction capacity; choose move mode instead.`,
+      error: `Keeping the original book needs another payment unit. This ₹${capacityInr} payment has no remaining correction capacity; choose move mode instead.`,
     };
   }
   return {

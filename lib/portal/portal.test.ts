@@ -215,16 +215,15 @@ test("a student keeps the registered stream and class, and content stays closed 
     classLevel: 9,
     reason: "School confirmed the class was entered as 7.",
   });
-  assert.equal(corrected.ok, true);
+  assert.equal(corrected.ok, false);
+  if (!corrected.ok) assert.match(corrected.error, /payment-safe stream correction/);
   const moved = await readStudent(stored.id);
-  assert.equal(moved?.classLevel, 9);
+  assert.equal(moved?.classLevel, 7);
   const oldBook = await accessFor(moved!, "ft-book-1");
-  assert.equal(oldBook.ok, false);
-  // Class 9 Future Tech syllabus includes Book 1, but payment was superseded by the correction.
-  if (!oldBook.ok) assert.equal(oldBook.reason, "unpaid");
+  assert.equal(oldBook.ok, true);
+  // Paid class-only corrections are hard-blocked from the destructive legacy path.
   const audit = (await staffOverview()).audit.find((item) => item.action === "correct-registration" && item.studentId === stored.id);
-  assert.ok(audit);
-  assert.equal(audit?.actor, "staff");
+  assert.equal(audit, undefined);
 });
 
 test("english registration quotes the approved ₹49 e-book when class content exists", async () => {

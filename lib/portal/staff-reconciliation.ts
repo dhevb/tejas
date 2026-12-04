@@ -13,8 +13,8 @@
  *    cannot be represented as two UTR-bearing entitlements. It is flagged
  *    as a payment-allocation policy mismatch — the second stream is an
  *    Owner decision, never inferred from the amount.
- *  - Owner correction grants (PR-C) are verified rows with no UTR and a
- *    "Not a new payment" note; they are reported as resolved, not missing.
+ *  - Owner correction grants carry a unique internal `CORR-*` reference and
+ *    a "Not a new payment" note; they are resolved allocations, not bank UTRs.
  */
 
 export type ReconEntitlement = {

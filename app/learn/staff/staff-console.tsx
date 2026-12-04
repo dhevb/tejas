@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { isCorrectionReference, maskPaymentReference } from "@/lib/portal/stream-correction-reference";
 
 type Row = {
   stream: string;
@@ -1180,6 +1181,7 @@ export function StaffConsole({
                 ) : null}
                 <CorrectionForm
                   studentId={student.id}
+                  hasVerifiedPayment={student.payment.some((item) => item.status === "verified")}
                   busy={busy}
                   onSubmit={async (payload) => post("/api/learn/staff/correction", payload)}
                 />
@@ -1835,16 +1837,25 @@ export function StaffConsole({
 
 function CorrectionForm({
   studentId,
+  hasVerifiedPayment,
   busy,
   onSubmit,
 }: {
   studentId: string;
+  hasVerifiedPayment: boolean;
   busy: boolean;
   onSubmit: (payload: Record<string, unknown>) => Promise<boolean>;
 }) {
   const [streamId, setStreamId] = useState("");
   const [classLevel, setClassLevel] = useState("");
   const [reason, setReason] = useState("");
+  if (hasVerifiedPayment) {
+    return (
+      <p className="mt-3 text-xs text-tejas-muted">
+        This paid account cannot use Record correction. Use Payment-safe stream correction in View details.
+      </p>
+    );
+  }
   return (
     <form
       className="mt-3 grid gap-2 sm:grid-cols-2"
@@ -1898,7 +1909,7 @@ function CorrectionForm({
 
 type StudentDetailData = {
   student: { id: string; fullName: string; email: string; streamName: string; classLevel: number; createdAt: string; contentQa: boolean; maskedMobile?: string };
-  entitlements: { bookId: string; status: string; amountInr: number; transactionReference: string | null; reportedAt: string | null; verifiedBy: string | null; note: string | null }[];
+  entitlements: { id: string; bookId: string; status: string; amountInr: number; transactionReference: string | null; reportedAt: string | null; verifiedBy: string | null; note: string | null }[];
   attempts: { id: string; testId: string; testTitle: string; bookId: string; status: string; score: number | null; maxScore: number; startedAt: string; submittedAt: string | null }[];
   retakeGrants: { testId: string; at: string; actor: string; reason: string }[];
   audit: { id: string; at: string; actor: string; action: string; reason: string }[];
@@ -1958,6 +1969,7 @@ function StudentDetail({
 
   const [corrStream, setCorrStream] = useState("");
   const [corrClass, setCorrClass] = useState("");
+  const [corrSource, setCorrSource] = useState("");
   const [corrKeep, setCorrKeep] = useState(true);
   const [corrReason, setCorrReason] = useState("");
   const [corrBusy, setCorrBusy] = useState(false);
@@ -1965,7 +1977,7 @@ function StudentDetail({
   const [corrDone, setCorrDone] = useState("");
 
   async function applyCorrection() {
-    if (!detail || corrReason.trim().length < 10 || (!corrStream && !corrClass)) return;
+    if (!detail || !corrSource || corrReason.trim().length < 10 || (!corrStream && !corrClass)) return;
     const confirmed = window.confirm(
       `Apply payment-safe correction for ${detail.student.fullName}?\n\n` +
         `Current: ${detail.student.streamName}, Class ${detail.student.classLevel}\n` +
@@ -1983,6 +1995,7 @@ function StudentDetail({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           studentId: detail.student.id,
+          sourceEntitlementId: corrSource,
           newStreamId: corrStream || undefined,
           newClassLevel: corrClass ? Number(corrClass) : undefined,
           keepOriginal: corrKeep,
@@ -1998,6 +2011,7 @@ function StudentDetail({
       setCorrReason("");
       setCorrStream("");
       setCorrClass("");
+      setCorrSource("");
       await loadDetail();
     } catch {
       setCorrError("The correction could not be applied.");
@@ -2025,6 +2039,12 @@ function StudentDetail({
   if (!detail) return <p className="mt-3 text-sm text-tejas-muted">Loading student detail…</p>;
 
   const attemptedTests = [...new Map(detail.attempts.map((a) => [a.testId, a.testTitle])).entries()];
+  const eligibleCorrectionSources = detail.entitlements.filter(
+    (item) =>
+      item.status === "verified" &&
+      Boolean(item.transactionReference) &&
+      !isCorrectionReference(item.transactionReference),
+  );
   const ready = testId !== "" && reason.trim().length >= 10;
 
   return (
@@ -2185,15 +2205,29 @@ function StudentDetail({
           correct book. The payment record, attempts and audit history never change, and no new payment is created.
         </p>
         <p className="mt-2 text-xs text-tejas-muted">
-          Verified payments on this account:{" "}
-          {detail.entitlements.filter((item) => item.status === "verified").length === 0
+          Eligible verified payment sources on this account:{" "}
+          {eligibleCorrectionSources.length === 0
             ? "none — a correction grant needs a verified payment first."
-            : detail.entitlements
-                .filter((item) => item.status === "verified")
-                .map((item) => `${item.bookId} (₹${item.amountInr}${item.transactionReference ? `, UTR ${item.transactionReference.slice(0, 4)}••••` : ", staff grant"})`)
+            : eligibleCorrectionSources
+                .map((item) => `${item.bookId} (₹${item.amountInr}, ${maskPaymentReference(item.transactionReference)})`)
                 .join("; ")}
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <select
+            className={`${fieldClass} sm:col-span-2`}
+            value={corrSource}
+            required
+            disabled={corrBusy}
+            onChange={(e) => setCorrSource(e.target.value)}
+            aria-label="Verified source payment"
+          >
+            <option value="">Choose the verified source payment…</option>
+            {eligibleCorrectionSources.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.bookId} · ₹{item.amountInr} · {maskPaymentReference(item.transactionReference)}
+              </option>
+            ))}
+          </select>
           <select className={fieldClass} value={corrStream} disabled={corrBusy} onChange={(e) => setCorrStream(e.target.value)} aria-label="Correct stream">
             <option value="">Correct stream…</option>
             <option value="english">TEJAS English</option>
@@ -2225,7 +2259,7 @@ function StudentDetail({
           <Button
             type="button"
             variant="outline"
-            disabled={corrBusy || corrReason.trim().length < 10 || (!corrStream && !corrClass)}
+            disabled={corrBusy || !corrSource || corrReason.trim().length < 10 || (!corrStream && !corrClass)}
             onClick={() => void applyCorrection()}
           >
             Apply correction

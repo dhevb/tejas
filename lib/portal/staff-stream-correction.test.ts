@@ -1,10 +1,19 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 
 import { planStreamCorrection, type CorrectionEntitlement } from "@/lib/portal/staff-stream-correction";
+import {
+  buildCorrectionReference,
+  correctionCapacityUnits,
+  isCorrectionReference,
+  maskPaymentReference,
+  sanitizeCorrectionReason,
+} from "@/lib/portal/stream-correction-reference";
+import { remoteApplyStreamCorrection } from "@/lib/portal/remote-store";
+import { PortalUnavailable } from "@/lib/portal/supabase-rest";
 import {
   accessFor,
   applyStreamCorrection,
@@ -21,35 +30,146 @@ import {
 } from "@/lib/portal/store";
 
 function ent(partial: Partial<CorrectionEntitlement>): CorrectionEntitlement {
-  return { bookId: "mat-class-07", status: "verified", amountInr: 49, transactionReference: "UTR111122223333", ...partial };
+  return {
+    id: "11111111-1111-4111-8111-111111111111",
+    bookId: "mat-class-07",
+    status: "verified",
+    amountInr: 49,
+    transactionReference: "UTR111122223333",
+    note: null,
+    ...partial,
+  };
 }
 
-test("planner refuses unsafe or duplicate grants", () => {
-  assert.equal(planStreamCorrection({ targetBookId: null, entitlements: [ent({})] }).ok, false);
-  const already = planStreamCorrection({ targetBookId: "mat-class-07", entitlements: [ent({})] });
+test("CORR reference, masking, capacity and reason helpers follow the durable contract", () => {
+  const reference = buildCorrectionReference("123e4567-e89b-12d3-a456-426614174000");
+  assert.equal(reference, "CORR-123e4567e89b12d3a456426614174000");
+  assert.equal(reference.length >= 6 && reference.length <= 80, true);
+  assert.equal(isCorrectionReference(reference), true);
+  assert.equal(isCorrectionReference("UTR111122223333"), false);
+  assert.equal(maskPaymentReference("ABCD123456"), "ABCD••••");
+  assert.equal(correctionCapacityUnits(49), 1);
+  assert.equal(correctionCapacityUnits(98), 2);
+  assert.equal(sanitizeCorrectionReason(` \u0000Owner confirmed.${"x".repeat(600)}`).length, 500);
+});
+
+test("planner refuses unsafe, duplicate, implicit, and ineligible sources", () => {
+  const source = ent({});
+  const base = { sourceEntitlementId: source.id, keepOriginal: false };
+  assert.equal(planStreamCorrection({ targetBookId: null, entitlements: [source], ...base }).ok, false);
+  const already = planStreamCorrection({ targetBookId: "mat-class-07", entitlements: [source], ...base });
   assert.equal(already.ok, false);
   const pending = planStreamCorrection({
     targetBookId: "eng-class-07",
-    entitlements: [ent({}), ent({ bookId: "eng-class-07", status: "reported", transactionReference: "UTR2" })],
+    entitlements: [source, ent({ id: "22222222-2222-4222-8222-222222222222", bookId: "eng-class-07", status: "reported", transactionReference: "UTR222222" })],
+    ...base,
   });
   assert.equal(pending.ok, false);
-  const broke = planStreamCorrection({ targetBookId: "eng-class-07", entitlements: [ent({ status: "unpaid", transactionReference: null })] });
-  assert.equal(broke.ok, false);
+  assert.equal(planStreamCorrection({ targetBookId: "eng-class-07", entitlements: [source], sourceEntitlementId: "", keepOriginal: false }).ok, false);
+  assert.equal(planStreamCorrection({ targetBookId: "eng-class-07", entitlements: [source], sourceEntitlementId: "other-student", keepOriginal: false }).ok, false);
+  const unverified = ent({ status: "reported" });
+  assert.equal(planStreamCorrection({ targetBookId: "eng-class-07", entitlements: [unverified], sourceEntitlementId: unverified.id, keepOriginal: false }).ok, false);
+  const correction = ent({ transactionReference: buildCorrectionReference("33333333-3333-4333-8333-333333333333") });
+  assert.equal(planStreamCorrection({ targetBookId: "eng-class-07", entitlements: [correction], sourceEntitlementId: correction.id, keepOriginal: false }).ok, false);
 });
 
-test("planner prefers a combined ₹98 payment as the allocation source", () => {
-  const plan = planStreamCorrection({
+test("planner enforces ₹49 retain capacity while allowing move and explicit ₹98 retain", () => {
+  const source49 = ent({});
+  const blocked = planStreamCorrection({
     targetBookId: "eng-class-07",
-    entitlements: [ent({}), ent({ bookId: "ft-book-1", amountInr: 98, transactionReference: "UTR98COMBINED" })],
+    entitlements: [source49],
+    sourceEntitlementId: source49.id,
+    keepOriginal: true,
   });
-  assert.equal(plan.ok, true);
-  if (plan.ok) {
-    assert.equal(plan.source.bookId, "ft-book-1");
-    assert.equal(plan.sourceIsCombined, true);
+  assert.equal(blocked.ok, false);
+  const moved = planStreamCorrection({
+    targetBookId: "eng-class-07",
+    entitlements: [source49],
+    sourceEntitlementId: source49.id,
+    keepOriginal: false,
+  });
+  assert.equal(moved.ok, true);
+  if (moved.ok) assert.equal(moved.consumedUnitsAfter, 1);
+
+  const source98 = ent({ amountInr: 98 });
+  const retained = planStreamCorrection({
+    targetBookId: "eng-class-07",
+    entitlements: [source98],
+    sourceEntitlementId: source98.id,
+    keepOriginal: true,
+  });
+  assert.equal(retained.ok, true);
+  if (retained.ok) {
+    assert.equal(retained.capacityUnits, 2);
+    assert.equal(retained.consumedUnitsAfter, 2);
   }
 });
 
-async function withPortalFile<T>(work: () => Promise<T>): Promise<T> {
+test("remote correction uses one atomic RPC and fails closed when the RPC is missing", async () => {
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    fetch: globalThis.fetch,
+  };
+  process.env.SUPABASE_URL = "https://exampleproject.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "s".repeat(24);
+  const requests: { url: string; body: Record<string, unknown> }[] = [];
+  try {
+    globalThis.fetch = async (input, init) => {
+      requests.push({
+        url: String(input),
+        body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+      });
+      return new Response(JSON.stringify({ grantedBookId: "eng-class-07", sourceBookId: "mat-class-07" }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    };
+    const saved = await remoteApplyStreamCorrection({
+      actor: "owner",
+      studentId: "11111111-1111-4111-8111-111111111111",
+      sourceEntitlementId: "22222222-2222-4222-8222-222222222222",
+      toStream: "english",
+      toClass: 7,
+      targetBookId: "eng-class-07",
+      includedMockTests: 10,
+      keepOriginal: false,
+      reason: "Owner confirmed the corrected stream with the parent.",
+    });
+    assert.equal(saved.ok, true);
+    assert.equal(requests.length, 1);
+    assert.match(requests[0].url, /\/rest\/v1\/rpc\/tejas_learn_correct_stream$/);
+    assert.equal(requests[0].body.p_source_entitlement, "22222222-2222-4222-8222-222222222222");
+
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify({ code: "PGRST202", message: "function not found" }), {
+        status: 404,
+        headers: { "content-type": "application/json" },
+      });
+    await assert.rejects(
+      remoteApplyStreamCorrection({
+        actor: "owner",
+        studentId: "11111111-1111-4111-8111-111111111111",
+        sourceEntitlementId: "22222222-2222-4222-8222-222222222222",
+        toStream: "english",
+        toClass: 7,
+        targetBookId: "eng-class-07",
+        includedMockTests: 10,
+        keepOriginal: false,
+        reason: "Owner confirmed the corrected stream with the parent.",
+      }),
+      PortalUnavailable,
+    );
+  } finally {
+    globalThis.fetch = previous.fetch;
+    if (previous.url === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previous.url;
+    if (previous.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.key;
+  }
+});
+
+async function withPortalFile<T>(work: (dir: string) => Promise<T>): Promise<T> {
   const dir = await mkdtemp(path.join(os.tmpdir(), "tejas-correction-"));
   const previous = {
     store: process.env.TEJAS_PORTAL_STORE,
@@ -65,7 +185,7 @@ async function withPortalFile<T>(work: () => Promise<T>): Promise<T> {
   delete process.env.SUPABASE_SERVICE_ROLE_KEY;
   try {
     assert.equal(portalPersistence(), "file");
-    return await work();
+    return await work(dir);
   } finally {
     await rm(dir, { recursive: true, force: true });
     if (previous.store === undefined) delete process.env.TEJAS_PORTAL_STORE;
@@ -107,9 +227,33 @@ async function paidStudent(email: string, mobile: string) {
   return student;
 }
 
+async function verifiedSourceId(studentId: string): Promise<string> {
+  const detail = await staffStudentDetail(studentId);
+  const source = detail?.entitlements.find(
+    (item) => item.status === "verified" && !isCorrectionReference(item.transactionReference),
+  );
+  assert.ok(source);
+  return source.id;
+}
+
+async function setFileEntitlementAmount(dir: string, entitlementId: string, amountInr: number): Promise<void> {
+  const file = path.join(dir, "portal.json");
+  const database = JSON.parse(await readFile(file, "utf8")) as {
+    entitlements: { id: string; amountInr: number }[];
+  };
+  const entitlement = database.entitlements.find((item) => item.id === entitlementId);
+  assert.ok(entitlement);
+  entitlement.amountInr = amountInr;
+  await writeFile(file, JSON.stringify(database));
+}
+
 test("retain mode: new stream granted, original payment, book and attempts preserved", async () => {
-  await withPortalFile(async () => {
+  await withPortalFile(async (dir) => {
     const student = await paidStudent("retain@example.test", "9812345620");
+    const sourceEntitlementId = await verifiedSourceId(student.id);
+    // Durable rows are ₹49-only; file mode intentionally supports historical
+    // combined payments so the capacity contract can be exercised locally.
+    await setFileEntitlementAmount(dir, sourceEntitlementId, 98);
     assert.equal((await setPublication({ actor: "owner", kind: "test", id: "mat-c07-mt01", status: "published", reason: "Correction test setup." })).ok, true);
     const attempt = await startAttempt(student, "mat-c07-mt01");
     assert.equal(attempt.ok, true);
@@ -118,6 +262,7 @@ test("retain mode: new stream granted, original payment, book and attempts prese
     const fixed = await applyStreamCorrection({
       actor: "owner",
       studentId: student.id,
+      sourceEntitlementId,
       newStreamId: "english",
       keepOriginal: true,
       reason: "Parent confirmed English was intended at admission.",
@@ -137,13 +282,42 @@ test("retain mode: new stream granted, original payment, book and attempts prese
     const source = detail?.entitlements.find((item) => item.bookId === "mat-class-07");
     assert.equal(source?.transactionReference, "UTR9812345620");
     // The original payment record itself is never edited by a correction.
-    assert.equal(source?.amountInr, 49);
+    assert.equal(source?.amountInr, 98);
     assert.equal(source?.status, "verified");
+    const grant = detail?.entitlements.find((item) => item.bookId === "eng-class-07");
+    assert.equal(isCorrectionReference(grant?.transactionReference), true);
+    assert.match(grant?.note ?? "", new RegExp(sourceEntitlementId));
+
+    const raw = await readFile(path.join(dir, "portal.json"), "utf8");
+    const database = JSON.parse(raw) as {
+      audit: { action: string; reason: string; after: Record<string, unknown> }[];
+    };
+    const audit = database.audit.find((item) => item.action === "correct-stream");
+    assert.ok(audit);
+    assert.deepEqual(
+      Object.keys(audit.after).sort(),
+      [
+        "capacityUnits",
+        "classLevel",
+        "consumedUnitsAfter",
+        "grantedBookId",
+        "grantedEntitlementId",
+        "keepOriginal",
+        "sourceBookId",
+        "sourceEntitlementId",
+        "sourceReferenceMasked",
+        "streamId",
+      ].sort(),
+    );
+    assert.equal(audit.after.sourceEntitlementId, sourceEntitlementId);
+    assert.equal(audit.after.sourceReferenceMasked, "UTR9••••");
+    assert.equal(raw.includes("UTR9812345620") && JSON.stringify(audit).includes("UTR9812345620"), false);
 
     // Duplicate grant is refused.
     const again = await applyStreamCorrection({
       actor: "owner",
       studentId: student.id,
+      sourceEntitlementId,
       newStreamId: "english",
       keepOriginal: true,
       reason: "Trying to grant the same book twice.",
@@ -155,9 +329,11 @@ test("retain mode: new stream granted, original payment, book and attempts prese
 test("move mode: only the source book is superseded; history stays auditable", async () => {
   await withPortalFile(async () => {
     const student = await paidStudent("move@example.test", "9812345621");
+    const sourceEntitlementId = await verifiedSourceId(student.id);
     const fixed = await applyStreamCorrection({
       actor: "owner",
       studentId: student.id,
+      sourceEntitlementId,
       newStreamId: "english",
       keepOriginal: false,
       reason: "Owner confirmed the payment should move to English.",
@@ -174,6 +350,132 @@ test("move mode: only the source book is superseded; history stays auditable", a
       ["eng-class-07"],
     );
     assert.equal(detail?.audit.some((item) => item.action === "correct-stream"), true);
+
+    const correctionGrant = detail?.entitlements.find((item) => item.bookId === "eng-class-07");
+    assert.ok(correctionGrant);
+    const chained = await applyStreamCorrection({
+      actor: "owner",
+      studentId: student.id,
+      sourceEntitlementId: correctionGrant.id,
+      newStreamId: "technology",
+      keepOriginal: false,
+      reason: "A correction grant must never become another correction source.",
+    });
+    assert.equal(chained.ok, false);
+    if (!chained.ok) assert.match(chained.error, /cannot be reused/);
+  });
+});
+
+test("explicit source is student-bound; concurrent second use is rejected", async () => {
+  await withPortalFile(async () => {
+    const first = await paidStudent("first-source@example.test", "9812345624");
+    const second = await paidStudent("second-source@example.test", "9812345625");
+    const secondSource = await verifiedSourceId(second.id);
+    const wrongStudent = await applyStreamCorrection({
+      actor: "owner",
+      studentId: first.id,
+      sourceEntitlementId: secondSource,
+      newStreamId: "english",
+      keepOriginal: false,
+      reason: "This other-student source must be rejected safely.",
+    });
+    assert.equal(wrongStudent.ok, false);
+
+    const firstSource = await verifiedSourceId(first.id);
+    const results = await Promise.all([
+      applyStreamCorrection({
+        actor: "owner",
+        studentId: first.id,
+        sourceEntitlementId: firstSource,
+        newStreamId: "english",
+        keepOriginal: false,
+        reason: "First concurrent correction request for the student.",
+      }),
+      applyStreamCorrection({
+        actor: "owner",
+        studentId: first.id,
+        sourceEntitlementId: firstSource,
+        newStreamId: "technology",
+        keepOriginal: false,
+        reason: "Second concurrent correction request for the student.",
+      }),
+    ]);
+    assert.equal(results.filter((item) => item.ok).length, 1);
+    assert.equal(results.filter((item) => !item.ok).length, 1);
+  });
+});
+
+test("store rejects short reasons, invalid classes, no-op changes, and missing sources", async () => {
+  await withPortalFile(async () => {
+    const student = await paidStudent("validation@example.test", "9812345627");
+    const sourceEntitlementId = await verifiedSourceId(student.id);
+    const short = await applyStreamCorrection({
+      actor: "owner",
+      studentId: student.id,
+      sourceEntitlementId,
+      newStreamId: "english",
+      keepOriginal: false,
+      reason: "short",
+    });
+    assert.equal(short.ok, false);
+    const invalidClass = await applyStreamCorrection({
+      actor: "owner",
+      studentId: student.id,
+      sourceEntitlementId,
+      newStreamId: "technology",
+      newClassLevel: 3,
+      keepOriginal: false,
+      reason: "Future Tech is not offered for this class level.",
+    });
+    assert.equal(invalidClass.ok, false);
+    const noOp = await applyStreamCorrection({
+      actor: "owner",
+      studentId: student.id,
+      sourceEntitlementId,
+      newStreamId: "mathematics",
+      keepOriginal: false,
+      reason: "The current stream and class cannot be a correction.",
+    });
+    assert.equal(noOp.ok, false);
+    const missingSource = await applyStreamCorrection({
+      actor: "owner",
+      studentId: student.id,
+      sourceEntitlementId: "",
+      newStreamId: "english",
+      keepOriginal: false,
+      reason: "A correction must always name its verified source payment.",
+    });
+    assert.equal(missingSource.ok, false);
+  });
+});
+
+test("move mode leaves other verified paid streams untouched", async () => {
+  await withPortalFile(async () => {
+    const student = await paidStudent("multi-source@example.test", "9812345626");
+    const mathematicsSource = await verifiedSourceId(student.id);
+    assert.equal((await reportPayment(student.id, "UTRTECH9812345626", ["technology"])).ok, true);
+    assert.equal(
+      (await reviewPayment({
+        actor: "owner",
+        studentId: student.id,
+        bookId: "ft-book-1",
+        decision: "verified",
+        note: "Independent Future Tech payment verified.",
+      })).ok,
+      true,
+    );
+    const fixed = await applyStreamCorrection({
+      actor: "owner",
+      studentId: student.id,
+      sourceEntitlementId: mathematicsSource,
+      newStreamId: "english",
+      keepOriginal: false,
+      reason: "Move only the selected Mathematics payment to English.",
+    });
+    assert.equal(fixed.ok, true);
+    const detail = await staffStudentDetail(student.id);
+    assert.equal(detail?.entitlements.some((item) => item.bookId === "ft-book-1" && item.status === "verified"), true);
+    assert.equal(detail?.entitlements.some((item) => item.bookId === "eng-class-07" && item.status === "verified"), true);
   });
 });
 
@@ -194,6 +496,7 @@ test("unpaid students cannot receive a correction grant, and the legacy path is 
     const grant = await applyStreamCorrection({
       actor: "owner",
       studentId: created.student.id,
+      sourceEntitlementId: "44444444-4444-4444-8444-444444444444",
       newStreamId: "english",
       keepOriginal: true,
       reason: "No payment exists to allocate here.",
@@ -219,5 +522,14 @@ test("unpaid students cannot receive a correction grant, and the legacy path is 
     });
     assert.equal(blocked.ok, false);
     if (!blocked.ok) assert.match(blocked.error, /payment-safe stream correction/);
+
+    const classOnlyBlocked = await correctRegistration({
+      actor: "owner",
+      studentId: paid.id,
+      classLevel: 8,
+      reason: "Trying a paid class-only correction through the legacy path.",
+    });
+    assert.equal(classOnlyBlocked.ok, false);
+    if (!classOnlyBlocked.ok) assert.match(classOnlyBlocked.error, /payment-safe stream correction/);
   });
 });

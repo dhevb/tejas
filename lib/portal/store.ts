@@ -68,6 +68,12 @@ import {
 } from "@/lib/portal/staff-password-reset";
 import type { PaidExportSourceRow } from "@/lib/portal/staff-paid-export";
 import { planStreamCorrection } from "@/lib/portal/staff-stream-correction";
+import {
+  buildCorrectionReference,
+  correctionSourceNote,
+  maskPaymentReference,
+  sanitizeCorrectionReason,
+} from "@/lib/portal/stream-correction-reference";
 import { reconcilePayments } from "@/lib/portal/staff-reconciliation";
 import { hashPassword, passwordIsAcceptable, passwordMatches } from "@/lib/portal/session";
 import { durableStorageConfigured } from "@/lib/registration/durable";
@@ -639,25 +645,19 @@ export async function correctRegistration(input: {
   if (!input.streamId && input.classLevel === undefined) return { ok: false, error: "Choose the corrected stream or class." };
   const mode = portalPersistence();
   if (mode === "unavailable") return { ok: false, error: DATABASE_UNAVAILABLE };
-  // Paid-account guard: the legacy correction supersedes every entitlement
-  // and re-bills the student. A stream change for a student with a verified
-  // payment must go through the payment-safe correction, which preserves
-  // the payment, attempts and history (Master Audit Req C).
-  if (input.streamId) {
-    const current = await readStudent(input.studentId);
-    if (current && input.streamId !== current.streamId) {
-      const hasVerified = mode === "remote"
-        ? await (await import("@/lib/portal/remote-store")).remoteHasVerifiedEntitlement(input.studentId)
-        : (await readDb()).entitlements.some(
-            (item) => item.studentId === input.studentId && item.status === "verified",
-          );
-      if (hasVerified) {
-        return {
-          ok: false,
-          error: "This student has a verified payment. Use the payment-safe stream correction so the payment, attempts and history are preserved.",
-        };
-      }
-    }
+  // The legacy workflow supersedes all active entitlements. Once any
+  // verified payment exists, every correction (including class-only) must
+  // use the payment-safe workflow.
+  const hasVerified = mode === "remote"
+    ? await (await import("@/lib/portal/remote-store")).remoteHasVerifiedEntitlement(input.studentId)
+    : (await readDb()).entitlements.some(
+        (item) => item.studentId === input.studentId && item.status === "verified",
+      );
+  if (hasVerified) {
+    return {
+      ok: false,
+      error: "This student has a verified payment. Use the payment-safe stream correction so the payment, attempts and history are preserved.",
+    };
   }
   if (mode === "remote") {
     const student = await readStudent(input.studentId);
@@ -734,13 +734,17 @@ export async function correctRegistration(input: {
 export async function applyStreamCorrection(input: {
   actor: string;
   studentId: string;
+  sourceEntitlementId: string;
   newStreamId?: StreamId;
   newClassLevel?: number;
   keepOriginal: boolean;
   reason: string;
 }): Promise<{ ok: true; grantedBookId: string; sourceBookId: string } | { ok: false; error: string }> {
-  const reason = input.reason.trim();
+  const reason = sanitizeCorrectionReason(input.reason);
   if (reason.length < 10) return { ok: false, error: "Record a correction reason of at least 10 characters." };
+  if (!input.sourceEntitlementId) {
+    return { ok: false, error: "Choose the verified payment that authorizes this correction." };
+  }
   if (!input.newStreamId && input.newClassLevel === undefined) {
     return { ok: false, error: "Choose the correct stream or class." };
   }
@@ -764,12 +768,11 @@ export async function applyStreamCorrection(input: {
     return remoteApplyStreamCorrection({
       actor: input.actor,
       studentId: input.studentId,
-      fromStream: student.streamId,
-      fromClass: student.classLevel,
       toStream: nextStream,
       toClass: nextClass,
       targetBookId,
       includedMockTests,
+      sourceEntitlementId: input.sourceEntitlementId,
       keepOriginal: input.keepOriginal,
       reason,
     });
@@ -781,31 +784,37 @@ export async function applyStreamCorrection(input: {
     const active = db.entitlements.filter((item) => item.studentId === record.id && item.status !== "superseded");
     const plan = planStreamCorrection({
       targetBookId,
+      sourceEntitlementId: input.sourceEntitlementId,
+      keepOriginal: input.keepOriginal,
       entitlements: active.map((item) => ({
+        id: item.id,
         bookId: item.bookId,
         status: item.status,
         amountInr: item.amountInr,
         transactionReference: item.transactionReference,
+        note: item.note,
       })),
     });
     if (!plan.ok) return { ok: false as const, error: plan.error };
-    const sourceRow = active.find((item) => item.bookId === plan.source.bookId && item.status === "verified");
+    const sourceRow = active.find((item) => item.id === plan.source.id);
+    if (!sourceRow) return { ok: false as const, error: "The selected source payment is no longer available." };
     const now = new Date().toISOString();
+    const grantId = randomUUID();
     db.entitlements.push({
-      id: randomUUID(),
+      id: grantId,
       studentId: record.id,
       bookId: plan.targetBookId,
       amountInr: 49,
       includedMockTests,
       mockTestAmountInr: 0,
       status: "verified",
-      transactionReference: null,
+      transactionReference: buildCorrectionReference(grantId),
       reportedAt: null,
       verifiedAt: now,
       verifiedBy: input.actor,
-      note: `Owner stream correction: covered by the verified payment on ${plan.source.bookId}${plan.sourceIsCombined ? " (combined payment above ₹49)" : ""}. Not a new payment.`,
+      note: `Owner stream correction: ${correctionSourceNote(sourceRow.id)}; covered by the verified payment on ${sourceRow.bookId}. Not a new payment.`,
     });
-    if (!input.keepOriginal && sourceRow) {
+    if (!input.keepOriginal) {
       sourceRow.status = "superseded";
       sourceRow.note = `${sourceRow.note ? `${sourceRow.note} ` : ""}Re-allocated by Owner stream correction to ${plan.targetBookId}; payment history preserved.`;
     }
@@ -817,13 +826,17 @@ export async function applyStreamCorrection(input: {
         streamId: nextStream,
         classLevel: nextClass,
         grantedBookId: plan.targetBookId,
-        sourceBookId: plan.source.bookId,
-        sourceIsCombined: plan.sourceIsCombined,
+        grantedEntitlementId: grantId,
+        sourceEntitlementId: sourceRow.id,
+        sourceBookId: sourceRow.bookId,
+        sourceReferenceMasked: maskPaymentReference(sourceRow.transactionReference),
         keepOriginal: input.keepOriginal,
+        capacityUnits: plan.capacityUnits,
+        consumedUnitsAfter: plan.consumedUnitsAfter,
       }),
     );
     await writeDb(db);
-    return { ok: true as const, grantedBookId: plan.targetBookId, sourceBookId: plan.source.bookId };
+    return { ok: true as const, grantedBookId: plan.targetBookId, sourceBookId: sourceRow.bookId };
   });
 }
 
@@ -1941,7 +1954,7 @@ export type StaffStudentDetail = {
     /** Masked mobile (last 4) so staff can verify a parent's identity before sharing the login ID. */
     maskedMobile: string;
   };
-  entitlements: StaffPaymentRow[];
+  entitlements: (StaffPaymentRow & { id: string })[];
   attempts: {
     id: string;
     testId: string;
@@ -1985,6 +1998,7 @@ export async function staffStudentDetail(studentId: string): Promise<StaffStuden
     entitlements: db.entitlements
       .filter((item) => item.studentId === studentId && item.status !== "superseded")
       .map((item) => ({
+        id: item.id,
         studentId,
         studentName: student.fullName,
         email: student.email,

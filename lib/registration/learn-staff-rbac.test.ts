@@ -252,6 +252,7 @@ test("Learn staff RBAC API matrix enforces 401/403 and preserves owner recovery"
   const { POST: publicationPost } = await import("@/app/api/learn/staff/publication/route");
   const { POST: paymentPost } = await import("@/app/api/learn/staff/payment/route");
   const { POST: correctionPost } = await import("@/app/api/learn/staff/correction/route");
+  const { POST: streamCorrectionPost } = await import("@/app/api/learn/staff/stream-correction/route");
   const { POST: accountsPost } = await import("@/app/api/learn/staff/accounts/route");
   const { POST: sessionPost, DELETE: sessionDelete } = await import("@/app/api/learn/staff/session/route");
   const { POST: logoutPost } = await import("@/app/api/learn/staff/logout/route");
@@ -265,6 +266,7 @@ test("Learn staff RBAC API matrix enforces 401/403 and preserves owner recovery"
       ["publication", publicationPost],
       ["payment", paymentPost],
       ["correction", correctionPost],
+      ["stream-correction", streamCorrectionPost],
       ["accounts", accountsPost],
     ] as const) {
       const response = await handler(
@@ -303,6 +305,36 @@ test("Learn staff RBAC API matrix enforces 401/403 and preserves owner recovery"
     assert.notEqual(ownerPubValidation.status, 401);
     assert.notEqual(ownerPubValidation.status, 403);
 
+    const ownerStreamValidation = await streamCorrectionPost(
+      new Request("http://localhost/api/learn/staff/stream-correction", {
+        method: "POST",
+        headers: originHeaders({ cookie: ownerCookie }),
+        body: JSON.stringify({
+          studentId: "s1",
+          newStreamId: "english",
+          keepOriginal: false,
+          reason: "A source payment is mandatory for every correction.",
+        }),
+      }),
+    );
+    assert.equal(ownerStreamValidation.status, 400);
+    assert.match(((await ownerStreamValidation.json()) as { error?: string }).error ?? "", /source payment/i);
+    const ownerInvalidStream = await streamCorrectionPost(
+      new Request("http://localhost/api/learn/staff/stream-correction", {
+        method: "POST",
+        headers: originHeaders({ cookie: ownerCookie }),
+        body: JSON.stringify({
+          studentId: "s1",
+          sourceEntitlementId: "11111111-1111-4111-8111-111111111111",
+          newStreamId: "science",
+          keepOriginal: false,
+          reason: "An invalid stream must be rejected before persistence.",
+        }),
+      }),
+    );
+    assert.equal(ownerInvalidStream.status, 400);
+    assert.match(((await ownerInvalidStream.json()) as { error?: string }).error ?? "", /valid stream/i);
+
     const reviewerCookie = cookieHeader(REVIEWER_ID, 5);
     const reviewerOverview = await overviewGet(
       new Request("http://localhost/api/learn/staff/overview", { headers: { cookie: reviewerCookie } }),
@@ -338,6 +370,17 @@ test("Learn staff RBAC API matrix enforces 401/403 and preserves owner recovery"
         "correction",
         correctionPost,
         { studentId: "s1", streamId: "english", classLevel: 6, reason: "Reviewer must be denied.", role: "owner" },
+      ],
+      [
+        "stream-correction",
+        streamCorrectionPost,
+        {
+          studentId: "s1",
+          sourceEntitlementId: "11111111-1111-4111-8111-111111111111",
+          newStreamId: "english",
+          keepOriginal: false,
+          reason: "Reviewer must be denied this correction.",
+        },
       ],
       ["accounts", accountsPost, { email: "escalate@example.test", password: "Password1!", role: "owner" }],
     ] as const) {

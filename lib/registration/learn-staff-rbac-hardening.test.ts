@@ -514,6 +514,16 @@ test("Owner successful mutation paths create audits and restore publication", as
   if (!created.ok) return;
   const studentId = created.student.id;
 
+  // Legacy correction remains available only before any payment is verified.
+  const corrected = await correctRegistration({
+    actor: "recovery",
+    studentId,
+    streamId: "technology",
+    classLevel: 8,
+    reason: "RBAC fixture unpaid class correction only.",
+  });
+  assert.equal(corrected.ok, true);
+
   assert.equal((await reportPayment(studentId, `UTR49RBAC${Date.now().toString().slice(-4)}`)).ok, true);
 
   const beforePub = await setPublication({
@@ -542,15 +552,6 @@ test("Owner successful mutation paths create audits and restore publication", as
     note: "RBAC fixture verify",
   });
   assert.equal(paid.ok, true);
-
-  const corrected = await correctRegistration({
-    actor: "recovery",
-    studentId,
-    streamId: "technology",
-    classLevel: 8,
-    reason: "RBAC fixture class correction only.",
-  });
-  assert.equal(corrected.ok, true);
 
   const overview = await staffOverview();
   assert.ok(overview.audit.some((item) => item.action === "set-publication" && item.actor === "recovery"));

@@ -8,7 +8,6 @@ import {
 } from "@/lib/portal/attempt-open-integrity";
 import { isContentQaStudent, retakesAllowedFor } from "@/lib/portal/content-qa";
 import { collectAllPages } from "@/lib/portal/staff-paid-export";
-import { planStreamCorrection } from "@/lib/portal/staff-stream-correction";
 import { deriveQualityFlags } from "@/lib/portal/staff-quality";
 import {
   booksForContentQa,
@@ -101,7 +100,11 @@ async function rpc(name: string, args: Record<string, unknown>): Promise<unknown
   }
   if (result.status >= 400) {
     const code = result.json && typeof result.json === "object" && "code" in result.json ? String((result.json as { code?: string }).code) : "";
-    const error = new Error(code || "database");
+    const message =
+      result.json && typeof result.json === "object" && "message" in result.json
+        ? String((result.json as { message?: string }).message)
+        : code || "database";
+    const error = new Error(message);
     (error as Error & { status?: number; code?: string }).status = result.status;
     (error as Error & { code?: string }).code = code;
     throw error;
@@ -330,107 +333,66 @@ export async function remoteEntitlementDetail(
   };
 }
 
-/** True when the student holds any verified entitlement (drives the paid-account correction guard). */
-export async function remoteHasVerifiedEntitlement(studentId: string): Promise<boolean> {
+/** True when any active entitlement is not safely unpaid (legacy correction must fail closed). */
+export async function remoteHasUnsafeLegacyCorrectionEntitlement(studentId: string): Promise<boolean> {
   const result = await supabaseRest(
-    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=eq.verified&select=id&limit=1`,
+    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&status=neq.unpaid&select=id&limit=1`,
     { method: "GET" },
   );
   if (result.status !== 200) throw new PortalUnavailable();
   return rows(result.json).length > 0;
 }
 
-/**
- * Payment-safe stream correction (Master Audit Req C), remote store.
- * Same rules as the file store via the shared planner; the source payment
- * row keeps its UTR and amount — only its status may move to superseded
- * when the Owner explicitly chose not to retain the original stream.
- */
 export async function remoteApplyStreamCorrection(input: {
   actor: string;
   studentId: string;
-  fromStream: string;
-  fromClass: number;
   toStream: string;
   toClass: number;
   targetBookId: string | null;
-  includedMockTests: number;
+  sourceEntitlementId: string;
   keepOriginal: boolean;
   reason: string;
 }): Promise<{ ok: true; grantedBookId: string; sourceBookId: string } | { ok: false; error: string }> {
-  const entitlements = await supabaseRest(
-    `/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(input.studentId)}&status=neq.superseded&select=id,book_id,status,amount_inr,transaction_reference,note&order=created_at.asc`,
-    { method: "GET" },
-  );
-  if (entitlements.status !== 200) return { ok: false, error: "The correction could not be prepared." };
-  const activeRows = rows(entitlements.json);
-  const plan = planStreamCorrection({
-    targetBookId: input.targetBookId,
-    entitlements: activeRows.map((row) => ({
-      bookId: String(row.book_id),
-      status: String(row.status),
-      amountInr: typeof row.amount_inr === "number" ? row.amount_inr : 0,
-      transactionReference: asText(row.transaction_reference),
-    })),
-  });
-  if (!plan.ok) return { ok: false, error: plan.error };
-  const sourceRow = activeRows.find((row) => String(row.book_id) === plan.source.bookId && String(row.status) === "verified");
-  const inserted = await supabaseRest("/rest/v1/tejas_learn_entitlements", {
-    method: "POST",
-    headers: { "content-type": "application/json", prefer: "return=minimal" },
-    body: JSON.stringify({
-      student_id: input.studentId,
-      book_id: plan.targetBookId,
-      amount_inr: 49,
-      included_mock_tests: input.includedMockTests,
-      mock_test_amount_inr: 0,
-      status: "verified",
-      transaction_reference: null,
-      verified_by: input.actor,
-      verified_at: new Date().toISOString(),
-      note: `Owner stream correction: covered by the verified payment on ${plan.source.bookId}${plan.sourceIsCombined ? " (combined payment above ₹49)" : ""}. Not a new payment.`,
-    }),
-  });
-  if (inserted.status !== 201 && inserted.status !== 200) return { ok: false, error: "The correction could not be saved." };
-  if (!input.keepOriginal && sourceRow) {
-    const previousNote = asText(sourceRow.note) ?? "";
-    const superseded = await supabaseRest(`/rest/v1/tejas_learn_entitlements?id=eq.${encodeURIComponent(String(sourceRow.id))}`, {
-      method: "PATCH",
-      headers: { "content-type": "application/json", prefer: "return=minimal" },
-      body: JSON.stringify({
-        status: "superseded",
-        note: `${previousNote ? `${previousNote} ` : ""}Re-allocated by Owner stream correction to ${plan.targetBookId}; payment history preserved.`,
-      }),
-    });
-    if (superseded.status !== 200 && superseded.status !== 204) return { ok: false, error: "The correction could not be saved." };
+  if (input.keepOriginal !== false) {
+    return { ok: false, error: "Retain mode is disabled. Stream corrections must move the verified payment." };
   }
-  const studentPatch = await supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(input.studentId)}`, {
-    method: "PATCH",
-    headers: { "content-type": "application/json", prefer: "return=minimal" },
-    body: JSON.stringify({ stream_id: input.toStream, class_level: input.toClass }),
-  });
-  if (studentPatch.status !== 200 && studentPatch.status !== 204) return { ok: false, error: "The correction could not be saved." };
-  const audit = await supabaseRest("/rest/v1/tejas_learn_audit", {
-    method: "POST",
-    headers: { "content-type": "application/json", prefer: "return=minimal" },
-    body: JSON.stringify({
-      actor: input.actor,
-      action_name: "correct-stream",
-      student_id: input.studentId,
-      reason: input.reason,
-      before_state: { streamId: input.fromStream, classLevel: input.fromClass },
-      after_state: {
-        streamId: input.toStream,
-        classLevel: input.toClass,
-        grantedBookId: plan.targetBookId,
-        sourceBookId: plan.source.bookId,
-        sourceIsCombined: plan.sourceIsCombined,
-        keepOriginal: input.keepOriginal,
-      },
-    }),
-  });
-  if (audit.status !== 201 && audit.status !== 200) return { ok: false, error: "The correction could not be recorded." };
-  return { ok: true, grantedBookId: plan.targetBookId, sourceBookId: plan.source.bookId };
+  try {
+    const result = await rpc("tejas_learn_correct_stream_move_only", {
+      p_student: input.studentId,
+      p_source_entitlement: input.sourceEntitlementId,
+      p_stream: input.toStream,
+      p_class: input.toClass,
+      p_target_book: input.targetBookId,
+      p_actor: input.actor,
+      p_reason: input.reason,
+    });
+    if (!result || typeof result !== "object" || Array.isArray(result)) {
+      return { ok: false, error: "The correction could not be saved." };
+    }
+    const grantedBookId = asText((result as Record<string, unknown>).grantedBookId);
+    const sourceBookId = asText((result as Record<string, unknown>).sourceBookId);
+    if (!grantedBookId || !sourceBookId) return { ok: false, error: "The correction could not be saved." };
+    return { ok: true, grantedBookId, sourceBookId };
+  } catch (error) {
+    if (error instanceof PortalUnavailable) throw error;
+    const message = error instanceof Error ? error.message : "";
+    const safeMessages = [
+      "student not found",
+      "the account is already on that stream and class",
+      "that class is not offered for the selected stream",
+      "the target book is not valid for the selected stream and class",
+      "the student already has an active entitlement for the target book",
+      "the selected source payment does not belong to this student",
+      "the selected source payment is not verified",
+      "a correction grant cannot be reused as the source for another correction",
+      "the selected source has no verified payment reference",
+      "the selected payment's correction capacity is already over-allocated",
+      "the selected payment has already been allocated by a correction and cannot be moved again",
+      "record a correction reason of at least 10 characters",
+    ];
+    const safe = safeMessages.find((candidate) => message.toLowerCase().includes(candidate));
+    return { ok: false, error: safe ? `${safe[0].toUpperCase()}${safe.slice(1)}.` : "The correction could not be saved." };
+  }
 }
 
 /** Create unpaid entitlement rows for additional streams (service-role). No-op when a non-superseded row already exists. */
@@ -1174,7 +1136,7 @@ export async function remoteRedeemPasswordReset(input: {
 export async function remoteStaffStudentDetail(studentId: string) {
   const [studentRes, entitlements, attempts, audit] = await Promise.all([
     supabaseRest(`/rest/v1/tejas_learn_students?id=eq.${encodeURIComponent(studentId)}&select=id,full_name,email,mobile,stream_id,class_level,created_at`, { method: "GET" }),
-    supabaseRest(`/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&select=book_id,status,amount_inr,transaction_reference,reported_at,verified_at,verified_by,note`, { method: "GET" }),
+    supabaseRest(`/rest/v1/tejas_learn_entitlements?student_id=eq.${encodeURIComponent(studentId)}&status=neq.superseded&select=id,book_id,status,amount_inr,payment_capacity_inr,transaction_reference,reported_at,verified_at,verified_by,note`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_attempts?student_id=eq.${encodeURIComponent(studentId)}&select=id,test_id,book_id,status,score,max_score,started_at,submitted_at&order=started_at.desc&limit=200`, { method: "GET" }),
     supabaseRest(`/rest/v1/tejas_learn_audit?student_id=eq.${encodeURIComponent(studentId)}&select=id,created_at,actor,action_name,reason&order=created_at.desc&limit=100`, { method: "GET" }),
   ]);
@@ -1200,6 +1162,7 @@ export async function remoteStaffStudentDetail(studentId: string) {
       maskedMobile: maskMobile(asText(studentRow.mobile)),
     },
     entitlements: rows(entitlements.json).map((item) => ({
+      id: String(item.id),
       studentId,
       studentName: asText(studentRow.full_name) ?? "",
       email: asText(studentRow.email) ?? "",
@@ -1208,6 +1171,10 @@ export async function remoteStaffStudentDetail(studentId: string) {
       bookId: String(item.book_id),
       status: String(item.status) as "unpaid" | "reported" | "verified" | "rejected",
       amountInr: typeof item.amount_inr === "number" ? item.amount_inr : 0,
+      paymentCapacityInr:
+        typeof item.payment_capacity_inr === "number"
+          ? item.payment_capacity_inr
+          : (typeof item.amount_inr === "number" ? item.amount_inr : 0),
       transactionReference: asText(item.transaction_reference),
       reportedAt: asText(item.reported_at),
       verifiedAt: asText(item.verified_at),

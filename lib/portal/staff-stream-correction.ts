@@ -1,25 +1,18 @@
-/**
- * Payment-safe stream correction planning (Master Audit Req C).
- *
- * The legacy correction superseded every entitlement and created a fresh
- * *unpaid* one ("Earlier payment does not transfer"), so a student who had
- * already paid lost access after a stream fix. This planner enforces the
- * safe rules instead:
- *
- *  - A correction never creates or alters a payment. It allocates an
- *    existing *verified* payment to the correct stream's book.
- *  - The original stream is retained unless the Owner explicitly chooses
- *    otherwise; only the source payment's own entitlement is ever moved.
- *  - A book the student already has active access to is never granted twice.
- *  - A ₹98 verified row is a combined payment: it may cover a second stream,
- *    but the second stream is chosen by the Owner — never inferred.
- */
+import {
+  correctionCapacityUnits,
+  correctionConsumedUnits,
+  isCorrectionReference,
+} from "@/lib/portal/stream-correction-reference";
 
 export type CorrectionEntitlement = {
+  id: string;
   bookId: string;
   status: string;
   amountInr: number;
+  /** Authoritative verified payment capacity; absent legacy/local rows use amountInr. */
+  paymentCapacityInr?: number;
   transactionReference: string | null;
+  note: string | null;
 };
 
 export type StreamCorrectionPlan =
@@ -27,15 +20,21 @@ export type StreamCorrectionPlan =
       ok: true;
       targetBookId: string;
       source: CorrectionEntitlement;
-      /** True when the source payment is a single combined ₹98 (or larger) transfer. */
-      sourceIsCombined: boolean;
+      capacityUnits: number;
+      consumedUnitsBefore: number;
+      consumedUnitsAfter: number;
     }
   | { ok: false; error: string };
 
 export function planStreamCorrection(input: {
   targetBookId: string | null;
   entitlements: CorrectionEntitlement[];
+  sourceEntitlementId: string;
+  keepOriginal: boolean;
 }): StreamCorrectionPlan {
+  if (input.keepOriginal !== false) {
+    return { ok: false, error: "Retain mode is disabled. Stream corrections must move the verified payment." };
+  }
   if (!input.targetBookId) {
     return { ok: false, error: "That stream is not offered for this student's class." };
   }
@@ -49,21 +48,44 @@ export function planStreamCorrection(input: {
       error: "A payment for this book already exists but is not verified. Verify it in the Payments queue instead of issuing a correction grant.",
     };
   }
-  const verified = input.entitlements.filter((item) => item.status === "verified");
-  if (verified.length === 0) {
+  if (!input.sourceEntitlementId) {
+    return { ok: false, error: "Choose the verified payment that authorizes this correction." };
+  }
+  const source = input.entitlements.find((item) => item.id === input.sourceEntitlementId);
+  if (!source) {
+    return { ok: false, error: "The selected source payment does not belong to this student." };
+  }
+  if (source.status !== "verified") {
+    return { ok: false, error: "The selected source payment is not verified." };
+  }
+  if (isCorrectionReference(source.transactionReference)) {
     return {
       ok: false,
-      error: "No verified payment exists on this account, so there is nothing to re-allocate. Verify a payment first.",
+      error: "A correction grant cannot be reused as the source for another correction.",
     };
   }
-  // Prefer a combined (₹98+) payment as the source: it was paid to cover
-  // more than one stream. Otherwise allocate the most recent verified row —
-  // callers pass entitlements in creation order, so take the last one.
-  const source = verified.find((item) => item.amountInr > 49) ?? verified[verified.length - 1];
+  if (!source.transactionReference) {
+    return { ok: false, error: "The selected source has no verified payment reference." };
+  }
+  const capacityInr = source.paymentCapacityInr ?? source.amountInr;
+  const capacityUnits = correctionCapacityUnits(capacityInr);
+  if (capacityUnits < 1) {
+    return { ok: false, error: "The selected payment has less than ₹49 verified capacity." };
+  }
+  const consumedUnitsBefore = correctionConsumedUnits(source, input.entitlements);
+  if (consumedUnitsBefore !== 1) {
+    return {
+      ok: false,
+      error: "The selected payment has already been allocated by a correction and cannot be moved again.",
+    };
+  }
+  const consumedUnitsAfter = 1;
   return {
     ok: true,
     targetBookId: input.targetBookId,
     source,
-    sourceIsCombined: source.amountInr > 49,
+    capacityUnits,
+    consumedUnitsBefore,
+    consumedUnitsAfter,
   };
 }

@@ -117,7 +117,7 @@ test("OCR-success path must not auto-approve when UTR claim is unavailable", asy
     utrAlreadyUsed: false,
     ocrSource: "tesseractjs",
   });
-  assert.equal(ocrDecision.outcome, "automatic");
+  assert.equal(ocrDecision.outcome, "match");
   const gated = !claim.ok
     ? {
         ...ocrDecision,

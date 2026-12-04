@@ -28,9 +28,12 @@ function source(partial: Partial<PaidExportSourceRow>): PaidExportSourceRow {
     studentId: "s1",
     studentName: "Asha Verma",
     email: "asha@example.test",
+    parentName: "Ravi Verma",
+    mobile: "9812345600",
     schoolName: "Demo School",
     streamId: "mathematics",
     classLevel: 7,
+    registeredAt: "2026-11-20T05:00:00.000Z",
     bookId: "mat-class-07",
     status: "verified",
     amountInr: 49,
@@ -49,6 +52,22 @@ test("one student, one stream produces exactly one paid row", () => {
   assert.equal(rows[0].bookAccess, "active");
   assert.equal(rows[0].utrMasked, "••••7890");
   assert.match(rows[0].verifiedAtIst, /IST$/);
+});
+
+test("all non-secret registration fields are exported; unpublished books are not claimed active", () => {
+  const rows = buildPaidExportRows([source({})]);
+  assert.equal(rows[0].parentName, "Ravi Verma");
+  assert.equal(rows[0].mobile, "9812345600");
+  assert.match(rows[0].registeredAtIst, /IST$/);
+  const csv = paidStudentsCsv(rows, "scope");
+  assert.match(csv, /Parent\/guardian,Mobile,School,Registered at \(IST\)/);
+  assert.ok(csv.includes("Ravi Verma"));
+  assert.ok(csv.includes("9812345600"));
+  // A verified payment on an unpublished book must not be reported as access.
+  const unpublished = buildPaidExportRows([source({ bookPublished: false })]);
+  assert.equal(unpublished[0].bookAccess, "not-active");
+  const published = buildPaidExportRows([source({ bookPublished: true })]);
+  assert.equal(published[0].bookAccess, "active");
 });
 
 test("a multi-stream student appears once per stream and is counted once", () => {
@@ -89,6 +108,15 @@ test("empty result still yields a valid workbook and labelled CSV", () => {
   const csv = paidStudentsCsv([], "Filtered export (search: \"nobody\") — 0 of 4 verified entitlement row(s)");
   assert.match(csv, /^# Filtered export/);
   assert.match(csv, /Student name,Class,Login email/);
+});
+
+test("workbook contains masked UTRs only and no secret field names or values", () => {
+  const bytes = buildPaidStudentsWorkbook(buildPaidExportRows([source({})]), "scope", "2026-12-03T00:00:00.000Z");
+  const book = XLSX.read(bytes, { type: "buffer" });
+  const text = book.SheetNames.map((name) => XLSX.utils.sheet_to_csv(book.Sheets[name])).join("\n");
+  assert.equal(text.includes("UTR1234567890"), false);
+  assert.ok(text.includes("••••7890"));
+  assert.equal(/password_hash|password_salt|passwordHash|passwordSalt|session_version|reset_token/i.test(text), false);
 });
 
 test("UTR masking never reveals more than the last four characters", () => {
@@ -154,6 +182,9 @@ test("file store: multi-stream verified student exports both rows and the export
     const paid = buildPaidExportRows(sourceRows);
     assert.equal(paid.length, 1);
     assert.equal(paid[0].schoolName, "Export School");
+    assert.equal(paid[0].parentName, "Parent");
+    assert.equal(paid[0].mobile, "9812345601");
+    assert.match(paid[0].registeredAtIst, /IST$/);
     assert.equal((await reviewPayment({ actor: "owner", studentId: created.student.id, bookId: "eng-class-07", decision: "verified", note: "Credit matched." })).ok, true);
     assert.equal(buildPaidExportRows(await staffPaidExportSourceRows()).length, 2);
 

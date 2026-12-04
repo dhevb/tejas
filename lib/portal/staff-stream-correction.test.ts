@@ -136,6 +136,9 @@ test("retain mode: new stream granted, original payment, book and attempts prese
     assert.equal(detail?.audit.some((item) => item.action === "correct-stream"), true);
     const source = detail?.entitlements.find((item) => item.bookId === "mat-class-07");
     assert.equal(source?.transactionReference, "UTR9812345620");
+    // The original payment record itself is never edited by a correction.
+    assert.equal(source?.amountInr, 49);
+    assert.equal(source?.status, "verified");
 
     // Duplicate grant is refused.
     const again = await applyStreamCorrection({

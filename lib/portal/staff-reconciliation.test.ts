@@ -112,6 +112,25 @@ test("class-ineligible books and a missing registered-stream book are flagged; c
   assert.match(csv, /••••0001/);
 });
 
+test("three verified payments but the registered-stream book is missing", () => {
+  const { rows } = reconcilePayments(
+    [
+      ent({ bookId: "eng-class-07", transactionReference: "UTRTHREE00001" }),
+      ent({ bookId: "ft-book-1", transactionReference: "UTRTHREE00002" }),
+      ent({ bookId: "mat-class-08", transactionReference: "UTRTHREE00003" }),
+    ],
+    BOOKS,
+  );
+  // Registered mathematics class 7, yet none of the three verified payments
+  // unlocked mat-class-07 — the scan must surface exactly this student.
+  assert.equal(rows.length, 1);
+  assert.ok(rows[0].mismatches.includes("expected_book_missing"));
+  assert.deepEqual(rows[0].expectedBooks, ["mat-class-07"]);
+  assert.equal(rows[0].verifiedAmountInr, 147);
+  assert.deepEqual([...rows[0].existingBooks].sort(), ["eng-class-07", "ft-book-1", "mat-class-08"]);
+  assert.equal(rows[0].needsOwnerConfirmation, true);
+});
+
 async function withPortalFile<T>(work: () => Promise<T>): Promise<T> {
   const dir = await mkdtemp(path.join(os.tmpdir(), "tejas-recon-"));
   const previous = {

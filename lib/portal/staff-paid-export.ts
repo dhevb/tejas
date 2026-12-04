@@ -12,16 +12,26 @@ import * as XLSX from "xlsx";
  * streams appears once per stream and is never silently collapsed or dropped.
  *
  * Data minimisation: UTRs are masked to the last 4 characters; no passwords,
- * hashes, tokens or full payment references are ever included.
+ * hashes, tokens or full payment references are ever included. All
+ * non-secret registration fields stored at account creation (name, class,
+ * login email, parent/guardian, mobile, school, registration time, chosen
+ * stream) are included so the Owner has the complete student record.
+ * "Book access" reflects publication as well as payment: a verified payment
+ * on an unpublished book is reported as not-active, never silently active.
  */
 
 export type PaidExportSourceRow = {
   studentId: string;
   studentName: string;
   email: string;
+  /** Registration fields stored at account creation (never secrets). */
+  parentName: string | null;
+  mobile: string | null;
   schoolName: string;
   streamId: string;
   classLevel: number;
+  /** Account creation timestamp (ISO), when the store provides it. */
+  registeredAt: string | null;
   bookId: string;
   status: "unpaid" | "reported" | "verified" | "rejected";
   amountInr: number;
@@ -29,13 +39,23 @@ export type PaidExportSourceRow = {
   reportedAt: string | null;
   verifiedAt: string | null;
   verifiedBy: string | null;
+  /**
+   * Whether the entitlement's book is currently published. A verified payment
+   * on an unpublished book does not give the student access, so the export
+   * must not claim "active" for it. Undefined = unknown (treated as active,
+   * matching the entitlement-only view).
+   */
+  bookPublished?: boolean;
 };
 
 export type PaidExportRow = {
   studentName: string;
   classLevel: number;
   loginEmail: string;
+  parentName: string;
+  mobile: string;
   schoolName: string;
+  registeredAtIst: string;
   stream: string;
   bookId: string;
   paymentStatus: string;
@@ -85,7 +105,10 @@ export function buildPaidExportRows(rows: PaidExportSourceRow[]): PaidExportRow[
       studentName: row.studentName,
       classLevel: row.classLevel,
       loginEmail: row.email,
+      parentName: row.parentName ?? "",
+      mobile: row.mobile ?? "",
       schoolName: row.schoolName,
+      registeredAtIst: istText(row.registeredAt),
       stream: STREAM_LABELS[row.streamId] ?? row.streamId,
       bookId: row.bookId,
       paymentStatus: "verified",
@@ -94,7 +117,7 @@ export function buildPaidExportRows(rows: PaidExportSourceRow[]): PaidExportRow[
       reportedAtIst: istText(row.reportedAt),
       verifiedAtIst: istText(row.verifiedAt),
       verifiedBy: row.verifiedBy ?? "",
-      bookAccess: "active" as const,
+      bookAccess: (row.bookPublished === false ? "not-active" : "active") as "active" | "not-active",
     }))
     .sort(
       (a, b) =>
@@ -120,7 +143,10 @@ const HEADERS = [
   "Student name",
   "Class",
   "Login email",
+  "Parent/guardian",
+  "Mobile",
   "School",
+  "Registered at (IST)",
   "Stream",
   "Book / entitlement",
   "Payment status",
@@ -137,7 +163,10 @@ function rowValues(row: PaidExportRow): (string | number)[] {
     row.studentName,
     row.classLevel,
     row.loginEmail,
+    row.parentName,
+    row.mobile,
     row.schoolName,
+    row.registeredAtIst,
     row.stream,
     row.bookId,
     row.paymentStatus,

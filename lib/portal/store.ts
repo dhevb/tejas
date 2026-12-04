@@ -1756,13 +1756,18 @@ export async function staffUnpaidPaymentsCsv(): Promise<string> {
   return staffUnpaidCsv(rows);
 }
 
-/** Source rows (incl. school) for the Owner paid-students export (Master Audit Req A). */
+/** Source rows (incl. registration fields) for the Owner paid-students export (Master Audit Req A). */
 export async function staffPaidExportSourceRows(): Promise<PaidExportSourceRow[]> {
   const mode = portalPersistence();
   if (mode === "unavailable") throw new PortalUnavailable();
+  const catalog = loadCatalog();
+  const baseById = new Map(catalog.books.map((book) => [book.id, book.publicationStatus]));
+  const isPublished = (bookId: string, overrides: Record<string, PublicationStatus>) =>
+    publicationOf(baseById.get(bookId) ?? "awaiting_approval", overrides[bookId]) === "published";
   if (mode === "remote") {
-    const { remoteStaffPaidExportRows } = await import("@/lib/portal/remote-store");
-    return remoteStaffPaidExportRows();
+    const { remoteStaffPaidExportRows, remotePublicationMap } = await import("@/lib/portal/remote-store");
+    const [exportRows, publication] = await Promise.all([remoteStaffPaidExportRows(), remotePublicationMap()]);
+    return exportRows.map((row) => ({ ...row, bookPublished: isPublished(row.bookId, publication.books) }));
   }
   const db = await readDb();
   const studentById = new Map(db.students.map((student) => [student.id, student]));
@@ -1775,9 +1780,12 @@ export async function staffPaidExportSourceRows(): Promise<PaidExportSourceRow[]
       studentId: item.studentId,
       studentName: student.fullName,
       email: student.email,
+      parentName: student.parentName,
+      mobile: student.mobile,
       schoolName: student.schoolName,
       streamId: student.streamId,
       classLevel: student.classLevel,
+      registeredAt: student.createdAt,
       bookId: item.bookId,
       status: item.status,
       amountInr: item.amountInr,
@@ -1785,6 +1793,7 @@ export async function staffPaidExportSourceRows(): Promise<PaidExportSourceRow[]
       reportedAt: item.reportedAt,
       verifiedAt: item.verifiedAt,
       verifiedBy: item.verifiedBy,
+      bookPublished: isPublished(item.bookId, db.publication.books),
     });
   }
   return out;

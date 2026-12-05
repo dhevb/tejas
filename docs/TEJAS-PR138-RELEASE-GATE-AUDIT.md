@@ -15,8 +15,8 @@ This is the final evidence-based release-gate status record for the fifteen rele
 | Remote application commit | `e392b835c8d43550c6eb2245d60a1b581724ea66` (`e392b83`) |
 | Preview deployment | `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` |
 | Preview Supabase project | `nbeslngnrsagarosuaab` |
-| Local documentation commit | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` |
-| Push state | That documentation commit is not pushed. This further edit is uncommitted. |
+| Local commits | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only |
+| Push state | All three local commits are unpushed. The remote application commit remains `e392b83`. |
 | Production | No Production SQL, RPC, data operation, deployment, promotion, or alias change is authorized. |
 
 No further live HTTP request, Preview write, fault injection, Draft 003 installation, credential inspection, or Vercel setting change is authorized.
@@ -97,9 +97,9 @@ Blocker for any broader claim: a new persisted or HTTP test. It is not authorize
 
 **Classification: NOT RUN.**
 
-Evidence: local automated tests in `lib/portal/staff-stream-correction.test.ts`. A replaced `fetch` returns PostgREST `PGRST202`, and `remoteApplyStreamCorrection` throws `PortalUnavailable`. `supabaseRest` and the correction route map that condition toward HTTP 503. The mock uses hostname `exampleproject.supabase.co`.
+Evidence: local automated tests in `lib/portal/staff-stream-correction.test.ts`. A replaced `fetch` returns PostgREST `PGRST202`, and `remoteApplyStreamCorrection` throws `PortalUnavailable`. Commit `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` adds the route-level mock: `PGRST202` returns HTTP 503, exactly one correction RPC `POST`, no entitlement or audit call, and no other non-GET write. The mock uses hostname `exampleproject.supabase.co`.
 
-This does not prove live Preview fault injection. The missing-RPC test does not assert the route response and does not count database rows. There is no database in that test.
+This does not prove live Preview fault injection. The route-level result is a local mock, not a live Preview fault-injection PASS. It does not count database rows. There is no database in that test.
 
 Blocker: an isolated live failure on a target other than shared Preview or Production. That authorization does not exist. Shared Preview must not be the fault target.
 

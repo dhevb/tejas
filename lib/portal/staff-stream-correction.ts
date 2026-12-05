@@ -1,7 +1,8 @@
 import {
-  correctionCapacityUnits,
   correctionConsumedUnits,
   isCorrectionReference,
+  moveCapacityError,
+  ownerVerifiedMoveCapacity,
 } from "@/lib/portal/stream-correction-reference";
 
 export type CorrectionEntitlement = {
@@ -10,7 +11,11 @@ export type CorrectionEntitlement = {
   status: string;
   amountInr: number;
   /** Authoritative verified payment capacity; absent legacy/local rows use amountInr. */
-  paymentCapacityInr?: number;
+  paymentCapacityInr?: number | null;
+  paymentCapacityVerifiedBy?: string | null;
+  paymentCapacityVerifiedAt?: string | null;
+  paymentCapacityReason?: string | null;
+  correctionSourceEntitlementId?: string | null;
   transactionReference: string | null;
   note: string | null;
 };
@@ -20,7 +25,8 @@ export type StreamCorrectionPlan =
       ok: true;
       targetBookId: string;
       source: CorrectionEntitlement;
-      capacityUnits: number;
+      capacityUnits: 1;
+      closedRemainderInr: 0 | 49;
       consumedUnitsBefore: number;
       consumedUnitsAfter: number;
     }
@@ -67,11 +73,8 @@ export function planStreamCorrection(input: {
   if (!source.transactionReference) {
     return { ok: false, error: "The selected source has no verified payment reference." };
   }
-  const capacityInr = source.paymentCapacityInr ?? source.amountInr;
-  const capacityUnits = correctionCapacityUnits(capacityInr);
-  if (capacityUnits < 1) {
-    return { ok: false, error: "The selected payment has less than ₹49 verified capacity." };
-  }
+  const decision = ownerVerifiedMoveCapacity(source);
+  if (!decision.ok) return { ok: false, error: moveCapacityError(decision.reason) };
   const consumedUnitsBefore = correctionConsumedUnits(source, input.entitlements);
   if (consumedUnitsBefore !== 1) {
     return {
@@ -84,7 +87,8 @@ export function planStreamCorrection(input: {
     ok: true,
     targetBookId: input.targetBookId,
     source,
-    capacityUnits,
+    capacityUnits: decision.capacityUnits,
+    closedRemainderInr: decision.closedRemainderInr,
     consumedUnitsBefore,
     consumedUnitsAfter,
   };

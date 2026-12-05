@@ -115,6 +115,9 @@ export type Entitlement = {
   amountInr: number;
   /** Separate from the exact-₹49 entitlement fee; legacy rows default to one unit. */
   paymentCapacityInr?: number;
+  paymentCapacityVerifiedBy?: string | null;
+  paymentCapacityVerifiedAt?: string | null;
+  paymentCapacityReason?: string | null;
   correctionSourceEntitlementId?: string | null;
   correctionCapacityUnit?: number | null;
   correctionMode?: "move" | null;
@@ -798,6 +801,9 @@ export async function applyStreamCorrection(input: {
         status: item.status,
         amountInr: item.amountInr,
         paymentCapacityInr: item.paymentCapacityInr,
+        paymentCapacityVerifiedBy: item.paymentCapacityVerifiedBy,
+        paymentCapacityVerifiedAt: item.paymentCapacityVerifiedAt,
+        paymentCapacityReason: item.paymentCapacityReason,
         correctionSourceEntitlementId: item.correctionSourceEntitlementId,
         transactionReference: item.transactionReference,
         note: item.note,
@@ -843,6 +849,8 @@ export async function applyStreamCorrection(input: {
         keepOriginal: false,
         capacityUnits: plan.capacityUnits,
         consumedUnitsAfter: plan.consumedUnitsAfter,
+        remainingCapacityInr: 0,
+        closedRemainderInr: plan.closedRemainderInr,
       }),
     );
     await writeDb(db);

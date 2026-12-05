@@ -40,6 +40,7 @@ import {
 
 const DUMMY_PASSWORD_SALT = "0".repeat(32);
 const DUMMY_PASSWORD_HASH = hashPassword("tejas-timing-equalisation", DUMMY_PASSWORD_SALT).hash;
+import { planStreamCorrection, type CorrectionEntitlement } from "@/lib/portal/staff-stream-correction";
 import { PortalUnavailable, schemaMissing, supabaseRest } from "@/lib/portal/supabase-rest";
 import { streamById, type StreamId } from "@/lib/registration/schema";
 import type { Attempt, AuditEvent, DashboardPurchaseOption, PaymentState, PortalStudent, PublicStudent } from "@/lib/portal/store";
@@ -350,11 +351,21 @@ export async function remoteApplyStreamCorrection(input: {
   toClass: number;
   targetBookId: string | null;
   sourceEntitlementId: string;
+  entitlements?: CorrectionEntitlement[];
   keepOriginal: boolean;
   reason: string;
 }): Promise<{ ok: true; grantedBookId: string; sourceBookId: string } | { ok: false; error: string }> {
   if (input.keepOriginal !== false) {
     return { ok: false, error: "Retain mode is disabled. Stream corrections must move the verified payment." };
+  }
+  if (input.entitlements) {
+    const plan = planStreamCorrection({
+      targetBookId: input.targetBookId,
+      entitlements: input.entitlements,
+      sourceEntitlementId: input.sourceEntitlementId,
+      keepOriginal: false,
+    });
+    if (!plan.ok) return plan;
   }
   try {
     const result = await rpc("tejas_learn_correct_stream_move_only", {
@@ -386,11 +397,20 @@ export async function remoteApplyStreamCorrection(input: {
       "the selected source payment is not verified",
       "a correction grant cannot be reused as the source for another correction",
       "the selected source has no verified payment reference",
+      "the selected payment has less than 49 inr verified capacity",
+      "the selected payment capacity is ambiguous",
+      "retain mode is disabled",
       "the selected payment's correction capacity is already over-allocated",
       "the selected payment has already been allocated by a correction and cannot be moved again",
       "record a correction reason of at least 10 characters",
     ];
     const safe = safeMessages.find((candidate) => message.toLowerCase().includes(candidate));
+    const explicit: Record<string, string> = {
+      "the selected payment has less than 49 inr verified capacity": "The selected payment has less than ₹49 verified capacity.",
+      "the selected payment capacity is ambiguous": "The selected payment capacity is ambiguous.",
+      "retain mode is disabled": "Retain mode is disabled. Stream corrections must move the verified payment.",
+    };
+    if (safe && explicit[safe]) return { ok: false, error: explicit[safe] };
     return { ok: false, error: safe ? `${safe[0].toUpperCase()}${safe.slice(1)}.` : "The correction could not be saved." };
   }
 }

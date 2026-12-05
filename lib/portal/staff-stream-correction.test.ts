@@ -16,7 +16,10 @@ import {
   remoteApplyStreamCorrection,
   remoteHasUnsafeLegacyCorrectionEntitlement,
 } from "@/lib/portal/remote-store";
-import { PortalUnavailable } from "@/lib/portal/supabase-rest";
+import { PortalUnavailable, supabaseRest } from "@/lib/portal/supabase-rest";
+import { createSessionValue, STAFF_RECOVERY_SUBJECT } from "@/lib/registration/auth";
+import { resetRateLimitBucketsForTests } from "@/lib/registration/http";
+import { setLearnStaffRedisForTests } from "@/lib/registration/learn-staff-redis";
 import {
   accessFor,
   applyStreamCorrection,
@@ -160,7 +163,7 @@ test("planner refuses unsafe, duplicate, implicit, and ineligible sources", () =
   assert.equal(planStreamCorrection({ targetBookId: "eng-class-07", entitlements: [correction], sourceEntitlementId: correction.id, keepOriginal: false }).ok, false);
 });
 
-test("planner allows one ≥₹49 move and rejects retain even with ₹98 metadata", () => {
+test("planner allows one exact ₹49 move, rejects retain, and rejects unverified ₹98", () => {
   const source49 = ent({});
   const blocked = planStreamCorrection({
     targetBookId: "eng-class-07",
@@ -194,8 +197,8 @@ test("planner allows one ≥₹49 move and rejects retain even with ₹98 metada
     sourceEntitlementId: source98.id,
     keepOriginal: false,
   });
-  assert.equal(moved98.ok, true);
-  if (moved98.ok) assert.equal(moved98.capacityUnits, 1);
+  assert.equal(moved98.ok, false);
+  if (!moved98.ok) assert.match(moved98.error, /ambiguous/);
 });
 
 test("remote correction uses one atomic RPC and fails closed when the RPC is missing", async () => {
@@ -273,6 +276,146 @@ test("remote correction uses one atomic RPC and fails closed when the RPC is mis
     else process.env.SUPABASE_URL = previous.url;
     if (previous.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
     else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.key;
+  }
+});
+
+test("mocked RPC fetch timeout becomes PortalUnavailable and the correction route returns HTTP 503", { timeout: 2_000 }, async () => {
+  const studentId = "65000000-0000-4000-8000-000000000001";
+  const sourceEntitlementId = "65100000-0000-4000-8000-000000000001";
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    token: process.env.TEJAS_ADMIN_TOKEN,
+    store: process.env.TEJAS_PORTAL_STORE,
+    vercel: process.env.VERCEL,
+    fetch: globalThis.fetch,
+  };
+  const timeoutError = () => new DOMException("The operation was aborted due to timeout", "TimeoutError");
+  process.env.SUPABASE_URL = "https://exampleproject.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "s".repeat(24);
+  process.env.TEJAS_ADMIN_TOKEN = "local-timeout-test-token";
+  delete process.env.TEJAS_PORTAL_STORE;
+  delete process.env.VERCEL;
+  setLearnStaffRedisForTests(null);
+  resetRateLimitBucketsForTests();
+  try {
+    assert.equal(portalPersistence(), "remote");
+    const directCalls: string[] = [];
+    globalThis.fetch = async (input) => {
+      const url = String(input);
+      directCalls.push(url);
+      assert.equal(new URL(url).hostname, "exampleproject.supabase.co");
+      const error = timeoutError();
+      assert.equal(error.name, "TimeoutError");
+      throw error;
+    };
+    const started = Date.now();
+    await assert.rejects(
+      supabaseRest("/rest/v1/rpc/tejas_learn_correct_stream_move_only", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: "{}",
+      }),
+      (error: unknown) => error instanceof PortalUnavailable && error.name === "PortalUnavailable",
+    );
+    assert.ok(Date.now() - started < 1_000);
+    assert.equal(directCalls.length, 1);
+    assert.match(directCalls[0], /\/rest\/v1\/rpc\/tejas_learn_correct_stream_move_only$/);
+
+    const calls: { url: string; method: string }[] = [];
+    let rpcAttempted = false;
+    globalThis.fetch = async (input, init) => {
+      const url = String(input);
+      const method = (init?.method ?? "GET").toUpperCase();
+      assert.equal(new URL(url).hostname, "exampleproject.supabase.co");
+      assert.ok(init?.signal instanceof AbortSignal);
+      assert.equal(init.signal.aborted, false);
+      calls.push({ url, method });
+      if (url.includes("/rest/v1/rpc/tejas_learn_correct_stream_move_only")) {
+        rpcAttempted = true;
+        throw timeoutError();
+      }
+      assert.equal(method, "GET");
+      if (url.includes("/rest/v1/tejas_staff_sessions")) {
+        return new Response(JSON.stringify([{ session_version: 3 }]), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      if (url.includes("/rest/v1/tejas_learn_students")) {
+        return new Response(
+          JSON.stringify([
+            {
+              id: studentId,
+              full_name: "Timeout Fixture",
+              parent_name: "Fixture Parent",
+              mobile: "9812345600",
+              email: "timeout-fixture@example.test",
+              school_name: "Fixture School",
+              password_hash: "x",
+              password_salt: "y",
+              stream_id: "mathematics",
+              class_level: 7,
+              session_version: 1,
+              created_at: "2026-01-01T00:00:00.000Z",
+            },
+          ]),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      throw new Error("unexpected read");
+    };
+
+    const { POST } = await import("@/app/api/learn/staff/stream-correction/route");
+    const response = await POST(
+      new Request("http://localhost/api/learn/staff/stream-correction", {
+        method: "POST",
+        headers: {
+          host: "localhost",
+          origin: "http://localhost",
+          "content-type": "application/json",
+          cookie: `tejas_staff=${createSessionValue(STAFF_RECOVERY_SUBJECT, 3)}`,
+        },
+        body: JSON.stringify({
+          studentId,
+          sourceEntitlementId,
+          newStreamId: "english",
+          newClassLevel: 7,
+          keepOriginal: false,
+          reason: "Owner confirmed the corrected stream with the parent.",
+        }),
+      }),
+    );
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), {
+      ok: false,
+      error: "The correction is temporarily unavailable.",
+    });
+    assert.equal(rpcAttempted, true);
+    const rpcCalls = calls.filter((call) => call.url.includes("/rest/v1/rpc/tejas_learn_correct_stream_move_only"));
+    assert.equal(rpcCalls.length, 1);
+    assert.equal(rpcCalls[0]?.method, "POST");
+    assert.equal(
+      calls.some((call) => call.url.includes("tejas_learn_entitlements") || call.url.includes("tejas_learn_audit")),
+      false,
+    );
+    assert.equal(
+      calls.filter((call) => call.method !== "GET" && !call.url.includes("tejas_learn_correct_stream_move_only")).length,
+      0,
+    );
+  } finally {
+    globalThis.fetch = previous.fetch;
+    setLearnStaffRedisForTests(undefined);
+    if (previous.url === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previous.url;
+    if (previous.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.key;
+    if (previous.token === undefined) delete process.env.TEJAS_ADMIN_TOKEN;
+    else process.env.TEJAS_ADMIN_TOKEN = previous.token;
+    if (previous.store === undefined) delete process.env.TEJAS_PORTAL_STORE;
+    else process.env.TEJAS_PORTAL_STORE = previous.store;
+    if (previous.vercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = previous.vercel;
   }
 });
 

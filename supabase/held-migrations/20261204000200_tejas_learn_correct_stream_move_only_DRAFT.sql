@@ -2,10 +2,11 @@
 -- DO NOT APPLY without separate Owner approval, backup, reviewed release and
 -- a Production migration window. This draft is intentionally unapplied.
 --
--- Dependency:
---   public.tejas_learn_correct_stream(uuid, uuid, text, integer, text,
---   boolean, text, text) must already be the reviewed paid-guarded function.
---   The transaction fails closed if that dependency is absent.
+-- Dependency and install order:
+--   Apply 20261204000100 immediately before this draft, in the same release.
+--   Draft 001 still grants the boolean RPC to service_role, so it is not safe
+--   to install alone. This draft revokes that grant and is the only application
+--   entry point. The transaction fails closed if the boolean function is absent.
 --
 -- Security:
 --   * revoke every application role from the legacy boolean RPC, including

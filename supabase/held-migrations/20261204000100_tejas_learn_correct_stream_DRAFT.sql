@@ -9,8 +9,16 @@
 --     constrained amount_inr as capacity (normally exactly ₹49); an anomalous
 --     sub-₹49 row therefore remains insufficient instead of being inflated.
 --     No historic ₹98 transfer is inferred from notes, UTR shape or evidence.
---   * a genuine ₹98 source must be explicitly upgraded by an Owner-reviewed
---     data migration that records verifier, timestamp and reason.
+--   * a genuine ₹98 source is one move, not two. The extra ₹49 is a closed
+--     accounting remainder and cannot authorize another book.
+--   * ₹98 is accepted only when verifier, timestamp and reason are already
+--     stored on the entitlement. This draft does not infer that evidence.
+--
+-- Install order:
+--   * this draft still grants the boolean RPC to service_role, so retain would
+--     remain reachable by that role until draft 002 revokes it;
+--   * do not install this draft alone;
+--   * install draft 002 in the same release, immediately afterwards.
 --
 -- Transaction/rollback:
 --   * PostgreSQL rolls back every schema, function and ACL change below if any
@@ -67,6 +75,9 @@ begin
       );
   end if;
 
+  alter table public.tejas_learn_entitlements
+    drop constraint if exists tejas_learn_entitlements_correction_provenance;
+
   if not exists (
     select 1
     from pg_catalog.pg_constraint
@@ -83,8 +94,8 @@ begin
         )
         or (
           correction_source_entitlement_id is not null
-          and correction_capacity_unit in (1, 2)
-          and correction_mode in ('move', 'retain')
+          and correction_capacity_unit = 1
+          and correction_mode = 'move'
         )
       );
   end if;
@@ -254,6 +265,9 @@ declare
   source_status text;
   source_entitlement_amount integer;
   source_payment_capacity_inr integer;
+  source_capacity_verified_by text;
+  source_capacity_verified_at timestamptz;
+  source_capacity_reason text;
   source_reference text;
   source_note text;
   source_correction_source uuid;
@@ -267,6 +281,7 @@ declare
   consumed_units_before integer;
   consumed_units_after integer;
   remaining_capacity_inr integer;
+  closed_remainder_inr integer;
   source_reference_masked text;
 begin
   clean_reason := pg_catalog.left(
@@ -285,6 +300,9 @@ begin
   end if;
   if p_keep_original is null then
     raise exception 'keep-original choice is required';
+  end if;
+  if p_keep_original then
+    raise exception 'retain mode is disabled. stream corrections must move the verified payment';
   end if;
 
   select stream_id, class_level
@@ -335,6 +353,9 @@ begin
     status,
     amount_inr,
     payment_capacity_inr,
+    payment_capacity_verified_by,
+    payment_capacity_verified_at,
+    payment_capacity_reason,
     transaction_reference,
     note,
     correction_source_entitlement_id
@@ -344,6 +365,9 @@ begin
     source_status,
     source_entitlement_amount,
     source_payment_capacity_inr,
+    source_capacity_verified_by,
+    source_capacity_verified_at,
+    source_capacity_reason,
     source_reference,
     source_note,
     source_correction_source
@@ -372,6 +396,16 @@ begin
   if source_payment_capacity_inr not in (49, 98) then
     raise exception 'the selected payment capacity is ambiguous';
   end if;
+  if source_payment_capacity_inr = 98
+     and not (
+       source_capacity_verified_by is not null
+       and pg_catalog.char_length(pg_catalog.btrim(source_capacity_verified_by)) between 1 and 120
+       and source_capacity_verified_at is not null
+       and source_capacity_reason is not null
+       and pg_catalog.char_length(pg_catalog.btrim(source_capacity_reason)) between 10 and 500
+     ) then
+    raise exception 'the selected payment capacity is ambiguous';
+  end if;
   if exists (
     select 1
     from public.tejas_learn_entitlements
@@ -382,36 +416,31 @@ begin
     raise exception 'the student already has an active entitlement for the target book';
   end if;
 
-  capacity_units := pg_catalog.floor(source_payment_capacity_inr::numeric / 49)::integer;
+  capacity_units := 1;
   select 1 + pg_catalog.count(*)::integer
     into consumed_units_before
   from public.tejas_learn_entitlements
   where correction_source_entitlement_id = p_source_entitlement
     and status = 'verified';
 
-  if consumed_units_before > capacity_units then
-    raise exception 'the selected payment''s correction capacity is already over-allocated';
+  if consumed_units_before <> 1 then
+    raise exception 'the selected payment has already been allocated by a correction and cannot be moved again';
   end if;
-  consumed_units_after := consumed_units_before + case when p_keep_original then 1 else 0 end;
-  if consumed_units_after > capacity_units then
-    raise exception 'keeping the original book needs another payment unit; choose move mode instead';
-  end if;
-
-  correction_mode := case when p_keep_original then 'retain' else 'move' end;
-  remaining_capacity_inr := (capacity_units - consumed_units_after) * 49;
+  consumed_units_after := 1;
+  correction_mode := 'move';
+  remaining_capacity_inr := 0;
+  closed_remainder_inr := case when source_payment_capacity_inr = 98 then 49 else 0 end;
   grant_reference := 'CORR-' || pg_catalog.replace(grant_id::text, '-', '');
   source_reference_masked := '••••' || pg_catalog.right(source_reference, 4);
 
-  if not p_keep_original then
-    update public.tejas_learn_entitlements
-    set status = 'superseded',
-        note = case
-          when source_note is null or source_note = ''
-            then 'Re-allocated by Owner stream correction to ' || p_target_book || '; payment history preserved.'
-          else source_note || ' Re-allocated by Owner stream correction to ' || p_target_book || '; payment history preserved.'
-        end
-    where id = p_source_entitlement;
-  end if;
+  update public.tejas_learn_entitlements
+  set status = 'superseded',
+      note = case
+        when source_note is null or source_note = ''
+          then 'Re-allocated by Owner stream correction to ' || p_target_book || '; payment history preserved.'
+        else source_note || ' Re-allocated by Owner stream correction to ' || p_target_book || '; payment history preserved.'
+      end
+  where id = p_source_entitlement;
 
   insert into public.tejas_learn_entitlements (
     id, student_id, book_id, amount_inr, included_mock_tests,
@@ -452,7 +481,8 @@ begin
       'paymentCapacityInr', source_payment_capacity_inr,
       'capacityUnits', capacity_units,
       'consumedUnitsAfter', consumed_units_after,
-      'remainingCapacityInr', remaining_capacity_inr
+      'remainingCapacityInr', remaining_capacity_inr,
+      'closedRemainderInr', closed_remainder_inr
     )
   );
 
@@ -461,7 +491,8 @@ begin
     'grantedEntitlementId', grant_id,
     'sourceBookId', source_book,
     'sourceEntitlementId', p_source_entitlement,
-    'remainingCapacityInr', remaining_capacity_inr
+    'remainingCapacityInr', remaining_capacity_inr,
+    'closedRemainderInr', closed_remainder_inr
   );
 end;
 $$;

@@ -4,109 +4,197 @@ Date: 6 December 2026
 Repository: `dhevb/tejas`
 PR: https://github.com/dhevb/tejas/pull/138
 Branch: `phase65-enforce-move-only`
-HEAD: `e392b835c8d43550c6eb2245d60a1b581724ea66`
 
-This is the consolidated release-gate audit. It corrects Gates 1, 5, and 11 from the prior read-only classification. It does not rewrite historical reports. It does not change the live HTTP results in `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`.
+This is the final evidence-based release-gate status record for the fifteen release gates. It does not rewrite the historical reports. It does not change a gate to PASS because source inspection supports the implementation.
 
-PR #138 remains **OPEN** and on **MERGE HOLD**. These three corrections do not complete the release checklist.
+## Identity
 
-## Evidence location
+| Fact | Value |
+|---|---|
+| PR state | OPEN, unmerged, **MERGE HOLD** |
+| Remote application commit | `e392b835c8d43550c6eb2245d60a1b581724ea66` (`e392b83`) |
+| Preview deployment | `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` |
+| Preview Supabase project | `nbeslngnrsagarosuaab` |
+| Local documentation commit | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` |
+| Push state | That documentation commit is not pushed. This further edit is uncommitted. |
+| Production | No Production SQL, RPC, data operation, deployment, promotion, or alias change is authorized. |
 
-These repository reports were inspected:
+No further live HTTP request, Preview write, fault injection, Draft 003 installation, credential inspection, or Vercel setting change is authorized.
+
+## Evidence classes
+
+These classes are separate. A result in one class is not a result in another.
+
+1. Local automated tests.
+2. Preview database synthetic transaction tests.
+3. Live Preview HTTP tests.
+4. Read-only Preview catalog and identity checks.
+5. CI and deployment evidence.
+6. Source-code inspection.
+
+Repository reports used here:
 
 - `docs/TEJAS-MASTER-EXECUTION-FINAL-REPORT.md`
 - `docs/TEJAS-PR138-PREVIEW-CLEANUP-IDENTITY.md`
 - `docs/TEJAS-PR138-PREVIEW-TEST4-RETAIN-PASS.md`
 - `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`
+- `docs/TEJAS-PR138-NON-JWT-SERVER-KEY.md`
+- `docs/TEJAS-PR138-IDENTITY-CHECK-CLOSED.md`
 
-No repository file was found that is itself the Preview installation report or the synthetic transaction report. The Gates 1, 5, and 11 classifications below record the already-reviewed 6 December 2026 Preview session. They are not citations of an additional filename.
+No repository file is itself the Preview installation report or the synthetic transaction report. Gates 1, 5, and 11 record the already-reviewed 6 December 2026 Preview session. They are not citations of an additional filename. The master report remains the 4 December local B1–B5 record and is not rewritten.
 
-`docs/TEJAS-MASTER-EXECUTION-FINAL-REPORT.md` remains the 4 December local B1–B5 record. Its statement that a real Preview correction was blocked is historical and is not rewritten. It is not the evidence for the three corrections below.
+## Gate 1 — Move-only correction success
 
-## Corrected gates
+**Classification: PASS — Preview synthetic transaction only.**
 
-### Gate 1 — Move-only correction success
+Evidence: the already-reviewed Preview transaction. The first move-only correction succeeded inside the transaction. Exactly one destination grant was created. The source entitlement was superseded. Remaining capacity was zero. The transaction was rolled back. A later read-only check found no synthetic student, entitlement, grant, audit, or synthetic book records.
 
-| | Classification |
-|---|---|
-| Before | NOT RUN |
-| After | **PASS — Preview synthetic transaction test** |
+This does not prove a live HTTP correction, a persisted correction, or an Owner-session request. Owner-session correction HTTP remains **NOT RUN**.
 
-The already-reviewed Preview transaction established:
+Blocker for any broader claim: a new Owner-session HTTP request, or a persisted row and cleanup. Neither is authorized. The transaction must not be repeated.
 
-- The first move-only correction succeeded inside the authorized transaction.
-- Exactly one destination grant was created.
-- The source entitlement was superseded.
-- Remaining capacity was zero.
-- The transaction was rolled back.
-- A later read-only check found no synthetic student, entitlement, grant, audit, or synthetic book records.
+## Gate 2 — Unauthenticated application rejection
 
-Qualifications:
+**Classification: INCONCLUSIVE.**
 
-- Preview synthetic transaction PASS only.
-- Not a live HTTP PASS.
-- Not a persisted correction.
-- Owner-session correction HTTP remains **NOT RUN**.
+Evidence: `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. One unauthenticated `POST` with body `{}` and no credentials was sent to `/api/learn/staff/stream-correction` on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`. HTTP 401 was `Protected by Vercel Authentication` / `Protected deployment`, with Vercel Authentication enabled. The body was protection JSON, not the application message `Staff sign-in is required.`
 
-### Gate 5 — Duplicate correction rejection
+This does not prove the application route rejected a missing session. Vercel Deployment Protection answered first.
 
-| | Classification |
-|---|---|
-| Before | NOT RUN |
-| After | **PASS — Preview synthetic transaction test** |
+Blocker: the application 401. Closing it requires the Owner to turn off Deployment Protection on that Preview deployment and to authorize one new unauthenticated `POST`. No bypass, share link, or alternate URL is authorized. The two-request HTTP authorization is exhausted.
 
-The same already-reviewed Preview transaction established:
+## Gate 3 — Non-owner rejection
 
-- A second correction attempt against the same source was rejected with `the selected source payment is not verified`.
-- The grant count remained exactly one.
-- The test transaction was rolled back.
-- Post-rollback read-only checks found no synthetic records.
+**Classification: BLOCKED.**
 
-Qualifications:
+Evidence: the same HTTP record. The request was not sent. No legitimate reviewer session was available. No account was created and no credential was read.
 
-- Transaction-scoped Preview database test.
-- Not a live HTTP duplicate test.
-- Not persisted audit evidence.
+This does not prove the application returns HTTP 403 `You do not have permission for this action.`
 
-### Gate 11 — Preview SQL installation and function/ACL evidence
+Blocker: one legitimate reviewer session that already exists, plus a separate authorization for one `POST`. Creating an account is not authorized.
 
-| | Classification |
-|---|---|
-| Before | NOT RUN as a recorded current-HEAD catalog comparison. The comparison was UNVERIFIED in the repository documents. |
-| After | **PASS — Preview installation and read-only catalog verification** |
+## Gate 4 — Retain rejection
 
-The already-reviewed Preview session established:
+**Classification: NOT RUN on the current deployment.**
 
-- Drafts 001 and 002 were installed together in one transaction on Preview project `nbeslngnrsagarosuaab`.
-- The installed bytes came from the reviewed Git blobs at commit `e392b835c8d43550c6eb2245d60a1b581724ea66`.
-- Post-install catalog verification confirmed the move-only function body, wrapper behavior, function ownership and security settings, execute grants, and provenance constraint.
-- The authorized synthetic transaction test exercised the installed correction functions.
+Evidence: `docs/TEJAS-PR138-PREVIEW-TEST4-RETAIN-PASS.md` records **PASS** only for deployment `dpl_CFtVWb6vnMsD9ZYszGoLMaQS8uzq` at commit `0f1bacccacef2672bbad2e4b7e50e1f4b0346e3a`. That request returned HTTP 400, `Retain mode is disabled. Stream corrections must move the verified payment.`, and did not reach `applyStreamCorrection`. Source comparison found no difference in `app/api/learn/staff/stream-correction/route.ts`, `lib/registration/learn-staff-mutate.ts`, `lib/registration/learn-staff-auth.ts`, or `lib/registration/http.ts` between that commit and `e392b83`.
 
-Qualifications:
+The older PASS is historical. It does not prove the current deployment. The deployments have different ids. Deployment Protection and environment settings were not compared. Source identity is not a current-deployment HTTP PASS.
 
-- Preview only. No Production installation or access.
-- Draft 003 remains held and uninstalled. `docs/TEJAS-PR138-PREVIEW-CLEANUP-IDENTITY.md` and `docs/TEJAS-PR138-NON-JWT-SERVER-KEY.md` still say the cleanup draft is not installed.
-- The migration ledger was inaccessible to the read-only role.
-- The registration RPC was verified after installation and matched the draft. Its previous full body was not saved, so a line-level before/after comparison remains **UNVERIFIED**.
-- This PASS does not mean the database release or the cleanup workflow is complete.
+Blocker: an Owner decision that the identical route files make a repeat unnecessary, or one new Owner-session retain request on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`. The repeat is not authorized.
 
-## Unchanged gates
+## Gate 5 — Duplicate correction rejection
 
-| Gate | Status | Evidence |
-|---|---|---|
-| 2. Unauthenticated application rejection | INCONCLUSIVE | `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. Vercel Deployment Protection answered. The application was not reached. |
-| 3. Non-owner rejection | BLOCKED | Same HTTP record. Request not sent. No reviewer session was available. |
-| 4. Retain rejection on the current deployment | NOT RUN | PASS only for `dpl_CFtVWb6vnMsD9ZYszGoLMaQS8uzq` at `0f1bacccacef2672bbad2e4b7e50e1f4b0346e3a`, in `docs/TEJAS-PR138-PREVIEW-TEST4-RETAIN-PASS.md`. That PASS does not transfer to `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`. |
-| 6. RPC failure fail-closed | NOT RUN | Local mocks are not live fault injection. |
-| 7. RPC timeout fail-closed | NOT RUN | No live timeout was run. |
-| 8. Audit logging and UTR masking | NOT RUN for persisted Preview evidence | Local B4 in the master report is not a persisted audit row. Gate 5 is not persisted audit evidence. |
-| 9. Cleanup identity and rollback proof | BLOCKED | Local disposable proof only. Preview cleanup install was not run. |
-| 10. Owner-session correction HTTP | NOT RUN | No Owner-session correction request was sent. |
-| 12. Draft 003 | BLOCKED | Held and uninstalled. |
-| 13. CI and deployment identity | PASS for completed checks and the recorded deployment only | Skipped `backup` and `Supabase Preview` are not PASS. |
-| 14. Branch and release-safety settings | PASS for the committed branch | HEAD is the expected commit. `vercel.json` keeps `git.deploymentEnabled.main` false. `staff.ts` is outside the branch diff. Uncommitted documentation is not part of HEAD. |
-| 15. PR description B1–B5 | BLOCKED | The PR body still requires isolated disposable Preview B1–B5 execution and cleanup. Local B1–B5 do not satisfy that sentence. Gates 1 and 5 above do not close it, because they are not persisted and are not live HTTP. |
+**Classification: PASS — Preview synthetic transaction only.**
 
-## Hold
+Evidence: the same rolled-back transaction. A second correction attempt against the same source was rejected with `the selected source payment is not verified`. The grant count stayed exactly one. Post-rollback read-only checks found no synthetic records.
 
-MERGE HOLD remains. The open items include the inconclusive unauthenticated HTTP result, the blocked non-owner HTTP result, the unrun Owner-session correction HTTP, retain on the current deployment, live RPC failure and timeout, persisted audit masking, Draft 003, and the PR description's B1–B5 requirement.
+This does not prove a live HTTP duplicate test or a persisted audit row.
+
+Blocker for any broader claim: a new persisted or HTTP test. It is not authorized. The transaction must not be repeated.
+
+## Gate 6 — RPC failure fail-closed
+
+**Classification: NOT RUN.**
+
+Evidence: local automated tests in `lib/portal/staff-stream-correction.test.ts`. A replaced `fetch` returns PostgREST `PGRST202`, and `remoteApplyStreamCorrection` throws `PortalUnavailable`. `supabaseRest` and the correction route map that condition toward HTTP 503. The mock uses hostname `exampleproject.supabase.co`.
+
+This does not prove live Preview fault injection. The missing-RPC test does not assert the route response and does not count database rows. There is no database in that test.
+
+Blocker: an isolated live failure on a target other than shared Preview or Production. That authorization does not exist. Shared Preview must not be the fault target.
+
+## Gate 7 — RPC timeout fail-closed
+
+**Classification: NOT RUN.**
+
+Evidence: the local test `mocked RPC fetch timeout becomes PortalUnavailable and the correction route returns HTTP 503`. The mock throws `TimeoutError`. The route returns HTTP 503, `The correction is temporarily unavailable.` The test records one RPC `POST` and no entitlement or audit URL. `AbortSignal.timeout(20000)` in `supabaseRest` is the timeout seam.
+
+This does not prove a live Preview timeout or that Preview rows stayed unchanged. The mock never opens a database.
+
+Blocker: the same isolated fault-target authorization as Gate 6. It does not exist.
+
+## Gate 8 — Audit logging and UTR masking
+
+**Classification: NOT RUN for a persisted Preview audit row.**
+
+Evidence: source and local tests only. `maskPaymentReference` in `lib/portal/stream-correction-reference.ts` stores a masked form. The file-store audit write in `applyStreamCorrection` and the audit insert in `supabase/held-migrations/20261204000100_tejas_learn_correct_stream_DRAFT.sql` put `sourceReferenceMasked` in the audit payload, not the raw reference. The local file-store test expects `••••5621` and expects the fixture reference to be absent from the serialized audit object. Gate 11 confirmed the installed move-only function body. It did not record a separate mask-field excerpt, and the rolled-back transaction left no synthetic audit row.
+
+This does not prove a persisted Preview audit observation. The source entitlement may still keep its original reference as payment history. That is not the audit payload.
+
+Blocker: a persisted Preview audit row showing the masked reference and no full UTR, then cleanup. Creating that row is not authorized.
+
+## Gate 9 — Cleanup identity and rollback proof
+
+**Classification: BLOCKED.**
+
+Evidence: `docs/TEJAS-PR138-PREVIEW-CLEANUP-IDENTITY.md` records the local disposable PostgreSQL proof. Shared Preview installation was not run. The Gate 1 absence check shows the rolled-back synthetic correction left no synthetic rows. That absence check is not a Draft 003 execution.
+
+This does not prove Preview cleanup installation or execution.
+
+Blocker: a named Owner approval to apply Draft 003, after the Gate 12 identity prerequisite is met. Neither is authorized.
+
+## Gate 10 — Owner-session correction HTTP
+
+**Classification: NOT RUN.**
+
+Evidence: `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. No Owner-session correction request was sent. An older login comment on a different deployment is not a correction request. Gate 1 is the database evidence for one rolled-back move.
+
+This does not prove the current deployment's correction route under an Owner session.
+
+Blocker: a separate authorization for one Owner-session `POST` on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, plus cleanup if the request persisted. It is not authorized. Gate 1 does not close this HTTP gate.
+
+## Gate 11 — Preview SQL installation and function/ACL evidence
+
+**Classification: PASS — Preview installation and read-only catalog verification, with limits.**
+
+Evidence: the already-reviewed Preview session. Drafts 001 and 002 were installed together in one transaction on `nbeslngnrsagarosuaab`. The installed bytes came from the reviewed Git blobs at `e392b835c8d43550c6eb2245d60a1b581724ea66`. Post-install catalog verification confirmed the move-only function body, wrapper behavior, function ownership and security settings, execute grants, and provenance constraint. The synthetic transaction exercised the installed correction functions inside one Preview transaction, which was rolled back; no correction records persisted.
+
+This does not prove Production installation. Draft 003 was not part of the install. The migration ledger was inaccessible to the read-only role. The registration RPC matched the draft after installation, but its previous full body was not saved, so the line-level before/after comparison remains **UNVERIFIED**. This PASS does not complete the database release or the cleanup workflow.
+
+Blocker for the two limits: the old registration body cannot be reconstructed. A ledger read would require a separate read-only authorization for a role that can see it. No further install is authorized.
+
+## Gate 12 — Draft 003
+
+**Classification: BLOCKED.**
+
+Evidence: `supabase/held-migrations/20261205000100_tejas_learn_preview_synthetic_cleanup_DRAFT.sql` is held. `tejas_learn_preview_service_identity` reads `request.jwt.claims` and continues only when `ref` is `nbeslngnrsagarosuaab` and `role` is `service_role`. The function does not verify a signature and does not load a signing key. `docs/TEJAS-PR138-NON-JWT-SERVER-KEY.md` and `docs/TEJAS-PR138-IDENTITY-CHECK-CLOSED.md` record the one-time result `not-jwt`, with `ref=null` and `role=null`, because the selected server value was not a three-part JWT. Which environment name was selected was not recorded. No credential was read for this closure record.
+
+This does not prove a signature-verified Preview `service_role` JWT. A check that neither reads nor transmits the credential cannot prove the `ref`.
+
+Blocker: that identity proof, and a named Owner approval to apply the draft on Preview. Draft 003 remains held and uninstalled.
+
+## Gate 13 — CI and deployment identity
+
+**Classification: PASS for the completed checks and the recorded application deployment only.**
+
+Evidence: for commit `e392b83`, `validate` and `guard` succeeded, `Vercel` succeeded with deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, and `Vercel Preview Comments` succeeded. `backup` and `Supabase Preview` were skipped. Skipped checks are not PASS. The comments check does not prove application behavior. CI for the unpushed documentation commit `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` has not run.
+
+This does not prove the skipped checks or CI for the documentation commit.
+
+Blocker for publishing the documentation commit: a separate push approval. A push would not close the product gates.
+
+## Gate 14 — Branch and release-safety settings
+
+**Classification: PASS.**
+
+Evidence: `lib/registration/staff.ts` is outside the branch diff. `vercel.json` keeps `git.deploymentEnabled.main` set to false. The documentation commit does not change either file.
+
+This does not prove the open product gates. It proves those two safety settings remain in place.
+
+No remaining blocker for this gate.
+
+## Gate 15 — PR B1–B5 release sentence
+
+**Classification: HOLD.**
+
+Evidence: the PR body says the PR must not merge until isolated disposable Preview B1–B5 execution and cleanup are completed and reviewed. Gates 1 and 5 are transaction-scoped and were rolled back. They do not satisfy the remaining live HTTP gates, the persisted-audit gate, or Preview cleanup. Local B1–B5 in the master report are a different evidence class.
+
+**MERGE HOLD remains in force.** PR #138 remains open and unmerged.
+
+Blocker: the unmet HTTP, persisted-audit, and cleanup requirements above. Editing the PR description is a separate authorization and is not part of this record.
+
+## Closure limits
+
+The following actions are not authorized: another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, a commit, or a push.
+
+Safe work that would not change these classifications is limited to reading the existing records. Re-running the local fetch mocks would remain local evidence. It would not move Gates 6 or 7 to PASS.

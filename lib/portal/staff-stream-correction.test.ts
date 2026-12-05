@@ -123,6 +123,15 @@ test("CORR reference, masking, move-only capacity and reason helpers follow the 
   assert.equal(isCorrectionReference("UTR111122223333"), false);
   assert.equal(maskPaymentReference("ABCD123456"), "••••3456");
   assert.equal(maskPaymentReference(reference), "CORR-••••");
+  assert.equal(maskPaymentReference("AB12"), "••••");
+  assert.equal(maskPaymentReference("UTR111122223333"), "••••3333");
+  for (const sourceReference of ["AB12", "UTR111122223333", reference]) {
+    const audit = JSON.stringify({
+      action: "correct-stream",
+      after: { sourceReferenceMasked: maskPaymentReference(sourceReference) },
+    });
+    assert.equal(audit.includes(sourceReference), false);
+  }
   for (const [amount, expected] of [[0, 0], [1, 0], [48, 0], [48.99, 0], [49, 1], [98, 1]] as const) {
     assert.equal(correctionCapacityUnits(amount), expected, `₹${amount} capacity`);
   }
@@ -419,6 +428,222 @@ test("mocked RPC fetch timeout becomes PortalUnavailable and the correction rout
   }
 });
 
+const LOCAL_REVIEWER_ID = "11111111-1111-4111-8111-111111111111";
+
+function localCorrectionRequest(body: unknown, cookie?: string): Request {
+  const headers: Record<string, string> = {
+    host: "localhost",
+    origin: "http://localhost",
+    "content-type": "application/json",
+  };
+  if (cookie) headers.cookie = cookie;
+  return new Request("http://localhost/api/learn/staff/stream-correction", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  });
+}
+
+async function withIsolatedFetch(
+  impl: typeof fetch,
+  work: () => Promise<void>,
+): Promise<void> {
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    token: process.env.TEJAS_ADMIN_TOKEN,
+    store: process.env.TEJAS_PORTAL_STORE,
+    vercel: process.env.VERCEL,
+    fetch: globalThis.fetch,
+  };
+  process.env.SUPABASE_URL = "https://exampleproject.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "s".repeat(24);
+  process.env.TEJAS_ADMIN_TOKEN = "local-route-test-token";
+  delete process.env.TEJAS_PORTAL_STORE;
+  delete process.env.VERCEL;
+  setLearnStaffRedisForTests(null);
+  resetRateLimitBucketsForTests();
+  globalThis.fetch = impl;
+  try {
+    await work();
+  } finally {
+    globalThis.fetch = previous.fetch;
+    setLearnStaffRedisForTests(undefined);
+    if (previous.url === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previous.url;
+    if (previous.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.key;
+    if (previous.token === undefined) delete process.env.TEJAS_ADMIN_TOKEN;
+    else process.env.TEJAS_ADMIN_TOKEN = previous.token;
+    if (previous.store === undefined) delete process.env.TEJAS_PORTAL_STORE;
+    else process.env.TEJAS_PORTAL_STORE = previous.store;
+    if (previous.vercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = previous.vercel;
+  }
+}
+
+test("local route rejects a missing staff session before any correction request", async () => {
+  const calls: string[] = [];
+  await withIsolatedFetch(async (input) => {
+    calls.push(String(input));
+    throw new Error("unauthenticated correction must not call fetch");
+  }, async () => {
+    const { POST } = await import("@/app/api/learn/staff/stream-correction/route");
+    const response = await POST(localCorrectionRequest({ role: "owner" }));
+    assert.equal(response.status, 401);
+    assert.deepEqual(await response.json(), { ok: false, error: "Staff sign-in is required." });
+    assert.equal(calls.length, 0);
+  });
+});
+
+test("local route rejects a reviewer before any correction request", async () => {
+  const calls: string[] = [];
+  await withIsolatedFetch(async (input) => {
+    const url = String(input);
+    calls.push(url);
+    assert.equal(new URL(url).hostname, "exampleproject.supabase.co");
+    if (url.includes("/rest/v1/tejas_staff_sessions")) {
+      return new Response(JSON.stringify([{ session_version: 4 }]), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    if (url.includes("/rest/v1/tejas_learn_staff")) {
+      return new Response(
+        JSON.stringify([{ id: LOCAL_REVIEWER_ID, email: "reviewer@example.test", role_name: "reviewer", active: true }]),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    }
+    throw new Error("reviewer rejection must not continue into correction storage");
+  }, async () => {
+    const { POST } = await import("@/app/api/learn/staff/stream-correction/route");
+    const response = await POST(
+      localCorrectionRequest(
+        {
+          studentId: "65000000-0000-4000-8000-000000000001",
+          sourceEntitlementId: "65100000-0000-4000-8000-000000000001",
+          newStreamId: "english",
+          newClassLevel: 7,
+          keepOriginal: false,
+          reason: "A reviewer cannot move a payment.",
+          role: "owner",
+        },
+        `tejas_staff=${createSessionValue(LOCAL_REVIEWER_ID, 4)}`,
+      ),
+    );
+    assert.equal(response.status, 403);
+    assert.deepEqual(await response.json(), { ok: false, error: "You do not have permission for this action." });
+    assert.equal(calls.some((url) => url.includes("/rest/v1/rpc/") || url.includes("tejas_learn_entitlements") || url.includes("tejas_learn_audit")), false);
+  });
+});
+
+test("local route rejects retain before any correction RPC or storage request", async () => {
+  const calls: string[] = [];
+  await withIsolatedFetch(async (input) => {
+    const url = String(input);
+    calls.push(url);
+    assert.equal(new URL(url).hostname, "exampleproject.supabase.co");
+    if (url.includes("/rest/v1/tejas_staff_sessions")) {
+      return new Response(JSON.stringify([{ session_version: 3 }]), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    throw new Error("retain rejection must not read or write correction records");
+  }, async () => {
+    const { POST } = await import("@/app/api/learn/staff/stream-correction/route");
+    const cookie = `tejas_staff=${createSessionValue(STAFF_RECOVERY_SUBJECT, 3)}`;
+    for (const keepOriginal of [true, undefined]) {
+      const response = await POST(
+        localCorrectionRequest(
+          {
+            studentId: "65000000-0000-4000-8000-000000000001",
+            sourceEntitlementId: "65100000-0000-4000-8000-000000000001",
+            newStreamId: "english",
+            newClassLevel: 7,
+            ...(keepOriginal === undefined ? {} : { keepOriginal }),
+            reason: "Retain must stop before the correction is saved.",
+          },
+          cookie,
+        ),
+      );
+      assert.equal(response.status, 400);
+      assert.deepEqual(await response.json(), {
+        ok: false,
+        error: "Retain mode is disabled. Stream corrections must move the verified payment.",
+      });
+    }
+    assert.equal(
+      calls.some((url) => url.includes("/rest/v1/rpc/") || url.includes("tejas_learn_entitlements") || url.includes("tejas_learn_audit") || url.includes("tejas_learn_students")),
+      false,
+    );
+  });
+});
+
+test("mocked missing correction RPC returns HTTP 503 without a second write", async () => {
+  const calls: { url: string; method: string }[] = [];
+  await withIsolatedFetch(async (input, init) => {
+    const url = String(input);
+    const method = (init?.method ?? "GET").toUpperCase();
+    assert.equal(new URL(url).hostname, "exampleproject.supabase.co");
+    calls.push({ url, method });
+    if (url.includes("/rest/v1/tejas_staff_sessions")) {
+      return new Response(JSON.stringify([{ session_version: 3 }]), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    if (url.includes("/rest/v1/tejas_learn_students")) {
+      return new Response(
+        JSON.stringify([{
+          id: "65000000-0000-4000-8000-000000000001",
+          full_name: "Failure Fixture",
+          parent_name: "Fixture Parent",
+          mobile: "9812345600",
+          email: "failure-fixture@example.test",
+          school_name: "Fixture School",
+          password_hash: "x",
+          password_salt: "y",
+          stream_id: "mathematics",
+          class_level: 7,
+          session_version: 1,
+          created_at: "2026-01-01T00:00:00.000Z",
+        }]),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    }
+    if (url.includes("/rest/v1/rpc/tejas_learn_correct_stream_move_only")) {
+      return new Response(JSON.stringify({ code: "PGRST202", message: "function not found" }), {
+        status: 404,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    throw new Error("missing RPC must not use another storage path");
+  }, async () => {
+    const { POST } = await import("@/app/api/learn/staff/stream-correction/route");
+    const response = await POST(
+      localCorrectionRequest(
+        {
+          studentId: "65000000-0000-4000-8000-000000000001",
+          sourceEntitlementId: "65100000-0000-4000-8000-000000000001",
+          newStreamId: "english",
+          newClassLevel: 7,
+          keepOriginal: false,
+          reason: "Owner confirmed the corrected stream with the parent.",
+        },
+        `tejas_staff=${createSessionValue(STAFF_RECOVERY_SUBJECT, 3)}`,
+      ),
+    );
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { ok: false, error: "The correction is temporarily unavailable." });
+    const rpcCalls = calls.filter((call) => call.url.includes("/rest/v1/rpc/tejas_learn_correct_stream_move_only"));
+    assert.equal(rpcCalls.length, 1);
+    assert.equal(rpcCalls[0]?.method, "POST");
+    assert.equal(calls.some((call) => call.url.includes("tejas_learn_entitlements") || call.url.includes("tejas_learn_audit")), false);
+    assert.equal(calls.filter((call) => call.method !== "GET" && !call.url.includes("tejas_learn_correct_stream_move_only")).length, 0);
+  });
+});
+
 async function withPortalFile<T>(work: (dir: string) => Promise<T>): Promise<T> {
   const dir = await mkdtemp(path.join(os.tmpdir(), "tejas-correction-"));
   const previous = {
@@ -572,6 +797,33 @@ test("move mode: only the source book is superseded; history stays auditable", a
     assert.equal(audit.after.consumedUnitsAfter, 1);
     assert.equal(audit.after.sourceReferenceMasked, "••••5621");
     assert.equal(JSON.stringify(audit).includes("UTR9812345621"), false);
+    const stored = JSON.parse(raw) as {
+      entitlements: { studentId: string; status: string; bookId: string }[];
+      audit: { action: string }[];
+    };
+    const rows = stored.entitlements.filter((item) => item.studentId === student.id);
+    assert.equal(rows.filter((item) => item.status === "verified" && item.bookId === "eng-class-07").length, 1);
+    assert.equal(rows.filter((item) => item.status === "superseded" && item.bookId === "mat-class-07").length, 1);
+    assert.equal(stored.audit.filter((item) => item.action === "correct-stream").length, 1);
+
+    const duplicate = await applyStreamCorrection({
+      actor: "owner",
+      studentId: student.id,
+      sourceEntitlementId,
+      newStreamId: "technology",
+      keepOriginal: false,
+      reason: "The same source payment cannot authorize a second move.",
+    });
+    assert.equal(duplicate.ok, false);
+    const afterDuplicate = JSON.parse(await readFile(path.join(dir, "portal.json"), "utf8")) as {
+      entitlements: { studentId: string; status: string }[];
+      audit: { action: string }[];
+    };
+    assert.equal(
+      afterDuplicate.entitlements.filter((item) => item.studentId === student.id && item.status === "verified").length,
+      1,
+    );
+    assert.equal(afterDuplicate.audit.filter((item) => item.action === "correct-stream").length, 1);
 
     const correctionGrant = detail?.entitlements.find((item) => item.bookId === "eng-class-07");
     assert.ok(correctionGrant);

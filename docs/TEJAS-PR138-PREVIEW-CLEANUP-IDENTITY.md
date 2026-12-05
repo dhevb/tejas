@@ -80,6 +80,8 @@ Before any delete, the function locks the exact student, requires the recorded e
 | 7 RPC timeout | BLOCKED | Not injected on the shared Preview database. |
 | 8 Audit and UTR masking | BLOCKED | Requires the Test 1 fixture. Full references were not read. |
 
+The table above stays the cleanup-identity record. It is not a live HTTP pass. The 6 December 2026 live Preview HTTP gates are in `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. Unauthenticated is INCONCLUSIVE, not PASS, because Vercel Deployment Protection answered before the application. Non-owner was not sent and is BLOCKED, not PASS. Those two results are separate from local automated tests and from Preview database synthetic transaction tests.
+
 ## Not done
 
 The draft was not applied to Preview or Production. No synthetic fixture was created on either Supabase project. No production deployment, environment change, or pull-request merge was performed. `vercel.json` still has `git.deploymentEnabled.main` set to false.

@@ -6,7 +6,7 @@ PR: https://github.com/dhevb/tejas/pull/138
 Branch: `phase65-enforce-move-only`
 HEAD: `e392b835c8d43550c6eb2245d60a1b581724ea66`
 
-This record does not replace earlier reports. Those files stay as historical evidence. It records only the two authorized live Preview HTTP attempts on 6 December 2026. Neither attempt is PASS.
+This record does not replace earlier reports. Those files stay as historical evidence. It records the authorized live Preview HTTP attempts on 6 December 2026. The first unauthenticated attempt is INCONCLUSIVE. A later single unauthenticated attempt reached the application route and is PASS for Gate 2 only. The non-owner attempt was not sent and remains BLOCKED. Owner-session correction HTTP remains BLOCKED / NOT RUN.
 
 Earlier snapshots that remain unchanged:
 
@@ -23,7 +23,7 @@ These classes are separate. A result in one class is not a result in another.
 |---|---|
 | Local automated tests | Left in the earlier reports. Not treated as live Preview HTTP passes. |
 | Preview database synthetic transaction tests | Not established by these HTTP requests. This file does not mark that class PASS or FAIL. |
-| Live Preview HTTP tests | Recorded below. Unauthenticated is INCONCLUSIVE. Non-owner is BLOCKED. Owner-session correction HTTP remains BLOCKED / NOT RUN. |
+| Live Preview HTTP tests | Recorded below. The first unauthenticated attempt is INCONCLUSIVE. The later application-level unauthenticated attempt is PASS for Gate 2 only. Non-owner is BLOCKED. Owner-session correction HTTP remains BLOCKED / NOT RUN. |
 
 ## Deployment verified before the request
 
@@ -54,7 +54,37 @@ Result: **INCONCLUSIVE, NOT PASS**
 | Vercel Deployment Protection | Intercepted the request |
 | Bypass, share link, alternate URL, or retry | None |
 
-The response JSON was the Vercel protection body. It was not the application body `{ ok: false, error: "Staff sign-in is required." }`.
+The response JSON was the Vercel protection body. It was not the application body `{ ok: false, error: "Staff sign-in is required." }`. That result stays INCONCLUSIVE. It is not the Gate 2 PASS below.
+
+## Later authorized request — unauthenticated application response
+
+Result: **PASS — application-level authentication rejection. Gate 2 only.**
+
+Target deployment: `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, URL `https://tejas-3q0w3lirz-dhe-projects.vercel.app`, commit `e392b835c8d43550c6eb2245d60a1b581724ea66`, route `POST /api/learn/staff/stream-correction`.
+
+| Fact | Result |
+|---|---|
+| Request count | Exactly one. No retry and no second request. |
+| Body | `{}` |
+| Sent header | `Content-Type: application/json` only |
+| Cookie, staff session, Authorization header, forged role | None |
+| HTTP status | `401 Unauthorized` |
+| Response body | `{"ok":false,"error":"Staff sign-in is required."}` |
+| `X-Matched-Path` | `/api/learn/staff/stream-correction` |
+| Application reached | YES. The response came from the application route, not the Vercel Deployment Protection screen. |
+| Database, credential, Git, or pull-request action during this request | None |
+
+This PASS does not prove non-owner rejection, Owner-session behavior, retain rejection, or any other gate.
+
+### Protection-override revocation
+
+After that request, revocation was attempted for three identifiers:
+
+1. Deployment ID `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`
+2. Deployment hostname `tejas-3q0w3lirz-dhe-projects.vercel.app`
+3. Branch alias `tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app`
+
+Each attempt returned Vercel API error 400 `exception_not_found`: "Alias does not have a Deployment Protection Exception to revoke." Revocation is not positively confirmed. Vercel reported no exception to revoke for the attempted identifiers. This record does not claim a successful revoke. Project-wide SSO and Deployment Protection settings were not changed. No further override or shareable bypass link was created.
 
 ## Test 2 — Non-owner
 
@@ -79,7 +109,8 @@ The 6 December authorization covered one unauthenticated POST and, only if a rev
 
 ## Safety of the HTTP attempts
 
-- Total POST attempts: 1.
+- First authorization: 1 POST. Later Gate 2 authorization: exactly 1 POST. No retries.
+- Recorded live POST count in this file: 2.
 - No database read or write.
 - No correction RPC call.
 - No fixture creation or cleanup.
@@ -93,9 +124,9 @@ The 6 December authorization covered one unauthenticated POST and, only if a rev
 
 This file does not complete the release checklist. B1–B5 in `docs/TEJAS-MASTER-EXECUTION-FINAL-REPORT.md` are unchanged and are not converted into live HTTP passes.
 
-Still not PASS on live Preview HTTP:
+Live Preview HTTP status:
 
-- Unauthenticated application rejection: INCONCLUSIVE.
+- Unauthenticated application rejection: PASS for the later single request only. The first attempt remains INCONCLUSIVE.
 - Non-owner rejection: BLOCKED.
 - Owner-session correction: BLOCKED / NOT RUN.
 - Duplicate correction, RPC failure, RPC timeout, and audit/UTR masking were not exercised by these requests.

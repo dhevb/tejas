@@ -15,8 +15,8 @@ This is the final evidence-based release-gate status record for the fifteen rele
 | Remote application commit | `e392b835c8d43550c6eb2245d60a1b581724ea66` (`e392b83`) |
 | Preview deployment | `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` |
 | Preview Supabase project | `nbeslngnrsagarosuaab` |
-| Local commits | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only |
-| Push state | All three local commits are unpushed. The remote application commit remains `e392b83`. |
+| Local commits | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only; `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f` audit evidence correction |
+| Push state | Those four commits were unpushed when this record was written: `origin/phase65-enforce-move-only...HEAD` was 0 behind and 4 ahead. This Gate 2 evidence update is a further local documentation commit and is not pushed. The remote application commit remains `e392b83`. |
 | Production | No Production SQL, RPC, data operation, deployment, promotion, or alias change is authorized. |
 
 No further live HTTP request, Preview write, fault injection, Draft 003 installation, credential inspection, or Vercel setting change is authorized.
@@ -55,13 +55,17 @@ Blocker for any broader claim: a new Owner-session HTTP request, or a persisted 
 
 ## Gate 2 — Unauthenticated application rejection
 
-**Classification: INCONCLUSIVE.**
+**Classification: PASS — application-level authentication rejection verified by exactly one live Preview request.**
 
-Evidence: `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. One unauthenticated `POST` with body `{}` and no credentials was sent to `/api/learn/staff/stream-correction` on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`. HTTP 401 was `Protected by Vercel Authentication` / `Protected deployment`, with Vercel Authentication enabled. The body was protection JSON, not the application message `Staff sign-in is required.`
+Evidence: `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. An earlier unauthenticated `POST` with body `{}` on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` returned Vercel protection JSON, `Protected by Vercel Authentication` / `Protected deployment`. That attempt remains **INCONCLUSIVE** and is not this PASS.
 
-This does not prove the application route rejected a missing session. Vercel Deployment Protection answered first.
+The Owner then authorized one new unauthenticated `POST` to `https://tejas-3q0w3lirz-dhe-projects.vercel.app/api/learn/staff/stream-correction` on deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, commit `e392b835c8d43550c6eb2245d60a1b581724ea66`. Body `{}`. Sent header `Content-Type: application/json` only. No cookie, staff session, Authorization header, or forged role. No retry or second request. HTTP `401 Unauthorized`. Body `{"ok":false,"error":"Staff sign-in is required."}`. `X-Matched-Path: /api/learn/staff/stream-correction`. The response came from the application route, not the Vercel Deployment Protection screen. No database, credential, Git, or pull-request action was part of this HTTP test.
 
-Blocker: the application 401. Closing it requires the Owner to turn off Deployment Protection on that Preview deployment and to authorize one new unauthenticated `POST`. No bypass, share link, or alternate URL is authorized. The two-request HTTP authorization is exhausted.
+This does not prove non-owner rejection, Owner-session behavior, or any other gate.
+
+After the request, revocation was attempted for deployment ID `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, hostname `tejas-3q0w3lirz-dhe-projects.vercel.app`, and branch alias `tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app`. Each attempt returned Vercel API error 400 `exception_not_found`: "Alias does not have a Deployment Protection Exception to revoke." Revocation is not positively confirmed. Vercel reported no exception to revoke for those identifiers. This record does not claim a successful revoke. Project-wide SSO and Deployment Protection settings were not changed. No further override or shareable bypass link was created.
+
+Blocker for the application 401: none. Protection-override revocation remains unconfirmed.
 
 ## Gate 3 — Non-owner rejection
 
@@ -167,9 +171,9 @@ Blocker: that identity proof, and a named Owner approval to apply the draft on P
 
 **Classification: PASS for the completed checks and the recorded application deployment only.**
 
-Evidence: for commit `e392b83`, `validate` and `guard` succeeded, `Vercel` succeeded with deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, and `Vercel Preview Comments` succeeded. `backup` and `Supabase Preview` were skipped. Skipped checks are not PASS. The comments check does not prove application behavior. CI for the unpushed documentation commit `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` has not run.
+Evidence: for commit `e392b83`, `validate` and `guard` succeeded, `Vercel` succeeded with deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, and `Vercel Preview Comments` succeeded. `backup` and `Supabase Preview` were skipped. Skipped checks are not PASS. The comments check does not prove application behavior. CI has not run for the four unpushed local commits `e9711010eb8948b6f3dba3dc8dd0e8a448f30043`, `67092c947a836133a1ff78ac39a63cd3b4cf3765`, `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e`, and `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f`, or for this further documentation commit.
 
-This does not prove the skipped checks or CI for the documentation commit.
+This does not prove the skipped checks or CI for those unpushed commits.
 
 Blocker for publishing the documentation commit: a separate push approval. A push would not close the product gates.
 
@@ -187,7 +191,7 @@ No remaining blocker for this gate.
 
 **Classification: HOLD.**
 
-Evidence: the PR body says the PR must not merge until isolated disposable Preview B1–B5 execution and cleanup are completed and reviewed. Gates 1 and 5 are transaction-scoped and were rolled back. They do not satisfy the remaining live HTTP gates, the persisted-audit gate, or Preview cleanup. Local B1–B5 in the master report are a different evidence class.
+Evidence: the PR body says the PR must not merge until isolated disposable Preview B1–B5 execution and cleanup are completed and reviewed. Gates 1 and 5 are transaction-scoped and were rolled back. Gate 2 PASS is only the application-level unauthenticated 401. It does not satisfy non-owner rejection, Owner-session correction, the persisted-audit gate, or Preview cleanup. Local B1–B5 in the master report are a different evidence class.
 
 **MERGE HOLD remains in force.** PR #138 remains open and unmerged.
 
@@ -195,6 +199,6 @@ Blocker: the unmet HTTP, persisted-audit, and cleanup requirements above. Editin
 
 ## Closure limits
 
-The following actions are not authorized: another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, a commit, or a push.
+This Gate 2 documentation record is the authorized local commit. A push is not part of that authorization. Further actions that are not authorized: another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a push.
 
 Safe work that would not change these classifications is limited to reading the existing records. Re-running the local fetch mocks would remain local evidence. It would not move Gates 6 or 7 to PASS.

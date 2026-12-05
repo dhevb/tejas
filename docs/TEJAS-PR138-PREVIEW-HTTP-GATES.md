@@ -4,7 +4,7 @@ Date: 6 December 2026
 Repository: `dhevb/tejas`
 PR: https://github.com/dhevb/tejas/pull/138
 Branch: `phase65-enforce-move-only`
-HEAD: `e392b835c8d43550c6eb2245d60a1b581724ea66`
+Deployment commit: `e392b835c8d43550c6eb2245d60a1b581724ea66`
 
 This record does not replace earlier reports. Those files stay as historical evidence. It records the authorized live Preview HTTP attempts on 6 December 2026. The first unauthenticated attempt is INCONCLUSIVE. A later single unauthenticated attempt reached the application route and is PASS for Gate 2 only. The non-owner attempt was not sent and remains BLOCKED. Owner-session correction HTTP remains BLOCKED / NOT RUN.
 

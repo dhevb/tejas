@@ -80,7 +80,7 @@ Before any delete, the function locks the exact student, requires the recorded e
 | 7 RPC timeout | BLOCKED | Not injected on the shared Preview database. |
 | 8 Audit and UTR masking | BLOCKED | Requires the Test 1 fixture. Full references were not read. |
 
-The table above stays the cleanup-identity record. It is not a live HTTP pass. The 6 December 2026 live Preview HTTP gates are in `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. Unauthenticated is INCONCLUSIVE, not PASS, because Vercel Deployment Protection answered before the application. Non-owner was not sent and is BLOCKED, not PASS. Those two results are separate from local automated tests and from Preview database synthetic transaction tests.
+The table above is the historical cleanup-identity checklist and is not rewritten. Current classifications are in `docs/TEJAS-PR138-RELEASE-GATE-AUDIT.md`. The first unauthenticated POST remains INCONCLUSIVE because Vercel Deployment Protection answered. A later single unauthenticated POST is PASS for Gate 2 only: HTTP 401 `Staff sign-in is required.` Gates 1 and 5 later passed inside one rolled-back Preview transaction. That transaction is not Preview cleanup and does not execute Draft 003. Non-owner remains BLOCKED. Gate 4 PASS remains the older deployment named in the table.
 
 ## Not done
 

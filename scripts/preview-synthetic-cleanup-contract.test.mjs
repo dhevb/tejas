@@ -46,6 +46,18 @@ test("preview cleanup draft deletes only exact recorded rows in foreign-key orde
   assert.match(cleanup, /action_name = 'correct-stream'/);
 });
 
+test("preview cleanup draft is one local transaction and makes no external call", () => {
+  assert.match(draft, /^begin;$/m);
+  assert.equal(draft.trimEnd().endsWith("commit;"), true);
+  const functions = draft.slice(
+    draft.indexOf("create or replace function"),
+    draft.indexOf("revoke all on function"),
+  );
+  assert.doesNotMatch(functions, /\bcommit\b|\brollback\b/i);
+  assert.doesNotMatch(functions, /dblink|http_get|http_post|inet_|copy\s+program|lo_import|lo_export/i);
+  assert.doesNotMatch(functions, /jwt_secret|pgjwt|extensions\.verify/i);
+});
+
 test("preview cleanup draft revokes API roles and grants service_role only", () => {
   assert.match(draft, /revoke all on function public\.tejas_learn_preview_synthetic_cleanup\(uuid, uuid, uuid, uuid, text, text, text\) from public/i);
   assert.match(draft, /from anon/);

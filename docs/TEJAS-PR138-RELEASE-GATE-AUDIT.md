@@ -15,8 +15,8 @@ This is the final evidence-based release-gate status record for the fifteen rele
 | Remote application commit | `e392b835c8d43550c6eb2245d60a1b581724ea66` (`e392b83`) |
 | Preview deployment | `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` |
 | Preview Supabase project | `nbeslngnrsagarosuaab` |
-| Local commits | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only; `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f` audit evidence correction |
-| Push state | Those four commits were unpushed when this record was written: `origin/phase65-enforce-move-only...HEAD` was 0 behind and 4 ahead. This Gate 2 evidence update is a further local documentation commit and is not pushed. The remote application commit remains `e392b83`. |
+| Local commits | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only; `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f` audit evidence correction; `d6b14a6bfdfe73ba757f021a089aae0d83b015a0` Gate 2 application 401 |
+| Push state | The five commits above, together with this reconciliation, are the authorized publication on `phase65-enforce-move-only`. Before that push, the GitHub PR head was `e392b83`. CI for these documentation and test commits had not completed. |
 | Production | No Production SQL, RPC, data operation, deployment, promotion, or alias change is authorized. |
 
 No further live HTTP request, Preview write, fault injection, Draft 003 installation, credential inspection, or Vercel setting change is authorized.
@@ -171,7 +171,7 @@ Blocker: that identity proof, and a named Owner approval to apply the draft on P
 
 **Classification: PASS for the completed checks and the recorded application deployment only.**
 
-Evidence: for commit `e392b83`, `validate` and `guard` succeeded, `Vercel` succeeded with deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, and `Vercel Preview Comments` succeeded. `backup` and `Supabase Preview` were skipped. Skipped checks are not PASS. The comments check does not prove application behavior. CI has not run for the four unpushed local commits `e9711010eb8948b6f3dba3dc8dd0e8a448f30043`, `67092c947a836133a1ff78ac39a63cd3b4cf3765`, `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e`, and `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f`, or for this further documentation commit.
+Evidence: for commit `e392b83`, `validate` and `guard` succeeded, `Vercel` succeeded with deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, and `Vercel Preview Comments` succeeded. `backup` and `Supabase Preview` were skipped. Skipped checks are not PASS. The comments check does not prove application behavior. CI had not completed for `e9711010eb8948b6f3dba3dc8dd0e8a448f30043`, `67092c947a836133a1ff78ac39a63cd3b4cf3765`, `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e`, `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f`, or `d6b14a6bfdfe73ba757f021a089aae0d83b015a0` before this publication.
 
 This does not prove the skipped checks or CI for those unpushed commits.
 
@@ -195,10 +195,10 @@ Evidence: the PR body says the PR must not merge until isolated disposable Previ
 
 **MERGE HOLD remains in force.** PR #138 remains open and unmerged.
 
-Blocker: the unmet HTTP, persisted-audit, and cleanup requirements above. Editing the PR description is a separate authorization and is not part of this record.
+Blocker: the unmet HTTP, persisted-audit, and cleanup requirements above. The GitHub PR description's Gate 2 sentence is corrected to PASS for the single application-level 401 only. That correction does not close any other gate.
 
 ## Closure limits
 
-This Gate 2 documentation record is the authorized local commit. A push is not part of that authorization. Further actions that are not authorized: another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a push.
+This publication is the authorized push of the documentation and test record. It does not authorize another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
 
 Safe work that would not change these classifications is limited to reading the existing records. Re-running the local fetch mocks would remain local evidence. It would not move Gates 6 or 7 to PASS.

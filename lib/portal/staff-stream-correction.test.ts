@@ -815,14 +815,16 @@ test("move mode: only the source book is superseded; history stays auditable", a
       reason: "The same source payment cannot authorize a second move.",
     });
     assert.equal(duplicate.ok, false);
+    if (duplicate.ok) throw new Error("duplicate move unexpectedly succeeded");
+    assert.match(duplicate.error, /does not belong to this student/);
     const afterDuplicate = JSON.parse(await readFile(path.join(dir, "portal.json"), "utf8")) as {
-      entitlements: { studentId: string; status: string }[];
+      entitlements: { studentId: string; status: string; bookId: string }[];
       audit: { action: string }[];
     };
-    assert.equal(
-      afterDuplicate.entitlements.filter((item) => item.studentId === student.id && item.status === "verified").length,
-      1,
-    );
+    const afterRows = afterDuplicate.entitlements.filter((item) => item.studentId === student.id);
+    assert.equal(afterRows.filter((item) => item.status === "verified" && item.bookId === "eng-class-07").length, 1);
+    assert.equal(afterRows.filter((item) => item.status === "superseded" && item.bookId === "mat-class-07").length, 1);
+    assert.equal(afterRows.some((item) => item.bookId === "tech-class-07"), false);
     assert.equal(afterDuplicate.audit.filter((item) => item.action === "correct-stream").length, 1);
 
     const correctionGrant = detail?.entitlements.find((item) => item.bookId === "eng-class-07");

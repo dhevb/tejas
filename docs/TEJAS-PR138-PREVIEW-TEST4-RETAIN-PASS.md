@@ -52,7 +52,7 @@ Earlier local synthetic results in `docs/TEJAS-MASTER-EXECUTION-FINAL-REPORT.md`
 | 7 | RPC timeout fail-closed | Not authorized | Not run | Fault injection | An isolated timeout of the move-only correction path | Required if any synthetic row is created | No live timeout was run. Shared Preview must not be used as the fault target. | Yes |
 | 8 | Audit logging and UTR masking | Not authorized | Not run | Read-only inspection after an authorized mutation | Synthetic audit produced by an authorized Test 1 | Required with Test 1 | Depends on Test 1. The inspection must not record a full UTR, payment secret, or real student data. | Yes |
 
-The rows above are the 5 December 2026 audit. They are not rewritten. Live Preview HTTP results from 6 December 2026 are in `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. Unauthenticated is INCONCLUSIVE, not PASS. Non-owner was not sent and is BLOCKED, not PASS. The Owner-session correction HTTP test remains BLOCKED / NOT RUN. Those HTTP results are not local automated passes and not Preview database synthetic transaction passes. PR #138 remains on MERGE HOLD.
+The rows above are the 5 December 2026 audit. They are not rewritten. Current classifications are in `docs/TEJAS-PR138-RELEASE-GATE-AUDIT.md`. The first unauthenticated POST remains INCONCLUSIVE. A later single request is PASS for Gate 2 only and does not move this retain PASS onto deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`. Non-owner was not sent and remains BLOCKED. Owner-session correction HTTP remains NOT RUN. PR #138 remains on MERGE HOLD.
 
 ## Boundaries preserved
 

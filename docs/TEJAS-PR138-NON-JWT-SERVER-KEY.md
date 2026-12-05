@@ -36,16 +36,9 @@ No check in this investigation sent the key to Supabase. Acceptance by the Previ
 
 `GET /api/register/storage-status` is Owner-gated and can return `keyName` and `keyFormat` without the secret. It also calls `/auth/v1/health`, `/rest/v1/`, and `/auth/v1/admin/users`. That route was not called. A format-only read would not need those calls. A project-acceptance check would, and it was not performed.
 
-## Removal patch, not applied
+## Diagnostic removal
 
-The temporary diagnostic is still deployed and still in this branch. Remove these when a separate change is approved:
-
-- `app/api/learn/staff/preview-service-identity/route.ts`
-- `lib/portal/preview-service-identity.ts`
-- `lib/portal/preview-service-identity.test.ts`
-- the `lib/portal/preview-service-identity.test.ts` entry in the `package.json` test script
-
-Do not change `staff.ts`, authentication, rate limits, same-origin checks, or `vercel.json` as part of that removal.
+The temporary diagnostic files and their test-script entry were removed after the one-time check. The closure record is `docs/TEJAS-PR138-IDENTITY-CHECK-CLOSED.md`. An older Preview deployment may still be serving the route until that deployment is replaced; this branch no longer contains it.
 
 ## Decision
 

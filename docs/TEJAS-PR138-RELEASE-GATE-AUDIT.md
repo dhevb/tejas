@@ -12,14 +12,70 @@ This is the final evidence-based release-gate status record for the fifteen rele
 | Fact | Value |
 |---|---|
 | PR state | OPEN, unmerged, **MERGE HOLD** |
-| Remote application commit | `e392b835c8d43550c6eb2245d60a1b581724ea66` (`e392b83`) |
-| Preview deployment | `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` |
+| Published branch head | `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local `origin/phase65-enforce-move-only` matches this commit. |
+| Application commit for the recorded Gate 2 deployment | `e392b835c8d43550c6eb2245d60a1b581724ea66` (`e392b83`) |
+| Preview deployment for that Gate 2 request | `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`. This reconciliation does not send a new HTTP request, so it does not claim a newer deployment id. |
 | Preview Supabase project | `nbeslngnrsagarosuaab` |
-| Local commits | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only; `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f` audit evidence correction; `d6b14a6bfdfe73ba757f021a089aae0d83b015a0` Gate 2 application 401 |
-| Push state | The five commits above, together with this reconciliation, are the authorized publication on `phase65-enforce-move-only`. Before that push, the GitHub PR head was `e392b83`. CI for these documentation and test commits had not completed. |
+| Published commits after `e392b83` | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only; `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f` audit evidence correction; `d6b14a6bfdfe73ba757f021a089aae0d83b015a0` Gate 2 application 401; `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941` reconciliation |
+| Working tree | Uncommitted and unstaged: this audit's identity, Gate 9, and Gate 13 wording, plus `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md`. |
 | Production | No Production SQL, RPC, data operation, deployment, promotion, or alias change is authorized. |
 
 No further live HTTP request, Preview write, fault injection, Draft 003 installation, credential inspection, or Vercel setting change is authorized.
+
+## Refresh — 6 December 2026, 12:22 IST
+
+GitHub still reports PR #138 open, mergeable, and CLEAN. The published head is still `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, and `origin/phase65-enforce-move-only` matches it. There are no reviews. `origin/main` is still `b5a8988ded246de78b974e0064cd1b9d7e64af96`.
+
+Checks on that head: `validate` passed, `guard` passed, Vercel passed, and Vercel Preview Comments passed. `backup` was skipped. `Supabase Preview` was skipped. The current branch Preview deployment is `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, READY, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, alias `https://tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app`. It is not the deployment that produced the Gate 2 application 401. That request remains on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` at `e392b83`. This refresh sends no application HTTP request.
+
+Live Production is a separate CLI deployment, `dpl_9pprDUfEZPeA6gSpKady6yM7czqt`, commit `483d9976430878b1aeb2868ec9332d9730095a7e`. That commit is not on this branch and was not pushed to `origin/main`. It is the e-book restoration. It does not change any gate above, and this resume does not deploy, promote, or roll it back.
+
+Local reconfirmation on this worktree: 44 stream-correction and staff-RBAC tests passed. That is local evidence only. `staff.ts` is unchanged from `origin/main`, and `vercel.json` still has `git.deploymentEnabled.main` set to false.
+
+## Authorized six-gate attempt — 6 December 2026
+
+The Owner authorized Gates 3, 4, 6, 7, 10, and 8 on deployment `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` and Supabase project `nbeslngnrsagarosuaab` only. Before any correction request, that deployment was rechecked: READY, project `prj_C8HQBcOrjDqRBN4PL8mOthE8HOM4`, branch `phase65-enforce-move-only`, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`.
+
+The branch alias opened the Preview staff page. Deployment Protection did not show an access wall. The page was signed out: it offered owner-token entry and reviewer sign-in. No existing reviewer session and no existing Owner session were present. No token or password was entered, read, or recorded. No correction POST was sent.
+
+| Gate | This attempt | Live request or write | Result |
+|---|---|---|---|
+| 3 Non-owner rejection | No reviewer session on this deployment. | None. | BLOCKED |
+| 4 Retain on this deployment | Retain rejection runs only after Owner authorization. No Owner session was present. | None. | NOT RUN |
+| 6 RPC failure | The only documented mechanism is a local mock. No reversible live switch exists, and shared Preview must not be broken to force the failure. | None. Nothing to restore. | BLOCKED |
+| 7 RPC timeout | Same limit as Gate 6. A live timeout cannot be restored safely because no isolated fault target is documented. | None. Nothing to restore. | BLOCKED |
+| 10 Owner correction HTTP | No Owner session on this deployment. | None. | BLOCKED |
+| 8 Persisted masked audit | Depends on the Gate 10 correction. No audit row was created. | None. | NOT RUN |
+
+Draft 003 was not installed. Production was not accessed. `staff.ts` and `vercel.json` were not edited. No commit, push, merge, deployment, promotion, or rollback was made. Earlier PASS records are unchanged.
+
+## Owner-session continuation — 6 December 2026
+
+The Owner confirmed Preview sign-in. The staff page on `https://tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app/learn/staff` showed **Signed in as Owner**. No token, cookie, or password was read. The deployment was rechecked as `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, READY, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, project `prj_C8HQBcOrjDqRBN4PL8mOthE8HOM4`.
+
+Gate 4 sent one same-origin `POST /api/learn/staff/stream-correction` with `keepOriginal: true` and a synthetic source id. Result: HTTP 400, `X-Matched-Path: /api/learn/staff/stream-correction`, body `{"ok":false,"error":"Retain mode is disabled. Stream corrections must move the verified payment."}`. That response is returned before `applyStreamCorrection`. No grant id was returned. No follow-up database count was taken.
+
+Gate 10 was not sent. A persisting correction needs a disposable synthetic verified payment, and the earlier synthetic transaction was rolled back. Draft 003 remains unauthorized, so a real student was not used and a new fixture was not created.
+
+Gate 8 was not run because Gate 10 created no audit row. Gate 3 stays BLOCKED: this browser has an Owner session only. Gates 6 and 7 were not injected.
+
+## Gate 3 only — 6 December 2026
+
+The Owner authorized Gate 3 alone. Deployment `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` was rechecked: READY, target Preview, project `prj_C8HQBcOrjDqRBN4PL8mOthE8HOM4`, branch `phase65-enforce-move-only`, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, alias `tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app`. The database project was not re-queried.
+
+Both open staff pages on that host showed **Signed in as Owner**. Neither showed a reviewer console. No account was created and no session was fabricated. No correction request was sent. Gate 3 remains BLOCKED. Gates 4, 8, and 10 were not repeated.
+
+## Gate 3 session check — 6 December 2026
+
+The Owner reported both sessions signed in. On `https://tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app/learn/staff`, one page still displayed **Signed in as Owner** and another displayed **Signed in as Reviewer**. Environment on both was Preview. A same-origin overview read from each page returned role `reviewer`, environment `preview`, and correction capability false. No cookie or token was read. The staff session is one cookie, so the Owner display is stale and the two sessions cannot be verified as simultaneously active. Gate 3 was not sent.
+
+The Reviewer page was then refreshed on its own. After load, that page displays **Signed in as Reviewer · Environment: Preview**. Its same-origin overview returned HTTP 200, role `reviewer`, environment `preview`, and correction capability false. The visible controls are Overview, Inventory, Quality, and Audit. Payments, Corrections, and Reviewers are absent. Deployment `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` is READY, Preview, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, alias `tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app`. No rejection request was sent. Gate 3 is ready and is waiting for confirmation.
+
+## Gate 3 execution — 6 December 2026
+
+The Owner authorized one Reviewer rejection. Immediately before it, deployment `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` was READY, Preview, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, branch `phase65-enforce-move-only`, alias `tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app`. The Reviewer page overview was HTTP 200, role `reviewer`, environment `preview`, correction capability false, and the page displayed **Signed in as Reviewer**.
+
+One same-origin `POST /api/learn/staff/stream-correction` used the body from `local route rejects a reviewer before any correction request` in `lib/portal/staff-stream-correction.test.ts`. The client-supplied `role` value was included because that test includes it, and the route does not read it. Result: HTTP 403, `content-type: application/json`, `X-Matched-Path: /api/learn/staff/stream-correction`, body `{"ok":false,"error":"You do not have permission for this action."}`. The response keys are `ok` and `error` only. No grant id was returned. No retry and no database count were taken. Gate 3 is PASS for this deployment. Gates 4, 8, and 10 were not repeated.
 
 ## Evidence classes
 
@@ -40,6 +96,7 @@ Repository reports used here:
 - `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`
 - `docs/TEJAS-PR138-NON-JWT-SERVER-KEY.md`
 - `docs/TEJAS-PR138-IDENTITY-CHECK-CLOSED.md`
+- `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md`
 
 No repository file is itself the Preview installation report or the synthetic transaction report. Gates 1, 5, and 11 record the already-reviewed 6 December 2026 Preview session. They are not citations of an additional filename. The master report remains the 4 December local B1–B5 record and is not rewritten.
 
@@ -69,7 +126,7 @@ Blocker for the application 401: none. Protection-override revocation remains un
 
 ## Gate 3 — Non-owner rejection
 
-**Classification: BLOCKED.**
+**Earlier record: BLOCKED.** The current classification is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, recorded in the Gate 3 execution section above.
 
 Evidence: the same HTTP record. The request was not sent. No legitimate reviewer session was available. No account was created and no credential was read.
 
@@ -79,7 +136,7 @@ Blocker: one legitimate reviewer session that already exists, plus a separate au
 
 ## Gate 4 — Retain rejection
 
-**Classification: NOT RUN on the current deployment.**
+**Earlier record: NOT RUN on the then-current deployment.** The current classification is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, recorded in the Owner-session continuation above.
 
 Evidence: `docs/TEJAS-PR138-PREVIEW-TEST4-RETAIN-PASS.md` records **PASS** only for deployment `dpl_CFtVWb6vnMsD9ZYszGoLMaQS8uzq` at commit `0f1bacccacef2672bbad2e4b7e50e1f4b0346e3a`. That request returned HTTP 400, `Retain mode is disabled. Stream corrections must move the verified payment.`, and did not reach `applyStreamCorrection`. Source comparison found no difference in `app/api/learn/staff/stream-correction/route.ts`, `lib/registration/learn-staff-mutate.ts`, `lib/registration/learn-staff-auth.ts`, or `lib/registration/http.ts` between that commit and `e392b83`.
 
@@ -131,7 +188,7 @@ Blocker: a persisted Preview audit row showing the masked reference and no full 
 
 **Classification: BLOCKED.**
 
-Evidence: `docs/TEJAS-PR138-PREVIEW-CLEANUP-IDENTITY.md` records the local disposable PostgreSQL proof. Shared Preview installation was not run. The Gate 1 absence check shows the rolled-back synthetic correction left no synthetic rows. That absence check is not a Draft 003 execution.
+Evidence: `docs/TEJAS-PR138-PREVIEW-CLEANUP-IDENTITY.md` records the local disposable PostgreSQL proof. A later isolated re-run of the same 13 cases passed on `127.0.0.1` and the cluster was destroyed. That re-run did not connect to Preview or Production. Shared Preview installation was not run. The Gate 1 absence check shows the rolled-back synthetic correction left no synthetic rows. That absence check is not a Draft 003 execution.
 
 This does not prove Preview cleanup installation or execution.
 
@@ -139,7 +196,7 @@ Blocker: a named Owner approval to apply Draft 003, after the Gate 12 identity p
 
 ## Gate 10 — Owner-session correction HTTP
 
-**Classification: NOT RUN.**
+**Classification: BLOCKED.** No Owner-session correction request was sent. The earlier NOT RUN wording recorded that absence. It is not a PASS.
 
 Evidence: `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. No Owner-session correction request was sent. An older login comment on a different deployment is not a correction request. Gate 1 is the database evidence for one rolled-back move.
 
@@ -167,15 +224,34 @@ This does not prove a signature-verified Preview `service_role` JWT. A check tha
 
 Blocker: that identity proof, and a named Owner approval to apply the draft on Preview. Draft 003 remains held and uninstalled.
 
+### Gate 12 reconciliation — local identity investigation
+
+**Current classification: BLOCKED.** Full record: `docs/TEJAS-PR138-GATE-12-IDENTITY.md`.
+
+No existing mechanism independently proves that the selected database session belongs to Preview project `nbeslngnrsagarosuaab`. Both cleanup drafts compare `request.jwt.claims` fields `ref` and `role`. A SQL session can set equivalent claims with `set_config`. The cleanup function cannot tell those apart from claims supplied through verified PostgREST JWT processing. The selected server credential is non-JWT. Its project association is checked by the API that issued it, and this repository has no independent check. `service_role` exists in both Preview and Production. The role name and `SET ROLE` do not prove the project. `supabaseOrigin()` reads configuration only. A hostname is not credential identity proof.
+
+No signing secret was read. Draft 003 and Draft 004 remain uninstalled and unexecuted. Five Draft 004 source contract tests passed. Those tests are local source checks, not live identity proof. The disposable database proof was not re-run for this investigation. No Preview or Production SQL was sent.
+
+Missing prerequisite: a verifier bound to Preview project `nbeslngnrsagarosuaab` that rejects caller-set claims and works with the selected non-JWT credential.
+
+These directions are not implemented:
+
+- Withhold `EXECUTE` from roles available to copied or untrusted SQL sessions, while retaining the fail-closed project comparison.
+- Obtain independent platform proof that the credential was accepted by the intended Preview project, or use a verifiable signed legacy JWT if such a mechanism becomes available.
+
+Application URL checks, Postgres role names, caller-set claims, and local tests cannot independently close Gate 12.
+
 ## Gate 13 — CI and deployment identity
 
-**Classification: PASS for the completed checks and the recorded application deployment only.**
+**Classification: PASS for the completed checks on `cbb9624` and the recorded `e392b83` deployment only. `Supabase Preview` is SKIPPED / NOT PASS. `backup` is skipped, not PASS.**
 
 Evidence: for commit `e392b83`, `validate` and `guard` succeeded, `Vercel` succeeded with deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, and `Vercel Preview Comments` succeeded. `backup` and `Supabase Preview` were skipped. Skipped checks are not PASS. The comments check does not prove application behavior. CI had not completed for `e9711010eb8948b6f3dba3dc8dd0e8a448f30043`, `67092c947a836133a1ff78ac39a63cd3b4cf3765`, `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e`, `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f`, or `d6b14a6bfdfe73ba757f021a089aae0d83b015a0` before this publication.
 
-This does not prove the skipped checks or CI for those unpushed commits.
+On `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, `validate`, `guard`, `Vercel`, and `Vercel Preview Comments` passed. `backup` was skipped. `Supabase Preview` was skipped by the Supabase GitHub App. Its summary is "This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch." Its details URL is the Production project `zapccpipwxduzlnvjdmy` branches page. That skip is SKIPPED / NOT PASS. The dedicated Preview project `nbeslngnrsagarosuaab` is a standalone project, not a Supabase Branch of Production. No repository file can retarget that check. Creating a branch from the Production page is not authorized. Option C in `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` is the accepted decision.
 
-Blocker for publishing the documentation commit: a separate push approval. A push would not close the product gates.
+This does not prove the skipped checks.
+
+The documentation and test commits through `cbb9624` are already published. That publication does not close the product gates, and it does not make `Supabase Preview` PASS.
 
 ## Gate 14 — Branch and release-safety settings
 
@@ -193,12 +269,14 @@ No remaining blocker for this gate.
 
 Evidence: the PR body says the PR must not merge until isolated disposable Preview B1–B5 execution and cleanup are completed and reviewed. Gates 1 and 5 are transaction-scoped and were rolled back. Gate 2 PASS is only the application-level unauthenticated 401. It does not satisfy non-owner rejection, Owner-session correction, the persisted-audit gate, or Preview cleanup. Local B1–B5 in the master report are a different evidence class.
 
-**MERGE HOLD remains in force.** PR #138 remains open and unmerged.
+**Current classification: HOLD.** PR #138 remains open and unmerged. **MERGE HOLD remains in force.**
 
-Blocker: the unmet HTTP, persisted-audit, and cleanup requirements above. The GitHub PR description's Gate 2 sentence is corrected to PASS for the single application-level 401 only. That correction does not close any other gate.
+Gates 3 and 4 are PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`. Gate 8 is NOT RUN. Gates 9, 10, and 12 are BLOCKED. Application URL checks, Postgres role names, caller-set claims, and local tests do not close Gate 12.
+
+Blocker: the unmet persisted-audit, cleanup, and Gate 12 identity requirements. The GitHub PR description's Gate 2 sentence is corrected to PASS for the single application-level 401 only. That correction does not close any other gate.
 
 ## Closure limits
 
 This publication is the authorized push of the documentation and test record. It does not authorize another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
 
-Safe work that would not change these classifications is limited to reading the existing records. Re-running the local fetch mocks would remain local evidence. It would not move Gates 6 or 7 to PASS.
+The 6 December documentation reconciliation records Gate 3 and Gate 4 as PASS and leaves Gates 8, 9, 10, 12, and 15 as NOT RUN, BLOCKED, BLOCKED, BLOCKED, and HOLD. It does not authorize Draft 003, Draft 004, Preview SQL, or a merge. Re-running the local fetch mocks would remain local evidence. It would not move Gates 6 or 7 to PASS.

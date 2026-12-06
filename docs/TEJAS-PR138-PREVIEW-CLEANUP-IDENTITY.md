@@ -1,6 +1,8 @@
 # PR #138 — Preview cleanup identity
 
-Status: local proof PASS. Shared Preview installation NOT RUN. Production NOT RUN.
+Status: Draft 003 local proof PASS. Draft 003 is NOT SAFE and remains uninstalled. Draft 004 is a local proposal only. Shared Preview installation NOT RUN. Production NOT RUN.
+
+Draft 004 is specified in `docs/TEJAS-PR138-DRAFT-004-CLEANUP.md`. It is not installed. Gate 12 remains BLOCKED because no SQL check in this repository can prove JWT signature authenticity.
 
 The writable sentinel is rejected. A caller-supplied project ref, `SUPABASE_URL`, or hostname string is also rejected. Those values can be copied onto Production, and `service_role` or the database owner can insert an ordinary marker row.
 

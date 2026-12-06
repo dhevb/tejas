@@ -2,7 +2,7 @@
 
 Status: Draft 003 local proof PASS. Draft 003 is NOT SAFE and remains uninstalled. Draft 004 is a local proposal only. Shared Preview installation NOT RUN. Production NOT RUN.
 
-Draft 004 is specified in `docs/TEJAS-PR138-DRAFT-004-CLEANUP.md`. It is not installed. Gate 12 remains BLOCKED because no SQL check in this repository can prove JWT signature authenticity.
+Draft 004 is specified in `docs/TEJAS-PR138-DRAFT-004-CLEANUP.md`. It is not installed. The Gate 12 investigation remains BLOCKED because no SQL check in this repository can prove JWT signature authenticity. On 6 December 2026 the Owner classified Gate 12 as **NOT APPLICABLE TO THE RELEASE PATH — NOT PASS**. The release identity proof is `session_user = tejas_gate9_gateway` through Gate 10. That decision does not install Draft 003 or Draft 004 and does not mark Gate 12 PASS.
 
 The writable sentinel is rejected. A caller-supplied project ref, `SUPABASE_URL`, or hostname string is also rejected. Those values can be copied onto Production, and `service_role` or the database owner can insert an ordinary marker row.
 

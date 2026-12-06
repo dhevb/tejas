@@ -1,6 +1,10 @@
 # PR #138 — Gate 12 identity investigation
 
-Status: **BLOCKED**. This record covers local source inspection and the completed Preview key inventory for `nbeslngnrsagarosuaab`. The selected server credential was unavailable in the local process, so no comparison was made. No key value, prefix, hash, or token is recorded. No SQL was sent to Preview or Production. Draft 003 and Draft 004 were not installed.
+Release-path classification, Owner decision 6 December 2026: **NOT APPLICABLE TO THE RELEASE PATH — NOT PASS**.
+
+The required identity proof is `session_user = tejas_gate9_gateway`, established through Gate 10's dedicated login. The service-role key comparison below is not the release path and is not reopened. This decision does not mark Gate 12 PASS.
+
+Investigation status: **BLOCKED**. This record covers local source inspection and the completed Preview key inventory for `nbeslngnrsagarosuaab`. The selected server credential was unavailable in the local process, so no comparison was made. No key value, prefix, hash, or token is recorded. No SQL was sent to Preview or Production. Draft 003 and Draft 004 were not installed.
 
 ## Files and functions inspected
 
@@ -31,7 +35,7 @@ The selected server credential is not a three-part JWT, so it has no `ref` claim
 
 ## Result
 
-Gate 12 remains **BLOCKED**.
+The investigation result remains **BLOCKED**. The Owner decision records the release path as **NOT APPLICABLE TO THE RELEASE PATH — NOT PASS**. The paragraphs below are the investigation, not a PASS.
 
 Local source inspection showed that caller-set `request.jwt.claims` can be forged with `set_config`. Those claims are not evidence that a session belongs to Preview project `nbeslngnrsagarosuaab`. The Preview key inventory recorded below lists that project's keys. Inventory success does not establish that the selected server credential belongs to the project.
 
@@ -58,11 +62,11 @@ Each entry includes a hash. The public API schema does not define that hash's al
 
 No selected server credential was available for comparison. The shell has no `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SECRET_KEY`, and the worktree has no `.env` file. `vercel env pull` was not used.
 
-Gate 12 stays **BLOCKED**. Inventory success is not credential identity. The current remaining prerequisite is: the selected server credential must already be available in an authorized local process for a secure in-memory comparison against the relevant Preview key entries. The only result that may be recorded is match or no-match, together with the matched entry's type and name. Do not print the key, its prefix, its hash, or its `api_key`. Do not use `--reveal`, a Vercel env pull, secret export, file writing, logging, or a URL check.
+Inventory success is not credential identity. The investigation did not compare the selected server credential. The Owner decision does not complete that comparison and does not reopen it. Do not print the key, its prefix, its hash, or its `api_key`. Do not use `--reveal`, a Vercel env pull, secret export, file writing, logging, or a URL check.
 
 ## Smallest design for a later Owner review
 
-Do not treat this as authorization to install anything. The current remaining prerequisite is the in-memory comparison stated in Result. The completed key inventory is not the platform evidence listed below.
+Do not treat this as authorization to install anything. The in-memory service-role comparison is not the release path. The completed key inventory is not the platform evidence listed below. Release identity remains `session_user = tejas_gate9_gateway`.
 
 1. Leave both identity functions as fail-closed filters. Do not remove the `ref` comparison to make a call succeed.
 2. Keep `EXECUTE` off any role a browser or a copied Production session can use until a verifier exists.

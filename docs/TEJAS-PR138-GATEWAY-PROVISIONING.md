@@ -1,6 +1,6 @@
 # PR #138 — Gateway provisioning package
 
-Status: prepared locally. Not executed. The password for `tejas_gate9_gateway` has no verified secret-safe provisioning interface, so that blocker remains unresolved. Gate 10 is not passed. Gate 15 is not passed. PR #138 stays open under merge hold.
+Status: prepared locally. Not executed. The password for `tejas_gate9_gateway` has no verified secret-safe provisioning interface, so Gate 10 stays **BLOCKED** until Supabase Support confirms that operation in writing. Gate 12 is **NOT APPLICABLE TO THE RELEASE PATH — NOT PASS**; its identity proof is `session_user = tejas_gate9_gateway` through this gate. Gate 15 is **BLOCKED** and is not passed. The Preview backup proposal is the local revision of `docs/TEJAS-PR138-PREVIEW-BACKUP-DESIGN.md`. It is not in commit `597406efe977e7f7698008902f5013a6183b8ca0`, and its database path does not use `tejas_gate9_gateway`. PR #138 stays open under merge hold.
 
 Target, when a later authorization exists: Preview project `tejas-preview-pr65`, ref `nbeslngnrsagarosuaab` only. Production project `zapccpipwxduzlnvjdmy` is out of scope. The CLI label “production” on the Preview project is that project’s primary database, not the Production project.
 
@@ -70,6 +70,8 @@ Do not run this sequence in the current authorization.
 ## Credential research
 
 Checked on 2026-12-06. No password was created, retrieved, or submitted. The live Database > Roles page was not opened, and no control on it was clicked. The Studio behavior below is from the current default-branch source, not from operating `nbeslngnrsagarosuaab`.
+
+A later read of the public docs on the same date did not add a custom-role password operation. `PATCH /v1/projects/{ref}/database/password` still updates only the project database password. The roles guide still tells the reader to put a custom-role password in SQL. Database token access does not set that password: a role without `LOGIN` is refused, and a Vercel resource token is minted only for `postgres` or `supabase_read_only_user`. It was not enabled.
 
 ### Interfaces checked
 

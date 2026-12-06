@@ -233,7 +233,11 @@ Blocker for the two limits: the old registration body cannot be reconstructed. A
 
 ## Gate 12 — Draft 003
 
-**Classification: BLOCKED.**
+**Release-path classification, Owner decision 6 December 2026: NOT APPLICABLE TO THE RELEASE PATH — NOT PASS.**
+
+The required identity proof is `session_user = tejas_gate9_gateway`, established through Gate 10's dedicated login. The service-role key comparison is not reopened. This classification is not a PASS.
+
+**Investigation classification: BLOCKED.**
 
 Evidence: `supabase/held-migrations/20261205000100_tejas_learn_preview_synthetic_cleanup_DRAFT.sql` is held. `tejas_learn_preview_service_identity` reads `request.jwt.claims` and continues only when `ref` is `nbeslngnrsagarosuaab` and `role` is `service_role`. The function does not verify a signature and does not load a signing key. Caller-set claims are not identity evidence. `docs/TEJAS-PR138-NON-JWT-SERVER-KEY.md` and `docs/TEJAS-PR138-IDENTITY-CHECK-CLOSED.md` record the one-time result `not-jwt`, with `ref=null` and `role=null`, because the selected server value was not a three-part JWT. Which environment name was selected was not recorded.
 
@@ -241,17 +245,17 @@ On 6 December 2026, `supabase whoami` succeeded on the existing authenticated CL
 
 This does not prove a signature-verified Preview `service_role` JWT. Inventory success does not establish credential identity. A check that neither reads nor transmits the selected credential cannot prove that the credential belongs to the project.
 
-Blocker: the selected server credential must already be available in an authorized local process for a secure in-memory comparison against the relevant Preview key entries. Draft 003 remains held and uninstalled. Applying the draft is not authorized.
+The investigation did not obtain the selected server credential for an in-memory comparison. That comparison is not the release path and is not reopened. Draft 003 remains held and uninstalled. Applying the draft is not authorized.
 
 ### Gate 12 reconciliation — local identity investigation
 
-**Current classification: BLOCKED.** Full record: `docs/TEJAS-PR138-GATE-12-IDENTITY.md`.
+**Release-path classification: NOT APPLICABLE TO THE RELEASE PATH — NOT PASS.** **Investigation classification: BLOCKED.** Full record: `docs/TEJAS-PR138-GATE-12-IDENTITY.md`.
 
 No existing mechanism independently proves that the selected server credential belongs to Preview project `nbeslngnrsagarosuaab`. Both cleanup drafts compare `request.jwt.claims` fields `ref` and `role`. A SQL session can set equivalent claims with `set_config`. The cleanup function cannot tell those apart from claims supplied through verified PostgREST JWT processing. Caller-set claims are not identity evidence. The selected server credential is non-JWT. The 6 December Preview key inventory lists the project's keys and does not identify the selected credential. `service_role` exists in both Preview and Production. The role name and `SET ROLE` do not prove the project. `supabaseOrigin()` reads configuration only. A hostname is not credential identity proof.
 
 No signing secret was read. Draft 003 and Draft 004 remain uninstalled and unexecuted. Five Draft 004 source contract tests passed. Those tests are local source checks, not live identity proof. The disposable database proof was not re-run for this investigation. No Preview or Production SQL was sent. The comparison was not possible because the selected server credential was unavailable in the local process.
 
-The current remaining prerequisite is: the selected server credential must already be available in an authorized local process for a secure in-memory comparison against the relevant Preview key entries.
+The investigation prerequisite, an in-memory comparison of the selected server credential, was not met. The Owner decision does not complete it and does not reopen it. Release identity is the Gate 10 gateway login.
 
 These directions are not implemented:
 
@@ -268,9 +272,9 @@ Evidence: for commit `e392b83`, `validate` and `guard` succeeded, `Vercel` succe
 
 On `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, `validate`, `guard`, `Vercel`, and `Vercel Preview Comments` passed. `backup` was skipped. `Supabase Preview` was skipped by the Supabase GitHub App. Its summary is "This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch." Its details URL is the Production project `zapccpipwxduzlnvjdmy` branches page. That skip is SKIPPED / NOT PASS. The dedicated Preview project `nbeslngnrsagarosuaab` is a standalone project, not a Supabase Branch of Production. No repository file can retarget that check. Creating a branch from the Production page is not authorized. Option C in `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` is the accepted decision.
 
-On the current head `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`, `guard`, `validate`, `Vercel Preview Comments`, and `Vercel` passed. The Vercel check is deployment `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw`. `Supabase Preview` is skipping, and its details URL remains the Production project `zapccpipwxduzlnvjdmy` branches page. `backup` is skipping. Those two skips are not PASS.
+On `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`, `guard`, `validate`, `Vercel Preview Comments`, and `Vercel` passed. The Vercel check is deployment `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw`. `Supabase Preview` is skipping, and its details URL remains the Production project `zapccpipwxduzlnvjdmy` branches page. `backup` is skipping. Those two skips are not PASS. PR head is now `597406efe977e7f7698008902f5013a6183b8ca0`. Its recorded Vercel deployment is `dpl_Fk33uqHr3jYkAoxxmH4Hi2yQsQh9`. On that commit, `guard`, `validate`, Vercel, and Vercel Preview Comments succeeded, and `backup` and `Supabase Preview` were skipped. Skipped is not PASS.
 
-`backup` skips on pull requests because `.github/workflows/recovery-backup.yml` runs that job only for a manual dispatch whose action is `backup`. Making it verify a database would require the private backup URL, encryption passphrase, destination, and rclone config, owned outside this repository. `Supabase Preview` skips because the Supabase GitHub App is attached to Production and looks for a branch of that project. Pointing it at a new Production branch is not authorized. Preview `nbeslngnrsagarosuaab` is a separate project, and no repository file can retarget the app. Neither skip is fixed by a local change.
+`backup` skips on pull requests because `.github/workflows/recovery-backup.yml` runs that job only for a manual dispatch whose action is `backup`. The Owner decision of 6 December 2026 forbids that dispatch: the pipeline accepts Production ref `zapccpipwxduzlnvjdmy` only. A skipped backup is not PASS. `Supabase Preview` skips because the Supabase GitHub App is attached to Production and looks for a branch of that project. Pointing it at a new Production branch is not authorized. Preview `nbeslngnrsagarosuaab` is a separate project, and no repository file can retarget the app. Neither skip is fixed by a local change.
 
 This does not prove the skipped checks.
 
@@ -288,20 +292,22 @@ No remaining blocker for this gate.
 
 ## Gate 15 — PR B1–B5 release sentence
 
-**Classification: HOLD.**
+**Release-path classification, Owner decision 6 December 2026: BLOCKED.**
 
-Evidence: the PR body says the PR must not merge until isolated disposable Preview B1–B5 execution and cleanup are completed and reviewed. Gates 1 and 5 are transaction-scoped and were rolled back. Gate 2 PASS is only the application-level unauthenticated 401. It does not satisfy non-owner rejection, Owner-session correction, the persisted-audit gate, or Preview cleanup. Local B1–B5 in the master report are a different evidence class.
+`.github/workflows/recovery-backup.yml` is Production-targeted. Its backup job accepts project ref `zapccpipwxduzlnvjdmy` and destination `tejasdrive:TEJAS_PRODUCTION_SECURE_BACKUPS/DATABASE_BACKUPS/`. It does not satisfy the Preview backup gate. Do not dispatch it. `docs/TEJAS-PR138-PREVIEW-BACKUP-DESIGN.md` is a local proposal only. The revised text does not treat a client setting or a plausible hostname as a control, and it leaves the database, Storage, and remote paths blocked. That proposal is not in commit `597406efe977e7f7698008902f5013a6183b8ca0`. It is not a backup, not a restore, and not a PASS.
 
-**Current classification: HOLD.** PR #138 remains open and unmerged. **MERGE HOLD remains in force.**
+**Earlier classification: HOLD.** PR #138 remains open and unmerged. **MERGE HOLD remains in force.**
 
-Gates 3 and 4 are PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`. Gates 6, 7, 8, and 9 are PASS on the local disposable database only. Gates 10 and 12 are BLOCKED. Application URL checks, Postgres role names, caller-set claims, and the key inventory do not close Gate 12.
+Evidence for the earlier HOLD: the PR body says the PR must not merge until isolated disposable Preview B1–B5 execution and cleanup are completed and reviewed. Gates 1 and 5 are transaction-scoped and were rolled back. Gate 2 PASS is only the application-level unauthenticated 401. It does not satisfy non-owner rejection, Owner-session correction, the persisted-audit gate, or Preview cleanup. Local B1–B5 in the master report are a different evidence class.
 
-Blocker: Preview correction under the verified Owner session, and proof that the selected server credential belongs to `nbeslngnrsagarosuaab`. The GitHub PR description's Gate 2 sentence is corrected to PASS for the single application-level 401 only. That correction does not close any other gate.
+Gates 3 and 4 are PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`. Gates 6, 7, 8, and 9 are PASS on the local disposable database only. Gate 10 is BLOCKED. Gate 12 is NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Application URL checks, Postgres role names, caller-set claims, and the key inventory do not pass Gate 12.
+
+The Preview backup gate stays blocked. The revised design is not an authorization to implement it. A later implementation would need a separate Owner decision after the design's blocked prerequisites are met. The GitHub PR description's Gate 2 sentence is corrected to PASS for the single application-level 401 only. That correction does not close any other gate.
 
 ## Closure limits
 
 This publication is the historical authorized push of the documentation and test record through `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` and the clarification were not part of that earlier publication. They were pushed later. Remote HEAD was then `83f92c6ac01c8c93d62735e2806404885d36a2e3`. A further authorized push moved remote HEAD to `8196e0df0986df99189a2a60741f0a7dd649a78e`. A later authorized push moved remote HEAD to `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`. None of these pushes authorizes another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
 
-The current record is the table in `docs/TEJAS-PR138-FINAL-STATUS.md` under “Current release position.” Gates 6, 7, 8, and 9 PASS on the local disposable database. Gate 10 is BLOCKED on the dedicated gateway password. Gate 12 stays BLOCKED and is not the forward path: the service-role claim check is not being reopened. Gate 15 is HOLD. Gate 10 and Gate 15 are not passed. This record does not authorize Draft 003, Draft 004, a password statement, Preview SQL, or a merge.
+The current record is the table in `docs/TEJAS-PR138-FINAL-STATUS.md` under “Current release position.” Gates 6, 7, 8, and 9 PASS on the local disposable database. Gate 10 is BLOCKED pending written Supabase Support confirmation of a secret-safe custom-role password operation. Gate 12 is NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 is BLOCKED: the existing backup workflow is Production-targeted, and the local Preview design is a proposal with blocked prerequisites. That design revision is not in commit `597406efe977e7f7698008902f5013a6183b8ca0`. Gate 10, Gate 12, and Gate 15 are not PASS. This record does not authorize Draft 003, Draft 004, a password statement, Preview SQL, a backup dispatch, a restore, or a merge.
 
-On 6 December 2026 the local staff overview refresh and the disabled gateway module were rechecked with `npx tsx --test` on `lib/portal/staff-overview-refresh.test.ts` and `lib/portal/gateway-server.test.ts`: 8 tests, 8 passed, 0 failed. Those files are local and are not in commit `9ac1fc4`. An unauthenticated GET of the current deployment `/learn` returned HTTP 302 to Vercel SSO. No correction POST was sent.
+On 6 December 2026 the local staff overview refresh and the disabled gateway module were rechecked with `npx tsx --test` on `lib/portal/staff-overview-refresh.test.ts` and `lib/portal/gateway-server.test.ts`: 8 tests, 8 passed, 0 failed. Those files were not in commit `9ac1fc4`. They are included in PR head `597406efe977e7f7698008902f5013a6183b8ca0`. The gateway path in that commit stays disabled. An unauthenticated GET of the current deployment `/learn` returned HTTP 302 to Vercel SSO. No correction POST was sent.

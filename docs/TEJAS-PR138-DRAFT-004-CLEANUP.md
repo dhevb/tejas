@@ -39,7 +39,7 @@ Deletion order is audits, then the grant, then the source, then the student. Tha
 
 No function in this repository can prove that `request.jwt.claims` was set by signature verification. PostgREST sets that value after checking a JWT. A SQL session can set the same value with `set_config`. Checking the value needs the project's signing secret, and this design does not read or embed that secret. The newer server credential already recorded as `not-jwt` does not carry a verifiable `ref` claim.
 
-Draft 004 still rejects a missing claim, a non-service role, and the Production ref. That filter is not Gate 12. Gate 12 stays **BLOCKED**. The inspection is `docs/TEJAS-PR138-GATE-12-IDENTITY.md`. Do not install Draft 004 until a separate identity mechanism exists and the Owner names the apply.
+Draft 004 still rejects a missing claim, a non-service role, and the Production ref. That filter is not Gate 12. The investigation stays **BLOCKED**. On 6 December 2026 the Owner classified Gate 12 as **NOT APPLICABLE TO THE RELEASE PATH — NOT PASS**. The release identity proof is `session_user = tejas_gate9_gateway` through Gate 10. The inspection is `docs/TEJAS-PR138-GATE-12-IDENTITY.md`. Do not install Draft 004. Do not describe Gate 12 as passed.
 
 ## Schema and deployment dependencies
 

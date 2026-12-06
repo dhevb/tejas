@@ -109,7 +109,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
       question: { en: "When is TEJAS Mathematics Olympiad?", hi: "TEJAS गणित ओलंपियाड कब है?" },
       answer: {
         en: "TEJAS Mathematics is on 9 December 2026. Registration opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026.",
-        hi: "TEJAS गणित 9 दिसंबर 2026 को है। पंजीकरण 3–30 नवंबर 2026।",
+        hi: "TEJAS गणित 9 दिसंबर 2026 को है। पंजीकरण 3 नवंबर 2026 को खुला और 1 दिसंबर 2026 दोपहर 1:00 IST पर बंद हो गया।",
       },
     },
     {
@@ -152,7 +152,7 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       label: { en: "TEJAS Mathematics — registration opens", hi: "पंजीकरण प्रारंभ" },
       date: "2026-11-03",
-      status: "upcoming",
+      status: "completed",
     },
     {
       label: { en: "TEJAS Mathematics Olympiad — examination", hi: "परीक्षा" },

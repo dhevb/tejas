@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { currentCycle, REGISTRATION_CLOSES_LABEL, REGISTRATION_CLOSES_ON, REGISTRATION_CLOSES_SHORT, REGISTRATION_OPENS_ON, RESULT_ANNOUNCEMENT_ON, RESULT_PAGE_SENTENCE } from "./current-cycle";
+import { currentCycle, registrationOpenStatusDetail, registrationOpenStatusLabel, registrationRemainsOpen, REGISTRATION_CLOSES_LABEL, REGISTRATION_CLOSES_ON, REGISTRATION_CLOSES_SHORT, REGISTRATION_OPENS_ON, RESULT_ANNOUNCEMENT_ON, RESULT_PAGE_SENTENCE } from "./current-cycle";
 
 const ROOTS = ["app", "components", "content", "data", "features"];
 
@@ -78,6 +78,49 @@ test("public source does not keep the retired deadline or the February 2027 resu
     }
   }
   assert.deepEqual(hits, []);
+});
+
+test("active Olympiad streams stay active and the other streams stay coming soon", () => {
+  const active = ["english", "mathematics", "technology"];
+  const comingSoon = ["science", "hindi", "sanskrit", "general-knowledge", "ai", "coding", "innovation"];
+  for (const slug of active) {
+    const source = readFileSync(`content/olympiads/${slug}.ts`, "utf8");
+    assert.match(source, /status:\s*"active"/);
+    assert.equal(source.includes('status: "coming-soon"'), false);
+  }
+  const upcoming = readFileSync("content/olympiads/coming-soon.ts", "utf8");
+  assert.equal(upcoming.includes('status: "coming-soon"'), true);
+  for (const slug of comingSoon) {
+    assert.match(upcoming, new RegExp(`slug:\\s*"${slug}"`));
+  }
+  assert.equal(upcoming.includes('status: "active"'), false);
+});
+
+test("the three Olympiad pages show the closed registration status after the cutoff", () => {
+  const afterCutoff = new Date("2026-12-06T12:00:00+05:30");
+  assert.equal(registrationRemainsOpen(afterCutoff), false);
+  assert.equal(registrationOpenStatusLabel(afterCutoff), "Registration is now closed.");
+  assert.equal(
+    registrationOpenStatusDetail(afterCutoff),
+    "Registration opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026.",
+  );
+  const portal = readFileSync("components/olympiads/OlympiadPortal.tsx", "utf8");
+  assert.equal(portal.includes("Closing instructions will be issued separately"), false);
+  assert.equal(portal.includes(">Remains open<"), false);
+  assert.match(portal, /registrationRemainsOpen\(\)/);
+  assert.match(portal, /registrationOpen \? "Remains open" : "Closed"/);
+  assert.match(portal, /registrationOpenStatusDetail\(\)/);
+  for (const file of ["content/olympiads/english.ts", "content/olympiads/mathematics.ts", "content/olympiads/technology.ts"]) {
+    const source = readFileSync(file, "utf8");
+    assert.equal(source.includes("अभी खुला"), false);
+    assert.equal(source.includes("3–30 नवंबर"), false);
+    assert.match(source, /closed at 1:00 PM IST on 1 December 2026/);
+    assert.match(source, /1 दिसंबर 2026 दोपहर 1:00 IST पर बंद हो गया/);
+    assert.match(source, /registration opens[\s\S]{0,160}status: "completed"/);
+    assert.match(source, /examination[\s\S]{0,120}status: "upcoming"/);
+  }
+  assert.match(readFileSync("content/olympiads/english.ts", "utf8"), /New school registrations are closed/);
+  assert.match(readFileSync("data/faq.ts", "utf8"), /closed at 1:00 PM IST on 1 December 2026/);
 });
 
 test("the three Olympiad pages use the result sentence and do not publish a syllabus", () => {

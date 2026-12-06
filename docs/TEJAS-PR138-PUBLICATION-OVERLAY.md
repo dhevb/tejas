@@ -2,7 +2,7 @@
 
 Date: 6 December 2026
 Branch: `phase65-enforce-move-only`
-Remote HEAD: `83f92c6ac01c8c93d62735e2806404885d36a2e3`
+Remote HEAD: `8196e0df0986df99189a2a60741f0a7dd649a78e`
 Preview project: `nbeslngnrsagarosuaab`
 Production project: `zapccpipwxduzlnvjdmy` was not queried and was not modified.
 
@@ -41,7 +41,7 @@ That sentence is inaccurate. The catalog base for these items is published. An o
 
 Local replacement: “If a publication overlay row exists, it replaces that item’s catalog base status. With no overlay row, the catalog base status is used.”
 
-The parent-guide sentence on `/learn` now says the totals combine the catalog base with the overlay. This local copy is not on the deployed Preview until a separate push. The current deployment still shows the older sentence.
+The parent-guide sentence on `/learn` now says the totals combine the catalog base with the overlay. That sentence is in commit `8196e0d` and is served by Preview `dpl_FeDBrnJgZdffbxP2Lf3jE3bH4UxP` at `https://tejas-4dzhz3r54-dhe-projects.vercel.app`. The earlier host `https://tejas-12nupslx4-dhe-projects.vercel.app` was commit `83f92c6` and is not the current Preview.
 
 ## Older documents
 

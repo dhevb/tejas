@@ -4,16 +4,18 @@ Date: 6 December 2026, 12:22 IST
 Repository: `dhevb/tejas`
 PR: https://github.com/dhevb/tejas/pull/138
 Branch: `phase65-enforce-move-only`
-Published head: `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`
-Remote: `origin/phase65-enforce-move-only` matches this commit
+Historical published checkpoint: `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`
+At that checkpoint, `origin/phase65-enforce-move-only` matched the published head.
 GitHub `main`: `b5a8988ded246de78b974e0064cd1b9d7e64af96`
 Preview Supabase project: `nbeslngnrsagarosuaab`
 
-The 5 December status in this file is superseded. Current classifications come from `docs/TEJAS-PR138-RELEASE-GATE-AUDIT.md` and the refresh recorded there. The uncommitted audit and `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` are preserved.
+Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` was created after that checkpoint and was not pushed. At review, the branch was one commit ahead of `origin/phase65-enforce-move-only`. This clarification is a further local commit and is not pushed. GitHub's PR head remains the historical checkpoint until a separate push.
+
+The 5 December status in this file is superseded. Current classifications come from `docs/TEJAS-PR138-RELEASE-GATE-AUDIT.md` and the refresh recorded there. At the historical checkpoint, the audit wording and `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` were still uncommitted. They are included in local commit `8f19356efcb08abd0a0ada150557481bffabb54d`.
 
 ## Decision
 
-PR #138 stays **open** and **MERGE HOLD**. No commit, push, merge, SQL install, deployment, promotion, or rollback was performed in this resume.
+PR #138 stays **open** and **MERGE HOLD**. At the historical checkpoint, no commit, push, merge, SQL install, deployment, promotion, or rollback had been performed in that resume. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` was created afterward and has not been pushed. No push, merge, SQL install, deployment, promotion, or rollback has been performed.
 
 Live Production `dpl_9pprDUfEZPeA6gSpKady6yM7czqt` at `483d9976430878b1aeb2868ec9332d9730095a7e` is the separate e-book restoration. It is not on this branch and is not on GitHub `main`. Merging this PR would not carry that commit.
 
@@ -54,7 +56,7 @@ Checked 6 December 2026 on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, commit `cbb9624a5
 | 10 | BLOCKED | No | No | Not applicable | No disposable synthetic payment remains. Real students were not used. |
 | 8 | NOT RUN | No | No | Not applicable | No new audit row. |
 
-`staff.ts` and `vercel.json` are unchanged. Draft 003 was not installed. Production was not accessed. No commit, push, merge, deployment, promotion, or rollback occurred.
+`staff.ts` and `vercel.json` are unchanged. Draft 003 was not installed. Production was not accessed. During that six-gate check, no commit, push, merge, deployment, promotion, or rollback occurred. That sentence is the historical record of the check. It does not describe local commit `8f19356efcb08abd0a0ada150557481bffabb54d`, which was created later, was not pushed, and left the branch one commit ahead of `origin/phase65-enforce-move-only`.
 
 ## Fixture and reviewer investigation — 6 December 2026
 

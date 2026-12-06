@@ -6,6 +6,8 @@ Status: skipped. Not PASS. No repository change can turn this check into a verif
 
 Commit: `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`
 
+This is the historical checkpoint of the observed check. Later local commits do not change the skipped result.
+
 | Fact | Value |
 |---|---|
 | Check name | `Supabase Preview` |

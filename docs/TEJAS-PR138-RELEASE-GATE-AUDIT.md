@@ -12,17 +12,20 @@ This is the final evidence-based release-gate status record for the fifteen rele
 | Fact | Value |
 |---|---|
 | PR state | OPEN, unmerged, **MERGE HOLD** |
-| Published branch head | `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local `origin/phase65-enforce-move-only` matches this commit. |
+| Published branch head | Historical checkpoint `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. At that checkpoint, `origin/phase65-enforce-move-only` matched it. |
 | Application commit for the recorded Gate 2 deployment | `e392b835c8d43550c6eb2245d60a1b581724ea66` (`e392b83`) |
 | Preview deployment for that Gate 2 request | `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`. This reconciliation does not send a new HTTP request, so it does not claim a newer deployment id. |
 | Preview Supabase project | `nbeslngnrsagarosuaab` |
-| Published commits after `e392b83` | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only; `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f` audit evidence correction; `d6b14a6bfdfe73ba757f021a089aae0d83b015a0` Gate 2 application 401; `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941` reconciliation |
-| Working tree | Uncommitted and unstaged: this audit's identity, Gate 9, and Gate 13 wording, plus `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md`. |
+| Published commits after `e392b83` | `e9711010eb8948b6f3dba3dc8dd0e8a448f30043` documentation evidence; `67092c947a836133a1ff78ac39a63cd3b4cf3765` final audit wording; `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` test-only; `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f` audit evidence correction; `d6b14a6bfdfe73ba757f021a089aae0d83b015a0` Gate 2 application 401; `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941` reconciliation. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` is not in this published list. |
+| Local HEAD at review | `8f19356efcb08abd0a0ada150557481bffabb54d`. That commit was created locally and was not pushed. The branch was one commit ahead of `origin/phase65-enforce-move-only`. GitHub's PR head remains the historical checkpoint. This clarification is a further local commit and is not pushed. |
+| Working tree | Historical checkpoint: uncommitted and unstaged audit identity, Gate 9, and Gate 13 wording, plus `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md`. Those changes are in local commit `8f19356efcb08abd0a0ada150557481bffabb54d`. |
 | Production | No Production SQL, RPC, data operation, deployment, promotion, or alias change is authorized. |
 
 No further live HTTP request, Preview write, fault injection, Draft 003 installation, credential inspection, or Vercel setting change is authorized.
 
 ## Refresh — 6 December 2026, 12:22 IST
+
+Historical checkpoint at 12:22 IST. The published head named in this section is `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` came later and has not been pushed.
 
 GitHub still reports PR #138 open, mergeable, and CLEAN. The published head is still `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, and `origin/phase65-enforce-move-only` matches it. There are no reviews. `origin/main` is still `b5a8988ded246de78b974e0064cd1b9d7e64af96`.
 
@@ -38,6 +41,8 @@ The Owner authorized Gates 3, 4, 6, 7, 10, and 8 on deployment `dpl_L6Ekp97LowJb
 
 The branch alias opened the Preview staff page. Deployment Protection did not show an access wall. The page was signed out: it offered owner-token entry and reviewer sign-in. No existing reviewer session and no existing Owner session were present. No token or password was entered, read, or recorded. No correction POST was sent.
 
+Historical result of this attempt. Gate 3's BLOCKED row below is a prior state. The current Gate 3 result is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, recorded in the Gate 3 execution section.
+
 | Gate | This attempt | Live request or write | Result |
 |---|---|---|---|
 | 3 Non-owner rejection | No reviewer session on this deployment. | None. | BLOCKED |
@@ -47,7 +52,7 @@ The branch alias opened the Preview staff page. Deployment Protection did not sh
 | 10 Owner correction HTTP | No Owner session on this deployment. | None. | BLOCKED |
 | 8 Persisted masked audit | Depends on the Gate 10 correction. No audit row was created. | None. | NOT RUN |
 
-Draft 003 was not installed. Production was not accessed. `staff.ts` and `vercel.json` were not edited. No commit, push, merge, deployment, promotion, or rollback was made. Earlier PASS records are unchanged.
+Draft 003 was not installed. Production was not accessed. `staff.ts` and `vercel.json` were not edited. No commit, push, merge, deployment, promotion, or rollback was made. Earlier PASS records are unchanged. That sentence is the historical record of this attempt. Later local commit `8f19356efcb08abd0a0ada150557481bffabb54d` was created and not pushed; at review the branch was one commit ahead of `origin/phase65-enforce-move-only`.
 
 ## Owner-session continuation — 6 December 2026
 
@@ -57,15 +62,19 @@ Gate 4 sent one same-origin `POST /api/learn/staff/stream-correction` with `keep
 
 Gate 10 was not sent. A persisting correction needs a disposable synthetic verified payment, and the earlier synthetic transaction was rolled back. Draft 003 remains unauthorized, so a real student was not used and a new fixture was not created.
 
-Gate 8 was not run because Gate 10 created no audit row. Gate 3 stays BLOCKED: this browser has an Owner session only. Gates 6 and 7 were not injected.
+Gate 8 was not run because Gate 10 created no audit row. Gate 3 stays BLOCKED: this browser has an Owner session only. Gates 6 and 7 were not injected. The Gate 3 sentence is that continuation's historical state. The current result is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, recorded in the Gate 3 execution section.
 
 ## Gate 3 only — 6 December 2026
+
+**Historical state: BLOCKED.** This section preserves the attempt made before a Reviewer session was verified. The current result is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, recorded in the Gate 3 execution section.
 
 The Owner authorized Gate 3 alone. Deployment `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` was rechecked: READY, target Preview, project `prj_C8HQBcOrjDqRBN4PL8mOthE8HOM4`, branch `phase65-enforce-move-only`, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, alias `tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app`. The database project was not re-queried.
 
 Both open staff pages on that host showed **Signed in as Owner**. Neither showed a reviewer console. No account was created and no session was fabricated. No correction request was sent. Gate 3 remains BLOCKED. Gates 4, 8, and 10 were not repeated.
 
 ## Gate 3 session check — 6 December 2026
+
+**Historical checkpoint.** This section records the state before the authorized rejection. The current result is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, recorded in the Gate 3 execution section.
 
 The Owner reported both sessions signed in. On `https://tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app/learn/staff`, one page still displayed **Signed in as Owner** and another displayed **Signed in as Reviewer**. Environment on both was Preview. A same-origin overview read from each page returned role `reviewer`, environment `preview`, and correction capability false. No cookie or token was read. The staff session is one cookie, so the Owner display is stale and the two sessions cannot be verified as simultaneously active. Gate 3 was not sent.
 
@@ -126,13 +135,13 @@ Blocker for the application 401: none. Protection-override revocation remains un
 
 ## Gate 3 — Non-owner rejection
 
-**Earlier record: BLOCKED.** The current classification is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, recorded in the Gate 3 execution section above.
+**Earlier record: BLOCKED.** The evidence and blocker below belong to that prior state. The current classification is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, recorded in the Gate 3 execution section above.
 
 Evidence: the same HTTP record. The request was not sent. No legitimate reviewer session was available. No account was created and no credential was read.
 
-This does not prove the application returns HTTP 403 `You do not have permission for this action.`
+This does not prove the application returns HTTP 403 `You do not have permission for this action.` That sentence describes the earlier record only. The verified current result is PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`: one Reviewer POST returned HTTP 403, recorded in the Gate 3 execution section.
 
-Blocker: one legitimate reviewer session that already exists, plus a separate authorization for one `POST`. Creating an account is not authorized.
+Blocker: one legitimate reviewer session that already exists, plus a separate authorization for one `POST`. Creating an account is not authorized. That blocker belongs to the earlier record. The later execution used one existing Reviewer session and one authorized POST.
 
 ## Gate 4 — Retain rejection
 
@@ -156,7 +165,7 @@ Blocker for any broader claim: a new persisted or HTTP test. It is not authorize
 
 ## Gate 6 — RPC failure fail-closed
 
-**Classification: NOT RUN.**
+**Classification: BLOCKED.** No live failure was injected. The local mock is not a live pass.
 
 Evidence: local automated tests in `lib/portal/staff-stream-correction.test.ts`. A replaced `fetch` returns PostgREST `PGRST202`, and `remoteApplyStreamCorrection` throws `PortalUnavailable`. Commit `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` adds the route-level mock: `PGRST202` returns HTTP 503, exactly one correction RPC `POST`, no entitlement or audit call, and no other non-GET write. The mock uses hostname `exampleproject.supabase.co`.
 
@@ -166,7 +175,7 @@ Blocker: an isolated live failure on a target other than shared Preview or Produ
 
 ## Gate 7 — RPC timeout fail-closed
 
-**Classification: NOT RUN.**
+**Classification: BLOCKED.** No live timeout was injected. The local mock is not a live pass.
 
 Evidence: the local test `mocked RPC fetch timeout becomes PortalUnavailable and the correction route returns HTTP 503`. The mock throws `TimeoutError`. The route returns HTTP 503, `The correction is temporarily unavailable.` The test records one RPC `POST` and no entitlement or audit URL. `AbortSignal.timeout(20000)` in `supabaseRest` is the timeout seam.
 
@@ -277,6 +286,6 @@ Blocker: the unmet persisted-audit, cleanup, and Gate 12 identity requirements. 
 
 ## Closure limits
 
-This publication is the authorized push of the documentation and test record. It does not authorize another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
+This publication is the historical authorized push of the documentation and test record through `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` and this clarification are not part of that publication and have not been pushed. It does not authorize another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
 
 The 6 December documentation reconciliation records Gate 3 and Gate 4 as PASS and leaves Gates 8, 9, 10, 12, and 15 as NOT RUN, BLOCKED, BLOCKED, BLOCKED, and HOLD. It does not authorize Draft 003, Draft 004, Preview SQL, or a merge. Re-running the local fetch mocks would remain local evidence. It would not move Gates 6 or 7 to PASS.

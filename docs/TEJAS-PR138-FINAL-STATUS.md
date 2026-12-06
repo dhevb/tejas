@@ -11,9 +11,53 @@ Preview Supabase project: `nbeslngnrsagarosuaab`
 
 Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` was created after that checkpoint. At the pre-push review it had not been pushed, and the branch was one commit ahead. Clarification commit `83f92c6ac01c8c93d62735e2806404885d36a2e3` was also still local then. That is the pre-push record.
 
-After the first authorized push, remote HEAD was `83f92c6ac01c8c93d62735e2806404885d36a2e3`. A later authorized push published `8196e0df0986df99189a2a60741f0a7dd649a78e`. That is the current remote HEAD, and the branch is level with `origin/phase65-enforce-move-only`. PR #138 remains open and under MERGE HOLD. A later read-only aggregate on Preview project `nbeslngnrsagarosuaab` showed 18 book rows and 90 test rows `published`, and no `awaiting_approval` rows. Production project `zapccpipwxduzlnvjdmy` was not modified. The publication-wording correction is in `8196e0d` and is what Preview `dpl_FeDBrnJgZdffbxP2Lf3jE3bH4UxP` serves. The Olympiad registration-card correction is still local and uncommitted, so that deployment still shows “Remains open” on the three active stream pages.
+After the first authorized push, remote HEAD was `83f92c6ac01c8c93d62735e2806404885d36a2e3`. A later authorized push published `8196e0df0986df99189a2a60741f0a7dd649a78e`. A further authorized push published `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`. That is the current remote HEAD, and the branch is level with `origin/phase65-enforce-move-only`. PR #138 remains open and under MERGE HOLD. A later read-only aggregate on Preview project `nbeslngnrsagarosuaab` showed 18 book rows and 90 test rows `published`, and no `awaiting_approval` rows. On 6 December 2026 a stale Owner dashboard view showed 0 / 18 and 0 / 90. A later read-only query and a fresh `/learn` render on the current deployment showed 18 / 18 and 90 / 90. No publication row was changed in that later pass. Production project `zapccpipwxduzlnvjdmy` was not modified. The publication-wording correction is in `8196e0d`. The Olympiad registration-card correction is in `9ac1fc4` and is what Preview `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw` serves. The earlier Preview `dpl_FeDBrnJgZdffbxP2Lf3jE3bH4UxP` is commit `8196e0d` and is not the current Preview.
 
-The 5 December status in this file is superseded. Current classifications come from `docs/TEJAS-PR138-RELEASE-GATE-AUDIT.md` and the refresh recorded there. At the historical checkpoint, the audit wording and `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` were still uncommitted. They are included in local commit `8f19356efcb08abd0a0ada150557481bffabb54d`.
+The 5 December status in this file is superseded. Gate 12 evidence is `docs/TEJAS-PR138-GATE-12-IDENTITY.md`. `docs/TEJAS-PR138-RELEASE-GATE-AUDIT.md` records the same Gate 12 classification and the same 6 December inventory result; it is not a separate evidence source. At the historical checkpoint, the audit wording and `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` were still uncommitted. They are included in local commit `8f19356efcb08abd0a0ada150557481bffabb54d`.
+
+## Current release position — 6 December 2026, 17:00 IST
+
+PR #138 stays **open** and **MERGE HOLD**. GitHub `mergeStateStatus` is CLEAN. That does not lift the hold. Remote HEAD is `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`. The current Preview deployment named by the Vercel check is `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw`. An unauthenticated GET of `https://tejas-3ybu5g9i4-dhe-projects.vercel.app/learn` on this date returned HTTP 302 to Vercel SSO. The page body was not read. Earlier authenticated renders of that deployment remain the publication evidence. Production was not accessed.
+
+This table is the current classification. Older sections below it are historical and are not a second result.
+
+| Gate | Current result | Class |
+|---|---|---|
+| 1 Move-only success | PASS | Preview synthetic transaction, rolled back. |
+| 2 Unauthenticated rejection | PASS | One application HTTP 401 on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` at `e392b83`. Not repeated on the current deployment. |
+| 3 Non-owner rejection | PASS | One Reviewer HTTP 403 on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`. |
+| 4 Retain rejection | PASS | One Owner HTTP 400 on that same older deployment, before `applyStreamCorrection`. |
+| 5 Duplicate rejection | PASS | Same rolled-back Preview transaction as Gate 1. |
+| 6 RPC failure | PASS | Local disposable PostgREST only. Not a Preview fault. |
+| 7 RPC timeout | PASS | Local disposable timeout only. Not a Preview fault. |
+| 8 Masked audit | PASS | Local synthetic row only. No Preview audit row. |
+| 9 Gateway identity | PASS | Local server-minted ticket only. Preview still has the older dormant `public.hmac` install. The revised `extensions.hmac` SQL is local and is not installed. |
+| 10 Owner correction HTTP | BLOCKED | Depends on the dedicated gateway credential. No Preview correction POST. |
+| 11 Preview SQL 001 and 002 | PASS, with limits | Installed on `nbeslngnrsagarosuaab`. Ledger comparison remains unverified. |
+| 12 Service-role identity | BLOCKED, and not the forward path | Caller-set claims are forgeable. The service-role comparison is not being reopened. Do not paste a key. |
+| 13 CI | PASS for completed checks only | On `9ac1fc4`: `guard`, `validate`, Vercel, and Vercel Preview Comments succeeded. `backup` skipped. `Supabase Preview` skipped. Skipped is not PASS. |
+| 14 Release safety | PASS | `lib/registration/staff.ts` and `vercel.json` are not in the local diff. |
+| 15 Release condition | HOLD | Gate 10 is blocked. Local B1–B5 are a different evidence class. |
+
+Publication on Preview is already open: 18 book rows and 90 test rows `published`. The close script was not run. Do not run it again.
+
+### Blockers by who can clear them
+
+| Class | Item | This pass |
+|---|---|---|
+| Independent local work | Staff overview refresh, so a later return to Overview loads the current inventory. Unit tests passed. | Done locally. Not on the published commit. Not deployed. |
+| Independent local work | Gateway server path stays disabled when `TEJAS_GATEWAY_DATABASE_URL` is set. Unit tests passed. | Done locally. Not installed on Preview. |
+| Independent local work | Credential research in `docs/TEJAS-PR138-GATEWAY-PROVISIONING.md`. | Recorded. The password blocker stays unresolved. |
+| Preview, already proven | Publication 18 / 18 and 90 / 90, Gates 1–5 and 11, and the dormant older gateway SQL. | Not repeated. |
+| External provider | A custom-role password action that does not emit a password statement. Database Settings and `PATCH /v1/projects/{ref}/database/password` change only `postgres`. | Unresolved. No password was set. |
+| Depends on that credential | Enabling `LOGIN` on `tejas_gate9_gateway`, installing the revised SQL, opening a connection, and a Preview Gate 10 correction. | Not started. |
+| Not the forward path | Gate 12 service-role key comparison, Draft 003, and Draft 004. | Not run. |
+| Production only | Production SQL, deployment, and promotion. | Not authorized. Not done. |
+| Not a local fix | `backup` skips unless the workflow is dispatched with `action=backup`. `Supabase Preview` is attached to Production project `zapccpipwxduzlnvjdmy`. | Left as recorded. |
+
+Release readiness: not ready to merge. The product gates that do not need the gateway credential are complete for their recorded evidence class. Gate 10 and Gate 15 are not passed.
+
+The next Owner action is one decision: authorize a commit of the local overview refresh, the disabled gateway package, and these docs onto the open PR, or leave that work uncommitted. That commit does not lift the merge hold and does not set a password.
 
 ## Decision
 
@@ -21,31 +65,13 @@ PR #138 stays **open** and **MERGE HOLD**. At the historical checkpoint, no comm
 
 Live Production `dpl_9pprDUfEZPeA6gSpKady6yM7czqt` at `483d9976430878b1aeb2868ec9332d9730095a7e` is the separate e-book restoration. It is not on this branch and is not on GitHub `main`. Merging this PR would not carry that commit.
 
-## Gate results
-
-| Gate | Result | Evidence | Missing | Needs | Already available |
-|---|---|---|---|---|---|
-| 1 Move-only success | PASS, Preview synthetic transaction only | Audit. Rolled back. Not an HTTP or persisted-row pass. | None for this class. | None. | Yes. |
-| 2 Unauthenticated rejection | PASS for one application 401 only | `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md` on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` at `e392b83`. The first protection response stays INCONCLUSIVE. | A repeat on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` is not required to keep this PASS. | None unless the Owner wants the same 401 on the current head deployment. | The recorded 401 is sufficient for this gate's stated scope. |
-| 3 Non-owner rejection | PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` | One Reviewer POST, HTTP 403, `You do not have permission for this action.` Response keys are `ok` and `error` only. | None for this rejection. | None. | Yes, for this deployment. |
-| 4 Retain rejection | PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` | One Owner POST, HTTP 400, retain disabled, before `applyStreamCorrection`. The older PASS on `dpl_CFtVWb6vnMsD9ZYszGoLMaQS8uzq` stays a separate record. | None for this rejection. | None. | Yes, for this deployment. |
-| 5 Duplicate rejection | PASS, Preview synthetic transaction only | Audit. Same rolled-back transaction as Gate 1. | None for this class. | None. | Yes. |
-| 6 RPC failure | BLOCKED | Local mocked 503 coverage only. The authorized attempt found no reversible live fault switch. Shared Preview was not used as a fault target. | A documented reversible injection that can be restored. | That mechanism. It is not present. | The local mock is not a live pass. |
-| 7 RPC timeout | BLOCKED | Local mocked timeout coverage only. No live timeout was injected. | The same reversible live mechanism. | That mechanism. It is not present. | Nothing was changed, so nothing needed restoration. |
-| 8 Persisted masked audit | NOT RUN | Gate 10 was not sent, so no new audit row exists to inspect. | One surviving masked Preview audit row from a disposable synthetic correction. | A synthetic fixture whose cleanup is authorized. | The earlier synthetic audit was rolled back. |
-| 9 Cleanup execution | BLOCKED | Local disposable PostgreSQL proof in `docs/TEJAS-PR138-PREVIEW-CLEANUP-IDENTITY.md`. Not part of the six-gate authorization. | Draft 003 installed and executed on Preview only. | A separate named apply authorization. | The draft is held. It was not applied. |
-| 10 Owner-session correction HTTP | BLOCKED | Owner session is present, but no disposable synthetic verified payment remains. A real student was not used. | One synthetic move that can be cleaned up without Draft 003, or a separate cleanup authorization. | That fixture. | Gate 1's rolled-back transaction is not an HTTP pass. |
-| 11 Preview SQL 001 and 002 | PASS, with limits | Audit. Installed together on `nbeslngnrsagarosuaab` from `e392b83`. | Migration-ledger visibility and the unsaved previous registration RPC body. | None for the recorded catalog checks. | Yes, for the stated limits. |
-| 12 Preview service identity | BLOCKED | `docs/TEJAS-PR138-GATE-12-IDENTITY.md` and the audit reconciliation. Caller-set claims are forgeable. The selected credential is non-JWT. | A verifier bound to `nbeslngnrsagarosuaab` that rejects caller-set claims and works with the selected non-JWT credential. | Do not paste the secret. | No such verifier exists. URL checks, role names, caller-set claims, and local tests do not close this gate. |
-| 13 CI and deployment | PASS for completed checks only | `validate`, `guard`, Vercel, and Vercel Preview Comments passed on `cbb9624`. Current Preview deployment `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` is READY at that commit. | `backup` and `Supabase Preview` are skipped, not PASS. | None for the completed checks. Turning `Supabase Preview` into a dedicated-project check needs a separate decision. | `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` chooses to leave the skip. |
-| 14 Release safety | PASS | `staff.ts` is unchanged from `origin/main`. `vercel.json` keeps `git.deploymentEnabled.main` false. | None. | None. | Yes. |
-| 15 Release condition | HOLD | Gates 1 and 5 are transaction-only. Gate 2 is one 401. Gates 3 and 4 pass on the current deployment. | Gates 6, 7, 8, 9, 10, and 12 as classified above. | The minimum actions below. | Not sufficient to merge. |
-
 ## Local reconfirmation
 
 On 6 December 2026 this worktree passed 44 local stream-correction and staff-RBAC tests. No Preview write, credential read, or live HTTP call was part of that run. The previously recorded full suite of 305 was not rerun.
 
 ## Six-gate authorization result
+
+Historical result of that attempt. The current classification is the table under “Current release position.” Gates 6 and 7 later passed on the local disposable PostgREST only.
 
 Checked 6 December 2026 on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, Supabase project `nbeslngnrsagarosuaab`. Gate 3 sent one Reviewer rejection. Gate 4 sent one retain rejection. No persisting correction was sent.
 
@@ -74,10 +100,12 @@ Gates 6 and 7 stay blocked. The only documented failure and timeout coverage is 
 
 ## Smallest remaining Owner actions
 
-1. Gate 3 is complete on this deployment. Do not repeat it.
-2. Gates 10 and 8 need a disposable synthetic verified payment, or a separate cleanup authorization. A real student will not be used while Draft 003 is unauthorized.
-3. Gates 6 and 7 stay blocked until a reversible fault target other than shared Preview exists.
-4. Draft 003 and Draft 004 remain uninstalled. Gate 12 stays blocked until a verifier bound to `nbeslngnrsagarosuaab` rejects caller-set claims and works with the selected non-JWT credential. Do not paste a key.
+Historical list. The current action is in the release position above. Do not paste a service-role key, and do not install Draft 003 or Draft 004 to clear Gate 10.
+
+1. Gate 3 is complete on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`. Do not repeat it.
+2. Gate 10 stays blocked on the dedicated gateway password. A real student will not be used. Draft 003 is not the cleanup path.
+3. Gates 6 and 7 passed on the local disposable PostgREST at `127.0.0.1`. They were not run against Preview.
+4. Gate 12 stays blocked and is not the forward path. The service-role comparison is not being reopened.
 
 ## Gate 12 reconciliation
 
@@ -85,33 +113,52 @@ Gate 12 is **BLOCKED**. The investigation is `docs/TEJAS-PR138-GATE-12-IDENTITY.
 
 No signing secret was read. Draft 003 and Draft 004 were not installed or executed. Five Draft 004 source contract tests passed. They are local source checks, not live identity proof. The disposable database proof was not re-run. No Preview or Production SQL was sent.
 
-Missing prerequisite: a verifier bound to Preview project `nbeslngnrsagarosuaab` that rejects caller-set claims and works with the selected non-JWT credential.
+`supabase whoami` succeeded on the existing authenticated session. The default access-token file was absent. No new login or token handling occurred. Those facts are compatible: the CLI session was authenticated.
+
+`supabase projects api-keys --remote=nbeslngnrsagarosuaab --output-format json` succeeded without `--reveal`. The response names Preview project `nbeslngnrsagarosuaab`, project name `tejas-preview-pr65`. Its environment label `production` is that Preview project's primary database, not Production project `zapccpipwxduzlnvjdmy`. The inventory does not establish that the selected server credential belongs to the project. The comparison was not possible because that credential was unavailable in the local process. No key value, prefix, hash, or token is recorded.
+
+The current remaining prerequisite is: the selected server credential must already be available in an authorized local process for a secure in-memory comparison against the relevant Preview key entries. Gate 12 stays blocked. Do not paste a key.
 
 These directions are recorded only. Neither is implemented:
 
 - Withhold `EXECUTE` from roles available to copied or untrusted SQL sessions, while retaining the fail-closed project comparison.
-- Obtain independent platform proof that the credential was accepted by the intended Preview project, or use a verifiable signed legacy JWT if such a mechanism becomes available.
+- Obtain independent platform proof that the selected credential was accepted by the intended Preview project, or use a verifiable signed legacy JWT if such a mechanism becomes available. The 6 December key inventory is not that proof.
 
-Application URL checks, Postgres role names, caller-set claims, and local tests cannot independently close Gate 12.
+Application URL checks, Postgres role names, caller-set claims, the key inventory alone, and local tests cannot independently close Gate 12.
 
-Current statuses: Gate 3 PASS, Gate 4 PASS, Gate 8 NOT RUN, Gate 9 BLOCKED, Gate 10 BLOCKED, Gate 12 BLOCKED, Gate 15 HOLD.
+Current statuses are the table under “Current release position.” Gates 6, 7, 8, and 9 passed on the local disposable database only. Gate 10 is BLOCKED. Gate 12 is BLOCKED and is not the forward path. Gate 15 is HOLD. Gate 10 and Gate 15 are not passed.
 
 ## Finalization reconfirmation — 6 December 2026
 
-Gates 6 and 7 remain BLOCKED. The only failure and timeout evidence is the local mock in `lib/portal/staff-stream-correction.test.ts`. No reversible live fault target other than shared Preview or Production was found, and neither was used as a fault target.
+Gates 6 and 7 are PASS on the local disposable PostgREST only. Gate 6 returned HTTP 404 `PGRST202` and route HTTP 503, with counts unchanged. Gate 7 returned route HTTP 503 after 20727 ms, with counts unchanged. Preview was not the fault target.
 
-Gate 8 remains NOT RUN. No correction was sent, so no new masked audit row exists.
+Gate 8 is PASS for one local synthetic audit row. The stored mask was `••••5621`, the synthetic reference was absent, and cleanup left student, entitlement, audit, and staff-session counts at `0,0,0,0`. No Preview audit row was written.
 
-Gate 9 remains BLOCKED. Draft 003 and Draft 004 were not installed or executed. The local contract tests do not prove Preview identity.
+Gate 9 is PASS for the local server-minted ticket only. A valid ticket was accepted. Missing, caller-set claim, replay, expired, forged MAC, and Production-ref tickets were rejected. The caller cannot pass a proof, and `service_role` cannot execute the function. Draft 003 is not the proof. Draft 004 was not installed. The verifier is not installed on Preview or Production.
 
-Gate 10 remains BLOCKED. A disposable synthetic fixture was not created. The Preview integration cleanup does not remove correction audit rows, and Draft 004 is the cleanup that would. Creating the fixture without that cleanup is not safe.
+Gate 10 remains BLOCKED for a Preview POST. Locally, a move-only synthetic pair was removed only after a minted ticket, in audit, grant, source, student order. A forged call and a verified payment fixture stayed unchanged. No Preview correction was sent.
 
-Gate 12 remains BLOCKED. The publication open script and the later read-only aggregate used the Supabase CLI against `nbeslngnrsagarosuaab`. That CLI selection is not a verifier inside the cleanup function. Caller-set `request.jwt.claims` remain forgeable, and the selected app credential is non-JWT. Those database calls do not close Gate 12.
+Gate 12 remains BLOCKED. The publication open script and the later read-only aggregate used the Supabase CLI against `nbeslngnrsagarosuaab`. That CLI selection is not a verifier inside the cleanup function. Caller-set `request.jwt.claims` remain forgeable and are not identity evidence. The 6 December Preview key inventory succeeded without `--reveal` and does not establish credential identity. The comparison was not possible because the selected server credential was unavailable in the local process. Those database calls and that inventory do not close Gate 12.
 
 Gate 15 remains HOLD.
 
 The Future Tech question text is unchanged since `df5af42`. The recorded hashes match `TEJAS Future Tech – Book 1 Mock Tests (MT01–MT05).docx` and the Book 2 booklet. Commit `fa61563` changed only `sourceFilename` to `ft-book-1-mocks.docx` and `ft-book-2-mocks.docx`. Those filenames now point back at the hashed booklets. The hashes were not edited. The short-named copies remain in `content/portal/sources` and are not catalog references.
 
 `ft-book-1` `mappingStatus` `conflict_awaiting_approval` and the Future Tech `reviewStatus` `checked_awaiting_organisational_approval` are catalog labels. Access checks `publicationStatus`, entitlement, stream, and class. `mappingStatus` blocks purchase only when it is `mocks_missing`. These labels do not block the current published items.
+
+## Disposable database discovery — 6 December 2026
+
+No container was started, no software was installed, and no database was created.
+
+| Check | Result |
+|---|---|
+| Docker | Not installed. `docker` is not on `PATH`, and Docker Desktop is not under Program Files. |
+| Supabase CLI | `3.5.0` is installed at `%LOCALAPPDATA%\SupabaseCLI\3.5.0\supabase.exe`. It is not on `PATH`. `supabase start` is local-only and starts containers. |
+| CLI login | `supabase whoami` succeeded on the existing authenticated session. The default access-token file was absent. No new login or token handling occurred. The CLI was authenticated. |
+| PostgreSQL | Binaries for 17.12 are at `%LOCALAPPDATA%\tejas-pg17\pgsql`. `pg_isready` on port 5432 reported no response. The directory contains the binaries only, not a data cluster. `pgcrypto.control` is present. |
+| `supabase/config.toml` | Absent. The worktree is not linked to a remote project. |
+| Migrations | Seven files in `supabase/migrations` create `tejas_learn_students`, `tejas_learn_entitlements`, and `tejas_learn_audit`. They do not create `tejas_learn_correct_stream_move_only`. That function exists only in held drafts. |
+
+A later local cluster is feasible with the existing PostgreSQL binaries, `initdb`, and those seven migrations. Its identity is the local data directory and `127.0.0.1`. It must not be linked, and it must not use `--remote` for either `nbeslngnrsagarosuaab` or `zapccpipwxduzlnvjdmy`. HTTP `PGRST202` and the 20-second client timeout still need PostgREST. That requires Docker, which is not installed. Creating the cluster, installing Docker, and applying migrations each need a separate Owner approval.
 
 PR #138 remains open and on merge hold.

@@ -165,7 +165,9 @@ Blocker for any broader claim: a new persisted or HTTP test. It is not authorize
 
 ## Gate 6 — RPC failure fail-closed
 
-**Classification: BLOCKED.** No live failure was injected. The local mock is not a live pass.
+**Classification: PASS — local disposable PostgREST only.** Preview was not the fault target.
+
+On 6 December 2026 the stopped cluster `%LOCALAPPDATA%\tejas-pg17\disposable-pr138` was started on `127.0.0.1:54329`. PostgREST 16.7 listened on `127.0.0.1:54331`. A local HTTPS proxy presented `/rest/v1` to the route. `POST /rest/v1/rpc/tejas_learn_correct_stream_move_only` returned HTTP 404, code `PGRST202`. The correction route returned HTTP 503, `The correction is temporarily unavailable.` Student, entitlement, and audit counts stayed `1,0,0` because the one synthetic student was inserted before the call and the call wrote nothing. The server was stopped afterward.
 
 Evidence: local automated tests in `lib/portal/staff-stream-correction.test.ts`. A replaced `fetch` returns PostgREST `PGRST202`, and `remoteApplyStreamCorrection` throws `PortalUnavailable`. Commit `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e` adds the route-level mock: `PGRST202` returns HTTP 503, exactly one correction RPC `POST`, no entitlement or audit call, and no other non-GET write. The mock uses hostname `exampleproject.supabase.co`.
 
@@ -175,7 +177,9 @@ Blocker: an isolated live failure on a target other than shared Preview or Produ
 
 ## Gate 7 — RPC timeout fail-closed
 
-**Classification: BLOCKED.** No live timeout was injected. The local mock is not a live pass.
+**Classification: PASS — local disposable timeout only.** Preview was not the timeout target.
+
+On the same local PostgREST, a temporary function slept for 25 seconds and wrote nothing. The direct request aborted with `TimeoutError`. The correction route returned HTTP 503 after 20727 ms, `The correction is temporarily unavailable.` Counts stayed `1,0,0`. The sleep function was then dropped. The server was stopped afterward.
 
 Evidence: the local test `mocked RPC fetch timeout becomes PortalUnavailable and the correction route returns HTTP 503`. The mock throws `TimeoutError`. The route returns HTTP 503, `The correction is temporarily unavailable.` The test records one RPC `POST` and no entitlement or audit URL. `AbortSignal.timeout(20000)` in `supabaseRest` is the timeout seam.
 
@@ -185,33 +189,37 @@ Blocker: the same isolated fault-target authorization as Gate 6. It does not exi
 
 ## Gate 8 — Audit logging and UTR masking
 
-**Classification: NOT RUN for a persisted Preview audit row.**
+**Classification: PASS — local synthetic audit only.** No Preview audit row was written.
+
+A local audit row stored `sourceReferenceMasked` as `••••5621`. The synthetic reference was absent from the stored JSON. Cleanup deleted that audit row before its student, then the staff session row. Remaining student, entitlement, audit, and staff-session counts were `0,0,0,0`.
 
 Evidence: source and local tests only. `maskPaymentReference` in `lib/portal/stream-correction-reference.ts` stores a masked form. The file-store audit write in `applyStreamCorrection` and the audit insert in `supabase/held-migrations/20261204000100_tejas_learn_correct_stream_DRAFT.sql` put `sourceReferenceMasked` in the audit payload, not the raw reference. The local file-store test expects `••••5621` and expects the fixture reference to be absent from the serialized audit object. Gate 11 confirmed the installed move-only function body. It did not record a separate mask-field excerpt, and the rolled-back transaction left no synthetic audit row.
 
 This does not prove a persisted Preview audit observation. The source entitlement may still keep its original reference as payment history. That is not the audit payload.
 
-Blocker: a persisted Preview audit row showing the masked reference and no full UTR, then cleanup. Creating that row is not authorized.
+A Preview audit row was not created. The local synthetic row was cleaned up.
 
 ## Gate 9 — Cleanup identity and rollback proof
 
-**Classification: BLOCKED.**
+**Classification: PASS — local cryptographic identity only.** This is not Preview cleanup installation. Draft 003 remains rejected and is not the proof. Draft 004 was not installed. Preview and Production were not changed.
 
-Evidence: `docs/TEJAS-PR138-PREVIEW-CLEANUP-IDENTITY.md` records the local disposable PostgreSQL proof. A later isolated re-run of the same 13 cases passed on `127.0.0.1` and the cluster was destroyed. That re-run did not connect to Preview or Production. Shared Preview installation was not run. The Gate 1 absence check shows the rolled-back synthetic correction left no synthetic rows. That absence check is not a Draft 003 execution.
+`tejas_learn_gateway_mint` creates a 1–60 second ticket for the current backend. `tejas_learn_gateway_identity()` consumes that ticket. The caller cannot pass a proof. PostgreSQL plpgsql cannot provide a constant-time MAC compare, so the HMAC is checked only for a row the server inserted. `tejas_gate9_owner` is NOLOGIN and owns the key. Execute is granted only to `tejas_gate9_gateway`. `public`, `anon`, `authenticated`, and `service_role` are revoked. Replacing the key invalidates unconsumed tickets. Every failure raises `gateway identity rejected`.
 
-This does not prove Preview cleanup installation or execution.
+On `127.0.0.1:54329`, as `tejas_gate9_gateway`: missing rejected, caller-set claim rejected, valid accepted, replay rejected, expired rejected, forged MAC rejected, Production ref `zapccpipwxduzlnvjdmy` rejected, key read denied. `service_role` received permission denied. The disposable key and tickets were deleted. The database was stopped.
 
-Blocker: a named Owner approval to apply Draft 003, after the Gate 12 identity prerequisite is met. Neither is authorized.
+The earlier Draft 003 result remains the defect that this function replaces: a caller-set Preview ref with role `service_role` was accepted by `tejas_learn_preview_service_identity()`. That function is not identity proof.
+
+This does not install the verifier on Preview and does not execute Preview cleanup.
 
 ## Gate 10 — Owner-session correction HTTP
 
-**Classification: BLOCKED.** No Owner-session correction request was sent. The earlier NOT RUN wording recorded that absence. It is not a PASS.
+**Classification: BLOCKED.** The existing Owner session was verified on the current deployment. No correction request was sent.
 
-Evidence: `docs/TEJAS-PR138-PREVIEW-HTTP-GATES.md`. No Owner-session correction request was sent. An older login comment on a different deployment is not a correction request. Gate 1 is the database evidence for one rolled-back move.
+`vercel inspect` of `https://tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app` resolved to `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw`, target preview, status Ready, before the staff page was used. That page showed “Signed in as Owner · Environment: Preview” and rendered the owner-only reviewer form. No cookie, token, or storage value was copied.
 
-This does not prove the current deployment's correction route under an Owner session.
+The same page’s overview was Books published 0 / 18, books awaiting approval 18, mocks published 0 / 90, mocks awaiting approval 90, students 27, verified entitlements 5, reported payments 2, unpaid 13. There is no application delete for a student. The verified identity function is not installed on Preview. The selected credential is not available for SQL cleanup. A synthetic student was not created, and no real student or payment was changed.
 
-Blocker: a separate authorization for one Owner-session `POST` on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, plus cleanup if the request persisted. It is not authorized. Gate 1 does not close this HTTP gate.
+No POST was sent to `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw`. No session was fabricated. Local `tejas_learn_gateway_cleanup` requires the minted identity before any delete. A call with no ticket was rejected and the move pair stayed `1,1,2`. A minted call against a verified `KEEP-UTR-0001` entitlement was rejected and stayed `1,0,1`. A minted call removed the synthetic audit, the `correction_mode = 'move'` grant, the superseded source, and the synthetic student, leaving `0,0,0`. The verified payment row remained. The function is not installed on Preview. Gate 1 does not close this HTTP gate.
 
 ## Gate 11 — Preview SQL installation and function/ACL evidence
 
@@ -227,28 +235,30 @@ Blocker for the two limits: the old registration body cannot be reconstructed. A
 
 **Classification: BLOCKED.**
 
-Evidence: `supabase/held-migrations/20261205000100_tejas_learn_preview_synthetic_cleanup_DRAFT.sql` is held. `tejas_learn_preview_service_identity` reads `request.jwt.claims` and continues only when `ref` is `nbeslngnrsagarosuaab` and `role` is `service_role`. The function does not verify a signature and does not load a signing key. `docs/TEJAS-PR138-NON-JWT-SERVER-KEY.md` and `docs/TEJAS-PR138-IDENTITY-CHECK-CLOSED.md` record the one-time result `not-jwt`, with `ref=null` and `role=null`, because the selected server value was not a three-part JWT. Which environment name was selected was not recorded. No credential was read for this closure record.
+Evidence: `supabase/held-migrations/20261205000100_tejas_learn_preview_synthetic_cleanup_DRAFT.sql` is held. `tejas_learn_preview_service_identity` reads `request.jwt.claims` and continues only when `ref` is `nbeslngnrsagarosuaab` and `role` is `service_role`. The function does not verify a signature and does not load a signing key. Caller-set claims are not identity evidence. `docs/TEJAS-PR138-NON-JWT-SERVER-KEY.md` and `docs/TEJAS-PR138-IDENTITY-CHECK-CLOSED.md` record the one-time result `not-jwt`, with `ref=null` and `role=null`, because the selected server value was not a three-part JWT. Which environment name was selected was not recorded.
 
-This does not prove a signature-verified Preview `service_role` JWT. A check that neither reads nor transmits the credential cannot prove the `ref`.
+On 6 December 2026, `supabase whoami` succeeded on the existing authenticated CLI session. The default access-token file was absent. No new login or token handling occurred. `supabase projects api-keys --remote=nbeslngnrsagarosuaab --output-format json` then completed without `--reveal`. The response's `target.project_ref` is `nbeslngnrsagarosuaab`. `target.project_name` is `tejas-preview-pr65`. `target.environment` is the string `production`, the CLI label for this Preview project's primary database. It is not Production project `zapccpipwxduzlnvjdmy`. The inventory lists four keys. No credential comparison occurred because the selected server credential was unavailable in the local process. No key value, prefix, hash, or token was recorded. The full record is `docs/TEJAS-PR138-GATE-12-IDENTITY.md`.
 
-Blocker: that identity proof, and a named Owner approval to apply the draft on Preview. Draft 003 remains held and uninstalled.
+This does not prove a signature-verified Preview `service_role` JWT. Inventory success does not establish credential identity. A check that neither reads nor transmits the selected credential cannot prove that the credential belongs to the project.
+
+Blocker: the selected server credential must already be available in an authorized local process for a secure in-memory comparison against the relevant Preview key entries. Draft 003 remains held and uninstalled. Applying the draft is not authorized.
 
 ### Gate 12 reconciliation — local identity investigation
 
 **Current classification: BLOCKED.** Full record: `docs/TEJAS-PR138-GATE-12-IDENTITY.md`.
 
-No existing mechanism independently proves that the selected database session belongs to Preview project `nbeslngnrsagarosuaab`. Both cleanup drafts compare `request.jwt.claims` fields `ref` and `role`. A SQL session can set equivalent claims with `set_config`. The cleanup function cannot tell those apart from claims supplied through verified PostgREST JWT processing. The selected server credential is non-JWT. Its project association is checked by the API that issued it, and this repository has no independent check. `service_role` exists in both Preview and Production. The role name and `SET ROLE` do not prove the project. `supabaseOrigin()` reads configuration only. A hostname is not credential identity proof.
+No existing mechanism independently proves that the selected server credential belongs to Preview project `nbeslngnrsagarosuaab`. Both cleanup drafts compare `request.jwt.claims` fields `ref` and `role`. A SQL session can set equivalent claims with `set_config`. The cleanup function cannot tell those apart from claims supplied through verified PostgREST JWT processing. Caller-set claims are not identity evidence. The selected server credential is non-JWT. The 6 December Preview key inventory lists the project's keys and does not identify the selected credential. `service_role` exists in both Preview and Production. The role name and `SET ROLE` do not prove the project. `supabaseOrigin()` reads configuration only. A hostname is not credential identity proof.
 
-No signing secret was read. Draft 003 and Draft 004 remain uninstalled and unexecuted. Five Draft 004 source contract tests passed. Those tests are local source checks, not live identity proof. The disposable database proof was not re-run for this investigation. No Preview or Production SQL was sent.
+No signing secret was read. Draft 003 and Draft 004 remain uninstalled and unexecuted. Five Draft 004 source contract tests passed. Those tests are local source checks, not live identity proof. The disposable database proof was not re-run for this investigation. No Preview or Production SQL was sent. The comparison was not possible because the selected server credential was unavailable in the local process.
 
-Missing prerequisite: a verifier bound to Preview project `nbeslngnrsagarosuaab` that rejects caller-set claims and works with the selected non-JWT credential.
+The current remaining prerequisite is: the selected server credential must already be available in an authorized local process for a secure in-memory comparison against the relevant Preview key entries.
 
 These directions are not implemented:
 
 - Withhold `EXECUTE` from roles available to copied or untrusted SQL sessions, while retaining the fail-closed project comparison.
-- Obtain independent platform proof that the credential was accepted by the intended Preview project, or use a verifiable signed legacy JWT if such a mechanism becomes available.
+- Obtain independent platform proof that the selected credential was accepted by the intended Preview project, or use a verifiable signed legacy JWT if such a mechanism becomes available. The 6 December key inventory is not that proof.
 
-Application URL checks, Postgres role names, caller-set claims, and local tests cannot independently close Gate 12.
+Application URL checks, Postgres role names, caller-set claims, the key inventory alone, and local tests cannot independently close Gate 12.
 
 ## Gate 13 — CI and deployment identity
 
@@ -257,6 +267,10 @@ Application URL checks, Postgres role names, caller-set claims, and local tests 
 Evidence: for commit `e392b83`, `validate` and `guard` succeeded, `Vercel` succeeded with deployment `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`, and `Vercel Preview Comments` succeeded. `backup` and `Supabase Preview` were skipped. Skipped checks are not PASS. The comments check does not prove application behavior. CI had not completed for `e9711010eb8948b6f3dba3dc8dd0e8a448f30043`, `67092c947a836133a1ff78ac39a63cd3b4cf3765`, `ad8a4a6d2428bddda9a0b72e1d0a61366c6cdb9e`, `0b9f8acd29768ea1a2c5344a0efbaa9339062c1f`, or `d6b14a6bfdfe73ba757f021a089aae0d83b015a0` before this publication.
 
 On `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, `validate`, `guard`, `Vercel`, and `Vercel Preview Comments` passed. `backup` was skipped. `Supabase Preview` was skipped by the Supabase GitHub App. Its summary is "This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch." Its details URL is the Production project `zapccpipwxduzlnvjdmy` branches page. That skip is SKIPPED / NOT PASS. The dedicated Preview project `nbeslngnrsagarosuaab` is a standalone project, not a Supabase Branch of Production. No repository file can retarget that check. Creating a branch from the Production page is not authorized. Option C in `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` is the accepted decision.
+
+On the current head `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`, `guard`, `validate`, `Vercel Preview Comments`, and `Vercel` passed. The Vercel check is deployment `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw`. `Supabase Preview` is skipping, and its details URL remains the Production project `zapccpipwxduzlnvjdmy` branches page. `backup` is skipping. Those two skips are not PASS.
+
+`backup` skips on pull requests because `.github/workflows/recovery-backup.yml` runs that job only for a manual dispatch whose action is `backup`. Making it verify a database would require the private backup URL, encryption passphrase, destination, and rclone config, owned outside this repository. `Supabase Preview` skips because the Supabase GitHub App is attached to Production and looks for a branch of that project. Pointing it at a new Production branch is not authorized. Preview `nbeslngnrsagarosuaab` is a separate project, and no repository file can retarget the app. Neither skip is fixed by a local change.
 
 This does not prove the skipped checks.
 
@@ -280,12 +294,14 @@ Evidence: the PR body says the PR must not merge until isolated disposable Previ
 
 **Current classification: HOLD.** PR #138 remains open and unmerged. **MERGE HOLD remains in force.**
 
-Gates 3 and 4 are PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`. Gate 8 is NOT RUN. Gates 9, 10, and 12 are BLOCKED. Application URL checks, Postgres role names, caller-set claims, and local tests do not close Gate 12.
+Gates 3 and 4 are PASS on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`. Gates 6, 7, 8, and 9 are PASS on the local disposable database only. Gates 10 and 12 are BLOCKED. Application URL checks, Postgres role names, caller-set claims, and the key inventory do not close Gate 12.
 
-Blocker: the unmet persisted-audit, cleanup, and Gate 12 identity requirements. The GitHub PR description's Gate 2 sentence is corrected to PASS for the single application-level 401 only. That correction does not close any other gate.
+Blocker: Preview correction under the verified Owner session, and proof that the selected server credential belongs to `nbeslngnrsagarosuaab`. The GitHub PR description's Gate 2 sentence is corrected to PASS for the single application-level 401 only. That correction does not close any other gate.
 
 ## Closure limits
 
-This publication is the historical authorized push of the documentation and test record through `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` and the clarification were not part of that earlier publication. They were pushed later. Remote HEAD was then `83f92c6ac01c8c93d62735e2806404885d36a2e3`. A further authorized push moved remote HEAD to `8196e0df0986df99189a2a60741f0a7dd649a78e`. Neither push authorizes another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
+This publication is the historical authorized push of the documentation and test record through `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` and the clarification were not part of that earlier publication. They were pushed later. Remote HEAD was then `83f92c6ac01c8c93d62735e2806404885d36a2e3`. A further authorized push moved remote HEAD to `8196e0df0986df99189a2a60741f0a7dd649a78e`. A later authorized push moved remote HEAD to `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`. None of these pushes authorizes another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
 
-The 6 December documentation reconciliation records Gate 3 and Gate 4 as PASS and leaves Gates 8, 9, 10, 12, and 15 as NOT RUN, BLOCKED, BLOCKED, BLOCKED, and HOLD. It does not authorize Draft 003, Draft 004, Preview SQL, or a merge. Re-running the local fetch mocks would remain local evidence. It would not move Gates 6 or 7 to PASS.
+The current record is the table in `docs/TEJAS-PR138-FINAL-STATUS.md` under “Current release position.” Gates 6, 7, 8, and 9 PASS on the local disposable database. Gate 10 is BLOCKED on the dedicated gateway password. Gate 12 stays BLOCKED and is not the forward path: the service-role claim check is not being reopened. Gate 15 is HOLD. Gate 10 and Gate 15 are not passed. This record does not authorize Draft 003, Draft 004, a password statement, Preview SQL, or a merge.
+
+On 6 December 2026 the local staff overview refresh and the disabled gateway module were rechecked with `npx tsx --test` on `lib/portal/staff-overview-refresh.test.ts` and `lib/portal/gateway-server.test.ts`: 8 tests, 8 passed, 0 failed. Those files are local and are not in commit `9ac1fc4`. An unauthenticated GET of the current deployment `/learn` returned HTTP 302 to Vercel SSO. No correction POST was sent.

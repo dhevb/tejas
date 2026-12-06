@@ -1,6 +1,6 @@
 # PR #138 — Gate 12 identity investigation
 
-Status: **BLOCKED**. Local source inspection only. No secret was read. No SQL was sent to Preview or Production. Draft 003 and Draft 004 were not installed.
+Status: **BLOCKED**. This record covers local source inspection and the completed Preview key inventory for `nbeslngnrsagarosuaab`. The selected server credential was unavailable in the local process, so no comparison was made. No key value, prefix, hash, or token is recorded. No SQL was sent to Preview or Production. Draft 003 and Draft 004 were not installed.
 
 ## Files and functions inspected
 
@@ -31,15 +31,38 @@ The selected server credential is not a three-part JWT, so it has no `ref` claim
 
 ## Result
 
-No independently verifiable Preview identity already exists.
-
 Gate 12 remains **BLOCKED**.
 
-The missing prerequisite is a project-bound verifier for `nbeslngnrsagarosuaab` that rejects `set_config('request.jwt.claims', ...)` and works with the selected non-JWT server credential. Environment labels, caller-supplied claims, and the local disposable database do not meet it.
+Local source inspection showed that caller-set `request.jwt.claims` can be forged with `set_config`. Those claims are not evidence that a session belongs to Preview project `nbeslngnrsagarosuaab`. The Preview key inventory recorded below lists that project's keys. Inventory success does not establish that the selected server credential belongs to the project.
+
+The comparison was not possible because the selected server credential was unavailable in the local process.
+
+The exact safe prerequisite is unchanged. The selected server credential must already be present in an authorized local process. That process may compare it in memory with the Preview secret-class key and the legacy `service_role` key for project `nbeslngnrsagarosuaab`, and may record only match or no-match plus the key type and name. It must not pull, reveal, export, copy, log, transmit, or store the credential. A hostname response, `request.jwt.claims`, and this local database do not meet the prerequisite. This pass did not obtain the credential.
+
+## 6 December 2026 — platform inventory
+
+The installed CLI `3.5.0` was already authenticated. `supabase whoami` succeeded, so a new interactive login was not started and no access token was read. The default `access-token` file is still absent. The token location was not searched.
+
+`supabase projects api-keys --remote=nbeslngnrsagarosuaab --output-format json` completed with exit 0. `--reveal` was not used. Production ref `zapccpipwxduzlnvjdmy` was not requested and was not present in the response. The response's own `target.project_ref` is `nbeslngnrsagarosuaab`. `target.project_name` is `tejas-preview-pr65`. `target.environment` is the string `production`, which is the CLI label for that project's primary database.
+
+The inventory has four keys. Key values, prefixes, and hashes were not recorded.
+
+| Entry | id or name | type | api_key format class | template role |
+|---|---|---|---|---|
+| 1 | id `anon`, name `anon` | legacy | jwt | none |
+| 2 | id `service_role`, name `service_role` | legacy | jwt | none |
+| 3 | name `default` | publishable | publishable | none |
+| 4 | name `default` | secret | secret | `service_role` |
+
+Each entry includes a hash. The public API schema does not define that hash's algorithm, so the hash was not used for a comparison. The non-reveal response still carried `api_key` material. A local redactor dropped it before anything was written down. That material is not in this document.
+
+No selected server credential was available for comparison. The shell has no `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SECRET_KEY`, and the worktree has no `.env` file. `vercel env pull` was not used.
+
+Gate 12 stays **BLOCKED**. Inventory success is not credential identity. The current remaining prerequisite is: the selected server credential must already be available in an authorized local process for a secure in-memory comparison against the relevant Preview key entries. The only result that may be recorded is match or no-match, together with the matched entry's type and name. Do not print the key, its prefix, its hash, or its `api_key`. Do not use `--reveal`, a Vercel env pull, secret export, file writing, logging, or a URL check.
 
 ## Smallest design for a later Owner review
 
-Do not treat this as authorization to install anything.
+Do not treat this as authorization to install anything. The current remaining prerequisite is the in-memory comparison stated in Result. The completed key inventory is not the platform evidence listed below.
 
 1. Leave both identity functions as fail-closed filters. Do not remove the `ref` comparison to make a call succeed.
 2. Keep `EXECUTE` off any role a browser or a copied Production session can use until a verifier exists.

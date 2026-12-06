@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { isCorrectionReference, maskPaymentReference } from "@/lib/portal/stream-correction-reference";
+import { applyOverviewResult, createOverviewLoader, shouldRefreshOnSectionChange } from "@/lib/portal/staff-overview-refresh";
 
 type Row = {
   stream: string;
@@ -285,8 +286,10 @@ export function StaffConsole({
   const [reviewerEmail, setReviewerEmail] = useState("");
   const [reviewerPassword, setReviewerPassword] = useState("");
   const [overview, setOverview] = useState<Overview | null>(null);
+  const [overviewLoading, setOverviewLoading] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const overviewLoader = useRef(createOverviewLoader<Overview & { ok?: boolean; error?: string }>(fetch));
   const [section, setSection] = useState<SectionId>("overview");
   const [streamFilter, setStreamFilter] = useState<string>("all");
   const [inventoryQuery, setInventoryQuery] = useState("");
@@ -310,20 +313,17 @@ export function StaffConsole({
   const [studentVisible, setStudentVisible] = useState(20);
   const [dupGroups, setDupGroups] = useState<{ reason: string; key: string; students: { id: string; fullName: string; email: string; classLevel: number }[] }[] | null>(null);
 
-  async function load() {
-    const response = await fetch("/api/learn/staff/overview", { cache: "no-store" });
-    if (response.status === 401) {
-      setOverview(null);
-      return false;
-    }
-    const body = (await response.json()) as Overview & { ok?: boolean; error?: string };
-    if (!response.ok || !body.ok) {
-      setError(mapHttpError(response.status, "The inventory could not be loaded.", body.error));
-      return false;
-    }
-    setOverview(body);
-    setError("");
-    return true;
+  function load() {
+    setOverviewLoading(true);
+    return overviewLoader.current.load().then((result) => {
+      setOverview((current) => applyOverviewResult(current, result).overview);
+      if (result.status === 401) setError("Sign in again.");
+      else if (!result.ok) setError(result.error || "The inventory could not be loaded.");
+      else setError("");
+      return result.ok;
+    }).finally(() => {
+      setOverviewLoading(false);
+    });
   }
 
   useEffect(() => {
@@ -691,7 +691,10 @@ export function StaffConsole({
             <li key={item.id}>
               <button
                 type="button"
-                onClick={() => setSection(item.id)}
+                onClick={() => {
+                  if (shouldRefreshOnSectionChange(section, item.id)) void load();
+                  setSection(item.id);
+                }}
                 className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
                   section === item.id
                     ? "bg-[#C6530A] text-white shadow-sm"
@@ -714,6 +717,12 @@ export function StaffConsole({
             <p className="mt-1 text-sm text-tejas-muted">
               Live counts from the inventory API for this environment. Counts are not fabricated.
             </p>
+            {overviewLoading ? (
+              <p className="mt-2 text-sm text-tejas-muted" role="status">Refreshing the latest inventory…</p>
+            ) : null}
+            <Button type="button" variant="outline" className="mt-3" onClick={() => void load()} disabled={overviewLoading}>
+              Refresh overview
+            </Button>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[

@@ -2,7 +2,7 @@
 
 Date: 6 December 2026
 Branch: `phase65-enforce-move-only`
-Remote HEAD: `8196e0df0986df99189a2a60741f0a7dd649a78e`
+Remote HEAD: `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`
 Preview project: `nbeslngnrsagarosuaab`
 Production project: `zapccpipwxduzlnvjdmy` was not queried and was not modified.
 
@@ -41,7 +41,15 @@ That sentence is inaccurate. The catalog base for these items is published. An o
 
 Local replacement: “If a publication overlay row exists, it replaces that item’s catalog base status. With no overlay row, the catalog base status is used.”
 
-The parent-guide sentence on `/learn` now says the totals combine the catalog base with the overlay. That sentence is in commit `8196e0d` and is served by Preview `dpl_FeDBrnJgZdffbxP2Lf3jE3bH4UxP` at `https://tejas-4dzhz3r54-dhe-projects.vercel.app`. The earlier host `https://tejas-12nupslx4-dhe-projects.vercel.app` was commit `83f92c6` and is not the current Preview.
+The parent-guide sentence on `/learn` now says the totals combine the catalog base with the overlay. That sentence is in commit `8196e0d` and remains in `9ac1fc4`. Current Preview is `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw` at `https://tejas-3ybu5g9i4-dhe-projects.vercel.app`. `dpl_FeDBrnJgZdffbxP2Lf3jE3bH4UxP` is commit `8196e0d`. The earlier host `https://tejas-12nupslx4-dhe-projects.vercel.app` was commit `83f92c6`. Neither earlier host is the current Preview.
+
+## Current live overlay — 6 December 2026, later read
+
+The Owner dashboard numbers 0 / 18 and 0 / 90 came from `StaffConsole`, which fetches `/api/learn/staff/overview` once on mount and does not fetch again when Overview is selected. That view was not a fresh read.
+
+A read-only query on `nbeslngnrsagarosuaab` then showed `tejas_learn_publication` with 18 book rows and 90 test rows `published`, `tejas_learn_books` 18 `published`, and `tejas_learn_tests` 90 `published`. The newest `set-publication` audit is the open script at `2026-12-06 08:24:10+00`, actor `owner-preview-qa`. No later publication audit exists. The close script was not run.
+
+A fresh render of `/learn` and `/prepare/ebook` on `https://tejas-3ybu5g9i4-dhe-projects.vercel.app` showed English 8 of 8 and 40 of 40, Mathematics 8 of 8 and 40 of 40, Future Tech 2 of 2 and 10 of 10, total 18 of 18 books and 90 of 90 mock tests. The open script was not run again. Reloading the staff page returned HTTP 401 “Sign in again.” No new Owner session was created.
 
 ## Older documents
 

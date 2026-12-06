@@ -9,13 +9,15 @@ At that checkpoint, `origin/phase65-enforce-move-only` matched the published hea
 GitHub `main`: `b5a8988ded246de78b974e0064cd1b9d7e64af96`
 Preview Supabase project: `nbeslngnrsagarosuaab`
 
-Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` was created after that checkpoint and was not pushed. At review, the branch was one commit ahead of `origin/phase65-enforce-move-only`. This clarification is a further local commit and is not pushed. GitHub's PR head remains the historical checkpoint until a separate push.
+Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` was created after that checkpoint. At the pre-push review it had not been pushed, and the branch was one commit ahead. Clarification commit `83f92c6ac01c8c93d62735e2806404885d36a2e3` was also still local then. That is the pre-push record.
+
+Current remote HEAD, after the later authorized push, is `83f92c6ac01c8c93d62735e2806404885d36a2e3`. The branch is level with `origin/phase65-enforce-move-only`. PR #138 remains open and under MERGE HOLD. A later read-only aggregate on Preview project `nbeslngnrsagarosuaab` showed 18 book rows and 90 test rows `published`, and no `awaiting_approval` rows. Production project `zapccpipwxduzlnvjdmy` was not modified. Publication wording is corrected in `docs/TEJAS-PR138-PUBLICATION-OVERLAY.md`. That correction is local until a separate push. The deployed Preview page still shows the older sentence.
 
 The 5 December status in this file is superseded. Current classifications come from `docs/TEJAS-PR138-RELEASE-GATE-AUDIT.md` and the refresh recorded there. At the historical checkpoint, the audit wording and `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` were still uncommitted. They are included in local commit `8f19356efcb08abd0a0ada150557481bffabb54d`.
 
 ## Decision
 
-PR #138 stays **open** and **MERGE HOLD**. At the historical checkpoint, no commit, push, merge, SQL install, deployment, promotion, or rollback had been performed in that resume. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` was created afterward and has not been pushed. No push, merge, SQL install, deployment, promotion, or rollback has been performed.
+PR #138 stays **open** and **MERGE HOLD**. At the historical checkpoint, no commit, push, merge, SQL install, deployment, promotion, or rollback had been performed in that resume. Local commits `8f19356efcb08abd0a0ada150557481bffabb54d` and `83f92c6ac01c8c93d62735e2806404885d36a2e3` were created afterward. A later Owner-authorized push published those two commits. No merge, Production SQL, Production deployment, promotion, or rollback has been performed.
 
 Live Production `dpl_9pprDUfEZPeA6gSpKady6yM7czqt` at `483d9976430878b1aeb2868ec9332d9730095a7e` is the separate e-book restoration. It is not on this branch and is not on GitHub `main`. Merging this PR would not carry that commit.
 
@@ -56,7 +58,7 @@ Checked 6 December 2026 on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, commit `cbb9624a5
 | 10 | BLOCKED | No | No | Not applicable | No disposable synthetic payment remains. Real students were not used. |
 | 8 | NOT RUN | No | No | Not applicable | No new audit row. |
 
-`staff.ts` and `vercel.json` are unchanged. Draft 003 was not installed. Production was not accessed. During that six-gate check, no commit, push, merge, deployment, promotion, or rollback occurred. That sentence is the historical record of the check. It does not describe local commit `8f19356efcb08abd0a0ada150557481bffabb54d`, which was created later, was not pushed, and left the branch one commit ahead of `origin/phase65-enforce-move-only`.
+`staff.ts` and `vercel.json` are unchanged. Draft 003 was not installed. Production was not accessed. During that six-gate check, no commit, push, merge, deployment, promotion, or rollback occurred. That sentence is the historical record of the check. It does not describe local commit `8f19356efcb08abd0a0ada150557481bffabb54d`. At the pre-push review that commit had not been pushed and the branch was one commit ahead. The later authorized push of `8f19356` and `83f92c6` made the branch level with origin.
 
 ## Fixture and reviewer investigation — 6 December 2026
 
@@ -93,5 +95,23 @@ These directions are recorded only. Neither is implemented:
 Application URL checks, Postgres role names, caller-set claims, and local tests cannot independently close Gate 12.
 
 Current statuses: Gate 3 PASS, Gate 4 PASS, Gate 8 NOT RUN, Gate 9 BLOCKED, Gate 10 BLOCKED, Gate 12 BLOCKED, Gate 15 HOLD.
+
+## Finalization reconfirmation — 6 December 2026
+
+Gates 6 and 7 remain BLOCKED. The only failure and timeout evidence is the local mock in `lib/portal/staff-stream-correction.test.ts`. No reversible live fault target other than shared Preview or Production was found, and neither was used as a fault target.
+
+Gate 8 remains NOT RUN. No correction was sent, so no new masked audit row exists.
+
+Gate 9 remains BLOCKED. Draft 003 and Draft 004 were not installed or executed. The local contract tests do not prove Preview identity.
+
+Gate 10 remains BLOCKED. A disposable synthetic fixture was not created. The Preview integration cleanup does not remove correction audit rows, and Draft 004 is the cleanup that would. Creating the fixture without that cleanup is not safe.
+
+Gate 12 remains BLOCKED. The publication open script and the later read-only aggregate used the Supabase CLI against `nbeslngnrsagarosuaab`. That CLI selection is not a verifier inside the cleanup function. Caller-set `request.jwt.claims` remain forgeable, and the selected app credential is non-JWT. Those database calls do not close Gate 12.
+
+Gate 15 remains HOLD.
+
+The Future Tech question text is unchanged since `df5af42`. The recorded hashes match `TEJAS Future Tech – Book 1 Mock Tests (MT01–MT05).docx` and the Book 2 booklet. Commit `fa61563` changed only `sourceFilename` to `ft-book-1-mocks.docx` and `ft-book-2-mocks.docx`. Those filenames now point back at the hashed booklets. The hashes were not edited. The short-named copies remain in `content/portal/sources` and are not catalog references.
+
+`ft-book-1` `mappingStatus` `conflict_awaiting_approval` and the Future Tech `reviewStatus` `checked_awaiting_organisational_approval` are catalog labels. Access checks `publicationStatus`, entitlement, stream, and class. `mappingStatus` blocks purchase only when it is `mocks_missing`. These labels do not block the current published items.
 
 PR #138 remains open and on merge hold.

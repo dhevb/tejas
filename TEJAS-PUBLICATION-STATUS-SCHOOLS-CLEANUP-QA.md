@@ -1,5 +1,7 @@
 # TEJAS — Publication Status & Schools Page Cleanup QA
 
+> Historical record for PR #76 (29 November 2026). At that time the book and test rows in git were `awaiting_approval`. On `phase65-enforce-move-only` at `83f92c6`, those 18 book rows and 90 test rows have catalog base `published`. The unused top-level catalog `publicationStatus` is still `awaiting_approval` and is not read by the counter. Effective status is `publicationOf(base, overlay)`. Current explanation: `docs/TEJAS-PR138-PUBLICATION-OVERLAY.md`. The table below is the PR #76 record, not the current catalog.
+
 **PR:** https://github.com/dhevb/tejas/pull/76  
 **Branch:** `feat/publication-status-schools-cleanup`  
 **Base:** tip of `feat/learn-revamp-syllabus-nav-parent-journey` (PR #75 stack)  

@@ -3,6 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { Button } from "@/components/ui/button";
+import {
+  canonicalEbookUrl,
+  ebookDownloadFilename,
+  completePdfBytes,
+  ebookDownloadRequest,
+  ebookSharePayload,
+} from "@/lib/learn/ebook-delivery";
 import { canvasBackingSize, fitScaleFor } from "@/lib/learn/reader-render";
 
 const MIN_SCALE = 0.5;
@@ -70,7 +77,17 @@ function useDevicePixelRatio(): number {
   return ratio;
 }
 
-export function BookReader({ bookId, title, streamName }: { bookId: string; title: string; streamName?: string }) {
+export function BookReader({
+  bookId,
+  title,
+  streamName,
+  assignedClasses,
+}: {
+  bookId: string;
+  title: string;
+  streamName?: string;
+  assignedClasses: readonly number[];
+}) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [book, setBook] = useState<LoadedBook | null>(null);
   const [error, setError] = useState("");
@@ -82,6 +99,9 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
   const [pageSize, setPageSize] = useState<{ width: number; height: number } | null>(null);
   const pixelRatio = useDevicePixelRatio();
   const pageCount = book?.pdf.numPages ?? 0;
+  const [actionError, setActionError] = useState("");
+  const [shareNote, setShareNote] = useState("");
+  const [busy, setBusy] = useState<"download" | "print" | "share" | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -319,18 +339,106 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
     setScale((value) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number((value + direction * 0.2).toFixed(2)))));
   }
 
+  async function fetchCompletePdf(): Promise<Blob> {
+    const request = ebookDownloadRequest(bookId);
+    const response = await fetch(request.path, { credentials: request.credentials });
+    if (!response.ok) throw new Error("The e-book file was refused.");
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const declared = response.headers.get("content-length");
+    completePdfBytes(bytes, declared === null ? null : Number(declared));
+    return new Blob([bytes], { type: "application/pdf" });
+  }
+
+  async function downloadPdf() {
+    setActionError("");
+    setShareNote("");
+    setBusy("download");
+    try {
+      const blob = await fetchCompletePdf();
+      const filename = ebookDownloadFilename({ streamName: streamName ?? "TEJAS", title, assignedClasses });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = filename;
+      anchor.rel = "noopener";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      setActionError("The PDF could not be downloaded. Sign in again if your session expired.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function printPdf() {
+    setActionError("");
+    setShareNote("");
+    setBusy("print");
+    let url = "";
+    try {
+      const blob = await fetchCompletePdf();
+      url = URL.createObjectURL(blob);
+      const frame = document.createElement("iframe");
+      frame.title = `${title} print`;
+      frame.setAttribute("data-testid", "ebook-print-frame");
+      frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      frame.src = url;
+      frame.onload = () => {
+        frame.contentWindow?.focus();
+        frame.contentWindow?.print();
+        window.setTimeout(() => {
+          frame.remove();
+          URL.revokeObjectURL(url);
+        }, 60_000);
+      };
+      document.body.appendChild(frame);
+    } catch {
+      if (url) URL.revokeObjectURL(url);
+      setActionError("The PDF could not be prepared for printing.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function shareBook() {
+    setActionError("");
+    setShareNote("");
+    setBusy("share");
+    try {
+      const payload = ebookSharePayload(window.location.origin, {
+        id: bookId,
+        title,
+        streamName: streamName ?? "TEJAS",
+      });
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share(payload);
+          return;
+        } catch (error) {
+          if (error instanceof Error && error.name === "AbortError") return;
+        }
+      }
+      await navigator.clipboard.writeText(payload.url);
+      setShareNote("Link copied. The recipient must sign in and meet the same access rules.");
+    } catch {
+      setActionError("The link could not be shared. Copy the address from the browser bar.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
     <div data-testid="ebook-reader" className="overflow-hidden rounded-2xl border border-tejas-border bg-stone-100">
       <style>{`
         @media print {
-          .tejas-ebook-toolbar, .tejas-ebook-pages { display: none !important; }
-          .tejas-ebook-paper-note { display: block !important; }
+          .tejas-ebook-toolbar { display: none !important; }
         }
       `}</style>
-      <p className="tejas-ebook-paper-note hidden px-4 py-6 text-sm text-tejas-ink">This e-book stays in the TEJAS reader.</p>
       <div className="border-b border-tejas-border bg-white px-3 py-2">
         <p className="text-sm font-semibold text-tejas-blue">{streamName ? `${streamName} · ${title}` : title}</p>
-        <p className="text-xs text-tejas-muted">In-browser reading only. Download and print stay closed.</p>
+        <p className="text-xs text-tejas-muted">Download and print use the full PDF. A shared link does not skip sign-in or payment checks. Anyone who receives the PDF can save or pass it on.</p>
       </div>
       <div className="tejas-ebook-toolbar flex flex-wrap items-center gap-2 border-b border-tejas-border bg-white px-3 py-2">
         <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => goTo(page - 1)} disabled={!book || page <= 1} data-testid="ebook-previous">Previous</Button>
@@ -343,7 +451,12 @@ export function BookReader({ bookId, title, streamName }: { bookId: string; titl
         <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => manualZoom(1)} disabled={!book} data-testid="ebook-zoom-in">Zoom in</Button>
         <Button type="button" variant="ghost" size="sm" className="h-11 px-3" onClick={() => book && fitWidth(book.pdf)} disabled={!book}>Fit width</Button>
         <Button type="button" variant="ghost" size="sm" className="h-11 px-3" onClick={() => book && fitPage(book.pdf)} disabled={!book}>Fit page</Button>
+        <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => void downloadPdf()} disabled={!book || busy !== null} data-testid="ebook-download">Download PDF</Button>
+        <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => void printPdf()} disabled={!book || busy !== null} data-testid="ebook-print">Print</Button>
+        <Button type="button" variant="outline" size="sm" className="h-11 px-3" onClick={() => void shareBook()} disabled={busy !== null} data-testid="ebook-share">Share</Button>
       </div>
+      {shareNote ? <p className="px-3 py-2 text-xs text-tejas-ink" data-testid="ebook-share-note">{shareNote}</p> : null}
+      {actionError ? <p className="px-3 py-2 text-xs text-tejas-error" role="alert">{actionError}</p> : null}
       {error ? (
         <div className="space-y-3 px-4 py-6" role="alert">
           <p className="text-sm text-tejas-error">{error}</p>

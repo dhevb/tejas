@@ -42,8 +42,8 @@ export async function PublicationStatus() {
   return (
     <div className="space-y-4 text-sm leading-relaxed text-tejas-ink">
       <p className="text-tejas-muted">
-        Live counts from the publication table for this environment. Catalog defaults stay closed until an
-        approved overlay marks an item published.
+        Live counts for this environment. If a publication overlay row exists, it replaces that item’s catalog
+        base status. With no overlay row, the catalog base status is used.
       </p>
 
       <dl className="grid gap-3 sm:grid-cols-3">

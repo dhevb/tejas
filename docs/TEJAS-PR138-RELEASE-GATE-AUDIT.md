@@ -286,6 +286,6 @@ Blocker: the unmet persisted-audit, cleanup, and Gate 12 identity requirements. 
 
 ## Closure limits
 
-This publication is the historical authorized push of the documentation and test record through `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` and this clarification are not part of that publication and have not been pushed. It does not authorize another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
+This publication is the historical authorized push of the documentation and test record through `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` and the clarification were not part of that earlier publication. They were pushed later, and remote HEAD is `83f92c6ac01c8c93d62735e2806404885d36a2e3`. That later push does not authorize another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
 
 The 6 December documentation reconciliation records Gate 3 and Gate 4 as PASS and leaves Gates 8, 9, 10, 12, and 15 as NOT RUN, BLOCKED, BLOCKED, BLOCKED, and HOLD. It does not authorize Draft 003, Draft 004, Preview SQL, or a merge. Re-running the local fetch mocks would remain local evidence. It would not move Gates 6 or 7 to PASS.

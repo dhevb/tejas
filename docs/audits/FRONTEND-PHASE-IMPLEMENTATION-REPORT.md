@@ -94,7 +94,7 @@ The Classes 9–10 sample paper still contains an Arduino section. The website d
 - Whether the Classes 9–10 sample paper should drop its Arduino section, or whether seniors should still be tested on Book 1 topics.
 - Approval to correct the Class 3 temperature options and the Class 9 book spelling in the source PDFs.
 
-The phone and WhatsApp numbers on the site were left as the existing +91 79034 31900 and +91 99886 90588.
+Owner feedback on PR #141: public phone and WhatsApp both use +91 79034 31900. The public pages no longer show +91 99886 90588. WhatsApp links use `https://wa.me/917903431900`. Email, address, and the convener's name were not changed. The follow-up check was `tsc` exit 0, lint exit 0 with the same two existing image warnings, `npm test` 316 passed and 0 failed, and `npm run build` exit 0.
 
 ## Checks
 

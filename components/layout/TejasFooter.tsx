@@ -32,6 +32,8 @@ export function TejasFooter() {
               {currentCycle.phones.map((phone) => (
                 <p key={phone.tel}>
                   <a className="hover:text-white" href={`tel:${phone.tel}`}>{phone.display}</a>
+                  {" · "}
+                  <a className="hover:text-white" href={phone.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 </p>
               ))}
             </address>

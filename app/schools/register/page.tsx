@@ -125,7 +125,11 @@ export default function SchoolRegisterPage() {
                   {currentCycle.phones.map((phone) => (
                     <li key={phone.tel} className="flex items-start gap-2">
                       <Phone className="mt-0.5 h-4 w-4 shrink-0 text-tejas-saffron" aria-hidden />
-                      <a className="font-semibold text-tejas-blue underline" href={`tel:${phone.tel}`}>{phone.display}</a>
+                      <span>
+                        <a className="font-semibold text-tejas-blue underline" href={`tel:${phone.tel}`}>{phone.display}</a>
+                        {" · "}
+                        <a className="font-semibold text-tejas-blue underline" href={phone.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                      </span>
                     </li>
                   ))}
                   <li className="flex items-start gap-2">

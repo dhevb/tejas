@@ -163,7 +163,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       question: { en: "How do schools participate?", hi: "विद्यालय कैसे भाग लें?" },
       answer: {
-        en: `New school registrations are closed. The school registration page is /schools/register. Write to ${currentCycle.olympiadEmail} or call +91 99886 90588 or +91 79034 31900.`,
+        en: `New school registrations are closed. The school registration page is /schools/register. Write to ${currentCycle.olympiadEmail} or call ${currentCycle.phones.map((phone) => phone.display).join(" or ")}.`,
         hi: "नए विद्यालय पंजीकरण बंद हैं। विद्यालय पंजीकरण पृष्ठ /schools/register है।",
       },
     },

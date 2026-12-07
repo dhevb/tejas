@@ -29,7 +29,7 @@ export const faqItems: FAQItem[] = [
     category: "Registration",
     question: "How do schools participate?",
     answer:
-      "Schools register at /schools/register. The published registration window opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026. New school and individual registrations are no longer accepted. The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS. The school registration form does not order printed books or charge the ₹49 e-book. Enter one PAN on the school form — either the school's PAN or the authorised staff member's PAN — and mark whose PAN it is. The principal's mobile number, every student field, and a stream choice are required. Write to tejas@dhe.org.in or call +91 99886 90588 or +91 79034 31900.",
+      "Schools register at /schools/register. The published registration window opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026. New school and individual registrations are no longer accepted. The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS. The school registration form does not order printed books or charge the ₹49 e-book. Enter one PAN on the school form — either the school's PAN or the authorised staff member's PAN — and mark whose PAN it is. The principal's mobile number, every student field, and a stream choice are required. Write to tejas@dhe.org.in or call +91 79034 31900. WhatsApp uses the same number.",
   },
   {
     category: "Exams",

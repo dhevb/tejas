@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/seo";
+import { currentCycle } from "@/content/current-cycle";
 import { brand } from "@/design-system/tokens";
 import type { FAQItem } from "@/types";
 
@@ -10,6 +11,14 @@ export function organizationJsonLd() {
     alternateName: brand.fullName,
     url: siteConfig.url,
     description: siteConfig.description,
+    telephone: currentCycle.phones[0].tel,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: currentCycle.phones[0].tel,
+      contactType: "customer support",
+      url: currentCycle.phones[0].whatsapp,
+      availableLanguage: ["English", "Hindi"],
+    },
     parentOrganization: {
       "@type": "Organization",
       name: brand.parentOrg,

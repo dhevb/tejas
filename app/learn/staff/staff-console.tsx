@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { isCorrectionReference, maskPaymentReference } from "@/lib/portal/stream-correction-reference";
 import { applyOverviewResult, createOverviewLoader, shouldRefreshOnSectionChange } from "@/lib/portal/staff-overview-refresh";
 
 type Row = {
@@ -1192,6 +1193,7 @@ export function StaffConsole({
                 ) : null}
                 <CorrectionForm
                   studentId={student.id}
+                  hasVerifiedPayment={student.payment.some((item) => item.status === "verified")}
                   busy={busy}
                   onSubmit={async (payload) => post("/api/learn/staff/correction", payload)}
                 />
@@ -1336,7 +1338,7 @@ export function StaffConsole({
                 <dl className="mt-2 grid gap-1 text-xs text-tejas-muted sm:grid-cols-2">
                   <div>
                     <dt className="inline font-semibold text-tejas-ink">UTR: </dt>
-                    <dd className="inline font-mono">{item.transactionReference ?? "—"}</dd>
+                    <dd className="inline font-mono">{maskPaymentReference(item.transactionReference)}</dd>
                   </div>
                   <div>
                     <dt className="inline font-semibold text-tejas-ink">Reported: </dt>
@@ -1847,16 +1849,25 @@ export function StaffConsole({
 
 function CorrectionForm({
   studentId,
+  hasVerifiedPayment,
   busy,
   onSubmit,
 }: {
   studentId: string;
+  hasVerifiedPayment: boolean;
   busy: boolean;
   onSubmit: (payload: Record<string, unknown>) => Promise<boolean>;
 }) {
   const [streamId, setStreamId] = useState("");
   const [classLevel, setClassLevel] = useState("");
   const [reason, setReason] = useState("");
+  if (hasVerifiedPayment) {
+    return (
+      <p className="mt-3 text-xs text-tejas-muted">
+        This paid account cannot use Record correction. Use Payment-safe stream correction in View details.
+      </p>
+    );
+  }
   return (
     <form
       className="mt-3 grid gap-2 sm:grid-cols-2"
@@ -1910,7 +1921,7 @@ function CorrectionForm({
 
 type StudentDetailData = {
   student: { id: string; fullName: string; email: string; streamName: string; classLevel: number; createdAt: string; contentQa: boolean; maskedMobile?: string };
-  entitlements: { bookId: string; status: string; amountInr: number; transactionReference: string | null; reportedAt: string | null; verifiedBy: string | null; note: string | null }[];
+  entitlements: { id: string; bookId: string; status: string; amountInr: number; paymentCapacityInr?: number; transactionReference: string | null; reportedAt: string | null; verifiedBy: string | null; note: string | null }[];
   attempts: { id: string; testId: string; testTitle: string; bookId: string; status: string; score: number | null; maxScore: number; startedAt: string; submittedAt: string | null }[];
   retakeGrants: { testId: string; at: string; actor: string; reason: string }[];
   audit: { id: string; at: string; actor: string; action: string; reason: string }[];
@@ -1970,19 +1981,19 @@ function StudentDetail({
 
   const [corrStream, setCorrStream] = useState("");
   const [corrClass, setCorrClass] = useState("");
-  const [corrKeep, setCorrKeep] = useState(true);
+  const [corrSource, setCorrSource] = useState("");
   const [corrReason, setCorrReason] = useState("");
   const [corrBusy, setCorrBusy] = useState(false);
   const [corrError, setCorrError] = useState("");
   const [corrDone, setCorrDone] = useState("");
 
   async function applyCorrection() {
-    if (!detail || corrReason.trim().length < 10 || (!corrStream && !corrClass)) return;
+    if (!detail || !corrSource || corrReason.trim().length < 10 || (!corrStream && !corrClass)) return;
     const confirmed = window.confirm(
       `Apply payment-safe correction for ${detail.student.fullName}?\n\n` +
         `Current: ${detail.student.streamName}, Class ${detail.student.classLevel}\n` +
         `New stream: ${corrStream || "(unchanged)"}${corrClass ? ` · New class: ${corrClass}` : ""}\n` +
-        `Original stream access: ${corrKeep ? "RETAINED (student keeps the old book too)" : "MOVED (the source payment's book is superseded; its history stays visible)"}\n\n` +
+        `Original stream access: MOVED (the source payment's book is superseded; its history stays visible)\n\n` +
         `The verified payment, mock-test attempts and audit history are preserved. No new payment is created and no amount changes.`,
     );
     if (!confirmed) return;
@@ -1995,9 +2006,10 @@ function StudentDetail({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           studentId: detail.student.id,
+          sourceEntitlementId: corrSource,
           newStreamId: corrStream || undefined,
           newClassLevel: corrClass ? Number(corrClass) : undefined,
-          keepOriginal: corrKeep,
+          keepOriginal: false,
           reason: corrReason.trim(),
         }),
       });
@@ -2010,6 +2022,7 @@ function StudentDetail({
       setCorrReason("");
       setCorrStream("");
       setCorrClass("");
+      setCorrSource("");
       await loadDetail();
     } catch {
       setCorrError("The correction could not be applied.");
@@ -2037,6 +2050,13 @@ function StudentDetail({
   if (!detail) return <p className="mt-3 text-sm text-tejas-muted">Loading student detail…</p>;
 
   const attemptedTests = [...new Map(detail.attempts.map((a) => [a.testId, a.testTitle])).entries()];
+  const eligibleCorrectionSources = detail.entitlements.filter(
+    (item) =>
+      item.status === "verified" &&
+      item.amountInr >= 49 &&
+      Boolean(item.transactionReference) &&
+      !isCorrectionReference(item.transactionReference),
+  );
   const ready = testId !== "" && reason.trim().length >= 10;
 
   return (
@@ -2117,7 +2137,7 @@ function StudentDetail({
                 <StatusPill value={item.status} />
                 <span className="text-tejas-muted">
                   ₹{item.amountInr}
-                  {item.transactionReference ? ` · UTR ${item.transactionReference}` : ""}
+                  {item.transactionReference ? ` · UTR ${maskPaymentReference(item.transactionReference)}` : ""}
                   {item.reportedAt ? ` · reported ${istDateTime(item.reportedAt)}` : ""}
                   {item.verifiedBy ? ` · by ${item.verifiedBy}` : ""}
                 </span>
@@ -2193,19 +2213,34 @@ function StudentDetail({
       <div className="rounded-xl border border-tejas-border bg-white p-3">
         <h4 className="text-xs font-bold uppercase tracking-wide text-tejas-muted">Payment-safe stream correction</h4>
         <p className="mt-1 text-xs text-tejas-muted">
-          For a student who picked the wrong stream after paying: allocates the existing verified payment to the
-          correct book. The payment record, attempts and audit history never change, and no new payment is created.
+          For a student who picked the wrong stream after paying: moves the existing verified ₹49 payment to the
+          correct book. Retain mode is disabled. Payment history, attempts and audit history remain visible, and no
+          new payment is created.
         </p>
         <p className="mt-2 text-xs text-tejas-muted">
-          Verified payments on this account:{" "}
-          {detail.entitlements.filter((item) => item.status === "verified").length === 0
+          Eligible verified payment sources on this account:{" "}
+          {eligibleCorrectionSources.length === 0
             ? "none — a correction grant needs a verified payment first."
-            : detail.entitlements
-                .filter((item) => item.status === "verified")
-                .map((item) => `${item.bookId} (₹${item.amountInr}${item.transactionReference ? `, UTR ${item.transactionReference.slice(0, 4)}••••` : ", staff grant"})`)
+            : eligibleCorrectionSources
+                .map((item) => `${item.bookId} (₹${item.amountInr} verified, ${maskPaymentReference(item.transactionReference)})`)
                 .join("; ")}
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <select
+            className={`${fieldClass} sm:col-span-2`}
+            value={corrSource}
+            required
+            disabled={corrBusy}
+            onChange={(e) => setCorrSource(e.target.value)}
+            aria-label="Verified source payment"
+          >
+            <option value="">Choose the verified source payment…</option>
+            {eligibleCorrectionSources.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.bookId} · ₹{item.amountInr} verified · {maskPaymentReference(item.transactionReference)}
+              </option>
+            ))}
+          </select>
           <select className={fieldClass} value={corrStream} disabled={corrBusy} onChange={(e) => setCorrStream(e.target.value)} aria-label="Correct stream">
             <option value="">Correct stream…</option>
             <option value="english">TEJAS English</option>
@@ -2220,13 +2255,9 @@ function StudentDetail({
             disabled={corrBusy}
             onChange={(e) => setCorrClass(e.target.value)}
           />
-          <label className="flex items-start gap-2 text-sm text-tejas-ink sm:col-span-2">
-            <input type="checkbox" className="mt-1" checked={corrKeep} disabled={corrBusy} onChange={(e) => setCorrKeep(e.target.checked)} />
-            <span>
-              Keep the original stream as well. Uncheck only when the Owner has confirmed the payment should move —
-              then only the source payment&apos;s book is superseded; its history stays visible.
-            </span>
-          </label>
+          <p className="text-sm text-tejas-ink sm:col-span-2">
+            Move only: the source book access will be superseded. Its payment and audit history remain visible.
+          </p>
           <input
             className={fieldClass}
             placeholder="Correction reason (min 10 characters)"
@@ -2237,7 +2268,7 @@ function StudentDetail({
           <Button
             type="button"
             variant="outline"
-            disabled={corrBusy || corrReason.trim().length < 10 || (!corrStream && !corrClass)}
+            disabled={corrBusy || !corrSource || corrReason.trim().length < 10 || (!corrStream && !corrClass)}
             onClick={() => void applyCorrection()}
           >
             Apply correction
@@ -2295,7 +2326,7 @@ function PaymentForm({
         if (!ready) return;
         const verb = decision === "verified" ? "Verify" : "Reject";
         const confirmed = window.confirm(
-          `${verb} the ₹${amountInr} payment for ${studentName} (${bookId})?\nUTR: ${utr ?? "—"}\n\nThis takes effect immediately and is recorded in the audit trail.`,
+          `${verb} the ₹${amountInr} payment for ${studentName} (${bookId})?\nUTR: ${maskPaymentReference(utr)}\n\nThis takes effect immediately and is recorded in the audit trail.`,
         );
         if (!confirmed) return;
         void onSubmit({ studentId, bookId, decision, note }).then((ok) => {

@@ -17,6 +17,8 @@ export type StaffPaymentRow = {
   bookId: string;
   status: StaffPaymentStatus;
   amountInr: number;
+  /** Verified bank-payment capacity; separate from the exact-₹49 entitlement fee. */
+  paymentCapacityInr?: number;
   transactionReference: string | null;
   reportedAt: string | null;
   verifiedAt: string | null;

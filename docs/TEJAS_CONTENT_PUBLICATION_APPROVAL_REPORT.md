@@ -1,5 +1,7 @@
 # TEJAS content publication approval report
 
+> Historical audit of 13 November 2026. It is not the current catalog. On `phase65-enforce-move-only` at `83f92c6`, the 18 book rows and 90 test rows have catalog base `published`. The unused top-level catalog field is still `awaiting_approval`. Current rules: `docs/TEJAS-PR138-PUBLICATION-OVERLAY.md`.
+
 Audit time: 13 November 2026, 8:09 PM IST.
 Production site: https://tejas.dhe.org.in
 Production project: `zapccpipwxduzlnvjdmy`

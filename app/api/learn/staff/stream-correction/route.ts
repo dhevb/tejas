@@ -7,15 +7,15 @@ export const runtime = "nodejs";
 
 /**
  * Owner-only payment-safe stream/class correction (Master Audit Req C).
- * Allocates an existing verified payment to the correct book; the original
- * payment, attempts and audit history are preserved, and the original
- * stream is retained unless the Owner explicitly unchecks "keep original".
+ * Moves an existing verified payment to the correct book. The original
+ * payment, attempts and audit history are preserved; retain mode is disabled.
  */
 export async function POST(request: Request) {
   const gate = await authorizeLearnStaffMutation(request);
   if (!gate.ok) return gate.response;
   let body: {
     studentId?: unknown;
+    sourceEntitlementId?: unknown;
     newStreamId?: unknown;
     newClassLevel?: unknown;
     keepOriginal?: unknown;
@@ -24,6 +24,7 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as {
       studentId?: unknown;
+      sourceEntitlementId?: unknown;
       newStreamId?: unknown;
       newClassLevel?: unknown;
       keepOriginal?: unknown;
@@ -32,8 +33,19 @@ export async function POST(request: Request) {
   } catch {
     return noStore({ ok: false, error: "The request could not be read." }, 400);
   }
-  if (typeof body?.studentId !== "string" || typeof body?.reason !== "string") {
-    return noStore({ ok: false, error: "Choose a student and record the correction reason." }, 400);
+  if (
+    typeof body?.studentId !== "string" ||
+    typeof body?.sourceEntitlementId !== "string" ||
+    body.sourceEntitlementId.trim() === "" ||
+    typeof body?.reason !== "string"
+  ) {
+    return noStore({ ok: false, error: "Choose a student, source payment, and record the correction reason." }, 400);
+  }
+  if (body.keepOriginal !== false) {
+    return noStore(
+      { ok: false, error: "Retain mode is disabled. Stream corrections must move the verified payment." },
+      400,
+    );
   }
   const newStreamId =
     body.newStreamId === "english" || body.newStreamId === "mathematics" || body.newStreamId === "technology"
@@ -48,9 +60,10 @@ export async function POST(request: Request) {
     const result = await applyStreamCorrection({
       actor: gate.auth.actorLabel,
       studentId: body.studentId,
+      sourceEntitlementId: body.sourceEntitlementId,
       newStreamId,
       newClassLevel,
-      keepOriginal: body.keepOriginal !== false,
+      keepOriginal: false,
       reason: body.reason,
     });
     if (!result.ok) return noStore({ ok: false, error: result.error }, 400);

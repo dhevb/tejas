@@ -96,6 +96,8 @@ The Classes 9–10 sample paper still contains an Arduino section. The website d
 
 Owner feedback on PR #141: public phone and WhatsApp both use +91 79034 31900. The public pages no longer show +91 99886 90588. WhatsApp links use `https://wa.me/917903431900`. Email, address, and the convener's name were not changed. The follow-up check was `tsc` exit 0, lint exit 0 with the same two existing image warnings, `npm test` 316 passed and 0 failed, and `npm run build` exit 0.
 
+The Preview QA for commit `033c396` is in `docs/audits/FRONTEND-PHASE-PREVIEW-QA.md`. Its overall status is `FRONTEND REVIEW — PARTIALLY VERIFIED; OWNER ACTION REQUIRED` because the signed-in student library, mock-test runner, and owner-review dialogs had no legitimate Preview session.
+
 ## Checks
 
 - `npx tsc --noEmit`: exit 0.
@@ -114,7 +116,7 @@ Owner feedback on PR #141: public phone and WhatsApp both use +91 79034 31900. T
 
 ## Known gaps
 
-- Signed-in student library, mock-test submit, and owner confirmation were inspected in code and not exercised against a live account.
+- Signed-in student library, mock-test submit, and owner confirmation were inspected in code and not exercised against a live account. Preview QA marked those three checks Blocked.
 - Footer Support still repeats Contact, School registration, and Official documents that also appear in other columns.
 - `features/home/WhyTejasSection.tsx` still mentions online examinations and concept videos. That component is not rendered by the homepage, so it was left unchanged.
 - The official Future Tech syllabus PDF disagrees with the updated HTML until the PDF is regenerated.

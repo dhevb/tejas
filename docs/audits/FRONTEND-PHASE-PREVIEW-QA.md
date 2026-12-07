@@ -11,10 +11,10 @@ This report records the Preview QA for the current PR head at the time of testin
 | Contact number and links | Pass |
 | Sample Papers and PDFs | Pass |
 | Responsive desktop/mobile | Pass |
-| Student library | Blocked — legitimate Preview student session unavailable |
-| Mock-test interactions | Blocked |
-| Owner Review dialogs | Blocked — legitimate Preview Owner session unavailable |
-| Payment page, signed-in UI | Not verified — `/learn/pay` redirects to sign-in |
+| Student library | `BLOCKED — no Preview Student account exists` |
+| Mock-test interactions | `BLOCKED — no Preview Student account exists` |
+| Owner Review dialogs | Pass — four confirmations opened and cancelled; no Confirm click |
+| Payment page, signed-in UI | `NOT VERIFIED — no Preview Student account exists` |
 | Popup exclusions | Pass |
 | TypeScript, lint, tests, build | Recorded below |
 | Deferred academic issues | Documented |
@@ -116,21 +116,19 @@ Screenshots in `docs/qa-screenshots/pr141-frontend/`:
 
 ## Student library
 
-`BLOCKED — legitimate Preview student session unavailable`
+`BLOCKED — no Preview Student account exists`
 
-`/learn/dashboard` redirected to `/learn/login`. No password was requested, entered, or reset. Entitlements and paid status were not changed. Production student records were not used.
+The Owner confirmed that no Preview Student account exists. No password was requested, entered, or reset. Entitlements and paid status were not changed. Production student records were not used.
 
 ## Mock-test interactions
 
-Blocked / Not verified.
+`BLOCKED — no Preview Student account exists`
 
-The timer, question navigation, unanswered count, answer changes, submit confirmation, cancel, and final submission live in the signed-in runner. No legitimate Preview student session was available, so none of those interactions were run. No test was submitted.
+The timer, question navigation, unanswered count, answer changes, submit confirmation, cancel, and final submission live in the signed-in student runner. The Owner confirmed that no Preview Student account exists. No test was opened or submitted.
 
 ## Owner Review dialogs
 
-Blocked / Not verified.
-
-`/schools/register/review` shows “Owner access token” and “Open owner review”. No token was entered. Verify, Reject, Refund, and Back-to-pending dialogs were not opened, and no confirmation was clicked. No personal or payment record was displayed.
+Pass, after the Owner signed in manually. The earlier signed-out gate is superseded by the “Owner Review UI” section below. Confirm was not clicked.
 
 ## Popup exclusions
 
@@ -188,20 +186,39 @@ Rechecked on https://tejas-git-feature-frontend-phase-dhe-projects.vercel.app af
 
 | Required session | Existing legitimate Preview account available? | Safe next step |
 |---|---|---|
-| Student | No | Repository code can recognise a content-QA allowlist through the server names `TEJAS_CONTENT_QA_EMAIL` and `TEJAS_CONTENT_QA_STUDENT_ID`. Phase 2.8 records that the remote authenticated Preview browser suite was not run. This QA has no signed-in student session. The Owner must sign in on Preview with the existing content-QA account, or confirm that account, and then the library and mock-test checks can be repeated. |
-| Owner | No | `/schools/register/review` shows the owner token gate. The token was not requested or entered. The Owner must open that page with the existing server token and stop before any Verify, Reject, Refund, or Back-to-pending confirmation. |
+| Student | No | The Owner confirmed that no Preview Student account exists. Library and mock-test checks stay blocked. No account was created. |
+| Owner | Yes | The Owner signed in manually in the existing Preview browser. This QA did not read or enter the token. |
 
 | Check | Result | Evidence |
 |---|---|---|
-| Student library | `BLOCKED — legitimate Preview student session unavailable` | `/learn/dashboard` landed on `/learn/login`. |
-| Mock-test interactions | Blocked / Not verified | The runner is behind the same sign-in. No question, timer, or submission was used. |
-| Owner Review dialogs | `BLOCKED — legitimate Preview Owner session unavailable` | Gate text only: “Use the owner access token configured on the server.” No dialog was opened. |
-| Payment page | Not verified for the signed-in form | `/learn/pay` landed on `/learn/login`. The sign-in presentation is the expected unsigned gate. No payment form, order, or status change occurred. |
+| Student library | `BLOCKED — no Preview Student account exists` | Owner confirmation. No student session was created. |
+| Mock-test interactions | `BLOCKED — no Preview Student account exists` | The runner needs that student session. No test was opened or submitted. |
+| Payment form | `NOT VERIFIED — no Preview Student account exists` | Owner authentication was not treated as student payment access. No payment page was opened in this pass and no order was created. |
+
+## Owner Review UI
+
+The Owner confirmed that login was complete. The existing browser tab at https://tejas-git-feature-frontend-phase-dhe-projects.vercel.app/schools/register/review then showed the dashboard: heading “Registration review”, Owner logout, status cards, class and stream tables, and five Preview records labelled TEST DATA. No token was read.
+
+The four actions were opened on one Preview test record whose actions were all enabled. Each click only opened the confirmation. **Confirm was not clicked.** After each Cancel the dialog closed and all four actions were still enabled. The five status labels remained on the page: Proof Submitted / Verification Awaiting, Payment Verified / Amount Received, Payment Pending, Rejected / Not Received, and Refund/Adjustment Pending.
+
+| Dialog | Wording observed | Cancel | Result |
+|---|---|---|---|
+| Verify (`Mark verified`) | “Confirm: Mark verified. This records the payment as verified. Confirmed amounts are counted as received.” Reason: “No reason entered.” Confirm and Cancel both present. | Returned to the review actions with no dialog. | Pass |
+| Reject | “Confirm: Reject. This records the payment as rejected.” Reason: “No reason entered.” | Same unchanged actions. | Pass |
+| Refund | “Confirm: Refund or adjustment pending. This records a refund or adjustment. It is not counted as received.” | Same unchanged actions. | Pass |
+| Back to pending | “Confirm: Back to pending. This moves the registration back to awaiting payment. It is not counted as received.” | Same unchanged actions. | Pass |
+
+Screenshots, dialog only:
+
+- `docs/qa-screenshots/pr141-frontend/pr141-owner-verify-dialog.png`
+- `docs/qa-screenshots/pr141-frontend/pr141-owner-reject-dialog.png`
+- `docs/qa-screenshots/pr141-frontend/pr141-owner-refund-dialog.png`
+- `docs/qa-screenshots/pr141-frontend/pr141-owner-back-to-pending-dialog.png`
 
 No Frontend defect was reproduced. No application code was changed, so TypeScript, lint, tests, and build were not run again.
 
+Student Library and Mock Test remain blocked, so the Frontend phase is not fully complete.
+
 ### Owner action still required
 
-1. Sign in to the Preview student library with the existing content-QA account, without sending the password to this QA, and leave the session for a later library and mock-test check. Do not submit a real student's test.
-2. Open Owner Review with the existing server token and review the confirmation wording. Do not confirm Verify, Reject, Refund, or Back to pending.
-3. After that sign-in, open `/learn/pay` only to read the payment presentation. Do not submit a payment.
+A Preview Student account is still required before the library, mock-test runner, and signed-in payment form can be checked. Do not submit a real student's test or a payment.

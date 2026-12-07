@@ -8,7 +8,7 @@ The writable sentinel is rejected. A caller-supplied project ref, `SUPABASE_URL`
 
 ## Selected gate
 
-The held draft `supabase/held-migrations/20261205000100_tejas_learn_preview_synthetic_cleanup_DRAFT.sql` reads `request.jwt.claims`, which PostgREST sets from the signature-verified JWT. Supabase documents that anon and service-role tokens include the project `ref` and `role` claims. The functions continue only when `ref` is exactly `nbeslngnrsagarosuaab` and `role` is exactly `service_role`. A missing claim, invalid JSON, the Production ref `zapccpipwxduzlnvjdmy`, or any other role raises `preview identity rejected` before any cleanup read or delete.
+The held draft `supabase/held-migrations/20261205000100_tejas_learn_preview_synthetic_cleanup_DRAFT.sql` reads `request.jwt.claims`. Values in that setting are not by themselves proof that a JWT signature was verified. A SQL session can set the same setting with `set_config`. The function does not check a signature, does not load a signing key, and does not pass Gate 12. Supabase documents that anon and service-role tokens include the project `ref` and `role` claims. The filter continues only when `ref` is exactly `nbeslngnrsagarosuaab` and `role` is exactly `service_role`. A missing claim, invalid JSON, the Production ref `zapccpipwxduzlnvjdmy`, or any other role raises `preview identity rejected` before any cleanup read or delete.
 
 There is no project-ref argument and no sentinel table. `EXECUTE` is revoked from `PUBLIC`, `anon`, and `authenticated`, and granted only to `service_role`. The functions are `SECURITY DEFINER` with `search_path = pg_catalog`. No application route exposes them.
 

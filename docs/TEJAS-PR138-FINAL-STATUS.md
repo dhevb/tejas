@@ -15,11 +15,13 @@ After the first authorized push, remote HEAD was `83f92c6ac01c8c93d62735e2806404
 
 The 5 December status in this file is superseded. Gate 12 evidence is `docs/TEJAS-PR138-GATE-12-IDENTITY.md`. `docs/TEJAS-PR138-RELEASE-GATE-AUDIT.md` records the same Gate 12 classification and the same 6 December inventory result; it is not a separate evidence source. At the historical checkpoint, the audit wording and `docs/TEJAS-PR138-SUPABASE-PREVIEW-CHECK.md` were still uncommitted. They are included in local commit `8f19356efcb08abd0a0ada150557481bffabb54d`.
 
-## Current release position — 6 December 2026
+## Historical release position — 6 December 2026
 
-PR #138 stays **open** and **MERGE HOLD**. GitHub `mergeStateStatus` is CLEAN. That does not lift the hold. PR head is `597406efe977e7f7698008902f5013a6183b8ca0`. At 17:00 IST the recorded remote HEAD was `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a` and the Vercel check named `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw`. The later Vercel check for `597406e` is deployment `dpl_Fk33uqHr3jYkAoxxmH4Hi2yQsQh9`. An unauthenticated GET of `https://tejas-3ybu5g9i4-dhe-projects.vercel.app/learn` on this date returned HTTP 302 to Vercel SSO. The page body was not read. Earlier authenticated renders remain the publication evidence for the deployment they named. Production was not accessed.
+This section is a historical checkpoint. Its `CLEAN` merge state is not the current GitHub state.
 
-This table is the current classification. The Owner decisions below set Gates 12 and 15. They do not mark Gate 10, Gate 12, or Gate 15 PASS. Older sections below this position are historical and are not a second result.
+PR #138 stayed **open** and **MERGE HOLD**. At this checkpoint GitHub `mergeStateStatus` was CLEAN. That historical state did not lift the hold. The PR head recorded here is `597406efe977e7f7698008902f5013a6183b8ca0`. At 17:00 IST the recorded remote HEAD was `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a` and the Vercel check named `dpl_AKQGKr37xLEXJLTmEBJm9fWmagBw`. The later Vercel check for `597406e` is deployment `dpl_Fk33uqHr3jYkAoxxmH4Hi2yQsQh9`. An unauthenticated GET of `https://tejas-3ybu5g9i4-dhe-projects.vercel.app/learn` on this date returned HTTP 302 to Vercel SSO. The page body was not read. Earlier authenticated renders remain the publication evidence for the deployment they named. Production was not accessed.
+
+This table is the classification recorded at the 6 December checkpoint. The Owner decisions below set Gates 12 and 15. They do not mark Gate 10, Gate 12, or Gate 15 PASS. Older sections below this position are historical and are not a second result. The current GitHub head and merge state are in the isolated-review section at the end of this file.
 
 | Gate | Current result | Class |
 |---|---|---|
@@ -77,7 +79,7 @@ On 6 December 2026 this worktree passed 44 local stream-correction and staff-RBA
 
 ## Six-gate authorization result
 
-Historical result of that attempt. The current classification is the table under “Current release position.” Gates 6 and 7 later passed on the local disposable PostgREST only.
+Historical result of that attempt. The classification recorded for that date is the table under “Historical release position — 6 December 2026.” The current GitHub head and merge state are in “Current GitHub position — isolated review, 7 December 2026.” Gates 6 and 7 later passed on the local disposable PostgREST only.
 
 Checked 6 December 2026 on `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, Supabase project `nbeslngnrsagarosuaab`. Gate 3 sent one Reviewer rejection. Gate 4 sent one retain rejection. No persisting correction was sent.
 
@@ -132,7 +134,7 @@ These directions are recorded only. Neither is implemented:
 
 Application URL checks, Postgres role names, caller-set claims, the key inventory alone, and local tests cannot independently close Gate 12.
 
-Current statuses are the table under “Current release position.” Gates 6, 7, 8, and 9 passed on the local disposable database only. Gate 10 is BLOCKED. Gate 12 is NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 is BLOCKED. Gate 10, Gate 12, and Gate 15 are not PASS.
+The 6 December classification is the table under “Historical release position — 6 December 2026.” The current GitHub head and merge state are in “Current GitHub position — isolated review, 7 December 2026.” Gates 6, 7, 8, and 9 passed on the local disposable database only. Gate 10 is BLOCKED. Gate 12 is NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 is BLOCKED. Gate 10, Gate 12, and Gate 15 are not PASS.
 
 ## Finalization reconfirmation — 6 December 2026
 
@@ -170,9 +172,9 @@ A later local cluster is feasible with the existing PostgreSQL binaries, `initdb
 PR #138 remains open and on merge hold.
 
 
-## Current reconciliation — 7 December 2026
+## Reconciliation recorded before the published documentation head — 7 December 2026
 
-This addendum supersedes any earlier statement in this document that describes the current PR head, merge state, mergeability, or current release position. Earlier dated entries remain historical records and are not current status.
+This addendum recorded the local code head `5fa874a08805ddb09731bcf9f7742a02f9f2c735`. It is not the current GitHub head. The current GitHub head and merge state are in the isolated-review section at the end of this file. Earlier `CLEAN` statements remain historical records of earlier heads.
 
 | Item | Current verified value |
 |---|---|
@@ -232,3 +234,19 @@ The `5fa874a08805ddb09731bcf9f7742a02f9f2c735` value above is the code head revi
 - `1a296972258e18ce822cc27d6cec3b84de2f8f9f` — final-status addendum.
 
 The branch therefore advanced through documentation-only commits after the code review. These commits do not change any gate classification or lift MERGE HOLD.
+
+## Current GitHub position — isolated review, 7 December 2026
+
+This section is the current PR status. Every earlier `CLEAN` statement in this file is a historical record of an earlier head. It is not the current GitHub state.
+
+| Item | Current verified value |
+|---|---|
+| PR | #138, OPEN, unmerged, MERGE HOLD |
+| GitHub head | `205de2078297a9113edb640a444007a249ffe4ee` on `phase65-enforce-move-only` |
+| GitHub merge state | `DIRTY`; mergeable `CONFLICTING` |
+| `main` | `3f00f0bbd7ce75eb9297bd76f8cc2b6751d0840a` |
+| Isolated local merge | `1734c4e6e83592228218558a5874808609be7f0e` on local branch `pr138-isolated-main-merge` |
+
+The isolated merge commit exists only in the local worktree `C:\Users\Admin\Desktop\tejas\pr138-isolated-merge`. It does not update the GitHub PR, the remote branch, or `mergeStateStatus`. GitHub remains `CONFLICTING` / `DIRTY` at head `205de2078297a9113edb640a444007a249ffe4ee`.
+
+Gate 10 remains BLOCKED. Gate 12 remains NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 remains BLOCKED. Draft 003 and Draft 004 remain uninstalled. The isolated merge does not pass any of those gates and does not authorize a push or a GitHub merge.

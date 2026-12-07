@@ -21,7 +21,9 @@ test("preview cleanup draft is held and rejects a caller-supplied identity", () 
 
 test("preview cleanup draft filters caller-set claims and does not prove a JWT signature", () => {
   assert.match(draft, /request\.jwt\.claims/);
+  assert.match(draft, /not by themselves proof that a JWT signature was verified/);
   assert.match(draft, /set_config/);
+  assert.doesNotMatch(draft, /PostgREST copies the signature-verified JWT/);
   assert.match(draft, /nbeslngnrsagarosuaab/);
   assert.match(draft, /zapccpipwxduzlnvjdmy/);
   assert.match(draft, /service_role/);

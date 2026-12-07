@@ -5,15 +5,17 @@
 -- local PostgreSQL cluster.
 --
 -- Identity:
---   PostgREST copies the signature-verified JWT into request.jwt.claims.
---   Supabase anon and service_role tokens carry the project ref claim.
---   This function accepts only ref nbeslngnrsagarosuaab and role service_role.
+--   This function reads request.jwt.claims. Values present in that setting
+--   are not by themselves proof that a JWT signature was verified.
+--   A SQL session can replace the same setting with set_config.
+--   PostgREST may copy claim values into that setting after its own check.
+--   This function does not perform that check and does not load a signing key.
+--   Reading the setting does not prove a signature and is not Gate 12.
+--   The filter accepts only ref nbeslngnrsagarosuaab and role service_role.
 --   A missing claim, a Production ref, or any other ref raises before any read
 --   or delete. There is no caller-supplied project argument and no writable
 --   sentinel.
---   A direct SQL session can set request.jwt.claims with set_config. That
---   session can already delete rows without this function. An ordinary session
---   that does not set the claim fails closed.
+--   An ordinary session that does not set the claim fails closed.
 --
 -- Privileges:
 --   SECURITY DEFINER, search_path = pg_catalog, schema-qualified tables.

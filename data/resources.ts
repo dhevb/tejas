@@ -41,6 +41,13 @@ export const prepareCategories: PrepareCategory[] = [
     gradient: "from-tejas-emerald to-tejas-blue",
   },
   {
+    id: "sample-papers",
+    title: "Free sample papers",
+    description: "English, Mathematics, and Future Tech PDFs. No registration and no charge.",
+    href: "/sample-papers",
+    gradient: "from-tejas-saffron to-tejas-gold",
+  },
+  {
     id: "papers",
     title: "2025 English archive",
     description: "1st DHE English Olympiad, 13–16 October 2025. The paper files are not attached on this website.",

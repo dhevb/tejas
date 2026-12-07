@@ -53,7 +53,7 @@ export function TejasNavbar() {
       </div>
 
       <nav
-        className="mx-auto flex h-20 w-full max-w-7xl min-w-0 items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-20 w-full max-w-7xl min-w-0 items-center justify-between gap-2 px-4 sm:px-6 lg:px-8"
         aria-label="Main navigation"
       >
         <Link
@@ -76,7 +76,7 @@ export function TejasNavbar() {
           Syllabus / Learning are already in mainNav — do not duplicate them as outline buttons
           (that cluster previously forced document scrollWidth ≈ innerWidth + 70).
         */}
-        <div className="hidden min-w-0 items-center gap-0.5 xl:flex">
+        <div className="hidden min-w-0 items-center xl:flex">
           {mainNav.map((item) =>
             item.megaMenu ? (
               <MegaMenu
@@ -90,8 +90,9 @@ export function TejasNavbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap rounded-lg px-1.5 py-2 text-xs font-medium transition-colors xl:px-2 xl:text-sm 2xl:px-2.5",
+                  "whitespace-nowrap rounded-lg px-1 py-2 text-[13px] font-medium transition-colors xl:px-1.5 2xl:px-2 2xl:text-sm",
                   pathname === item.href || pathname.startsWith(item.href + "/")
                     ? "text-tejas-saffron bg-tejas-saffron-soft/50"
                     : "text-tejas-ink hover:text-tejas-saffron"

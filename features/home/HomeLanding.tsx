@@ -141,6 +141,23 @@ export function HomeLanding() {
         </div>
       </section>
 
+      <section className="bg-white py-12 md:py-16" aria-labelledby="sample-papers-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6 rounded-3xl bg-tejas-ivory p-6 ring-1 ring-tejas-border md:flex-row md:items-center md:justify-between md:p-8">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-tejas-saffron">100% Free</p>
+              <h2 id="sample-papers-heading" className="mt-2 text-3xl font-bold tracking-tight text-tejas-blue">Free Sample Papers Are Here!</h2>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-tejas-muted">
+                Choose your subject and class and download free TEJAS Olympiad sample papers.
+              </p>
+            </div>
+            <Button asChild size="lg" className="w-full shrink-0 md:w-auto">
+              <Link href="/sample-papers">Download Sample Papers</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-white py-16 md:py-20" aria-labelledby="glance-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 id="glance-heading" className="text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">TEJAS at a glance</h2>

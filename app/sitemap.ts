@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/learn/register",
     "/learn/login",
     "/resources",
+    "/sample-papers",
     "/documents",
     "/schools/register",
     "/schools/register/individual",

@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import { TejasNavbar } from "@/components/layout/TejasNavbar";
 import { TejasFooter } from "@/components/layout/TejasFooter";
 import { FloatingCTA } from "@/components/shared/FloatingCTA";
+import { SamplePapersNotice } from "@/components/sample-papers/SamplePapersNotice";
 import { I18nProvider } from "@/lib/i18n/context";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { createMetadata } from "@/config/seo";
@@ -50,6 +51,7 @@ export default function RootLayout({
           </main>
           <TejasFooter />
           <FloatingCTA label="Register for TEJAS" href="/schools/register" />
+          <SamplePapersNotice />
         </I18nProvider>
       </body>
     </html>

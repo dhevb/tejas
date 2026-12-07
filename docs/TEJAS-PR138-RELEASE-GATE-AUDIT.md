@@ -27,7 +27,7 @@ No further live HTTP request, Preview write, fault injection, Draft 003 installa
 
 Historical checkpoint at 12:22 IST. The published head named in this section is `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` came later and has not been pushed.
 
-At this 12:22 IST checkpoint, GitHub reported PR #138 open, mergeable, and CLEAN. That `CLEAN` state is historical and is not the current GitHub state. The published head at the checkpoint was `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, and `origin/phase65-enforce-move-only` matched it. There were no reviews. `origin/main` at the checkpoint was `b5a8988ded246de78b974e0064cd1b9d7e64af96`.
+At this 12:22 IST checkpoint, GitHub reported PR #138 open, mergeable, and CLEAN. That `CLEAN` record belongs to head `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941` and is not the status of the current PR head. The published head at the checkpoint was `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, and `origin/phase65-enforce-move-only` matched it. There were no reviews. `origin/main` at the checkpoint was `b5a8988ded246de78b974e0064cd1b9d7e64af96`.
 
 Checks on that head: `validate` passed, `guard` passed, Vercel passed, and Vercel Preview Comments passed. `backup` was skipped. `Supabase Preview` was skipped. The current branch Preview deployment is `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv`, READY, commit `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`, alias `https://tejas-git-phase65-enforce-move-only-dhe-projects.vercel.app`. It is not the deployment that produced the Gate 2 application 401. That request remains on `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9` at `e392b83`. This refresh sends no application HTTP request.
 
@@ -308,16 +308,16 @@ The Preview backup gate stays blocked. The revised design is not an authorizatio
 
 This publication is the historical authorized push of the documentation and test record through `cbb9624a5a7a6a81f63bf15dec9f439f1c3ef941`. Local commit `8f19356efcb08abd0a0ada150557481bffabb54d` and the clarification were not part of that earlier publication. They were pushed later. Remote HEAD was then `83f92c6ac01c8c93d62735e2806404885d36a2e3`. A further authorized push moved remote HEAD to `8196e0df0986df99189a2a60741f0a7dd649a78e`. A later authorized push moved remote HEAD to `9ac1fc44b4ae9ac4e02fd51d5c88dd78d09d256a`. None of these pushes authorizes another live HTTP request, a Preview write, fault injection, Draft 003 installation, credential inspection, a Vercel setting change, a Production operation, or a merge.
 
-The 6 December classification is the table in `docs/TEJAS-PR138-FINAL-STATUS.md` under “Historical release position — 6 December 2026.” The current GitHub head and merge state are in “Current GitHub position — isolated review, 7 December 2026.” Gates 6, 7, 8, and 9 PASS on the local disposable database. Gate 10 is BLOCKED pending written Supabase Support confirmation of a secret-safe custom-role password operation. Gate 12 is NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 is BLOCKED: the existing backup workflow is Production-targeted, and the local Preview design is a proposal with blocked prerequisites. That design revision is not in commit `597406efe977e7f7698008902f5013a6183b8ca0`. Gate 10, Gate 12, and Gate 15 are not PASS. This record does not authorize Draft 003, Draft 004, a password statement, Preview SQL, a backup dispatch, a restore, or a merge.
+The 6 December classification is the table in `docs/TEJAS-PR138-FINAL-STATUS.md` under “Historical release position — 6 December 2026.” The current GitHub head and merge state are in “Current GitHub position — after the authorized fast-forward, 7 December 2026.” Gates 6, 7, 8, and 9 PASS on the local disposable database. Gate 10 is BLOCKED pending written Supabase Support confirmation of a secret-safe custom-role password operation. Gate 12 is NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 is BLOCKED: the existing backup workflow is Production-targeted, and the local Preview design is a proposal with blocked prerequisites. That design revision is not in commit `597406efe977e7f7698008902f5013a6183b8ca0`. Gate 10, Gate 12, and Gate 15 are not PASS. This record does not authorize Draft 003, Draft 004, a password statement, Preview SQL, a backup dispatch, a restore, or a merge.
 
 On 6 December 2026 the local staff overview refresh and the disabled gateway module were rechecked with `npx tsx --test` on `lib/portal/staff-overview-refresh.test.ts` and `lib/portal/gateway-server.test.ts`: 8 tests, 8 passed, 0 failed. Those files were not in commit `9ac1fc4`. They are included in PR head `597406efe977e7f7698008902f5013a6183b8ca0`. The gateway path in that commit stays disabled. An unauthenticated GET of the current deployment `/learn` returned HTTP 302 to Vercel SSO. No correction POST was sent.
 
 
 ## Reconciliation recorded before the published documentation head — 7 December 2026
 
-This addendum recorded the local code head `5fa874a08805ddb09731bcf9f7742a02f9f2c735`. It is not the current GitHub head. The current GitHub head and merge state are in the isolated-review section at the end of this file. Earlier `CLEAN` statements remain historical records of earlier heads.
+This addendum recorded the local code head `5fa874a08805ddb09731bcf9f7742a02f9f2c735`. It is not the current GitHub head. The current GitHub head and merge state are in “Current GitHub position — after the authorized fast-forward, 7 December 2026.” The `DIRTY` / `CONFLICTING` row below belongs to that checkpoint.
 
-| Item | Current verified value |
+| Item | Value recorded at that checkpoint |
 |---|---|
 | PR | #138, OPEN, unmerged, MERGE HOLD |
 | Head branch | `phase65-enforce-move-only` |
@@ -335,7 +335,7 @@ A read-only merge comparison reports conflicts in:
 
 `lib/portal/portal.test.ts` auto-merges. `lib/registration/staff.ts` and `vercel.json` are unchanged in both directions. The `main` version of `staff-overview-refresh.ts` includes rejection-safe fetch/JSON handling and clears the in-flight promise through a rejection-safe `.then()`; resolving this conflict must preserve that behavior as well as the PR's stream-correction behavior. Package test entries must be combined, not discarded.
 
-### Current gate classification
+### Gate classification recorded at that checkpoint
 
 | Gate | Current classification |
 |---|---|
@@ -365,7 +365,7 @@ The existing `recovery-backup.yml` workflow remains Production-targeted and was 
 
 ### Release decision
 
-PR #138 remains OPEN and under MERGE HOLD. Do not merge while it is conflicting and Gates 10 and 15 remain blocked; Gate 12 remains NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Resolving the four code conflicts would not pass any gate. No live HTTP request, Preview write, fault injection, SQL installation, backup dispatch, credential inspection, Production access, merge, deployment, promotion, or rollback is authorized by this reconciliation. Any such action requires separate explicit Owner authorization for its exact scope.
+At this checkpoint PR #138 was OPEN and under MERGE HOLD, and GitHub reported it `CONFLICTING`. The recorded decision was to keep MERGE HOLD while it was conflicting. Gates 10 and 15 remained BLOCKED. Gate 12 remained NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Resolving the four code conflicts would not pass any gate. No live HTTP request, Preview write, fault injection, SQL installation, backup dispatch, credential inspection, Production access, merge, deployment, promotion, or rollback is authorized by this reconciliation. Any such action requires separate explicit Owner authorization for its exact scope.
 
 
 ### Documentation-only commit reconciliation
@@ -376,11 +376,11 @@ The `5fa874a08805ddb09731bcf9f7742a02f9f2c735` value above is the code head revi
 
 The branch therefore advanced through documentation-only commits after the code review. These commits do not change any gate classification or lift MERGE HOLD.
 
-## Current GitHub position — isolated review, 7 December 2026
+## Historical GitHub position — 205de20 before the authorized fast-forward, 7 December 2026
 
-This section is the current PR status. Every earlier `CLEAN` statement in this file is a historical record of an earlier head. It is not the current GitHub state.
+This checkpoint recorded the PR before the authorized fast-forward. Head `205de2078297a9113edb640a444007a249ffe4ee` was `DIRTY` and mergeable `CONFLICTING`. It is not the current GitHub state.
 
-| Item | Current verified value |
+| Item | Value recorded at that checkpoint |
 |---|---|
 | PR | #138, OPEN, unmerged, MERGE HOLD |
 | GitHub head | `205de2078297a9113edb640a444007a249ffe4ee` on `phase65-enforce-move-only` |
@@ -388,6 +388,51 @@ This section is the current PR status. Every earlier `CLEAN` statement in this f
 | `main` | `3f00f0bbd7ce75eb9297bd76f8cc2b6751d0840a` |
 | Isolated local merge | `1734c4e6e83592228218558a5874808609be7f0e` on local branch `pr138-isolated-main-merge` |
 
-The isolated merge commit exists only in the local worktree `C:\Users\Admin\Desktop\tejas\pr138-isolated-merge`. It does not update the GitHub PR, the remote branch, or `mergeStateStatus`. GitHub remains `CONFLICTING` / `DIRTY` at head `205de2078297a9113edb640a444007a249ffe4ee`.
+At this checkpoint the isolated merge commit had not been pushed. GitHub was `CONFLICTING` / `DIRTY` at head `205de2078297a9113edb640a444007a249ffe4ee`.
 
-Gate 10 remains BLOCKED. Gate 12 remains NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 remains BLOCKED. Draft 003 and Draft 004 remain uninstalled. The isolated merge does not pass any of those gates and does not authorize a push or a GitHub merge.
+Gate 10 was BLOCKED. Gate 12 was NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 was BLOCKED. Draft 003 and Draft 004 were uninstalled. That checkpoint did not pass any of those gates.
+
+## Current GitHub position — after the authorized fast-forward, 7 December 2026
+
+This section is the current PR status. It was read from GitHub while the published head was `243bd3e294021fb55f76282f7eb2f924f64081c3`. The fast-forward was `205de20..243bd3e` on `phase65-enforce-move-only`. Earlier `DIRTY` / `CONFLICTING` statements, including the `205de20` checkpoint above, are historical. Earlier `CLEAN` records belong to earlier heads. GitHub `mergeStateStatus` CLEAN on this head does not lift MERGE HOLD and does not pass Gate 10, Gate 12, or Gate 15.
+
+| Item | Verified value |
+|---|---|
+| PR | #138, OPEN, unmerged, MERGE HOLD |
+| GitHub head | `243bd3e294021fb55f76282f7eb2f924f64081c3` on `phase65-enforce-move-only` |
+| GitHub mergeable | `MERGEABLE` |
+| GitHub `mergeStateStatus` | `CLEAN` |
+| `main` | `3f00f0bbd7ce75eb9297bd76f8cc2b6751d0840a` |
+| Vercel | SUCCESS. Deployment `5FAwo8bgDgVyzKCw3RPmdAdjwkSk`. Completed 2026-12-07T04:12:11Z. |
+| Recovery guard | SUCCESS. Workflow `recovery-restore-guard`, run `47747229480`. |
+| Recovery validation | SUCCESS. Workflow `recovery-backup`, job `validate`, run `47747229312`. |
+| Vercel Preview Comments | SUCCESS |
+| Vercel Security Review | SUCCESS |
+| Backup | SKIPPED on run `47747229312`. Skipped is not PASS. The workflow was not dispatched. |
+| Supabase Preview | SKIPPED. Skipped is not PASS. |
+
+No application HTTP request, Preview write, SQL execution, credential inspection, Production deployment, promotion, or backup dispatch was part of this reconciliation. The Vercel SUCCESS above is the GitHub check for that deployment. It is not a new staff or public functional pass.
+
+### Current gate classification
+
+| Gate | Current classification |
+|---|---|
+| 1 Move-only success | PASS — one rolled-back Preview synthetic transaction only |
+| 2 Unauthenticated rejection | PASS — one application HTTP 401 on `e392b83` / `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`; not repeated on the current deployment |
+| 3 Non-owner rejection | PASS — historical deployment only: one HTTP 403 on `cbb9624` / `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` |
+| 4 Retain rejection | PASS — historical deployment only: one HTTP 400 on that same deployment |
+| 5 Duplicate rejection | PASS — same rolled-back transaction as Gate 1 |
+| 6 RPC failure | PASS — local disposable PostgREST only. Not a Preview fault. |
+| 7 RPC timeout | PASS — local disposable timeout only. Not a Preview fault. |
+| 8 Masked audit | PASS — local synthetic row only; no surviving Preview audit row |
+| 9 Gateway identity | PASS — local server-minted ticket only; revised `extensions.hmac` SQL is not installed on Preview |
+| 10 Owner correction HTTP | BLOCKED — no supported secret-safe custom-role password operation; no Preview correction POST |
+| 11 Preview SQL 001 and 002 | PASS with qualifications — installed on `nbeslngnrsagarosuaab`; ledger comparison remains unverified |
+| 12 Service-role identity | NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Caller-set `request.jwt.claims` are not a JWT-signature proof. Draft 003 and Draft 004 remain uninstalled. |
+| 13 CI | PASS for completed checks on published head `243bd3e` only. Recovery validation SUCCESS, run `47747229312`. Recovery guard SUCCESS, run `47747229480`. Vercel SUCCESS, deployment `5FAwo8bgDgVyzKCw3RPmdAdjwkSk`. Vercel Preview Comments SUCCESS. Vercel Security Review SUCCESS. Backup SKIPPED. Supabase Preview SKIPPED. Skipped is not PASS. |
+| 14 Release safety | PASS — `lib/registration/staff.ts` and `vercel.json` are unchanged against `main` `3f00f0bbd7ce75eb9297bd76f8cc2b6751d0840a` |
+| 15 Backup / release condition | BLOCKED — the skipped backup job is not a backup. No server-enforced read-only dump login, list/download-only Storage policy, trusted source checksum, verified remote configuration/restore, or approved Ubuntu verification. |
+
+### Release decision
+
+PR #138 remains OPEN, unmerged, and under MERGE HOLD. GitHub reports `MERGEABLE` and `mergeStateStatus` CLEAN. That report does not authorize a merge. Gate 10 remains BLOCKED. Gate 12 remains NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 remains BLOCKED. Draft 003 and Draft 004 remain uninstalled. This reconciliation does not authorize a merge, a Production deployment, a promotion, SQL installation, or a backup dispatch.

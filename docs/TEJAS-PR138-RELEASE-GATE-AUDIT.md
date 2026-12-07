@@ -311,3 +311,58 @@ This publication is the historical authorized push of the documentation and test
 The current record is the table in `docs/TEJAS-PR138-FINAL-STATUS.md` under “Current release position.” Gates 6, 7, 8, and 9 PASS on the local disposable database. Gate 10 is BLOCKED pending written Supabase Support confirmation of a secret-safe custom-role password operation. Gate 12 is NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Gate 15 is BLOCKED: the existing backup workflow is Production-targeted, and the local Preview design is a proposal with blocked prerequisites. That design revision is not in commit `597406efe977e7f7698008902f5013a6183b8ca0`. Gate 10, Gate 12, and Gate 15 are not PASS. This record does not authorize Draft 003, Draft 004, a password statement, Preview SQL, a backup dispatch, a restore, or a merge.
 
 On 6 December 2026 the local staff overview refresh and the disabled gateway module were rechecked with `npx tsx --test` on `lib/portal/staff-overview-refresh.test.ts` and `lib/portal/gateway-server.test.ts`: 8 tests, 8 passed, 0 failed. Those files were not in commit `9ac1fc4`. They are included in PR head `597406efe977e7f7698008902f5013a6183b8ca0`. The gateway path in that commit stays disabled. An unauthenticated GET of the current deployment `/learn` returned HTTP 302 to Vercel SSO. No correction POST was sent.
+
+
+## Current reconciliation — 7 December 2026
+
+This addendum supersedes any earlier statement in this document that describes the current PR head, merge state, mergeability, or current release position. Earlier dated entries remain historical records and are not current status.
+
+| Item | Current verified value |
+|---|---|
+| PR | #138, OPEN, unmerged, MERGE HOLD |
+| Head branch | `phase65-enforce-move-only` |
+| PR head at reconciliation | `5fa874a08805ddb09731bcf9f7742a02f9f2c735` |
+| `main` | `3f00f0bbd7ce75eb9297bd76f8cc2b6751d0840a` |
+| Merge base | `b5a8988ded246de78b974e0064cd1b9d7e64af96` |
+| GitHub merge state | `DIRTY`; mergeable `CONFLICTING` |
+| Divergence | PR branch has 31 commits ahead of the old base; `main` has one squash commit ahead of that base. |
+
+A read-only merge comparison reports conflicts in:
+- `app/learn/staff/staff-console.tsx`
+- `lib/portal/staff-overview-refresh.ts` (add/add)
+- `lib/portal/staff-overview-refresh.test.ts` (add/add)
+- `package.json`
+
+`lib/portal/portal.test.ts` auto-merges. `lib/registration/staff.ts` and `vercel.json` are unchanged in both directions. The `main` version of `staff-overview-refresh.ts` includes rejection-safe fetch/JSON handling and clears the in-flight promise through a rejection-safe `.then()`; resolving this conflict must preserve that behavior as well as the PR's stream-correction behavior. Package test entries must be combined, not discarded.
+
+### Current gate classification
+
+| Gate | Current classification |
+|---|---|
+| 1 Move-only success | PASS — one rolled-back Preview synthetic transaction only |
+| 2 Unauthenticated rejection | PASS — one application HTTP 401 on `e392b83` / `dpl_BCado1M2fKtcXnLZnXT9VWSWenn9`; not repeated |
+| 3 Non-owner rejection | PASS — one HTTP 403 on `cbb9624` / `dpl_L6Ekp97LowJbiskTwshLdMDyqPRv` |
+| 4 Retain rejection | PASS — one HTTP 400 on that deployment |
+| 5 Duplicate rejection | PASS — same rolled-back transaction as Gate 1 |
+| 6 RPC failure | PASS — local disposable PostgREST only |
+| 7 RPC timeout | PASS — local disposable timeout only |
+| 8 Masked audit | PASS — local synthetic row only; no surviving Preview audit row |
+| 9 Gateway identity | PASS — local server-minted ticket only; revised `extensions.hmac` SQL is not installed on Preview |
+| 10 Owner correction HTTP | BLOCKED — no supported secret-safe custom-role password operation; no Preview correction POST |
+| 11 Preview SQL 001 and 002 | PASS with qualifications — ledger comparison remains unverified |
+| 12 Service-role identity | NOT APPLICABLE TO THE RELEASE PATH — NOT PASS; investigation remains blocked |
+| 13 CI | PASS only for completed checks on `5fa874a`: `guard`, `validate`, Vercel deployment `2fBxfBnBcQSHzCvCMRBXxwfkbPTY`, and Vercel Preview Comments. `backup` and Supabase Preview are SKIPPED, not PASS |
+| 14 Release safety | PASS — `staff.ts` and `vercel.json` unchanged; main auto-deploy remains disabled |
+| 15 Backup / release condition | BLOCKED — no server-enforced read-only dump login, list/download-only Storage policy, trusted source checksum, verified remote configuration/restore, or approved Ubuntu verification |
+
+### Identity and cleanup clarifications
+
+The gateway identity SQL is a local script, not a migration. It requires `session_user = tejas_gate9_gateway`; it does not create or enable a login or set a password. The revised `extensions.hmac` script is not installed. Gate 10 must not be bypassed by enabling LOGIN or installing this SQL without the missing supported credential operation and separate exact authorization.
+
+Draft 004 remains held and uninstalled. Its `SECURITY DEFINER` identity function trusts caller-set `request.jwt.claims`, which can be forged with `set_config`; it does not verify a JWT signature and does not satisfy Gate 12. Draft 003 also remains uninstalled. Neither cleanup design is authorized for Preview or Production execution.
+
+The existing `recovery-backup.yml` workflow remains Production-targeted and was not dispatched. The eight recovery files and the working-copy backup-design changes are not part of this published PR head.
+
+### Release decision
+
+PR #138 remains OPEN and under MERGE HOLD. Do not merge while it is conflicting and Gates 10 and 15 remain blocked; Gate 12 remains NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Resolving the four code conflicts would not pass any gate. No live HTTP request, Preview write, fault injection, SQL installation, backup dispatch, credential inspection, Production access, merge, deployment, promotion, or rollback is authorized by this reconciliation. Any such action requires separate explicit Owner authorization for its exact scope.

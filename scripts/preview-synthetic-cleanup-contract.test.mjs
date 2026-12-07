@@ -19,14 +19,16 @@ test("preview cleanup draft is held and rejects a caller-supplied identity", () 
   assert.doesNotMatch(draft, /like\s+/i);
 });
 
-test("preview cleanup draft trusts only the verified JWT ref and service role", () => {
+test("preview cleanup draft filters caller-set claims and does not prove a JWT signature", () => {
   assert.match(draft, /request\.jwt\.claims/);
+  assert.match(draft, /set_config/);
   assert.match(draft, /nbeslngnrsagarosuaab/);
   assert.match(draft, /zapccpipwxduzlnvjdmy/);
   assert.match(draft, /service_role/);
   assert.match(draft, /preview identity rejected/);
   assert.match(draft, /security definer/i);
   assert.match(draft, /search_path = pg_catalog/);
+  assert.doesNotMatch(draft, /Gate 12 is PASS|proves JWT signature/i);
 });
 
 test("preview cleanup draft deletes only exact recorded rows in foreign-key order", () => {

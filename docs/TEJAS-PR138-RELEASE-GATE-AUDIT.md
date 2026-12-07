@@ -366,3 +366,12 @@ The existing `recovery-backup.yml` workflow remains Production-targeted and was 
 ### Release decision
 
 PR #138 remains OPEN and under MERGE HOLD. Do not merge while it is conflicting and Gates 10 and 15 remain blocked; Gate 12 remains NOT APPLICABLE TO THE RELEASE PATH — NOT PASS. Resolving the four code conflicts would not pass any gate. No live HTTP request, Preview write, fault injection, SQL installation, backup dispatch, credential inspection, Production access, merge, deployment, promotion, or rollback is authorized by this reconciliation. Any such action requires separate explicit Owner authorization for its exact scope.
+
+
+### Documentation-only commit reconciliation
+
+The `5fa874a08805ddb09731bcf9f7742a02f9f2c735` value above is the code head reviewed before this documentation correction. The following commits changed documentation only and did not resolve code conflicts or alter application behavior:
+- `fc7e1c19606b829a451ec320151ceb303dacbd46` — release-gate audit addendum.
+- `1a296972258e18ce822cc27d6cec3b84de2f8f9f` — final-status addendum.
+
+The branch therefore advanced through documentation-only commits after the code review. These commits do not change any gate classification or lift MERGE HOLD.

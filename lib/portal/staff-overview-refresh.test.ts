@@ -42,7 +42,7 @@ test("overview refresh shares one request while a load is in flight", async () =
     release = resolve;
   });
   let calls = 0;
-  const loader = createOverviewLoader(async () => {
+  const loader = createOverviewLoader<{ ok: boolean; publishedBooks: number }>(async () => {
     calls += 1;
     await gate;
     return { status: 200, json: async () => ({ ok: true, publishedBooks: 18 }) };
@@ -115,7 +115,7 @@ test("fetch and JSON failures stay handled, keep the current overview, and can b
       release = resolve;
     });
     let sharedCalls = 0;
-    const shared = createOverviewLoader(async () => {
+    const shared = createOverviewLoader<{ ok: boolean; publishedBooks: number }>(async () => {
       sharedCalls += 1;
       await gate;
       throw new Error("shared network down");

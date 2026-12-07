@@ -320,6 +320,9 @@ export function StaffConsole({
       else if (!result.ok) setError(result.error || "The inventory could not be loaded.");
       else setError("");
       return result.ok;
+    }).catch(() => {
+      setError("The inventory could not be loaded.");
+      return false;
     }).finally(() => {
       setOverviewLoading(false);
     });

@@ -8,7 +8,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
     hi: "TEJAS फ्यूचर टेक ओलंपियाड — कक्षा 6–10",
   },
   description: {
-    en: "TEJAS Future Tech Olympiad is examined offline on 11 December 2026 for Classes 6–10. It assesses digital literacy, computational thinking, and awareness of emerging technologies.",
+    en: "TEJAS Future Tech Olympiad is examined offline on 11 December 2026 for Classes 6–10. Book 1, for Classes 6–8, covers IoT and Arduino. Book 2, for Classes 9–10, covers IoT with ESP32 and Raspberry Pi.",
     hi: "TEJAS फ्यूचर टेक ओलंपियाड कक्षा 6–10 के लिए है। परीक्षा 11 दिसंबर 2026 को है।",
   },
   whySubject: {
@@ -48,15 +48,15 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       phase: { en: "Digital Basics (Weeks 1–2)", hi: "डिजिटल मूल (सप्ताह 1–2)" },
       description: {
-        en: "Review computer fundamentals, internet safety, and basic software tools for your grade.",
-        hi: "कंप्यूटर मूल बातें, इंटरनेट सुरक्षा की समीक्षा।",
+        en: "Classes 6–8 prepare from Book 1: Understanding IoT, the main components of an IoT system, and IoT with Arduino.",
+        hi: "कक्षा 6–8 पुस्तक 1 से तैयारी करें: IoT, उसके मुख्य भाग, और Arduino।",
       },
     },
     {
       phase: { en: "Logic & Innovation (Weeks 3–4)", hi: "तर्क एवं नवाचार (सप्ताह 3–4)" },
       description: {
-        en: "Practice flowcharts, pseudocode, and read about AI/robotics news in Bharat.",
-        hi: "फ्लोचार्ट, pseudocode अभ्यास और AI/robotics समाचार पढ़ें।",
+        en: "Classes 9–10 prepare from Book 2: IoT with ESP32 and IoT with Raspberry Pi.",
+        hi: "कक्षा 9–10 पुस्तक 2 से तैयारी करें: ESP32 और Raspberry Pi।",
       },
     },
     {
@@ -109,7 +109,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       question: { en: "Do I need to know coding?", hi: "क्या coding आना चाहिए?" },
       answer: {
-        en: "No prior coding is required. Future Tech is for Classes 6–10 and focuses on digital literacy, logical thinking, and technology awareness appropriate to each grade.",
+        en: "No prior coding is required. Classes 6–8 use Book 1. Classes 9–10 use Book 2.",
         hi: "निचले स्तरों के लिए prior coding आवश्यक नहीं।",
       },
     },
@@ -164,7 +164,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
   skillsDeveloped: [
     { en: "Digital literacy and safe internet practices", hi: "डिजिटल साक्षरता" },
     { en: "Computational thinking and algorithmic logic", hi: "Computational thinking" },
-    { en: "Awareness of AI, robotics, and emerging tech", hi: "AI, robotics जागरूकता" },
+    { en: "IoT with Arduino for Classes 6–8, and ESP32 and Raspberry Pi for Classes 9–10", hi: "कक्षा 6–8 Arduino; कक्षा 9–10 ESP32 और Raspberry Pi" },
   ],
   learningOutcomes: [
     { en: "Responsible technology use and digital citizenship", hi: "जिम्मेदार technology उपयोग" },
@@ -177,12 +177,12 @@ export const technologyOlympiad: OlympiadPortalContent = {
   ],
   sampleQuestions: [
     {
-      question: { en: "Which device stores permanent data in a computer? (a) RAM (b) ROM (c) CPU (d) Monitor", hi: "स्थायी डेटा कौन सा उपकरण संग्रहीत करता है?" },
-      hint: { en: "Level C — Digital basics", hi: "स्तर C" },
+      question: { en: "What does IoT stand for?", hi: "IoT का पूरा नाम क्या है?" },
+      hint: { en: "Classes 6–8 sample paper, question 1", hi: "कक्षा 6–8 नमूना प्रश्नपत्र, प्रश्न 1" },
     },
     {
-      question: { en: "What is the next step after 'Start' in a flowchart that checks if a number is even?", hi: "Flowchart में even check के बाद अगला कदम?" },
-      hint: { en: "Level D — Logic", hi: "स्तर D — Logic" },
+      question: { en: "The Classes 9–10 sample paper opens with a question about Bluetooth Low Energy and Wi-Fi on a fitness band.", hi: "कक्षा 9–10 का नमूना प्रश्नपत्र फिटनेस बैंड पर Bluetooth Low Energy और Wi-Fi से शुरू होता है।" },
+      hint: { en: "Classes 9–10 sample paper, page 1", hi: "कक्षा 9–10 नमूना प्रश्नपत्र, पृष्ठ 1" },
     },
   ],
 };

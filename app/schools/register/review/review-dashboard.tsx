@@ -238,6 +238,7 @@ export function ReviewDashboard() {
   const [sortKey, setSortKey] = useState<"createdAt" | "schoolName" | "amountDue">("createdAt");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [pendingDownload, setPendingDownload] = useState<string | null>(null);
+  const [pendingDecision, setPendingDecision] = useState<{ status: string; label: string } | null>(null);
 
   function readPendingDownloadFromUrl(): string | null {
     if (typeof window === "undefined") return null;
@@ -343,10 +344,12 @@ export function ReviewDashboard() {
     if (!detail || saving) return;
     if (status === detail.payment.status) {
       setMessage("That payment status is already recorded.");
+      setPendingDecision(null);
       return;
     }
-    if ((status === "rejected" || status === "refund_pending") && note.trim().length < 5) {
+    if ((status === "rejected" || status === "refund_pending" || status === "awaiting_payment") && note.trim().length < 5) {
       setMessage("Enter the reason for this decision.");
+      setPendingDecision(null);
       return;
     }
     setMessage("");
@@ -364,6 +367,7 @@ export function ReviewDashboard() {
         return;
       }
       setSuccess("Payment status saved.");
+      setPendingDecision(null);
       await openRow(detail.reference);
       await load();
     } finally {
@@ -1191,10 +1195,30 @@ export function ReviewDashboard() {
               <textarea value={note} onChange={(event) => setNote(event.target.value)} className="mt-1 w-full rounded-lg border border-tejas-border bg-white px-3 py-2 text-tejas-ink focus-visible:border-tejas-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tejas-blue/30" rows={3} />
             </label>
             <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" className="rounded-lg bg-tejas-blue px-3 py-2 font-semibold text-white disabled:opacity-60" disabled={saving || detail.payment.status === "confirmed"} onClick={() => setStatus("confirmed")}>Mark verified</button>
-              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "rejected"} onClick={() => setStatus("rejected")}>Reject</button>
-              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "refund_pending"} onClick={() => setStatus("refund_pending")}>Refund or adjustment pending</button>
+              <button type="button" className="rounded-lg bg-tejas-blue px-3 py-2 font-semibold text-white disabled:opacity-60" disabled={saving || detail.payment.status === "confirmed"} onClick={() => setPendingDecision({ status: "confirmed", label: "Mark verified" })}>Mark verified</button>
+              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "rejected"} onClick={() => setPendingDecision({ status: "rejected", label: "Reject" })}>Reject</button>
+              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "refund_pending"} onClick={() => setPendingDecision({ status: "refund_pending", label: "Refund or adjustment pending" })}>Refund or adjustment pending</button>
+              <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold disabled:opacity-60" disabled={saving || detail.payment.status === "awaiting_payment"} onClick={() => setPendingDecision({ status: "awaiting_payment", label: "Back to pending" })}>Back to pending</button>
             </div>
+            {pendingDecision ? (
+              <div className="mt-3 rounded-xl border border-tejas-border bg-tejas-ivory p-3" role="dialog" aria-labelledby="payment-decision-title">
+                <p id="payment-decision-title" className="font-semibold text-tejas-ink">Confirm: {pendingDecision.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
+                  {pendingDecision.status === "confirmed"
+                    ? "This records the payment as verified. Confirmed amounts are counted as received."
+                    : pendingDecision.status === "rejected"
+                      ? "This records the payment as rejected."
+                      : pendingDecision.status === "refund_pending"
+                        ? "This records a refund or adjustment. It is not counted as received."
+                        : "This moves the registration back to awaiting payment. It is not counted as received."}
+                </p>
+                <p className="mt-2 text-sm text-tejas-ink">Reason: {note.trim() || "No reason entered."}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className="rounded-lg bg-tejas-blue px-3 py-2 font-semibold text-white disabled:opacity-60" disabled={saving} onClick={() => void setStatus(pendingDecision.status)}>Confirm</button>
+                  <button type="button" className="rounded-lg border border-stone-300 px-3 py-2 font-semibold" disabled={saving} onClick={() => setPendingDecision(null)}>Cancel</button>
+                </div>
+              </div>
+            ) : null}
           </DetailBlock>
 
           <DetailBlock title="Files">

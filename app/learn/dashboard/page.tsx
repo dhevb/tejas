@@ -18,6 +18,24 @@ export const metadata = createMetadata({
 
 const STREAM_ORDER: StreamId[] = ["english", "mathematics", "technology"];
 
+function paymentLabel(status: string): string {
+  switch (status) {
+    case "verified":
+      return "Verified";
+    case "reported":
+      return "Proof submitted, awaiting verification";
+    case "rejected":
+      return "Not verified";
+    case "unpaid":
+    case "none":
+      return "Not paid";
+    case "superseded":
+      return "Replaced by a later payment";
+    default:
+      return status;
+  }
+}
+
 export default async function DashboardPage() {
   const student = await currentStudent();
   if (!student) redirect("/learn/login");
@@ -67,7 +85,7 @@ export default async function DashboardPage() {
         <section aria-labelledby="my-books-heading" className="space-y-4">
           <div>
             <h2 id="my-books-heading" className="text-2xl font-bold text-tejas-ink">My Books</h2>
-            <p className="mt-1 text-sm text-tejas-muted">Organised by Olympiad stream. Future Tech Book 1 stays available with a Book 2 entitlement.</p>
+            <p className="mt-1 text-sm text-tejas-muted">Organised by Olympiad stream. Book 1 is for Classes 6–8 and Book 2 is for Classes 9–10. A book stays on this page only when the current library access rule includes it.</p>
           </div>
           {booksByStream.length === 0 ? (
             <article className="rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas">
@@ -100,7 +118,7 @@ export default async function DashboardPage() {
                   </div>
                   <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
                     <div><dt className="font-semibold">Publication</dt><dd>{book.publicationStatus === "published" ? "Published" : "Awaiting approval"}</dd></div>
-                    <div><dt className="font-semibold">Payment</dt><dd>{book.paymentStatus}</dd></div>
+                    <div><dt className="font-semibold">Payment</dt><dd>{paymentLabel(book.paymentStatus)}</dd></div>
                     <div><dt className="font-semibold">Reading</dt><dd>{book.canRead ? "Available" : "Locked"}</dd></div>
                   </dl>
                   {book.canRead ? (

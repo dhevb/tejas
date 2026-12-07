@@ -259,7 +259,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     { en: "Vocabulary building and contextual usage", hi: "शब्दावली निर्माण" },
     { en: "Reading comprehension and inference", hi: "पठन बोध और निष्कर्ष" },
     { en: "Grammar accuracy and sentence structure", hi: "व्याकरण शुद्धता" },
-    { en: "Creative and analytical writing", hi: "रचनात्मक और विश्लेषणात्मक लेखन" },
+    { en: "Analytical reading and vocabulary in multiple-choice questions", hi: "बहुविकल्पीय प्रश्नों में विश्लेषणात्मक पठन और शब्दावली" },
     { en: "OMR-based exam discipline and time management", hi: "OMR अनुशासन और समय प्रबंधन" },
   ],
   learningOutcomes: [

@@ -250,9 +250,9 @@ export const officialSyllabi: OfficialSyllabus[] = [
     classRange: "Classes 6–10 (Junior 6–8 · Senior 9–10)",
     classRangeHi: "कक्षा 6–10 (जूनियर 6–8 · सीनियर 9–10)",
     intro:
-      "The Future Tech (Internet of Things) Olympiad is held for Classes 6–10 in two groups. Questions come from the chapters listed in the table of contents of the TEJAS Future Tech books, including their Practice Questions chapters. The Junior Group is based on Book 1; the Senior Group is based on Book 1 and Book 2.",
+      "The Future Tech (Internet of Things) Olympiad is held for Classes 6–10 in two groups. Questions come from the chapters listed in the table of contents of the TEJAS Future Tech books, including their Practice Questions chapters. Book 1 is for the Junior Group, Classes 6–8. Book 2 is for the Senior Group, Classes 9–10.",
     introHi:
-      "फ्यूचर टेक (IoT) ओलंपियाड कक्षा 6–10 के लिए दो समूहों में है। जूनियर समूह पुस्तक 1 पर आधारित है; सीनियर समूह पुस्तक 1 और 2 पर।",
+      "फ्यूचर टेक (IoT) ओलंपियाड कक्षा 6–10 के लिए दो समूहों में है। पुस्तक 1 जूनियर समूह (कक्षा 6–8) के लिए है। पुस्तक 2 सीनियर समूह (कक्षा 9–10) के लिए है।",
     examBands: [
       durationBand("Future Tech — Junior (Classes 6–8)", 40),
       durationBand("Future Tech — Senior (Classes 9–10)", 50),
@@ -267,10 +267,9 @@ export const officialSyllabi: OfficialSyllabus[] = [
       },
       {
         classLabel: "Senior Group (Classes 9–10)",
-        totalChapters: 7,
-        grammarOrBook: "TEJAS Future Tech Book 1 and Book 2",
-        chapters:
-          "Book 1: Understanding IoT; Main Components of an IoT System; IoT with Arduino; Practice Questions. Book 2: IoT with ESP32; IoT with Raspberry Pi; Practice Questions (ESP32, Raspberry Pi)",
+        totalChapters: 3,
+        grammarOrBook: "TEJAS Future Tech Book 2",
+        chapters: "1. IoT with ESP32; 2. IoT with Raspberry Pi; 3. Practice Questions (ESP32, Raspberry Pi)",
       },
     ],
     generalInstructions: [

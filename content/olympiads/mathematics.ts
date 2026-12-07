@@ -46,15 +46,15 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       phase: { en: "Concepts (Weeks 1–2)", hi: "अवधारणाएँ (सप्ताह 1–2)" },
       description: {
-        en: "Revise NCERT chapters for your grade. Focus on fundamentals before attempting Olympiad-level questions.",
-        hi: "अपनी कक्षा के NCERT अध्यायों की समीक्षा।",
+        en: "Revise the chapters in the TEJAS Mathematics book for your class. Focus on fundamentals before attempting Olympiad-level questions.",
+        hi: "अपनी कक्षा की TEJAS गणित पुस्तक के अध्याय दोहराएँ।",
       },
     },
     {
       phase: { en: "Practice (Weeks 3–4)", hi: "अभ्यास (सप्ताह 3–4)" },
       description: {
-        en: "Revise the school mathematics course. This website has not published a Mathematics sample paper.",
-        hi: "विद्यालय का गणित पाठ्यक्रम दोहराएँ। इस वेबसाइट पर गणित का नमूना प्रश्नपत्र प्रकाशित नहीं है।",
+        en: "Use the free Mathematics sample paper for your class. Classes 3–5 have 40 multiple-choice questions. Classes 6–10 have 50.",
+        hi: "अपनी कक्षा का निःशुल्क गणित नमूना प्रश्नपत्र उपयोग करें। कक्षा 3–5 में 40 प्रश्न हैं। कक्षा 6–10 में 50।",
       },
     },
     {

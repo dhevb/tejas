@@ -2,6 +2,7 @@ import { noStore } from "@/lib/registration/http";
 import { requireLearnStaffRequest } from "@/lib/registration/learn-staff-auth";
 import { parseStaffPaymentsQuery } from "@/lib/portal/staff-payments";
 import { PortalUnavailable, staffPaymentsQueue } from "@/lib/portal/store";
+import { maskPaymentReference } from "@/lib/portal/stream-correction-reference";
 
 export const runtime = "nodejs";
 
@@ -16,7 +17,16 @@ export async function GET(request: Request) {
   const query = parseStaffPaymentsQuery(new URL(request.url).searchParams);
   try {
     const result = await staffPaymentsQueue(query);
-    return noStore({ ok: true, ...result });
+    return noStore({
+      ok: true,
+      ...result,
+      items: result.items.map((item) => ({
+        ...item,
+        transactionReference: item.transactionReference
+          ? maskPaymentReference(item.transactionReference)
+          : null,
+      })),
+    });
   } catch (error) {
     if (error instanceof PortalUnavailable) {
       return noStore({ ok: false, error: "The payment queue is temporarily unavailable." }, 503);

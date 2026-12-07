@@ -150,7 +150,7 @@ export const englishOlympiad: OlympiadPortalContent = {
       },
       answer: {
         en: "TEJAS English is on 10 December 2026. Registration opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026. The fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.",
-        hi: "TEJAS अंग्रेज़ी 10 दिसंबर 2026 को है। पंजीकरण 3 नवंबर 2026 से खुला है और अभी खुला है।",
+        hi: "TEJAS अंग्रेज़ी 10 दिसंबर 2026 को है। पंजीकरण 3 नवंबर 2026 को खुला और 1 दिसंबर 2026 दोपहर 1:00 IST पर बंद हो गया। शुल्क ₹150 प्रति विद्यार्थी प्रति स्ट्रीम है। विद्यालय ₹30 रखता है और ₹120 TEJAS को भेजता है।",
       },
     },
     {
@@ -163,8 +163,8 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       question: { en: "How do schools participate?", hi: "विद्यालय कैसे भाग लें?" },
       answer: {
-        en: `Schools register at /schools/register. Write to ${currentCycle.olympiadEmail} or call +91 99886 90588 or +91 79034 31900.`,
-        hi: "विद्यालय /schools/register पर पंजीकरण करें।",
+        en: `New school registrations are closed. The school registration page is /schools/register. Write to ${currentCycle.olympiadEmail} or call +91 99886 90588 or +91 79034 31900.`,
+        hi: "नए विद्यालय पंजीकरण बंद हैं। विद्यालय पंजीकरण पृष्ठ /schools/register है।",
       },
     },
   ],
@@ -241,7 +241,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       label: { en: "TEJAS English — registration opens", hi: "पंजीकरण प्रारंभ" },
       date: "2026-11-03",
-      status: "upcoming",
+      status: "completed",
     },
     {
       label: { en: "TEJAS English Olympiad — examination", hi: "परीक्षा" },

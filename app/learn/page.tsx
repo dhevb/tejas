@@ -218,7 +218,7 @@ export default function LearnHomePage() {
             Live publication status
           </h2>
           <p className="mt-2 text-sm text-tejas-muted">
-            Subject totals below are read from the live publication table for this environment. Counts are not hardcoded. Reading still needs verified payment plus publication.
+            Subject totals below combine each item’s catalog base status with this environment’s publication overlay. An overlay row replaces the catalog base. Counts are not hardcoded. Reading still needs verified payment plus publication.
           </p>
           <div className="mt-4 text-sm leading-relaxed text-tejas-ink">
             <PublicationStatus />

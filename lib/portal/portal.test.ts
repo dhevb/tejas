@@ -302,7 +302,10 @@ test("the e-book reader renders pages in the app and the file route checks the r
   const reader = readFileSync(path.join(process.cwd(), "app/learn/books/[bookId]/reader.tsx"), "utf8");
   const page = readFileSync(path.join(process.cwd(), "app/learn/books/[bookId]/page.tsx"), "utf8");
   assert.equal(reader.includes("<iframe"), false);
-  assert.equal(reader.includes("createObjectURL"), false);
+  assert.equal(reader.includes('document.createElement("iframe")'), true);
+  assert.equal(reader.includes("URL.createObjectURL"), true);
+  assert.equal(reader.includes("ebookDownloadRequest"), true);
+  assert.equal(reader.includes("completePdfBytes"), true);
   assert.equal(reader.includes("drive.google"), false);
   assert.equal(reader.includes("docs.google"), false);
   assert.equal(page.includes("/content/portal"), false);

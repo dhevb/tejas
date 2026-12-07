@@ -70,9 +70,9 @@ export function PayForm({
         setError(body?.error || "The payment proof could not be saved.");
         return;
       }
-      if (body.outcome === "automatic") {
+      if (body.outcome === "match") {
         setMessage(
-          `${body.reason ?? "Payment approved from the screenshot match."} Access opens for this subject only when published. Screenshot match is not a bank-statement confirmation.`,
+          "The screenshot matched the details you entered. That check only helps our team — the e-book stays locked until a staff member verifies the payment. Reported ≠ Verified.",
         );
       } else {
         setMessage(
@@ -146,7 +146,7 @@ export function PayForm({
         <input className={fieldClass} name="receipt" type="file" required accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
       </label>
       <p className="text-xs leading-relaxed text-tejas-muted">
-        Both screenshot and UTR are required. Automatic approval needs matching UTR, beneficiary, amount and success status in the image. That is screenshot-based, not bank confirmation.
+        Both screenshot and UTR are required. The screenshot is checked automatically to help our team match your UTR, beneficiary, amount and payment status, but access opens only after a staff member verifies the payment.
       </p>
       {error ? <p className="text-sm text-tejas-error" role="alert">{error}</p> : null}
       {message ? <p className="text-sm text-tejas-emerald" role="status">{message}</p> : null}

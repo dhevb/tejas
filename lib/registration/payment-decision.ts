@@ -31,8 +31,13 @@ export type ScreenshotPaymentSignals = {
 };
 
 export type PaymentDecision = {
-  outcome: "automatic" | "exception";
-  approvalMethod: "screenshot_ocr_automatic" | "pending_exception";
+  /**
+   * "match" means the screenshot OCR agrees with the entered details. It is
+   * advisory only — a staff member must still verify before any payment is
+   * confirmed (Master Audit §4). OCR never approves a payment by itself.
+   */
+  outcome: "match" | "exception";
+  approvalMethod: "screenshot_ocr_match" | "pending_exception";
   reason: string;
   checks: {
     utr: "match" | "mismatch" | "missing" | "unreadable";
@@ -60,10 +65,11 @@ export function utrsMatch(entered: string, extracted: string | null): boolean {
 }
 
 /**
- * Owner-approved screenshot automatic approval.
- * Approves only when UTR, beneficiary, amount, success status, uniqueness,
- * and OCR confidence all pass. Does not require a bank API credit lookup.
- * Does not label the result as bank-verified.
+ * Screenshot OCR advisory decision.
+ * A "match" only means the screenshot agrees with the entered UTR,
+ * beneficiary, amount and success status at high OCR confidence. It never
+ * confirms a payment: staff verification is always required, and the match
+ * is not labelled as bank-verified.
  */
 export function decideScreenshotPayment(input: ScreenshotPaymentSignals): PaymentDecision {
   const checks: PaymentDecision["checks"] = {
@@ -86,13 +92,13 @@ export function decideScreenshotPayment(input: ScreenshotPaymentSignals): Paymen
   if (input.ocrSource === "fixture" || input.ocrSource === "none") {
     return fail(
       input.ocrSource === "fixture"
-        ? "Fixture OCR output cannot auto-approve a payment."
+        ? "Fixture OCR output cannot be used to verify a payment."
         : "Screenshot OCR is unavailable or returned no usable text.",
       { confidence: "low" },
     );
   }
   if (input.ocrConfidence === "low") {
-    return fail("OCR confidence is too low to auto-approve this screenshot.", { confidence: "low" });
+    return fail("OCR confidence is too low to rely on this screenshot match.", { confidence: "low" });
   }
   if (!input.extractedUtr) {
     return fail("The UTR could not be read from the screenshot.", { utr: "unreadable" });
@@ -138,10 +144,10 @@ export function decideScreenshotPayment(input: ScreenshotPaymentSignals): Paymen
   }
 
   return {
-    outcome: "automatic",
-    approvalMethod: "screenshot_ocr_automatic",
+    outcome: "match",
+    approvalMethod: "screenshot_ocr_match",
     reason:
-      "Screenshot OCR matched the entered UTR, official beneficiary, amount due, and success status. This is screenshot-based automatic approval, not bank-statement confirmation.",
+      "Screenshot OCR matched the entered UTR, official beneficiary, amount due, and success status. This advisory match is not bank-statement confirmation; a staff member must verify before the payment is confirmed.",
     checks,
     verificationLabel: "screenshot_ocr_match",
   };

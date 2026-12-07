@@ -53,7 +53,7 @@ export function PaymentProofForm({ reference, amountDue }: { reference: string; 
   return (
     <form onSubmit={submit} className="space-y-3 rounded-2xl border border-tejas-border bg-white p-5 shadow-tejas">
       <h2 className="border-l-4 border-tejas-saffron pl-3 text-lg font-bold text-tejas-blue">Upload payment proof</h2>
-      <p className="text-sm text-tejas-muted">Reference {reference}. Net amount payable to TEJAS {amountDue.toLocaleString("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 })}. Upload a JPG or PNG screenshot and enter the UTR. Automatic approval runs only when the screenshot UTR, beneficiary, amount, and success status all match. That is screenshot-based verification, not bank-statement confirmation.</p>
+      <p className="text-sm text-tejas-muted">Reference {reference}. Net amount payable to TEJAS {amountDue.toLocaleString("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 })}. Upload a JPG or PNG screenshot and enter the UTR. The screenshot is checked automatically to help our team match the UTR, beneficiary, amount and payment status, but the payment is confirmed only after a staff member verifies it.</p>
       <label className="block text-sm">
         <span className="font-medium">Payment mode</span>
         <select name="paymentMode" value={mode} onChange={(event) => setMode(event.target.value as (typeof MODES)[number])} className={controlClass}>

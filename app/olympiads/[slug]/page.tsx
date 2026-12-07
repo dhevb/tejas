@@ -5,6 +5,8 @@ import { OlympiadPortal } from "@/components/olympiads/OlympiadPortal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, courseJsonLd, faqJsonLd } from "@/lib/seo/json-ld";
 
+export const dynamic = "force-dynamic";
+
 interface Props {
   params: Promise<{ slug: string }>;
 }

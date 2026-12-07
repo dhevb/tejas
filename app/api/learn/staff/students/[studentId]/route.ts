@@ -2,6 +2,7 @@ import { noStore } from "@/lib/registration/http";
 import { requireLearnStaffRequest } from "@/lib/registration/learn-staff-auth";
 import { PortalUnavailable, staffStudentDetail } from "@/lib/portal/store";
 import { passwordResetEnabled } from "@/lib/portal/staff-password-reset";
+import { maskPaymentReference } from "@/lib/portal/stream-correction-reference";
 
 export const runtime = "nodejs";
 
@@ -13,7 +14,17 @@ export async function GET(request: Request, context: { params: Promise<{ student
   try {
     const detail = await staffStudentDetail(studentId);
     if (!detail) return noStore({ ok: false, error: "Unknown student." }, 404);
-    return noStore({ ok: true, ...detail, passwordResetEnabled: passwordResetEnabled() });
+    return noStore({
+      ok: true,
+      ...detail,
+      entitlements: detail.entitlements.map((item) => ({
+        ...item,
+        transactionReference: item.transactionReference
+          ? maskPaymentReference(item.transactionReference)
+          : null,
+      })),
+      passwordResetEnabled: passwordResetEnabled(),
+    });
   } catch (error) {
     if (error instanceof PortalUnavailable) {
       return noStore({ ok: false, error: "The student record is temporarily unavailable." }, 503);

@@ -27,4 +27,12 @@ export const AnalyticsEvents = {
     trackEvent("contact_click", { event_category: "engagement", source }),
   resourceDownload: (resource: string) =>
     trackEvent("resource_download", { event_category: "engagement", resource }),
+  samplePapersPageView: () =>
+    trackEvent("sample_papers_page_view", { event_category: "engagement" }),
+  samplePaperSubjectSelected: (subject: string) =>
+    trackEvent("sample_paper_subject_selected", { event_category: "engagement", subject }),
+  samplePaperClassSelected: (subject: string, classLabel: string) =>
+    trackEvent("sample_paper_class_selected", { event_category: "engagement", subject, class_label: classLabel }),
+  samplePaperDownload: (paper: string) =>
+    trackEvent("sample_paper_download", { event_category: "engagement", paper }),
 } as const;

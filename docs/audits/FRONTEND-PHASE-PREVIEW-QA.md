@@ -11,9 +11,10 @@ This report records the Preview QA for the current PR head at the time of testin
 | Contact number and links | Pass |
 | Sample Papers and PDFs | Pass |
 | Responsive desktop/mobile | Pass |
-| Student library | Blocked |
+| Student library | Blocked — legitimate Preview student session unavailable |
 | Mock-test interactions | Blocked |
-| Owner Review dialogs | Blocked |
+| Owner Review dialogs | Blocked — legitimate Preview Owner session unavailable |
+| Payment page, signed-in UI | Not verified — `/learn/pay` redirects to sign-in |
 | Popup exclusions | Pass |
 | TypeScript, lint, tests, build | Recorded below |
 | Deferred academic issues | Documented |
@@ -179,4 +180,28 @@ None. PR #141 remains open and unmerged. No Production deployment, database muta
 
 ## Follow-up commit
 
-The visual evidence in this file is for commit `033c396` and deployment `dpl_Ge8omC2FqNck5cw277A2G7TwCb6Z`. A later docs-only commit may add this report to the branch. That commit does not by itself re-test the Preview.
+The visual evidence above is for commit `033c396` and deployment `dpl_Ge8omC2FqNck5cw277A2G7TwCb6Z`. Documentation commit `98b73d15f5e635ad2558f9652882ba4b726ed4a8` added this report. Its Preview deployment `8356898807` is success, target https://tejas-33atsn5ot-dhe-projects.vercel.app. That commit does not change the application.
+
+## Remaining access check
+
+Rechecked on https://tejas-git-feature-frontend-phase-dhe-projects.vercel.app after the documentation Preview was READY. No password, token, cookie, or JWT was read or entered. No account was created.
+
+| Required session | Existing legitimate Preview account available? | Safe next step |
+|---|---|---|
+| Student | No | Repository code can recognise a content-QA allowlist through the server names `TEJAS_CONTENT_QA_EMAIL` and `TEJAS_CONTENT_QA_STUDENT_ID`. Phase 2.8 records that the remote authenticated Preview browser suite was not run. This QA has no signed-in student session. The Owner must sign in on Preview with the existing content-QA account, or confirm that account, and then the library and mock-test checks can be repeated. |
+| Owner | No | `/schools/register/review` shows the owner token gate. The token was not requested or entered. The Owner must open that page with the existing server token and stop before any Verify, Reject, Refund, or Back-to-pending confirmation. |
+
+| Check | Result | Evidence |
+|---|---|---|
+| Student library | `BLOCKED — legitimate Preview student session unavailable` | `/learn/dashboard` landed on `/learn/login`. |
+| Mock-test interactions | Blocked / Not verified | The runner is behind the same sign-in. No question, timer, or submission was used. |
+| Owner Review dialogs | `BLOCKED — legitimate Preview Owner session unavailable` | Gate text only: “Use the owner access token configured on the server.” No dialog was opened. |
+| Payment page | Not verified for the signed-in form | `/learn/pay` landed on `/learn/login`. The sign-in presentation is the expected unsigned gate. No payment form, order, or status change occurred. |
+
+No Frontend defect was reproduced. No application code was changed, so TypeScript, lint, tests, and build were not run again.
+
+### Owner action still required
+
+1. Sign in to the Preview student library with the existing content-QA account, without sending the password to this QA, and leave the session for a later library and mock-test check. Do not submit a real student's test.
+2. Open Owner Review with the existing server token and review the confirmation wording. Do not confirm Verify, Reject, Refund, or Back to pending.
+3. After that sign-in, open `/learn/pay` only to read the payment presentation. Do not submit a payment.

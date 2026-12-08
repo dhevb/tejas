@@ -15,12 +15,12 @@ No Production database, student, or payment record was modified.
 | Item | A / PR #142 |
 | Original issue | Public pages said Senior Group uses Book 2 only. Official scope is Book 1 and Book 2. |
 | Evidence | Owner instruction; official syllabus HTML; Book 1 and Book 2 chapter lists. Entitlement code was not changed. |
-| Status | QA PASS on Preview. Merged. Production deploy not completed. |
+| Status | PRODUCTION LIVE |
 | Files | `app/learn/dashboard/page.tsx`, `content/olympiads/technology.ts`, `content/syllabus/official-2026-27.ts`, `content/syllabus/official-2026-27.test.ts`, `features/home/HomeLanding.tsx` |
 | Tests | `npx tsc --noEmit` exit 0. `npm run lint` exit 0 (two existing `<img>` warnings). `npm test` 317 passed, 0 failed, 0 skipped. `npm run build` exit 0. |
 | Preview | Deployment 8369467384, SHA `6bfa404fb7daa19435310d3b7e4ce5754a9c2fd1`, READY `https://tejas-5b0m9oj9f-dhe-projects.vercel.app`. Homepage, subject page, roadmap, FAQ, and syllabus HTML checked in the browser at 390px and 1280px. Senior row is 7 chapters and names both books. |
-| Production | Squash merge `8ff4ecec0b076a56374aff62fcde4e5db0d349fa` on main at 2026-12-08T06:14:08Z. Parent `aca3502f6d8a27fbd94e753a063e1afce24ed87b`. `vercel.json` disables Git deployment of `main`. The Production CLI deploy was not completed. Live Production remains the earlier deployment 8368726636, SHA `aca3502f6d8a`. |
-| Remaining risk | Public Production pages still show the older exclusive Book 2 wording until this merge commit is deployed. Signed-in Student Library was not opened: no Preview Student account. The library sentence is in the server component, and the existing portal test still locks Book 1 mock tests for Classes 9–10 (`wrong_class`) while Book 1 reading stays available. Hindi strings were updated in source. The public site renders English only. |
+| Production | Included in deployment `dpl_4YxFqUWNUxPv6A1GuipVXAysD44y`, READY, aliased to `https://tejas.dhe.org.in`. Deployment URL `https://tejas-lwon5y156-dhe-projects.vercel.app`. Git commit deployed: `69ad7650b9d331ea3ba96f8547f9cdb4ed882f0e`, which contains squash merge `8ff4ecec0b076a56374aff62fcde4e5db0d349fa` (PR #142). Live homepage and `/olympiads/technology` say the Senior Group uses both books. Live `/syllabus/technology` includes both books and 7 chapters. |
+| Remaining risk | Signed-in Student Library was not opened: no Preview Student account. The library sentence is in the server component, and the existing portal test still locks Book 1 mock tests for Classes 9–10 (`wrong_class`) while Book 1 reading stays available. Hindi strings were updated in source. The public site renders English only. |
 
 ## Workstream B — PR #109 navigation, footer, results
 
@@ -29,11 +29,13 @@ No Production database, student, or payment record was modified.
 | Item | B / PR #109 / SSR Register Now / `/results` |
 | Original issue | Server HTML showed “Register Now” while registration is closed, because the client hook started as open. `/results` did not exist. |
 | Evidence | `isOlympiadRegistrationOpen` cutoff `2026-12-01T13:00:00+05:30`. `RESULT_PAGE_SENTENCE` is “Results to be declared on 12 January 2027”. |
-| Status | IMPLEMENTED locally. Preview not yet deployed. |
+| Status | PRODUCTION LIVE |
 | Files | `components/registration/useRegistrationOpen.ts`, `app/results/page.tsx`, `config/navigation.ts`, `app/sitemap.ts`, `lib/registration/registration-window.test.ts` |
 | Tests | `npx tsc --noEmit` exit 0. `npm run lint` exit 0 (same two existing warnings). `npm test` 318 passed, 0 failed, 0 skipped. `npm run build` exit 0, including `/results`. |
+| Preview | Deployment 8374667378, SHA `d0b7c1e0e6578a22e951c2697886d42b2c5c86fb`, READY `https://tejas-2ie5hezwj-dhe-projects.vercel.app`. Server HTML for `/`, `/faq`, and `/results` contained zero “Register Now”. `/results` contained the 12 January 2027 sentence. Footer routes returned HTTP 200. No horizontal page scroll at 390px or 1280px. |
+| Production | Squash merge `69ad7650b9d331ea3ba96f8547f9cdb4ed882f0e` (PR #143) at 2026-12-08T09:54:10Z. Same Production deployment `dpl_4YxFqUWNUxPv6A1GuipVXAysD44y`. Live `https://tejas.dhe.org.in/` server HTML has zero “Register Now”. Live `https://tejas.dhe.org.in/results` is the date-only placeholder. |
 | Not taken from PR #109 | `app/privacy/page.tsx` and `app/refund-policy/page.tsx` were not copied. `/terms` was not created: the old draft is labelled “Draft — under review” and is not approved wording. |
-| Remaining risk | Preview HTML and Production still need verification. Footer “School registration” still opens the closed registration page, which is the information page, not a new registration. |
+| Remaining risk | Footer “School registration” still opens the closed registration page, which is the information page, not a new registration. `/privacy` and `/refund-policy` return HTTP 404 on Production because those routes are not in the current app. They were not created or edited. |
 
 ## Excluded and held
 

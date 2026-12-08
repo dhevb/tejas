@@ -8,7 +8,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
     hi: "TEJAS फ्यूचर टेक ओलंपियाड — कक्षा 6–10",
   },
   description: {
-    en: "TEJAS Future Tech Olympiad is examined offline on 11 December 2026 for Classes 6–10. Book 1, for Classes 6–8, covers IoT and Arduino. Book 2, for Classes 9–10, covers IoT with ESP32 and Raspberry Pi.",
+    en: "TEJAS Future Tech Olympiad is examined offline on 11 December 2026 for Classes 6–10. Book 1 covers IoT foundations and Arduino for the Junior Group and is also part of the Senior Group syllabus. Senior students in Classes 9–10 prepare from both Book 1 (IoT foundations and Arduino) and Book 2 (ESP32 and Raspberry Pi).",
     hi: "TEJAS फ्यूचर टेक ओलंपियाड कक्षा 6–10 के लिए है। परीक्षा 11 दिसंबर 2026 को है।",
   },
   whySubject: {
@@ -55,7 +55,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       phase: { en: "Logic & Innovation (Weeks 3–4)", hi: "तर्क एवं नवाचार (सप्ताह 3–4)" },
       description: {
-        en: "Classes 9–10 prepare from Book 2: IoT with ESP32 and IoT with Raspberry Pi.",
+        en: "Classes 9–10 prepare from both books. Revise Book 1 foundations (Understanding IoT, system components, and IoT with Arduino), then Book 2 (IoT with ESP32 and IoT with Raspberry Pi).",
         hi: "कक्षा 9–10 पुस्तक 2 से तैयारी करें: ESP32 और Raspberry Pi।",
       },
     },
@@ -73,7 +73,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
       author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
       publisher: { en: "Student portal", hi: "छात्र पोर्टल" },
       description: {
-        en: "Book 1 is for Classes 6–8 and Book 2 is for Classes 9–10. They open from the student portal when published and the payment is verified. This page does not open a file.",
+        en: "Book 1 covers IoT foundations and Arduino. The Senior Group (Classes 9–10) uses both Book 1 and Book 2; Book 2 covers ESP32 and Raspberry Pi. Both syllabus books are available through the student portal under the existing Future Tech stream entitlement. This page does not open a file.",
         hi: "पुस्तक 1 कक्षा VI–VIII और पुस्तक 2 कक्षा IX–X। छात्र पोर्टल से खुलती हैं।",
       },
     },
@@ -109,7 +109,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
     {
       question: { en: "Do I need to know coding?", hi: "क्या coding आना चाहिए?" },
       answer: {
-        en: "No prior coding is required. Classes 6–8 use Book 1. Classes 9–10 use Book 2.",
+        en: "No prior coding is required. Classes 6–8 use Book 1. Classes 9–10 use both Book 1 and Book 2.",
         hi: "निचले स्तरों के लिए prior coding आवश्यक नहीं।",
       },
     },
@@ -164,7 +164,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
   skillsDeveloped: [
     { en: "Digital literacy and safe internet practices", hi: "डिजिटल साक्षरता" },
     { en: "Computational thinking and algorithmic logic", hi: "Computational thinking" },
-    { en: "IoT with Arduino for Classes 6–8, and ESP32 and Raspberry Pi for Classes 9–10", hi: "कक्षा 6–8 Arduino; कक्षा 9–10 ESP32 और Raspberry Pi" },
+    { en: "IoT foundations and Arduino (Book 1) for Classes 6–8 and 9–10; ESP32 and Raspberry Pi (Book 2) for Classes 9–10", hi: "कक्षा 6–8 Arduino; कक्षा 9–10 ESP32 और Raspberry Pi" },
   ],
   learningOutcomes: [
     { en: "Responsible technology use and digital citizenship", hi: "जिम्मेदार technology उपयोग" },

@@ -143,6 +143,33 @@ test("the three Olympiad pages use the result sentence and do not publish a syll
   assert.match(form, /If a student participates in two or more TEJAS streams, enter the student&apos;s details separately for each stream in separate rows\. Each stream entry will be considered a separate registration, and the registration fee will be charged separately for each stream\./);
 });
 
+test("phone and WhatsApp use the same approved 790 number", () => {
+  assert.equal(currentCycle.phones.length, 1);
+  const phone = currentCycle.phones[0];
+  assert.equal(phone.display, "+91 79034 31900");
+  assert.equal(phone.tel, "+917903431900");
+  assert.equal(phone.whatsapp, "https://wa.me/917903431900");
+  assert.equal(currentCycle.convener.phoneDisplay, phone.display);
+  assert.equal(currentCycle.convener.phoneTel, phone.tel);
+
+  const retired = ["99886", "90588", "919988690588"];
+  const hits: string[] = [];
+  const roots = [...ROOTS, "lib/seo"];
+  for (const root of roots) {
+    for (const file of sourceFiles(root)) {
+      const source = readFileSync(file, "utf8");
+      for (const phrase of retired) {
+        if (source.includes(phrase)) hits.push(`${file}: ${phrase}`);
+      }
+      const links = source.match(/https:\/\/wa\.me\/[0-9]+/g) ?? [];
+      for (const link of links) {
+        if (link !== phone.whatsapp) hits.push(`${file}: ${link}`);
+      }
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
 test("current programme names stay TEJAS while the 2025 English Olympiad name is kept", () => {
   const current = readFileSync("content/current-cycle.ts", "utf8");
   assert.match(current, /1st DHE English Olympiad/);

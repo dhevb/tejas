@@ -39,7 +39,7 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="mx-auto max-w-md space-y-4 rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas">
-      <label className="block text-sm font-semibold">Email
+      <label className="block text-sm font-semibold">Email used when creating the student account
         <input className={fieldClass} name="email" type="email" required autoComplete="username" />
       </label>
       <label className="block text-sm font-semibold">Password

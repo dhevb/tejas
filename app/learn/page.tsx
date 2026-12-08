@@ -259,6 +259,10 @@ export default function LearnHomePage() {
                     <a className="font-semibold text-tejas-blue underline" href={`tel:${phone.tel}`}>
                       {phone.display}
                     </a>
+                    {" · "}
+                    <a className="font-semibold text-tejas-blue underline" href={phone.whatsapp} target="_blank" rel="noopener noreferrer">
+                      WhatsApp
+                    </a>
                   </li>
                 ))}
               </ul>

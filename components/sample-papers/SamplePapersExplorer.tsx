@@ -61,6 +61,8 @@ export function SamplePapersExplorer() {
               <Icon className="h-6 w-6 text-tejas-saffron" aria-hidden />
               <h2 className="mt-4 text-xl font-bold text-tejas-blue">{item.label}</h2>
               <p className="mt-2 text-sm leading-relaxed text-tejas-muted">{item.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-tejas-ink">{item.questionBands}</p>
+              <p className="mt-2 text-sm leading-relaxed text-tejas-ink">{item.marking}</p>
               <p className="mt-3 text-sm font-semibold text-tejas-ink">{item.classRange}</p>
               <p className="mt-1 text-sm text-tejas-muted">{item.arrangement}</p>
               <span className="mt-4 inline-flex text-sm font-semibold text-tejas-saffron">View Sample Papers</span>
@@ -112,6 +114,7 @@ export function SamplePapersExplorer() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-tejas-saffron">Free Sample Paper</p>
                 <h3 className="mt-2 text-lg font-bold text-tejas-ink">{item.subjectLabel}</h3>
                 <p className="mt-1 text-sm text-tejas-muted">{item.classLabel}</p>
+                <p className="mt-2 text-sm leading-relaxed text-tejas-ink">{item.questions} multiple-choice questions. Each correct answer carries 1 mark. There is no negative marking.</p>
                 {item.subject === "future-tech" && (
                   <p className="mt-2 text-sm leading-relaxed text-tejas-muted">
                     This one PDF is common to {item.classLabel}. It is not a separate paper for each class.

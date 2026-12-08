@@ -56,17 +56,31 @@ test("every catalog PDF exists, is a PDF, and matches the recorded size", () => 
     "future-tech-classes-9-10-sample-paper.pdf",
   ]);
   assert.equal(SAMPLE_PAPER_SUBJECTS.map((item) => item.id).join(","), "english,mathematics,future-tech");
+  assert.equal(SAMPLE_PAPER_SUBJECTS.some((item) => item.description.includes("short writing")), false);
+  assert.equal(SAMPLE_PAPER_SUBJECTS.every((item) => item.marking.includes("no negative marking")), true);
+  assert.deepEqual(
+    papersForSubject("english").map((item) => item.questions),
+    [40, 40, 40, 45, 45, 45, 50, 50],
+  );
+  assert.deepEqual(
+    papersForSubject("mathematics").map((item) => item.questions),
+    [40, 40, 40, 50, 50, 50, 50, 50],
+  );
+  assert.deepEqual(papersForSubject("future-tech").map((item) => item.questions), [40, 50]);
 });
 
 test("the sample-paper notice stays off sensitive and sample-paper routes", () => {
   assert.equal(samplePaperNoticeAllowed("/"), true);
   assert.equal(samplePaperNoticeAllowed("/olympiads/english"), true);
   assert.equal(samplePaperNoticeAllowed("/sample-papers"), false);
+  assert.equal(samplePaperNoticeAllowed("/learn"), false);
+  assert.equal(samplePaperNoticeAllowed("/learn/dashboard"), false);
   assert.equal(samplePaperNoticeAllowed("/learn/login"), false);
   assert.equal(samplePaperNoticeAllowed("/learn/register"), false);
   assert.equal(samplePaperNoticeAllowed("/learn/pay"), false);
   assert.equal(samplePaperNoticeAllowed("/learn/pay/checkout"), false);
   assert.equal(samplePaperNoticeAllowed("/learn/staff"), false);
+  assert.equal(samplePaperNoticeAllowed("/learning"), true);
   assert.equal(samplePaperNoticeAllowed("/schools/register"), false);
   assert.equal(samplePaperNoticeAllowed("/schools/register/individual"), false);
 });

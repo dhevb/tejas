@@ -92,7 +92,6 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Sample Papers",
-    labelHi: "नमूना प्रश्नपत्र",
     href: "/sample-papers",
   },
   {
@@ -132,7 +131,6 @@ export const footerNav = {
     { label: "Mathematics", href: "/olympiads/mathematics" },
     { label: "English", href: "/olympiads/english" },
     { label: "Future Tech", href: "/olympiads/technology" },
-    { label: "School registration", href: "/schools/register" },
     { label: "All Olympiads", href: "/olympiads" },
   ],
   learning: [

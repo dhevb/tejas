@@ -38,6 +38,8 @@ export default function ContactPage() {
                     {currentCycle.phones.map((phone) => (
                       <p key={phone.tel} className="text-tejas-muted">
                         <a href={`tel:${phone.tel}`}>{phone.display}</a>
+                        {" · "}
+                        <a href={phone.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {phone.display}</a>
                       </p>
                     ))}
                     <p className="text-sm text-tejas-muted">{currentCycle.convener.name}, {currentCycle.convener.titles.join("; ")}</p>

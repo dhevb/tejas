@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { authResult } from "@/lib/portal/auth-result";
 import { PORTAL_EBOOK_FEE_INR, portalStreams } from "@/lib/portal/model";
+import { currentCycle } from "@/content/current-cycle";
 import { formatInr } from "@/lib/registration/fee";
 import type { StreamId } from "@/lib/registration/schema";
 
@@ -247,7 +248,17 @@ export function RegisterForm() {
                 <strong>Reported</strong> means proof received; <strong>Verified</strong> means TEJAS accepted it — then the e-book can open when published.
               </li>
             </ol>
-            <p className="mt-2 text-tejas-muted">Support: tejas@dhe.org.in · +91 99886 90588 · +91 79034 31900</p>
+            <p className="mt-2 text-tejas-muted">
+              Support: {currentCycle.olympiadEmail}
+              {currentCycle.phones.map((phone) => (
+                <span key={phone.tel}>
+                  {" · "}
+                  <a className="font-semibold text-tejas-blue underline" href={`tel:${phone.tel}`}>{phone.display}</a>
+                  {" · "}
+                  <a className="font-semibold text-tejas-blue underline" href={phone.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                </span>
+              ))}
+            </p>
           </div>
         </div>
       ) : null}

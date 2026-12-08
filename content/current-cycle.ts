@@ -101,14 +101,17 @@ export const currentCycle = {
     hi: "समग्र शिक्षा विभाग (DHE), विद्या भारती इंस्टिट्यूट ऑफ ट्रेनिंग एंड रिसर्च ट्रस्ट (VBITR), कुरुक्षेत्र",
   } satisfies LocalizedString,
   phones: [
-    { display: "+91 99886 90588", tel: "+919988690588" },
-    { display: "+91 79034 31900", tel: "+917903431900" },
+    {
+      display: "+91 79034 31900",
+      tel: "+917903431900",
+      whatsapp: "https://wa.me/917903431900",
+    },
   ],
   convener: {
     name: "Sonu Agnihotri Sharma",
     titles: ["Convener, TEJAS Olympiad", "President, Department of Holistic Education"],
-    phoneDisplay: "+91 99886 90588",
-    phoneTel: "+919988690588",
+    phoneDisplay: "+91 79034 31900",
+    phoneTel: "+917903431900",
   },
   address: "E7, Orchid Towers, Sector-125, SAS Nagar, Punjab 140301",
   academicEnquiries: "tejas@dhe.org.in",

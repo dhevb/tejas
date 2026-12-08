@@ -48,7 +48,7 @@ const streams = [
     title: "TEJAS Future Tech",
     image: "/home/stream-tech.jpg",
     alt: "Illustration of two students looking at a small classroom robot and a laptop",
-    text: "Digital literacy, computational thinking, and a first look at emerging technology.",
+    text: "Book 1 for Classes 6–8 covers IoT and Arduino. Book 2 for Classes 9–10 covers ESP32 and Raspberry Pi.",
     when: "11 December 2026",
     classes: "Classes 6–10",
   },

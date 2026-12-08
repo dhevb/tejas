@@ -56,7 +56,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
       phase: { en: "Logic & Innovation (Weeks 3–4)", hi: "तर्क एवं नवाचार (सप्ताह 3–4)" },
       description: {
         en: "Classes 9–10 prepare from both books. Revise Book 1 foundations (Understanding IoT, system components, and IoT with Arduino), then Book 2 (IoT with ESP32 and IoT with Raspberry Pi).",
-        hi: "कक्षा 9–10 पुस्तक 2 से तैयारी करें: ESP32 और Raspberry Pi।",
+        hi: "कक्षा 9–10 पुस्तक 1 (IoT की मूल बातें और Arduino) तथा पुस्तक 2 (ESP32 और Raspberry Pi) दोनों से तैयारी करें।",
       },
     },
     {
@@ -74,7 +74,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
       publisher: { en: "Student portal", hi: "छात्र पोर्टल" },
       description: {
         en: "Book 1 covers IoT foundations and Arduino. The Senior Group (Classes 9–10) uses both Book 1 and Book 2; Book 2 covers ESP32 and Raspberry Pi. Both syllabus books are available through the student portal under the existing Future Tech stream entitlement. This page does not open a file.",
-        hi: "पुस्तक 1 कक्षा VI–VIII और पुस्तक 2 कक्षा IX–X। छात्र पोर्टल से खुलती हैं।",
+        hi: "जूनियर समूह पुस्तक 1 से और सीनियर समूह (कक्षा IX–X) पुस्तक 1 तथा पुस्तक 2 दोनों से तैयारी करता है। दोनों पुस्तकें मौजूदा Future Tech स्ट्रीम अधिकार के अंतर्गत छात्र पोर्टल में उपलब्ध हैं।",
       },
     },
   ],
@@ -164,7 +164,7 @@ export const technologyOlympiad: OlympiadPortalContent = {
   skillsDeveloped: [
     { en: "Digital literacy and safe internet practices", hi: "डिजिटल साक्षरता" },
     { en: "Computational thinking and algorithmic logic", hi: "Computational thinking" },
-    { en: "IoT foundations and Arduino (Book 1) for Classes 6–8 and 9–10; ESP32 and Raspberry Pi (Book 2) for Classes 9–10", hi: "कक्षा 6–8 Arduino; कक्षा 9–10 ESP32 और Raspberry Pi" },
+    { en: "IoT foundations and Arduino (Book 1) for Classes 6–8 and 9–10; ESP32 and Raspberry Pi (Book 2) for Classes 9–10", hi: "कक्षा 6–8 के लिए Arduino; कक्षा 9–10 के लिए Book 1 की IoT/Arduino नींव और Book 2 के ESP32 तथा Raspberry Pi" },
   ],
   learningOutcomes: [
     { en: "Responsible technology use and digital citizenship", hi: "जिम्मेदार technology उपयोग" },

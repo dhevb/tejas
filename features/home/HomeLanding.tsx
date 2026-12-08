@@ -48,7 +48,7 @@ const streams = [
     title: "TEJAS Future Tech",
     image: "/home/stream-tech.jpg",
     alt: "Illustration of two students looking at a small classroom robot and a laptop",
-    text: "Book 1 for Classes 6–8 covers IoT and Arduino. Book 2 for Classes 9–10 covers ESP32 and Raspberry Pi.",
+    text: "The Junior Group (Classes 6–8) prepares from Book 1. The Senior Group (Classes 9–10) uses both books: Book 1 covers IoT foundations and Arduino; Book 2 covers ESP32 and Raspberry Pi.",
     when: "11 December 2026",
     classes: "Classes 6–10",
   },

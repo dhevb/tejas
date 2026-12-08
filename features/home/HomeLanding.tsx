@@ -321,7 +321,7 @@ export function HomeLanding() {
             <School className="h-7 w-7 text-tejas-saffron" aria-hidden />
             <h2 id="schools-heading" className="mt-3 text-3xl font-bold tracking-tight text-tejas-ink md:text-4xl">Schools register their students</h2>
             <p className="mt-4 text-tejas-muted leading-relaxed">
-              TEJAS is organised through schools. The coordinator uploads one student sheet and selects the streams. The school collects ₹150 for each student-stream, retains ₹30, and remits ₹120 to the school-registration account. Printed books and the ₹49 e-book are separate payments. The school registration form does not charge either of them.
+              TEJAS is organised through schools. The coordinator uploads one student sheet and selects the streams. The school collects ₹150 for each student-stream, retains ₹30, and remits ₹120 to the school-registration account. Printed-book orders are not offered in this release. The ₹49 e-book and five mock tests are paid from the student portal. The school registration form does not charge that fee.
             </p>
             <p className="mt-3 text-sm text-tejas-muted">{currentCycle.administeredBy.en}.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">

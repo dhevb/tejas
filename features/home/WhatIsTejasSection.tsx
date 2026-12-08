@@ -23,15 +23,13 @@ export function WhatIsTejasSection() {
               subtitle={brand.fullName}
             />
             <p className="mt-4 text-lg text-tejas-muted leading-relaxed">
-              {t(brandContent.ecosystem)} — organised by the {brand.parentOrg}. The Olympiad is TEJAS Olympiad.
-              TEJAS is not just an Olympiad. It is Bharat&apos;s long-term national initiative for
-              talent discovery, learning, research, innovation, and recognition.
+              {brand.fullName}. Organised by the {brand.parentOrg}. TEJAS Olympiad 2026–27 examines Mathematics, English, and Future Tech at the participating school.
             </p>
             <ul className="mt-6 space-y-2 text-sm text-tejas-muted">
-              <li>• Olympiads &amp; national assessments</li>
-              <li>• Learning resources &amp; mock tests</li>
-              <li>• Hall of Fame &amp; scholarships</li>
-              <li>• School registration</li>
+              <li>• Mathematics, English, and Future Tech</li>
+              <li>• E-book and five mock tests for ₹49 per stream</li>
+              <li>• Hall of Fame shows labelled 2025 English Olympiad results</li>
+              <li>• School registration closed at 1:00 PM IST on 1 December 2026</li>
             </ul>
             <Link href="/about" className="mt-8 inline-flex items-center gap-2 font-semibold text-tejas-saffron hover:underline">
               Learn the full story

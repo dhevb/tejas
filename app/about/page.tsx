@@ -89,7 +89,7 @@ export default function AboutPage() {
       <section className="tejas-section bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <SectionHeader title="What Makes TEJAS Different?" subtitle="Beyond rankings and certificates — a comprehensive ecosystem." />
+            <SectionHeader title="What Makes TEJAS Different?" subtitle="A school Olympiad organised by the Department of Holistic Education." />
           </FadeIn>
           <FeatureGrid items={pillars} columns={3} />
         </div>
@@ -126,7 +126,7 @@ export default function AboutPage() {
               <ul className="mt-4 space-y-3 text-tejas-muted">
                 <li>School registration opened on 3 November 2026 and closed at 1:00 PM IST on 1 December 2026. Results to be declared on 12 January 2027.</li>
                 <li>The registration fee is ₹150 per student per stream. The school retains ₹30 and remits ₹120.</li>
-                <li>The registration form collects the registration fee only. Printed books and the ₹49 e-book are separate payments.</li>
+                <li>The registration form collects the registration fee only. Printed-book orders are not offered in this release. The ₹49 e-book and five mock tests are paid from the student portal.</li>
               </ul>
             </FadeIn>
           </div>

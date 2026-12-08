@@ -180,3 +180,40 @@ test("current programme names stay TEJAS while the 2025 English Olympiad name is
   assert.match(streams, /TEJAS Future Tech/);
   assert.match(streams, /PREVIOUS_OLYMPIAD_NAME = "1st DHE English Olympiad"/);
 });
+
+test("current-cycle public copy drops printed-book offers, unsupported awards, and the ecosystem slogan", () => {
+  assert.match(currentCycle.fee.en, /Printed-book orders are not offered/);
+  assert.match(currentCycle.fee.en, /₹49/);
+  const home = readFileSync("features/home/HomeLanding.tsx", "utf8");
+  const about = readFileSync("app/about/page.tsx", "utf8");
+  assert.match(home, /Printed-book orders are not offered/);
+  assert.equal(home.includes("Printed books and the ₹49 e-book are separate payments"), false);
+  assert.equal(about.includes("Printed books and the ₹49 e-book are separate payments"), false);
+
+  for (const file of ["content/olympiads/english.ts", "content/olympiads/mathematics.ts", "content/olympiads/technology.ts"]) {
+    const source = readFileSync(file, "utf8");
+    assert.equal(source.includes("National Top Achievers"), false, file);
+    assert.equal(source.includes("QR verification"), false, file);
+    assert.equal(source.includes("verification QR"), false, file);
+    assert.equal(/admit card/i.test(source), false, file);
+    assert.equal(source.includes("Levels B–E for current"), false, file);
+  }
+  assert.match(readFileSync("content/olympiads/technology.ts", "utf8"), /both Book 1 and Book 2/);
+  assert.equal(readFileSync("content/olympiads/mathematics.ts", "utf8").includes("NCERT Mathematics"), false);
+
+  const seo = readFileSync("config/seo.ts", "utf8");
+  const footer = readFileSync("components/layout/TejasFooter.tsx", "utf8");
+  const contact = readFileSync("app/contact/page.tsx", "utf8");
+  assert.equal(seo.includes("Talent Development Ecosystem"), false);
+  assert.equal(footer.includes("Talent Development Ecosystem"), false);
+  assert.equal(contact.includes("Talent Development Ecosystem"), false);
+
+  const accordion = readFileSync("components/ui/accordion.tsx", "utf8");
+  assert.match(accordion, /<p className="pb-5/);
+  assert.equal(accordion.includes("isOpen &&"), false);
+  assert.match(readFileSync("app/sitemap.ts", "utf8"), /"\/syllabus\/technology"/);
+  const llms = readFileSync("public/llms.txt", "utf8");
+  assert.match(llms, /Book 1 and Book 2/);
+  assert.equal(llms.includes("/privacy"), false);
+  assert.equal(llms.includes("/refund-policy"), false);
+});

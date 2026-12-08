@@ -1,0 +1,25 @@
+# TEJAS Olympiad
+
+TEJAS means Talent Exploration for Junior Aspiring Scholars.
+The 2026–27 Olympiad is organised by the Department of Holistic Education (DHE), Vidya Bharti Institute of Training & Research Trust (VBITR), Kurukshetra.
+
+Website: https://tejas.dhe.org.in
+Email: tejas@dhe.org.in
+Phone and WhatsApp: +91 79034 31900
+
+The examination is offline at the participating school.
+Mathematics: 9 December 2026
+English: 10 December 2026
+Future Tech: 11 December 2026
+Results to be declared on 12 January 2027.
+Registration closed at 1:00 PM IST on 1 December 2026.
+
+School registration fee: ₹150 per student per stream. The school retains ₹30 and remits ₹120 to TEJAS.
+E-book and five mock tests: ₹49 per stream.
+Printed-book orders are not offered in this release.
+
+Future Tech Junior Group, Classes 6–8: Book 1 (IoT foundations, components, and Arduino).
+Future Tech Senior Group, Classes 9–10: Book 1 and Book 2. Book 2 covers ESP32 and Raspberry Pi.
+Classes 9–10 keep Book 1 as companion reading under the existing ₹49 entitlement. There is no second ₹49 fee.
+
+This file is website copy. It does not change a Google Business Profile.

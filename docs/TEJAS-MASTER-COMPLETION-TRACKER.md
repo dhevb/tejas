@@ -44,6 +44,19 @@ No Production database, student, or payment record was modified.
 | `/terms` | OWNER INPUT REQUIRED | No approved terms text is in the repository. |
 | PR #138 | BLOCKED | Merge hold. Gates 10 and 15 blocked. Gate 12 is not a release pass. |
 
-## Not started in this revision
+## Workstream B — PRs #110, #112, #113, and #116 public copy
 
-PRs #110–#116 are still open on obsolete bases and have not been rebased. Live defects still open: printed-book wording, unsupported subject-page claims, FAQ server HTML, Hall of Fame school names, sitemap accuracy beyond the new `/results` entry, Mathematics/English book recommendations, the “Talent Development Ecosystem” description, and mock-test timer persistence.
+| Field | Record |
+| --- | --- |
+| Item | Printed-book wording, subject-page claims, FAQ HTML, SEO metadata |
+| Original issue | Homepage and About implied a current printed-book payment. Subject pages used National Top Achievers, Levels B–E, QR verification, and an admit-card instruction. FAQ answers were omitted from server HTML when the accordion was closed. The default metadata and footer used “National Talent Development Ecosystem”. |
+| Evidence | Brochure prize sentence in `app/documents/page.tsx`. Registration fee and ₹49 facts in `content/current-cycle.ts`. Future Tech senior scope already on main. |
+| Status | IMPLEMENTED. Local checks passed. Preview not yet recorded. |
+| Files | `content/current-cycle.ts`, `features/home/HomeLanding.tsx`, `features/home/WhatIsTejasSection.tsx`, `app/about/page.tsx`, `content/olympiads/english.ts`, `content/olympiads/mathematics.ts`, `content/olympiads/technology.ts`, `components/ui/accordion.tsx`, `config/seo.ts`, `components/layout/TejasFooter.tsx`, `app/contact/page.tsx`, `app/sitemap.ts`, `app/rankings/page.tsx`, `content/brand.ts`, `public/llms.txt`, `content/current-cycle.test.ts` |
+| Tests | `npx tsc --noEmit` exit 0. `npm run lint` exit 0 (two existing `<img>` warnings). `npm test` 319 passed, 0 failed, 0 skipped. `npm run build` exit 0. |
+| Not changed | `/privacy`, `/refund-policy`, entitlement code, official PDFs, Hall of Fame school names, PR #138. |
+| Remaining | Preview HTML and browser check. “Talent Development Ecosystem” is website-authored copy in the metadata and footer, not a Google Business Profile edit. Google’s cached snippet is not claimed to have changed. Hall of Fame school names stay absent where no new approved record was supplied. |
+
+## Still open
+
+PR #109’s permitted navigation and results work is already live in PR #143. Its privacy, refund, and draft terms files were not brought forward. PR #114 timer persistence and PR #115 owner-review reconciliation are not in this commit. PR #115 dialogs already shipped with PR #141 and were not reopened for a live payment action.

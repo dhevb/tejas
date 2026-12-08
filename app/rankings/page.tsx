@@ -13,7 +13,7 @@ export default function RankingsPage() {
     <>
       <PageHero
         eyebrow="Rankings"
-        title="National Rankings"
+        title="Rankings have not been published"
         subtitle="Rankings for TEJAS Olympiad 2026–27 will be published after the examinations and evaluation. No rank list is available yet."
       />
       <section className="py-16 md:py-24">

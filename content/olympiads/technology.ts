@@ -84,24 +84,17 @@ export const technologyOlympiad: OlympiadPortalContent = {
   videoLectures: [],
   awards: [
     {
-      level: { en: "National Top Achievers", hi: "राष्ट्रीय शीर्ष achievers" },
+      level: { en: "Class prizes", hi: "कक्षा पुरस्कार" },
       description: {
-        en: "₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Gold, silver, and bronze medals for outstanding students.",
-        hi: "TEJAS राष्ट्रीय सम्मान में पदक और प्रमाणपत्र",
+        en: "The published brochure lists ₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Outstanding students receive gold, silver, and bronze medals.",
+        hi: "प्रकाशित विवरणिका में प्रत्येक कक्षा के समग्र शीर्ष के लिए ₹3,100, ₹2,100, ₹1,500 और ₹500 के दस सांत्वना पुरस्कार हैं।",
       },
     },
     {
-      level: { en: "Innovation Recognition", hi: "नवाचार मान्यता" },
+      level: { en: "Participants", hi: "प्रतिभागी" },
       description: {
-        en: "Special recognition for outstanding tech aptitude at school level",
-        hi: "विद्यालय स्तर पर उत्कृष्ट tech aptitude के लिए विशेष मान्यता",
-      },
-    },
-    {
-      level: { en: "All Participants", hi: "सभी प्रतिभागी" },
-      description: {
-        en: "Digital participation certificate",
-        hi: "डिजिटल सहभागिता प्रमाणपत्र",
+        en: "Every participant receives an e-certificate.",
+        hi: "प्रत्येक प्रतिभागी को ई-प्रमाणपत्र मिलता है।",
       },
     },
   ],

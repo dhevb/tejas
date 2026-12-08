@@ -7,7 +7,7 @@ import { currentCycle } from "@/content/current-cycle";
 
 export const metadata = createMetadata({
   title: "Contact",
-  description: "Contact TEJAS — Bharat's National Talent Development Ecosystem.",
+  description: "Contact TEJAS Olympiad at tejas@dhe.org.in or +91 79034 31900.",
   path: "/contact",
 });
 

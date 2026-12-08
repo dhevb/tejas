@@ -29,7 +29,7 @@ export default async function TestPage({ params }: { params: Promise<{ testId: s
           <>
             <h1 className="mt-4 text-3xl font-bold text-tejas-blue">{decision.test.title}</h1>
             <p className="mt-2 text-sm text-tejas-muted">{decision.test.paperCode} · {decision.test.questionCount} questions · {decision.test.timeAllowed} · {decision.test.maximumMarks} marks · negative marking: {decision.test.negativeMarking}</p>
-            <TestRunner testId={decision.test.id} />
+            <TestRunner testId={decision.test.id} studentId={student.id} />
           </>
         ) : (
           <>

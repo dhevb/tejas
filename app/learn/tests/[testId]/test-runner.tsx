@@ -3,14 +3,26 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import {
+  clearAttemptDraft,
+  readAttemptDraft,
+  saveAttemptDraft,
+  timerCue,
+  type DraftStore,
+} from "@/lib/learn/attempt-draft";
 
 type Question = { number: number; section: string; prompt: string; options: { key: string; text: string }[] };
+
+function browserStore(): DraftStore | null {
+  if (typeof window === "undefined") return null;
+  return window.localStorage;
+}
 
 function remainingLabel(expiresAt: string, now: number): string {
   const end = Date.parse(expiresAt);
   if (Number.isNaN(end)) return "The finish time was not supplied.";
-  const remaining = Math.max(0, end - now);
-  if (remaining === 0) return "The allotted time has ended. Submit so the server can record this attempt.";
+  const remaining = end - now;
+  if (remaining <= 0) return "The allotted time has ended. These answers are still on this device. They have not been submitted.";
   const totalSeconds = Math.floor(remaining / 1000);
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -19,7 +31,17 @@ function remainingLabel(expiresAt: string, now: number): string {
   return `Time remaining ${clock}`;
 }
 
-export function TestRunner({ testId }: { testId: string }) {
+function warningText(expiresAt: string, now: number): string {
+  const end = Date.parse(expiresAt);
+  if (Number.isNaN(end)) return "";
+  const cue = timerCue(end - now);
+  if (cue === "two-minutes") return "Two minutes remain. Review the unanswered questions, then submit so the server can accept or reject this attempt.";
+  if (cue === "thirty-seconds") return "Thirty seconds remain. A late answer is saved on this device only until the server accepts the submission.";
+  if (cue === "ended") return "Time has ended. Submitting now asks the server. If the server rejects it, these answers stay on this device and are not recorded as submitted.";
+  return "";
+}
+
+export function TestRunner({ testId, studentId }: { testId: string; studentId: string }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -36,6 +58,13 @@ export function TestRunner({ testId }: { testId: string }) {
     return () => window.clearInterval(timer);
   }, [questions]);
 
+  useEffect(() => {
+    if (!attemptId) return;
+    const store = browserStore();
+    if (!store) return;
+    saveAttemptDraft(store, studentId, attemptId, Object.fromEntries(Object.entries(answers).map(([number, value]) => [number, value])));
+  }, [answers, attemptId, studentId]);
+
   async function start() {
     setPending(true);
     setError("");
@@ -46,14 +75,18 @@ export function TestRunner({ testId }: { testId: string }) {
       setError(body.error || "This test cannot be started.");
       return;
     }
+    const store = browserStore();
+    const restored = store ? readAttemptDraft(store, studentId, body.attemptId) : null;
+    const next: Record<number, string> = {};
+    for (const [number, value] of Object.entries(restored ?? {})) next[Number(number)] = value;
     setAttemptId(body.attemptId);
     setQuestions(body.questions);
     setExpiresAt(body.expiresAt || "");
-    setAnswers({});
+    setAnswers(next);
   }
 
   async function submitAnswers() {
-    if (!questions) return;
+    if (!questions || pending) return;
     setConfirming(false);
     setPending(true);
     const response = await fetch(`/api/learn/tests/${testId}/submit`, {
@@ -64,9 +97,11 @@ export function TestRunner({ testId }: { testId: string }) {
     const body = (await response.json()) as { ok?: boolean; error?: string; attemptId?: string };
     setPending(false);
     if (!response.ok || !body.ok || !body.attemptId) {
-      setError(body.error || "The answers could not be submitted.");
+      setError(`The server did not accept this submission. ${body.error || "The server did not return a status."}`);
       return;
     }
+    const store = browserStore();
+    if (store) clearAttemptDraft(store, studentId, attemptId);
     router.push(`/learn/attempts/${body.attemptId}`);
     router.refresh();
   }
@@ -81,6 +116,7 @@ export function TestRunner({ testId }: { testId: string }) {
   }
 
   const unanswered = questions.filter((question) => !answers[question.number]).length;
+  const warning = warningText(expiresAt, now);
   let section = "";
   return (
     <form
@@ -92,7 +128,8 @@ export function TestRunner({ testId }: { testId: string }) {
     >
       <div className="rounded-2xl border border-tejas-border bg-white p-4 text-sm" role="status">
         <p className="font-semibold text-tejas-ink">{remainingLabel(expiresAt, now)}</p>
-        <p className="mt-1 text-tejas-muted">Unanswered questions: {unanswered} of {questions.length}. The answer key stays hidden until you submit.</p>
+        {warning ? <p className="mt-2 font-semibold text-tejas-saffron">{warning}</p> : null}
+        <p className="mt-1 text-tejas-muted">Unanswered questions: {unanswered} of {questions.length}. Answers on this device are restored for this attempt only. The server decides whether a submission is accepted.</p>
       </div>
       {questions.map((question) => {
         const showSection = question.section !== section;
@@ -127,6 +164,7 @@ export function TestRunner({ testId }: { testId: string }) {
             {unanswered > 0
               ? `${unanswered} question${unanswered === 1 ? " is" : "s are"} unanswered. Unanswered questions are submitted blank.`
               : "Every question has a selected answer."}
+            {" "}The server must accept the submission before it is recorded.
           </p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <Button type="button" onClick={() => void submitAnswers()} disabled={pending}>Confirm submit</Button>

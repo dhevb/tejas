@@ -85,7 +85,7 @@ export default async function DashboardPage() {
         <section aria-labelledby="my-books-heading" className="space-y-4">
           <div>
             <h2 id="my-books-heading" className="text-2xl font-bold text-tejas-ink">My Books</h2>
-            <p className="mt-1 text-sm text-tejas-muted">Organised by Olympiad stream. Book 1 is for Classes 6–8 and Book 2 is for Classes 9–10. A book stays on this page only when the current library access rule includes it.</p>
+            <p className="mt-1 text-sm text-tejas-muted">Organised by Olympiad stream. For Future Tech, Classes 9–10 receive Book 1 as companion reading and Book 2 for senior topics. The ₹49 stream entitlement includes both books for reading; Book 1 mock tests remain locked for the Senior Group. A book stays on this page only when the current library access rule includes it.</p>
           </div>
           {booksByStream.length === 0 ? (
             <article className="rounded-3xl border border-tejas-border bg-white p-6 shadow-tejas">

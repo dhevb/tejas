@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { officialSyllabi, SYLLABUS_EXAM_DURATION } from "./official-2026-27";
 
@@ -56,4 +56,23 @@ test("public downloads are PDF only and files exist", () => {
     assert.equal(existsSync(path.join(process.cwd(), "public", syllabus.downloadHref.replace(/^\//, ""))), true);
     assert.match(syllabus.sourceFile, /\.docx$/i);
   }
+});
+
+
+test("Future Tech Senior Group syllabus includes both Book 1 and Book 2", () => {
+  const tech = officialSyllabi.find((s) => s.id === "technology")!;
+  assert.match(tech.intro, /Senior Group \(Classes 9–10\) prepares from both Book 1 and Book 2/);
+  assert.match(tech.introHi, /सीनियर समूह \(कक्षा 9–10\) पुस्तक 1 और पुस्तक 2 दोनों से तैयारी करता है/);
+  const senior = tech.chapterRows.find((row) => row.classLabel === "Senior Group (Classes 9–10)")!;
+  assert.equal(senior.totalChapters, 7);
+  assert.match(senior.grammarOrBook ?? "", /Book 1 and Book 2/);
+  assert.match(senior.chapters, /IoT with Arduino/);
+  assert.match(senior.chapters, /IoT with ESP32/);
+
+  const home = readFileSync("features/home/HomeLanding.tsx", "utf8");
+  assert.match(home, /Senior Group \(Classes 9–10\) uses both books/);
+  const subject = readFileSync("content/olympiads/technology.ts", "utf8");
+  assert.match(subject, /Classes 9–10 prepare from both books/);
+  const library = readFileSync("app/learn/dashboard/page.tsx", "utf8");
+  assert.match(library, /Classes 9–10 receive Book 1 as companion reading and Book 2/);
 });

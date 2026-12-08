@@ -250,9 +250,9 @@ export const officialSyllabi: OfficialSyllabus[] = [
     classRange: "Classes 6–10 (Junior 6–8 · Senior 9–10)",
     classRangeHi: "कक्षा 6–10 (जूनियर 6–8 · सीनियर 9–10)",
     intro:
-      "The Future Tech (Internet of Things) Olympiad is held for Classes 6–10 in two groups. Questions come from the chapters listed in the table of contents of the TEJAS Future Tech books, including their Practice Questions chapters. Book 1 is for the Junior Group, Classes 6–8. Book 2 is for the Senior Group, Classes 9–10.",
+      "The Future Tech (Internet of Things) Olympiad is held for Classes 6–10 in two groups. The Junior Group (Classes 6–8) prepares from Book 1. The Senior Group (Classes 9–10) prepares from both Book 1 and Book 2, including their Practice Questions chapters. Book 1 covers IoT foundations and Arduino; Book 2 covers IoT with ESP32 and Raspberry Pi.",
     introHi:
-      "फ्यूचर टेक (IoT) ओलंपियाड कक्षा 6–10 के लिए दो समूहों में है। पुस्तक 1 जूनियर समूह (कक्षा 6–8) के लिए है। पुस्तक 2 सीनियर समूह (कक्षा 9–10) के लिए है।",
+      "फ्यूचर टेक (IoT) ओलंपियाड कक्षा 6–10 के लिए दो समूहों में है। जूनियर समूह (कक्षा 6–8) पुस्तक 1 से तैयारी करता है। सीनियर समूह (कक्षा 9–10) पुस्तक 1 और पुस्तक 2 दोनों से तैयारी करता है। पुस्तक 1 में IoT की मूल बातें और Arduino हैं; पुस्तक 2 में ESP32 और Raspberry Pi हैं।",
     examBands: [
       durationBand("Future Tech — Junior (Classes 6–8)", 40),
       durationBand("Future Tech — Senior (Classes 9–10)", 50),
@@ -267,9 +267,9 @@ export const officialSyllabi: OfficialSyllabus[] = [
       },
       {
         classLabel: "Senior Group (Classes 9–10)",
-        totalChapters: 3,
-        grammarOrBook: "TEJAS Future Tech Book 2",
-        chapters: "1. IoT with ESP32; 2. IoT with Raspberry Pi; 3. Practice Questions (ESP32, Raspberry Pi)",
+        totalChapters: 7,
+        grammarOrBook: "TEJAS Future Tech Book 1 and Book 2",
+        chapters: "Book 1: 1. Understanding IoT; 2. Main Components of an IoT System; 3. IoT with Arduino; 4. Practice Questions (IoT Basics, Arduino). Book 2: 1. IoT with ESP32; 2. IoT with Raspberry Pi; 3. Practice Questions (ESP32, Raspberry Pi)",
       },
     ],
     generalInstructions: [

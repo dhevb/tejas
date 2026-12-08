@@ -10,8 +10,8 @@ export const brandContent = {
     hi: "केवल एक परीक्षा नहीं, बल्कि प्रतिभा, अनुसंधान, नवाचार और राष्ट्र निर्माण के लिए एक राष्ट्रीय आंदोलन",
   },
   ecosystem: {
-    en: "National Talent Development Ecosystem",
-    hi: "राष्ट्रीय प्रतिभा विकास पारिस्थितिकी तंत्र",
+    en: "Talent Exploration for Junior Aspiring Scholars",
+    hi: "जूनियर आकांक्षी विद्यार्थियों के लिए प्रतिभा अन्वेषण",
   },
   vision: {
     en: "Every student should grow not merely as an examinee, but as a researcher, innovator, entrepreneur, responsible citizen, future leader, and nation builder.",

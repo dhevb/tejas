@@ -33,8 +33,8 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
       hi: "TEJAS ओलंपियाड वेबसाइट पर विद्यालय पंजीकरण। आयोजक समग्र शिक्षा विभाग (DHE) है।",
     },
     {
-      en: "Grade-appropriate level assignment (Levels B–E for current TEJAS Edition)",
-      hi: "कक्षा-अनुकूल स्तर निर्धारण",
+      en: "Each student is entered for the class recorded by the school. This edition does not publish Levels B–E.",
+      hi: "प्रत्येक विद्यार्थी विद्यालय द्वारा दर्ज कक्षा में प्रवेश पाता है। इस संस्करण में स्तर B–E प्रकाशित नहीं हैं।",
     },
   ],
   examPattern: [
@@ -69,12 +69,11 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
     {
       title: { en: "TEJAS Mathematics Olympiad workbook", hi: "TEJAS गणित ओलंपियाड कार्यपुस्तिका" },
       author: { en: "Department of Holistic Education", hi: "समग्र शिक्षा विभाग" },
-      publisher: { en: "Not supplied", hi: "उपलब्ध नहीं" },
-    },
-    {
-      title: { en: "NCERT Mathematics — Grade-wise Revision", hi: "NCERT गणित — कक्षावार संशोधन" },
-      author: { en: "NCERT", hi: "NCERT" },
-      publisher: { en: "NCERT", hi: "NCERT" },
+      publisher: { en: "Student portal", hi: "छात्र पोर्टल" },
+      description: {
+        en: "Use the TEJAS Mathematics material for the student's class. It opens from the student portal after the ₹49 Mathematics payment is verified. This page does not open a file.",
+        hi: "विद्यार्थी की कक्षा की TEJAS गणित सामग्री ₹49 के भुगतान के सत्यापन के बाद छात्र पोर्टल में खुलती है।",
+      },
     },
   ],
   mockTests: [],
@@ -83,24 +82,17 @@ export const mathematicsOlympiad: OlympiadPortalContent = {
   videoLectures: [],
   awards: [
     {
-      level: { en: "National Top Achievers", hi: "राष्ट्रीय शीर्ष achievers" },
+      level: { en: "Class prizes", hi: "कक्षा पुरस्कार" },
       description: {
-        en: "₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Gold, silver, and bronze medals for outstanding students.",
-        hi: "पदक, प्रमाणपत्र और TEJAS राष्ट्रीय सम्मान",
+        en: "The published brochure lists ₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Outstanding students receive gold, silver, and bronze medals.",
+        hi: "प्रकाशित विवरणिका में प्रत्येक कक्षा के समग्र शीर्ष के लिए ₹3,100, ₹2,100, ₹1,500 और ₹500 के दस सांत्वना पुरस्कार हैं।",
       },
     },
     {
-      level: { en: "School & State Recognition", hi: "विद्यालय एवं राज्य मान्यता" },
+      level: { en: "Participants", hi: "प्रतिभागी" },
       description: {
-        en: "School-wise and state-wise toppers honoured with certificates",
-        hi: "विद्यालयवार और राज्यवार शीर्ष achievers",
-      },
-    },
-    {
-      level: { en: "All Participants", hi: "सभी प्रतिभागी" },
-      description: {
-        en: "Digital participation certificate with QR verification",
-        hi: "QR सत्यापन के साथ डिजिटल प्रमाणपत्र",
+        en: "Every participant receives an e-certificate.",
+        hi: "प्रत्येक प्रतिभागी को ई-प्रमाणपत्र मिलता है।",
       },
     },
   ],

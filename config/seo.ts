@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { brand } from "@/design-system/tokens";
 
 const defaultDescription =
-  "TEJAS — Bharat's National Talent Development Ecosystem by the Department of Holistic Education. Olympiads, assessments, scholarships, and learning pathways for students across Bharat.";
+  "TEJAS Olympiad 2026–27 is organised by the Department of Holistic Education. Mathematics, English, and Future Tech are examined offline at the participating school.";
 
 export const siteConfig = {
   name: brand.name,

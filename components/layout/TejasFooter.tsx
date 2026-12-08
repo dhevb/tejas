@@ -20,8 +20,7 @@ export function TejasFooter() {
               </div>
             </div>
             <p className="mt-4 max-w-sm text-sm text-white/70 leading-relaxed">
-              {brand.fullName} — Bharat&apos;s National Talent Development Ecosystem by the{" "}
-              {brand.parentOrg}.
+              {brand.fullName}, organised by the {brand.parentOrg}.
             </p>
             <address className="mt-5 space-y-1 text-sm not-italic text-white/75">
               <p>{currentCycle.administeredBy.en}</p>

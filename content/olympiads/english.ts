@@ -58,8 +58,8 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       phase: { en: "Comprehension (Weeks 3–4)", hi: "बोध (सप्ताह 3–4)" },
       description: {
-        en: "Practice reading passages from NCERT readers and newspapers. Focus on inference and main-idea questions.",
-        hi: "NCERT पाठ्यपुस्तकों और समाचार पत्रों से गद्यांश अभ्यास। निष्कर्ष और मुख्य विचार प्रश्नों पर ध्यान।",
+        en: "Practice reading from the TEJAS English preparation material for the student's class. Focus on inference and main-idea questions.",
+        hi: "विद्यार्थी की कक्षा की TEJAS अंग्रेज़ी तैयारी सामग्री से गद्यांश अभ्यास करें।",
       },
     },
     {
@@ -104,31 +104,17 @@ export const englishOlympiad: OlympiadPortalContent = {
   videoLectures: [],
   awards: [
     {
-      level: { en: "Overall Top 3 (Each Level)", hi: "समग्र शीर्ष 3 (प्रत्येक स्तर)" },
+      level: { en: "Class prizes", hi: "कक्षा पुरस्कार" },
       description: {
-        en: "₹3,100, ₹2,100, and ₹1,500, plus ten consolation prizes of ₹500 each, for overall toppers in each class across participating schools. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Outstanding students also receive gold, silver, and bronze medals.",
-        hi: "₹3,100, ₹2,100, ₹1,500 और दस सांत्वना पुरस्कार ₹500।",
+        en: "The published brochure lists ₹3,100, ₹2,100, ₹1,500, and ten consolation prizes of ₹500 each for overall toppers in each class. The school with the highest student participation is recognised, and its principal receives a Certificate of Appreciation. Outstanding students receive gold, silver, and bronze medals.",
+        hi: "प्रकाशित विवरणिका में प्रत्येक कक्षा के समग्र शीर्ष के लिए ₹3,100, ₹2,100, ₹1,500 और ₹500 के दस सांत्वना पुरस्कार हैं।",
       },
     },
     {
-      level: { en: "School-wise Top 3 (Each Level)", hi: "विद्यालयवार शीर्ष 3" },
+      level: { en: "Participants", hi: "प्रतिभागी" },
       description: {
-        en: "Medals, certificates, and recognition for school-level champions in each participating class (Classes 3–10)",
-        hi: "कक्षा 3–10 में विद्यालय स्तर चैंपियन के लिए पदक और प्रमाणपत्र",
-      },
-    },
-    {
-      level: { en: "All Participants", hi: "सभी प्रतिभागी" },
-      description: {
-        en: "Digital participation certificate with verification QR code",
-        hi: "सत्यापन QR कोड के साथ डिजिटल सहभागिता प्रमाणपत्र",
-      },
-    },
-    {
-      level: { en: "TEJAS National Felicitation", hi: "TEJAS राष्ट्रीय सम्मान" },
-      description: {
-        en: "Top achievers honoured at the TEJAS National Felicitation Ceremony — independent event, details TBA",
-        hi: "TEJAS राष्ट्रीय सम्मान समारोह में शीर्ष achievers",
+        en: "Every participant receives an e-certificate.",
+        hi: "प्रत्येक प्रतिभागी को ई-प्रमाणपत्र मिलता है।",
       },
     },
   ],
@@ -190,7 +176,7 @@ export const englishOlympiad: OlympiadPortalContent = {
     {
       title: { en: "Supporting Your Child", hi: "अपने बच्चे का समर्थन" },
       points: [
-        { en: "Encourage daily reading — newspapers, storybooks, and NCERT texts", hi: "दैनिक पठन प्रोत्साहित करें" },
+        { en: "Encourage daily reading of the TEJAS English preparation material for the student's class", hi: "कक्षा की TEJAS अंग्रेज़ी तैयारी सामग्री का दैनिक पठन" },
         { en: "Create a quiet 30-minute daily practice routine", hi: "30 मिनट का दैनिक अभ्यास समय" },
         { en: "Focus on effort and learning, not just rank", hi: "केवल रैंक नहीं, प्रयास और सीख पर ध्यान" },
       ],
@@ -199,7 +185,7 @@ export const englishOlympiad: OlympiadPortalContent = {
       title: { en: "Exam Day Tips", hi: "परीक्षा दिवस सुझाव" },
       points: [
         { en: "Ensure proper rest and a healthy breakfast", hi: "पर्याप्त विश्राम और स्वस्थ नाश्ता" },
-        { en: "Carry admit card, school ID, and required stationery", hi: "प्रवेश पत्र, ID और stationery लाएँ" },
+        { en: "Follow the participating school's instructions for what to bring.", hi: "क्या लाना है, यह भाग लेने वाला विद्यालय बताएगा।" },
         { en: "Teach OMR filling technique before exam day", hi: "परीक्षा से पहले OMR भरने की तकनीक सिखाएँ" },
       ],
     },

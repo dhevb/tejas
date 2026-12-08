@@ -1,13 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  isOlympiadRegistrationOpen,
+  REGISTRATION_CLOSED_MESSAGE,
+} from "@/lib/registration/registration-window";
 
 type Status = { open: boolean; message: string; cutoffAt: string };
 
+function statusFromCutoff(): { open: boolean; message: string } {
+  const open = isOlympiadRegistrationOpen();
+  return {
+    open,
+    message: open ? "Registration remains open." : REGISTRATION_CLOSED_MESSAGE,
+  };
+}
+
 export function useRegistrationOpen(): { loading: boolean; open: boolean; message: string } {
-  const [loading, setLoading] = useState(true);
-  const [open, setOpen] = useState(true);
-  const [message, setMessage] = useState("Registration remains open.");
+  const initial = statusFromCutoff();
+  const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(initial.open);
+  const [message, setMessage] = useState(initial.message);
 
   useEffect(() => {
     let cancelled = false;
@@ -18,13 +31,14 @@ export function useRegistrationOpen(): { loading: boolean; open: boolean; messag
         const data = (await res.json()) as Status;
         if (!cancelled) {
           setOpen(Boolean(data.open));
-          setMessage(typeof data.message === "string" ? data.message : "Registration is now closed.");
+          setMessage(typeof data.message === "string" ? data.message : REGISTRATION_CLOSED_MESSAGE);
         }
       } catch {
         if (!cancelled) {
-          // CTA visibility fails open; submission APIs still enforce the cutoff.
-          setOpen(true);
-          setMessage("Registration remains open.");
+          // Keep the same cutoff the submission APIs enforce. Do not show "Register Now" after the close.
+          const fallback = statusFromCutoff();
+          setOpen(fallback.open);
+          setMessage(fallback.message);
         }
       } finally {
         if (!cancelled) setLoading(false);

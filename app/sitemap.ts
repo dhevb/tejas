@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/hall-of-fame",
     "/scholarships",
     "/faq",
+    "/results",
     "/contact",
     "/beta",
   ];

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import {
   isOlympiadRegistrationOpen,
   REGISTRATION_CLOSED_MESSAGE,
@@ -39,4 +40,21 @@ test("TEJAS_REGISTRATION_WINDOW override forces open or closed for tests", () =>
     if (previous === undefined) delete process.env.TEJAS_REGISTRATION_WINDOW;
     else process.env.TEJAS_REGISTRATION_WINDOW = previous;
   }
+});
+
+test("closed registration is the first rendered label, and results stay a date-only placeholder", () => {
+  const hook = readFileSync("components/registration/useRegistrationOpen.ts", "utf8");
+  assert.match(hook, /isOlympiadRegistrationOpen\(\)/);
+  assert.equal(hook.includes("useState(true)"), false);
+  assert.equal(hook.includes('setOpen(true)'), false);
+  const navbar = readFileSync("components/layout/TejasNavbar.tsx", "utf8");
+  assert.match(navbar, /registration\.open \? "Register Now" : "Student portal"/);
+  const results = readFileSync("app/results/page.tsx", "utf8");
+  assert.match(results, /RESULT_PAGE_SENTENCE/);
+  assert.match(results, /have not been published/);
+  assert.equal(/national top|overall 1st|gold medal/i.test(results), false);
+  const footer = readFileSync("config/navigation.ts", "utf8");
+  assert.match(footer, /label: "Results", href: "\/results"/);
+  const sitemap = readFileSync("app/sitemap.ts", "utf8");
+  assert.match(sitemap, /"\/results"/);
 });

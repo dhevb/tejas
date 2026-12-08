@@ -145,6 +145,7 @@ export const footerNav = {
   ],
   support: [
     { label: "FAQ", href: "/faq" },
+    { label: "Results", href: "/results" },
     { label: "Contact", href: "/contact" },
     { label: "School registration", href: "/schools/register" },
     { label: "Official documents", href: "/documents" },
